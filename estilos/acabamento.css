@@ -1,0 +1,62 @@
+/* acabamento.css — Acabamento de gravura e caminhos vivos (par do acabamento.js, etapas D4 e D5) */
+
+/* ===================== D4 · grão de papel e vinheta ===================== */
+/* Grão gerado pelo próprio navegador (ruído SVG): nenhum arquivo de imagem novo */
+:root {
+  --ac-grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.23 0 0 0 0 0.1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.mm-palco::after,
+#lista-blocos.mm-trilha::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 9;
+  background-image: var(--ac-grao); background-size: 180px 180px;
+  mix-blend-mode: multiply; opacity: 0.16;
+}
+#lista-blocos.mm-trilha::after { z-index: 0; border-radius: 12px; }
+/* vinheta: bordas da carta escurecidas como papel antigo exposto à luz */
+.mm-palco::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 9;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(92, 56, 22, 0.28) 100%);
+}
+
+/* ===================== D4 · selo de cera com brilho ===================== */
+.hud-brasao-selo { position: relative; overflow: hidden; }
+.hud-brasao-selo::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at var(--luz-x, 32%) var(--luz-y, 28%),
+    rgba(255, 246, 220, calc(0.75 * var(--luz-forca, 0.6))) 0%, rgba(255, 220, 170, 0.12) 28%, transparent 52%);
+  mix-blend-mode: screen;
+}
+/* sem mouse (toque): o brilho passeia sozinho pelo selo */
+@keyframes acBrilho {
+  0%, 100% { --luz-x: 30%; --luz-y: 26%; }
+  50% { --luz-x: 68%; --luz-y: 40%; }
+}
+@property --luz-x { syntax: "<percentage>"; inherits: true; initial-value: 32%; }
+@property --luz-y { syntax: "<percentage>"; inherits: true; initial-value: 28%; }
+html:not(.ac-luz-mouse) .hud-brasao-selo { animation: acBrilho 6s ease-in-out infinite; }
+
+/* ===================== D5 · caminhos vivos ===================== */
+@keyframes acCorre { to { stroke-dashoffset: -50; } }
+.mm-estrada-seg.mm-acesa { animation: acCorre 4s linear infinite; }
+/* a estrada que chega ao próximo reino: mais forte e mais rápida */
+.mm-terreno .mm-estrada-seg.ac-rumo {
+  stroke: #e0a92c; stroke-width: 7;
+  filter: drop-shadow(0 0 6px rgba(255, 205, 90, 0.95));
+  animation: acCorre 1.6s linear infinite;
+}
+/* o trecho que sai do próximo reino: pontilhado esperando */
+.mm-terreno .mm-estrada-seg.ac-espera { stroke-dasharray: 3 12; stroke: rgba(92, 62, 34, 0.9); animation: acCorre 3s linear infinite; }
+
+/* o próximo objetivo pulsa (carta e trilha) */
+@keyframes acPulso {
+  0% { box-shadow: 0 0 0 0 rgba(224, 169, 44, 0.55); }
+  70% { box-shadow: 0 0 0 16px rgba(224, 169, 44, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(224, 169, 44, 0); }
+}
+.ac-objetivo .mm-local { border-radius: 50%; animation: acPulso 2.2s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-estrada-seg.mm-acesa, .mm-terreno .mm-estrada-seg.ac-rumo, .mm-terreno .mm-estrada-seg.ac-espera,
+  .ac-objetivo .mm-local, html:not(.ac-luz-mouse) .hud-brasao-selo { animation: none; }
+}
+@media print { .mm-palco::after, .mm-palco::before, #lista-blocos.mm-trilha::after { display: none; } }
