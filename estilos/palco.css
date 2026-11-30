@@ -50,7 +50,7 @@
 
   /* --- D1: brasão do canto --- */
   .hud-brasao {
-    display: flex; align-items: center; gap: 0.65rem; min-width: 0;
+    flex: 0 0 auto; display: flex; align-items: center; gap: 0.65rem;
     padding: 0.35rem 0.6rem 0.35rem 0.35rem; border-radius: 999px 18px 18px 999px;
     background: var(--hud-bronze); border: 1px solid var(--hud-filete); box-shadow: var(--hud-sombra);
     color: var(--hud-texto);
@@ -74,7 +74,7 @@
 
   /* --- D2: cartão do jogador --- */
   .hud-jogador {
-    display: flex; align-items: center; gap: 0.6rem; flex-wrap: nowrap;
+    flex: 0 0 auto; display: flex; align-items: center; gap: 0.6rem; flex-wrap: nowrap;
     padding: 0.4rem 0.5rem 0.4rem 0.8rem; border-radius: 18px;
     background: var(--hud-bronze); border: 1px solid var(--hud-filete); box-shadow: var(--hud-sombra);
     color: var(--hud-texto);
