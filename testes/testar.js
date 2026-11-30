@@ -9,6 +9,7 @@
  *   4. as missões dos simuladores que têm uma resposta conhecida;
  *   5. o Grimório do Mago acha a página certa para cada pergunta;
  *   6. tira prints dos 3 tamanhos em testes/prints/ (essa pasta não sobe pro site).
+ *   (abre com ?semabertura para pular a tela de abertura e a visita guiada)
  *
  * COMO RODAR (no terminal, dentro da pasta do projeto):
  *   1) só na primeira vez:  npm install playwright   e depois   npx playwright install chromium
@@ -50,7 +51,7 @@ async function abrir(navegador, url, viewport) {
   pagina.on("pageerror", (e) => erros.push("erro de script: " + e.message));
   pagina.on("console", (m) => { if (m.type() === "error") erros.push("console: " + m.text().slice(0, 200)); });
   pagina.on("response", (r) => { if (r.status() >= 400 && r.url().startsWith(url)) erros.push("arquivo não achado (" + r.status() + "): " + r.url().replace(url, "")); });
-  await pagina.goto(url, { waitUntil: "load" });
+  await pagina.goto(url + "?semabertura", { waitUntil: "load" });
   await pagina.waitForTimeout(1500);
   return { pagina, erros };
 }

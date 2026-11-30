@@ -42,6 +42,8 @@
       fala: "Tire uma peça só, e eu derrubo TUDO!",
       derrota: "Com caminhos de sobra para as forças, o castelo continua de pé!" }
   };
+  // Bestiário (jogo-extra.js) lê os vilões daqui, sem copiar os textos
+  window.VILOES_CHEFOES = VILOES;
   var VIDAS = 5;
   var GOLPE_MS = 450;
 
