@@ -1,0 +1,72 @@
+/* =====================================================================
+   grimorio.css — O GRIMÓRIO DO MAGO (etapa C1)
+   Par do grimorio.js: o balão do Mago com bolhas, botões "Sim, quero!",
+   perguntas parecidas e as 3 perguntas prontas do reino atual.
+   Tirar este <link> e os dois scripts do grimório volta ao Mago antigo.
+   ===================================================================== */
+
+.gm-balao {
+  width: min(92vw, 340px); height: min(72vh, 480px);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.gm-topo {
+  background: var(--pedra-ardosia, #1c1e22); color: var(--ouro-velho, #d4af37);
+  padding: 0.55rem 0.7rem; display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--bronze-envelhecido, #8c6239);
+}
+.gm-topo span { font-size: 0.82rem; font-weight: bold; letter-spacing: 0.03em; }
+.gm-topo button { background: none; border: none; color: var(--pergaminho, #f3e7c9); cursor: pointer; font-size: 0.95rem; padding: 0.2rem 0.35rem; }
+
+.gm-mensagens { position: relative; flex: 1; min-height: 0; overflow-y: auto; padding: 0.65rem; display: flex; flex-direction: column; gap: 0.55rem; }
+
+.gm-bolha {
+  padding: 0.55rem 0.65rem; border-radius: 9px; font-size: 0.8rem; line-height: 1.45; max-width: 88%;
+  border: 1px solid var(--bronze-envelhecido, #8c6239);
+}
+.gm-bolha p { margin: 0; }
+.gm-bolha-mago { align-self: flex-start; background: #efe3c4; color: #3e3222; }
+.gm-bolha-usuario {
+  align-self: flex-end; background: var(--pedra-ardosia, #1c1e22); color: var(--pergaminho, #f3e7c9);
+  border-color: var(--ciano-mistico, #2bb3c9);
+}
+.gm-bolha-curiosidade { background: #fbf1d4; border-color: #b8892c; box-shadow: inset 3px 0 0 #b8892c; }
+.gm-selo { display: block; font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: #7a4a14; margin-bottom: 0.25rem; }
+.gm-convite { margin-top: 0.45rem !important; font-style: italic; color: #5a3a1c; }
+
+.gm-linha-botoes { display: flex; gap: 0.4rem; margin-top: 0.45rem; flex-wrap: wrap; }
+.gm-lista-botoes { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.45rem; }
+
+.gm-botao {
+  font: inherit; font-size: 0.76rem; line-height: 1.3; cursor: pointer; text-align: left;
+  border-radius: 7px; padding: 0.35rem 0.6rem; min-height: 32px;
+  border: 1px solid var(--bronze-envelhecido, #8c6239); background: #fbf6e6; color: #3b2412;
+}
+.gm-botao:hover, .gm-botao:focus-visible { background: #fff6dc; border-color: #7a1f1f; }
+.gm-botao:focus-visible { outline: 2px solid #7a1f1f; outline-offset: 1px; }
+.gm-sim { background: #7a1f1f; color: #fff4d6; border-color: #4a1010; font-weight: bold; }
+.gm-sim:hover, .gm-sim:focus-visible { background: #8f2626; color: #fff; }
+
+.gm-pensando { margin: 0; font-size: 0.74rem; font-style: italic; color: #6b5233; }
+
+/* perguntas prontas do reino atual */
+/* uma linha só, que desliza para o lado: não esprema a conversa */
+.gm-sugestoes {
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 0.3rem; padding: 0.35rem 0.55rem 0.4rem;
+  overflow-x: auto; scrollbar-width: thin; flex: 0 0 auto;
+  border-top: 1px dashed rgba(140, 98, 57, 0.6); background: rgba(227, 213, 181, 0.55);
+}
+.gm-sugestoes:empty { display: none; }
+.gm-sugestoes-titulo { flex: 0 0 auto; font-size: 0.68rem; color: #5a3a1c; font-weight: bold; }
+.gm-chip { flex: 0 0 auto; white-space: nowrap; font-size: 0.7rem; padding: 0.25rem 0.55rem; min-height: 30px; border-radius: 999px; }
+
+.gm-form { padding: 0.5rem; background: #e3d5b5; border-top: 1px solid var(--bronze-envelhecido, #8c6239); display: flex; gap: 0.4rem; }
+.gm-form input { flex: 1; min-width: 0; padding: 0.45rem 0.6rem; border-radius: 6px; font-size: 0.8rem; }
+.gm-form button {
+  background: var(--pedra-ardosia, #1c1e22); color: var(--ouro-velho, #d4af37); border: none;
+  padding: 0.4rem 0.75rem; border-radius: 6px; font-weight: bold; cursor: pointer;
+}
+
+/* o aviso de toasts sobe junto com o balão, que ficou mais alto */
+body:has(#oraculo-container .gm-balao) #pilha-toasts { bottom: calc(1rem + min(72vh, 480px) + 0.75rem); }
+
+@media print { #oraculo-container { display: none !important; } }
