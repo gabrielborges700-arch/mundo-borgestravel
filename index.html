@@ -49,9 +49,10 @@
   <!-- Mapa-mundo vivo: a carta ilustrada dos reinos (computador) e a trilha (celular). Tirar esta linha e o mapa-mundo.js desfaz -->
   <link rel="stylesheet" href="estilos/mapa-mundo.css?fr=29">
   <!-- A runa vira um livro com abas (História, Segredos, Simulador, Desafio). Tirar esta linha e o livro.js desfaz -->
-  <link rel="stylesheet" href="estilos/livro.css?fr=29">
-  <link rel="stylesheet" href="estilos/simuladores-vivos.css?fr=29">
-  <link rel="stylesheet" href="estilos/simuladores-runas.css?fr=29">
+  <!-- F1: livro, simuladores e Grimório só aparecem dentro de janelas, então carregam sem travar a primeira imagem (media="print" + onload) -->
+  <link rel="stylesheet" href="estilos/livro.css?fr=29" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="estilos/simuladores-vivos.css?fr=29" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="estilos/simuladores-runas.css?fr=29" media="print" onload="this.media='all'">
   <!-- Obras do Reino: a placa no quadro, o marco no mapa e a janela da obra. Tirar esta linha e o obras.js desfaz -->
   <link rel="stylesheet" href="estilos/obras.css?fr=29">
   <!-- Relógio do Reino: a carta segue a hora real (véus, janelas acesas e medalhão). Tirar esta linha e o relogio.js desfaz -->
@@ -61,7 +62,7 @@
   <!-- Estradas com vida: viajantes, chaminés com fumaça e a festa do reino concluído. Tirar esta linha e o estradas.js desfaz -->
   <link rel="stylesheet" href="estilos/estradas.css?fr=29">
   <!-- Grimório do Mago (par do grimorio.js) -->
-  <link rel="stylesheet" href="estilos/grimorio.css?fr=29">
+  <link rel="stylesheet" href="estilos/grimorio.css?fr=29" media="print" onload="this.media='all'">
 </head>
 <body>
 
