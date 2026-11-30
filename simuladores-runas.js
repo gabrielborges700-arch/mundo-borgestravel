@@ -204,7 +204,7 @@
   }
   function aoMudar(m, fn) {
     var agendado = false;
-    function rodar() { agendado = false; try { fn(); } catch (e) {} }
+    function rodar() { agendado = false; try { fn(); } catch (e) { if (typeof console !== "undefined") console.error("Simulador " + m.raiz.className + ":", e); } }
     function agendar() {
       if (agendado) return;
       agendado = true;

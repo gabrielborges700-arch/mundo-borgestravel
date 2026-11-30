@@ -36,7 +36,7 @@
       .replace(/[^a-z0-9]+/g, " ").replace(/([a-z])\1+/g, "$1").trim();
   }
   var VAZIAS = {};
-  ("o a os as um uma uns umas de da do das dos e eh que qual quais quem por porque porq pq pra para pro com como em no na nos nas num numa " +
+  ("o a os as um uma uns umas de da do das dos e eh oq oque q que qual quais quem por porque porq pq pra para pro com como em no na nos nas num numa " +
    "se eu voce vc tu me te mim meu minha seu sua mais muito muita ser sao era foi tem ter tinha isso iso esse ese essa esa este esta aquele " +
    "ao aos ou mas sobre quando onde quanto quanta quantos quantas fala fale falar conta conte contar explica explique explicar sabe saber " +
    "gostaria queria quero mago aurelius oi ola favor diga dizer coisa coisas algo alguma algum entao tipo ne la aqui ai ja so tambem " +
@@ -69,7 +69,10 @@
     radicais(l[2].split("|").join(" ")).forEach(function (r) { pesos[r] = Math.max(pesos[r] || 0, 1); });
     radicais(l[1]).forEach(function (r) { pesos[r] = Math.max(pesos[r] || 0, 1.5); });
     radicais(l[3]).forEach(function (r) { pesos[r] = 2; });
-    return { i: i, runa: l[0], reino: "bloco" + l[0].split(".")[0], pergunta: l[1], resposta: l[4], pesos: pesos, titulo: radicais(l[1]).sort().join(" ") };
+    // títulos exatos: a pergunta principal e cada "outro jeito de perguntar" ("o que é treliça" abre a página certa)
+    var titulos = [l[1]].concat(l[2] ? l[2].split("|") : []).map(function (t) { return radicais(t).sort().join(" "); })
+      .filter(function (t) { return t; });
+    return { i: i, runa: l[0], reino: "bloco" + l[0].split(".")[0], pergunta: l[1], resposta: l[4], pesos: pesos, titulo: titulos[0], titulos: titulos };
   });
   var DF = {};
   ENTRADAS.forEach(function (e) { Object.keys(e.pesos).forEach(function (r) { DF[r] = (DF[r] || 0) + 1; }); });
@@ -82,17 +85,21 @@
     var q = radicais(texto);
     var notas = ENTRADAS.map(function (e) {
       var s = 0;
-      q.forEach(function (r) { if (e.pesos[r]) s += e.pesos[r] * idf(r); });
-      return { e: e, nota: s };
+      var acertos = 0;
+      q.forEach(function (r) { if (e.pesos[r]) { s += e.pesos[r] * idf(r); acertos++; } });
+      return { e: e, nota: s, acertos: acertos };
     }).filter(function (x) { return x.nota > 0; });
     notas.sort(function (a, b) { return b.nota - a.nota; });
     var melhor = notas[0] && notas[0].nota >= LIMIAR ? notas[0] : null;
     // pergunta de uma palavra só ("ponte", "vento"): se a 2ª página quase empata, deixa a criança escolher
     // (a não ser que a pergunta seja exatamente o título de uma página: "o que é deformação")
-    var exata = null;
-    notas.forEach(function (x) { if (!exata && x.e.titulo === q.slice().sort().join(" ")) exata = x; });
-    if (exata && melhor) melhor = exata;
+    var exata = null, chaveQ = q.slice().sort().join(" ");
+    notas.forEach(function (x) { if (!exata && x.e.titulos.indexOf(chaveQ) >= 0) exata = x; });
+    if (exata) melhor = exata;
     var vaga = !!(melhor && !exata && q.length === 1 && notas[1] && notas[1].nota >= melhor.nota * 0.85);
+    // pergunta com 2+ palavras importantes em que só 1 bate ("por que o aço enferruja" só bate em "aço"):
+    // o Mago não arrisca uma resposta errada, mostra as 3 parecidas
+    if (melhor && !exata && q.length >= 2 && melhor.acertos < 2) melhor = null;
     return { melhor: vaga ? null : melhor, vaga: vaga, lista: notas.slice(0, 3) };
   }
 
@@ -109,7 +116,10 @@
   function curiosidade(runa, resposta) {
     var cartas = typeof dadosEspecificosCards !== "undefined" ? dadosEspecificosCards : {};
     var c = cartas[runa] || {};
-    var candidatas = [c.secreta1, c.secreta2].filter(function (t) { return t && !curiosidadesContadas[t]; });
+    // pula a curiosidade que só repete a resposta que a criança acabou de ler (mais da metade das palavras iguais)
+    var candidatas = [c.secreta1, c.secreta2].filter(function (t) {
+      return t && !curiosidadesContadas[t] && !(resposta && semoverlap(t, resposta) > 0.5);
+    });
     if (candidatas.length) {
       candidatas.sort(function (a, b) { return semoverlap(resposta || "", a) - semoverlap(resposta || "", b); });
       return candidatas[0];
