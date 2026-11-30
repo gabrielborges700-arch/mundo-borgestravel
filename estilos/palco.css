@@ -1,0 +1,138 @@
+/* palco.css — O mapa é o palco + painel de jogo (par do palco.js, etapas D1 e D2)
+   Painéis em BRONZE/PERGAMINHO: bronze escuro semitransparente, filete dourado,
+   letra cor de pergaminho. Tirar esta linha e o palco.js do index.html desfaz. */
+
+:root {
+  --hud-bronze: linear-gradient(180deg, rgba(74, 47, 22, 0.94), rgba(38, 24, 11, 0.94));
+  --hud-filete: rgba(212, 175, 55, 0.7);
+  --hud-texto: #f3e7c9;
+  --hud-sombra: 0 6px 18px rgba(20, 10, 2, 0.45), inset 0 1px 0 rgba(255, 236, 180, 0.18);
+}
+
+/* ===================== Celular (< 768 px): a capa vira faixa curta ===================== */
+@media (max-width: 767.98px) {
+  body.palco-ativo .hero-principal {
+    --emblema-tamanho: 58px;
+    display: grid; grid-template-columns: auto 1fr; align-items: center;
+    column-gap: 0.8rem; row-gap: 0.45rem; text-align: left;
+    padding: 0.9rem 1rem 1rem;
+  }
+  body.palco-ativo .hero-principal.hero-compacto { padding: 0.9rem 1rem 1rem; }
+  body.palco-ativo .hero-emblema-container { grid-row: 1 / span 2; margin: 0; }
+  body.palco-ativo .hero-principal .hero-divisor,
+  body.palco-ativo .hero-principal .hero-kicker,
+  body.palco-ativo .hero-principal .hero-subtitulo,
+  body.palco-ativo .hero-principal .hero-titulo-linha2 { display: none; }
+  body.palco-ativo .hero-titulo { padding: 0; }
+  body.palco-ativo .hero-titulo-linha1 { font-size: 1.45rem; }
+  body.palco-ativo .hero-acoes { margin: 0; justify-content: flex-start; flex-wrap: wrap; gap: 0.4rem; }
+  body.palco-ativo .hero-acoes .btn-gotico { font-size: 0.66rem; padding: 0.42rem 0.7rem; letter-spacing: 0.08em; }
+  body.palco-ativo .vitral-hero-fundo { opacity: 0.6; }
+}
+
+/* ===================== Tablet e computador (≥ 768 px) ===================== */
+@media (min-width: 768px) {
+  /* A capa sai da tela, mas o título continua para o leitor de tela */
+  body.palco-largo .hero-principal {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+
+  /* A barra vira um HUD: fundo transparente, painéis flutuando nos cantos */
+  body.palco-largo .barra-navegacao {
+    background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+    padding: 0.55rem 0.8rem; gap: 0.8rem; justify-content: space-between; align-items: flex-start;
+    pointer-events: none; min-height: 0;
+  }
+  body.palco-largo .barra-navegacao::after,
+  body.palco-largo .barra-navegacao::before { display: none; }
+  body.palco-largo .barra-navegacao > * { pointer-events: auto; }
+
+  /* --- D1: brasão do canto --- */
+  .hud-brasao {
+    display: flex; align-items: center; gap: 0.65rem; min-width: 0;
+    padding: 0.35rem 0.6rem 0.35rem 0.35rem; border-radius: 999px 18px 18px 999px;
+    background: var(--hud-bronze); border: 1px solid var(--hud-filete); box-shadow: var(--hud-sombra);
+    color: var(--hud-texto);
+  }
+  .hud-brasao-selo {
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 35% 30%, #d2463a, #8a1c16 70%);
+    border: 2px solid #d4af37; box-shadow: 0 0 0 2px rgba(59, 36, 18, 0.8), 0 0 14px rgba(212, 175, 55, 0.45);
+  }
+  .hud-brasao-icone { font-size: 1.35rem; line-height: 1; }
+  .hud-brasao-nome { display: flex; flex-direction: column; min-width: 0; line-height: 1.05; }
+  .hud-brasao-titulo {
+    font-family: var(--font-display, "MedievalSharp", serif); font-size: 1.15rem; white-space: nowrap;
+    background: linear-gradient(to bottom, #fff7e0, #e0bc4e 70%, #b07a33);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hud-brasao-sub { font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 231, 201, 0.75); white-space: nowrap; }
+  .hud-acoes { display: flex; gap: 0.35rem; margin-left: 0.3rem; }
+  .hud-acoes .btn-gotico { font-size: 0.64rem; padding: 0.42rem 0.7rem; letter-spacing: 0.08em; white-space: nowrap; }
+
+  /* --- D2: cartão do jogador --- */
+  .hud-jogador {
+    display: flex; align-items: center; gap: 0.6rem; flex-wrap: nowrap;
+    padding: 0.4rem 0.5rem 0.4rem 0.8rem; border-radius: 18px;
+    background: var(--hud-bronze); border: 1px solid var(--hud-filete); box-shadow: var(--hud-sombra);
+    color: var(--hud-texto);
+  }
+  .hud-jogador .widget-xp { min-width: 140px; }
+
+  /* --- D2: barra dos reinos (embaixo, no meio) --- */
+  .hud-dock {
+    position: fixed; left: 50%; bottom: 0.7rem; z-index: 44; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.35rem 0.7rem; border-radius: 999px;
+    background: var(--hud-bronze); border: 1px solid var(--hud-filete); box-shadow: var(--hud-sombra);
+    max-width: calc(100vw - 9rem);
+  }
+  .hud-dock-rotulo {
+    font-family: var(--font-display, serif); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(243, 231, 201, 0.8); padding-left: 0.2rem;
+  }
+  .hud-dock .barra-navegacao-lista { flex: 0 1 auto; padding: 4px 6px; -webkit-mask-image: none; mask-image: none; }
+  .hud-dock .botao-bloco-nav { width: 38px; height: 38px; font-size: 0.95rem; }
+
+  /* Espaço no fim da página para a barra dos reinos não cobrir o rodapé */
+  body.palco-largo { padding-bottom: calc(var(--altura-dock, 60px) + 1.2rem); }
+  /* O som e o "voltar ao topo" ficam acima da barra dos reinos quando ela é larga */
+  body.palco-largo .som-controles { z-index: 45; }
+
+  /* Rolagem até um reino para logo abaixo do HUD */
+  body.palco-largo #lista-blocos [data-bloco-id] { scroll-margin-top: calc(var(--altura-barra-nav, 64px) + 12px); }
+}
+
+/* Tablet: só os ícones nos botões da Crônica e do Atlas */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .hud-brasao-sub { display: none; }
+  .hud-acoes .btn-gotico { font-size: 0; padding: 0.4rem 0.55rem; letter-spacing: 0; }
+  .hud-acoes .btn-gotico::first-letter { font-size: 1rem; }
+  .hud-jogador .widget-xp { min-width: 110px; }
+}
+@media (min-width: 768px) and (max-width: 900px) {
+  .hud-brasao-titulo { font-size: 0.95rem; }
+  .hud-jogador .contador-progresso { display: none; }
+}
+
+/* ===================== Computador (≥ 1024 px): o mapa ocupa o palco ===================== */
+@media (min-width: 1024px) {
+  body.palco-largo #conteudo-principal { max-width: none; padding-left: 0; padding-right: 0; }
+  body.palco-largo #conteudo-principal > :not(#lista-blocos),
+  body.palco-largo #lista-blocos > :not(.mm-palco) { max-width: 1088px; margin-left: auto; margin-right: auto; }
+
+  /* O palco: largura toda e a altura da tela entre o HUD de cima e o de baixo */
+  body.palco-largo .mm-palco {
+    --palco-altura: calc(100vh - var(--altura-barra-nav, 64px) - var(--altura-dock, 60px) - 1.4rem);
+    height: max(520px, var(--palco-altura));
+    margin: 0 0 2.25rem; border-radius: 0;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 90px rgba(80, 48, 18, 0.45), inset 0 0 0 1px rgba(59, 36, 18, 0.35);
+  }
+  body.palco-largo .mm-palco > .mapa-reino-grid.mm-mapa {
+    width: min(100%, calc(max(520px, var(--palco-altura)) * 1.6));
+    flex: 0 0 auto;
+  }
+}
