@@ -1,0 +1,10 @@
+/* termometro.css — "Entendeu esta runa?" no fim do livro (par do termometro.js, etapa F6) */
+.tm-caixa {
+  margin: 1.2rem 0 0.4rem; padding: 0.8rem 1rem; border-radius: 10px; text-align: center;
+  border: 1px dashed rgba(140, 98, 57, 0.6); background: rgba(243, 231, 201, 0.55);
+}
+.tm-pergunta { margin: 0 0 0.5rem; font-size: 0.95rem; }
+.tm-botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.tm-botao { font-size: 0.8rem; padding: 0.45rem 0.9rem; }
+.tm-botao[aria-pressed="true"] { outline: 3px solid #c9a14a; outline-offset: 2px; }
+.tm-retorno { margin: 0.5rem 0 0; font-size: 0.85rem; line-height: 1.4; min-height: 1.2em; }
