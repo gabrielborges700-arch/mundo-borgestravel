@@ -114,8 +114,6 @@
    nela leva font-weight: 400. */
 .font-serif-body { font-family: var(--font-body); }          /* era EB Garamond escrito à mão */
 .font-gotico { font-family: var(--font-gotico); }            /* classe usada no index.html e que não existia */
-.font-blackletter { font-family: var(--font-blackletter); font-weight: 400; }
-.letra-capital { font-family: var(--font-titulo); font-weight: 400; } /* era Cinzel Decorative 900 */
 .skip-link { font-weight: 700; }                             /* era 800 */
 .hero-titulo { font-weight: 700; }                           /* era 900 */
 .cronica-medalhao, .cronica-emblema, .cronica-fecho { font-weight: 700; } /* eram 900 */
@@ -196,12 +194,6 @@ body {
     var(--bg-ceu-noturno);
   background-size: 220px 220px, 100% 100%, auto;
   background-repeat: repeat, no-repeat, no-repeat;
-}
-.fundo-magico-fixo::before {
-  background-image:
-    repeating-conic-gradient(from 3deg at 84% 16%, rgba(92,67,40,0.12) 0deg 0.12deg, transparent 0.12deg 22.5deg),
-    repeating-conic-gradient(from 8deg at 10% 82%, rgba(122,31,31,0.07) 0deg 0.12deg, transparent 0.12deg 22.5deg);
-  background-size: auto, auto;
 }
 .fundo-magico-fixo::after {
   background:
@@ -364,10 +356,6 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
   box-shadow: 0 6px 18px rgba(43,29,16,0.38);
   color: var(--pergaminho);
 }
-.barra-navegacao::after {
-  height: 2px;
-  background: linear-gradient(90deg, rgba(201,161,74,0.5), #e8c977 30%, var(--latao) 50%, #e8c977 70%, rgba(201,161,74,0.5));
-}
 /* Número branco das gemas: ganha um contorno escuro (sombra justa), para
    ser lido também nas gemas claras (âmbar, ciano, cinza, coral). A cor
    da gema NÃO muda — só a sombra do número. */
@@ -406,14 +394,6 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
   box-shadow: 0 0 0 1px #1c1108, var(--sombra-2);
   color: var(--pergaminho);
 }
-@supports (color: color-mix(in srgb, red 50%, blue)) {
-  .painel-reino-premium {
-    background:
-      var(--veios-madeira) padding-box,
-      linear-gradient(180deg, color-mix(in srgb, var(--cor-reino, var(--madeira)) 7%, var(--madeira)) 0, var(--madeira) 56px, var(--madeira) 140px, var(--madeira-noite)) padding-box,
-      var(--borda-metal) border-box;
-  }
-}
 /* Filete interno (moldura dupla) em latão */
 .painel-reino-premium::before { border-color: rgba(201,161,74,0.26); }
 .painel-reino-premium:hover { box-shadow: 0 0 0 1px #1c1108, var(--sombra-3), 0 0 26px rgba(201,161,74,0.28); }
@@ -439,29 +419,10 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 /* Linha divisória dentro da madeira: latão (o bronze sumiria aqui) */
 .painel-reino-premium .divisor-rune { background: linear-gradient(90deg, transparent, rgba(201,161,74,0.6), transparent); }
 
-/* Ilha Amaldiçoada: madeira queimada OPACA com a textura de brasa e a
-   moldura rubra. (O vidro translúcido antigo clareava sobre o papel e o
-   título rosado caía para 4,4:1; opaco, ele fica em 6:1.) Vem DEPOIS do
-   quadro comum de propósito: as duas regras têm o mesmo peso e ganha a
-   última. */
-.painel-ilha {
-  background: linear-gradient(145deg, #2e1a1a, #160c0c);
-  background:
-    linear-gradient(145deg, rgba(46,26,26,0.94), rgba(22,12,12,0.97)) padding-box,
-    url("../imagens/textura-pedra-veios.webp") var(--veios-pos, 0 0) / 320px 320px repeat padding-box,
-    linear-gradient(145deg, #2e1a1a, #160c0c) padding-box,
-    linear-gradient(135deg, rgba(160,32,32,0.85), #4a1010 38%, rgba(255,160,160,0.55) 52%, #4a1010 68%, rgba(160,32,32,0.8)) border-box;
-}
-@supports not (background-image: image-set(url("../imagens/textura-pedra-veios.webp") type("image/webp"))) {
-  .painel-ilha {
-    background: linear-gradient(145deg, #2e1a1a, #160c0c);
-    background:
-      linear-gradient(145deg, rgba(46,26,26,0.94), rgba(22,12,12,0.97)) padding-box,
-      url("../imagens/textura-pedra-veios.png") var(--veios-pos, 0 0) / 320px 320px repeat padding-box,
-      linear-gradient(145deg, #2e1a1a, #160c0c) padding-box,
-      linear-gradient(135deg, rgba(160,32,32,0.85), #4a1010 38%, rgba(255,160,160,0.55) 52%, #4a1010 68%, rgba(160,32,32,0.8)) border-box;
-  }
-}
+/* Ilha Amaldiçoada: filete e brilho rubros. O fundo (madeira queimada OPACA,
+   com a textura de brasa) está no pergaminho-2 — opaco porque o vidro
+   translúcido antigo clareava sobre o papel e o título rosado caía para
+   4,4:1; opaco, ele fica em 6:1. */
 .painel-ilha::before { border-color: rgba(160,32,32,0.22); }
 .painel-ilha:hover { box-shadow: 0 0 0 1px #1c1108, var(--sombra-3), 0 0 30px rgba(160,32,32,0.3); }
 
@@ -470,7 +431,6 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
   background: radial-gradient(circle at 35% 30%, #5a3a1c, var(--madeira-noite) 70%);
   border-color: rgba(201,161,74,0.85);
 }
-.tile-brasao .brasao-svg { filter: drop-shadow(0 3px 4px rgba(0,0,0,0.55)); }
 
 /* Link "Ler a crônica deste reino": era uma pílula de madeira que sumia
    dentro do quadro de madeira. Agora é madeira mais clara com aro de latão. */
@@ -561,17 +521,6 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 .espada-card > span[title="Já lida"] { font-weight: 700; }
 /* Borda latão no hover só como reserva, para carta sem tema de reino */
 .espada-card:not([class*="theme-"]):hover { border-color: var(--latao); }
-.espada-card:hover {
-  box-shadow: 0 2px 0 rgba(140,98,57,0.45), 0 10px 20px rgba(0,0,0,0.4), 0 0 14px rgba(232,180,80,0.35);
-}
-.theme-indigo:hover   { box-shadow: 0 8px 18px rgba(20,12,4,0.5), 0 0 12px rgba(92, 107, 192, 0.35); }
-.theme-laranja:hover  { box-shadow: 0 8px 18px rgba(20,12,4,0.5), 0 0 12px rgba(255, 112, 67, 0.35); }
-.theme-ambar:hover    { box-shadow: 0 8px 18px rgba(20,12,4,0.5), 0 0 12px rgba(224, 168, 62, 0.35); }
-.theme-cinza:hover    { box-shadow: 0 8px 18px rgba(20,12,4,0.5), 0 0 12px rgba(158, 158, 158, 0.35); }
-.theme-vermelho:hover { box-shadow: 0 8px 18px rgba(20,12,4,0.5), inset 0 0 15px rgba(192, 57, 43, 0.2); }
-.theme-ciano:hover    { box-shadow: 0 8px 18px rgba(20,12,4,0.5), 0 0 12px rgba(0, 229, 255, 0.35); }
-.theme-roxo:hover     { box-shadow: 0 8px 18px rgba(20,12,4,0.5), 0 0 12px rgba(171, 71, 188, 0.35); }
-.theme-oxblood:hover  { box-shadow: 0 8px 18px rgba(20,12,4,0.5), 0 0 12px rgba(160, 32, 32, 0.4); }
 
 /* Número da runa (ex.: 2.3): carimbo em vinho sobre a carta */
 .runa-numero {
@@ -581,22 +530,12 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
   border-color: rgba(122,31,31,0.38);
   box-shadow: inset 0 1px 2px rgba(43,29,16,0.18);
 }
-/* Runa com desafio resolvido: aro de ouro velho (era brilho dourado no escuro) */
-.espada-card.runa-desafio-resolvido {
-  border-color: var(--ouro-envelhecido);
-  box-shadow: 0 0 0 1px var(--ouro-envelhecido), 0 0 12px rgba(184,137,44,0.5);
-}
 /* Runas negras (Ilha): carta de papel queimado. O número e o ✓ vermelhos
    (#e05555 e #c93030, escritos no style.css e no app.js) ficavam ilegíveis
    nesse papel; viram vinho (6,7:1). */
 .espada-card.runa-negra {
   background: var(--ruido-papel), var(--papel-queimado);
   border-color: rgba(122,31,31,0.6);
-}
-.runa-negra .runa-numero {
-  color: var(--vinho);
-  background: rgba(122,31,31,0.08);
-  border-color: rgba(122,31,31,0.45);
 }
 .runa-negra > span[title="Já explorada"] { color: var(--vinho) !important; }
 
@@ -716,8 +655,8 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 .botao-som:hover, .botao-som:focus-visible {
   box-shadow: 0 6px 14px rgba(43,29,16,0.5), 0 0 14px rgba(201,161,74,0.45);
 }
+/* Mudo ligado: aro apagado, pra "som desligado" se ler de longe */
 .botao-som-mudo.ativo { border-color: rgba(212,196,157,0.45); box-shadow: 0 4px 10px rgba(43,29,16,0.45); }
-.botao-som-ambiente { background: radial-gradient(circle at 35% 30%, #7a5230, #3a2412 78%); }
 /* Música ambiente: o ícone 🎶 não muda ao ligar, então o estado tem de ser
    lido pelo aro — e sem depender só da cor (verde e latão ficam iguais
    para quem tem daltonismo vermelho-verde). Por isso a diferença é de
@@ -855,7 +794,6 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    O castelo NÃO recebe filtro, e o "> path" pega só a silhueta: os vitrais
    ficam dentro de <g>. O vitral ACESO continua com a cor do reino (o
    ":not(.vitral-aceso)" só pinta o vidro apagado). */
-.horizonte-legenda { background: transparent; color: var(--tinta); }
 .horizonte-reino::after { background: none; }
 .horizonte-castelo > path { fill: #2b1d10; stroke: rgba(184,137,44,0.6); }
 .horizonte-vitral:not(.vitral-aceso) .vitral-vidro { fill: #170e06; }
@@ -928,12 +866,10 @@ input[type="range"]:focus-visible { outline-color: var(--vinho); }
   border: 2px solid var(--latao);
 }
 
-/* Barra de rolagem (Chrome/Edge/Safari): trilho de papel queimado, alça de
-   madeira. A largura de 8 px continua a do style.css. (No Firefox a cor
+/* Barra de rolagem (Chrome/Edge/Safari): trilho de papel queimado (a alça de
+   madeira fica no pergaminho-2). A largura de 8 px continua a do style.css. (No Firefox a cor
    vem do "scrollbar-color" da seção 3.) */
 ::-webkit-scrollbar-track { background: var(--papel-borda); }
-::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--bronze-envelhecido), var(--madeira)); }
-::-webkit-scrollbar-thumb:hover { background: var(--madeira-clara); }
 
 /* Impressão: garantia de papel branco (o certificado sai limpo). O <html>
    entra junto porque agora ele tem fundo de papel próprio: sem isso, o

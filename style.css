@@ -81,9 +81,6 @@ body {
 }
 
 .font-display { font-family: var(--font-display); }
-.font-blackletter { font-family: var(--font-blackletter); letter-spacing: 0.01em; }
-.font-unicase { font-family: var(--font-unicase); letter-spacing: 0.05em; }
-.font-serif-body { font-family: "EB Garamond", Georgia, serif; }
 
 /* ---------- 3. Acessibilidade ---------- */
 *:focus { outline: none; }
@@ -151,12 +148,10 @@ input[type="range"]:focus-visible {
 
 /* ---------- 5. Animações (keyframes) ---------- */
 @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
-@keyframes derivaHorizontal { from { transform: translateX(-15vw); } to { transform: translateX(115vw); } }
 @keyframes girarAnel { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes girarAnelReverso { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
 @keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes spinner { to { transform: rotate(360deg); } }
 @keyframes sparkBoom { 0% { transform: scale(0.5); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
 @keyframes derivaDourada {
   0% { transform: translate(0, 0); opacity: 0; }
@@ -168,21 +163,12 @@ input[type="range"]:focus-visible {
 /* Vela / névoa / raios de luz (origem: Base44) */
 @keyframes flickerVela { 0%,100% { opacity:0.82; transform: scaleY(1);} 25%{opacity:1;transform:scaleY(1.08);} 50%{opacity:0.68;transform:scaleY(0.94);} 75%{opacity:0.94;transform:scaleY(1.04);} }
 @keyframes derivaNevoa { from { transform: translateX(-12%);} to { transform: translateX(12%);} }
-@keyframes godRays { 0%,100% { opacity:0.08;} 50% { opacity:0.18;} }
-@keyframes brasaSobe { 0% { transform: translateY(0) scale(1); opacity:0;} 15%{opacity:0.9;} 100% { transform: translateY(-48px) scale(0.2); opacity:0;} }
 
 .animate-fadeIn { animation: fadeIn 0.4s ease-out forwards; }
 .flutuando { animation: flutuar 4s ease-in-out infinite; }
-.spinner-arcano {
-  width: 20px; height: 20px; border: 3px solid rgba(0,229,255,0.3);
-  border-top-color: var(--ciano-mistico); border-radius: 50%;
-  animation: spinner 1s linear infinite;
-}
 .booms-faisca { animation: sparkBoom 0.8s ease-out forwards; }
-.flame { animation: flickerVela 1.7s ease-in-out infinite; transform-origin: bottom; }
 .nevoa-drift { animation: derivaNevoa 32s ease-in-out infinite alternate; }
 .nevoa-drift-2 { animation: derivaNevoa 46s ease-in-out infinite alternate-reverse; }
-.god-rays { animation: godRays 7s ease-in-out infinite; }
 
 /* ---------- 6. Balão de fala do Oráculo ---------- */
 .balao-fala {
@@ -197,7 +183,6 @@ input[type="range"]:focus-visible {
   border-right: 2px solid var(--bronze-envelhecido); border-bottom: 2px solid var(--bronze-envelhecido);
   transform: rotate(45deg);
 }
-.avatar-mago { box-shadow: 0 0 0 3px var(--pedra-ardosia), 0 0 0 5px var(--ouro-velho), 0 8px 20px rgba(0,0,0,0.8); }
 .chat-input { background: rgba(0,0,0,0.06); border: 1px solid var(--bronze-envelhecido); color: #3e3222; }
 .chat-input:focus { outline: none; border-color: var(--ciano-mistico); box-shadow: 0 0 8px rgba(0,229,255,0.4); }
 
@@ -219,11 +204,6 @@ input[type="range"]:focus-visible {
   background: rgba(212,175,55,0.09);
   border: 1px solid rgba(212,175,55,0.32);
   box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
-}
-.runa-negra .runa-numero {
-  color: #e05555;
-  background: rgba(160,32,32,0.12);
-  border-color: rgba(160,32,32,0.4);
 }
 .espada-card::before {
   content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
@@ -273,19 +253,6 @@ input[type="range"]:focus-visible {
 .painel-reino-premium:hover {
   transform: translateY(-3px);
   box-shadow: var(--sombra-3), 0 0 28px rgba(212,175,55,0.24);
-}
-/* Tinte e brilho na cor do reino — só onde o navegador entende color-mix.
-   (Mesmo esquema em todo o arquivo: fallback simples fora, color-mix dentro do @supports.) */
-@supports (color: color-mix(in srgb, red 50%, blue)) {
-  .painel-reino-premium {
-    background:
-      linear-gradient(160deg, color-mix(in srgb, var(--cor-reino, transparent) 13%, transparent), transparent 58%) padding-box,
-      var(--vidro-fundo) padding-box,
-      var(--borda-metal) border-box;
-  }
-  .painel-reino-premium:hover {
-    box-shadow: var(--sombra-3), 0 0 28px color-mix(in srgb, var(--cor-reino, #d4af37) 24%, transparent);
-  }
 }
 
 /* Painel "pergaminho" — pra ler os textos das runas.
@@ -350,7 +317,6 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
 .divisor-losango > span { color: #d4af37; font-size: 0.85rem; transform: rotate(45deg); display: inline-block; }
 
 /* ---------- 11. Gótico — letras iluminadas, vitral, molduras ---------- */
-@keyframes girarRoseta { to { transform: rotate(360deg); } }
 @keyframes vitralPulsar { 0%, 100% { opacity: 0.55; filter: saturate(1.1); } 50% { opacity: 0.85; filter: saturate(1.4); } }
 
 .vitral-hero-fundo {
@@ -396,28 +362,7 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
 #modal-card-overlay .painel-leitura > h2 { padding: 0 2rem; }
 #modal-card-overlay .painel-leitura > h2::before { content: none; }
 
-/* Letra capital alternativa em gradiente (origem: Base44) */
-.letra-capital {
-  font-family: "Cinzel Decorative", serif; float: left; font-size: 3.6rem; line-height: 0.74;
-  padding: 0.04em 0.1em 0 0; font-weight: 900;
-  text-shadow: 0 1px 0 rgba(0,0,0,0.25), 0 0 10px rgba(212,175,55,0.4);
-  background: linear-gradient(180deg, #b03030, #6b1a1a);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-}
-
 .moldura-gotica { position: relative; }
-.moldura-gotica > .topo-arco {
-  position: absolute; top: -32px; left: 50%; transform: translateX(-50%);
-  width: min(92%, 640px); height: 60px; pointer-events: none;
-  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
-}
-/* Moldura ogival (origem: Base44) */
-.moldura-ogival { position: relative; }
-.moldura-ogival::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 20;
-  border-radius: 130px 130px 14px 14px;
-  box-shadow: inset 0 0 0 2px rgba(212,175,55,0.55), inset 0 0 0 7px rgba(26,22,18,0.55), inset 0 0 0 8px rgba(212,175,55,0.28);
-}
 
 /* ---------- 12. Botões e selos ---------- */
 .btn-gotico {
@@ -430,17 +375,6 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
 }
 .btn-gotico:hover { color: #fff5cc; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,245,204,0.25), 0 0 18px rgba(212,175,55,0.35); }
 
-/* Botão de lacre (origem: Base44) */
-.botao-lacre {
-  background: radial-gradient(circle at 35% 30%, #c93030, var(--oxblood) 70%);
-  color: var(--pergaminho-claro); border: 2px solid #7a1414;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,160,160,0.35), inset 0 -3px 6px rgba(0,0,0,0.35);
-  font-family: var(--font-display); letter-spacing: 0.08em;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-  cursor: pointer;
-}
-.botao-lacre:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 16px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,160,160,0.4); }
-.botao-lacre:active { transform: translateY(0) scale(0.98); }
 .selo-cera {
   width: 44px; height: 44px; border-radius: 50%;
   background: radial-gradient(circle at 38% 32%, #c93030, var(--oxblood) 72%);
@@ -453,8 +387,6 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: var(--magia-profunda); border-radius: 4px; }
 ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--bronze-envelhecido), #6b4a2c); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--ouro-velho); }
-.scrollbar-thin::-webkit-scrollbar { width: 5px; height: 5px; }
 
 /* ---------- 14. Responsivo ---------- */
 @media (max-width: 768px) {
@@ -492,12 +424,6 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
 
 /* ---------- 17. Fase 9 — Sistema de jogo: desafios resolvidos, certificado e impressão ---------- */
 
-/* Card de runa com desafio resolvido: brilho dourado extra */
-.espada-card.runa-desafio-resolvido {
-  border-color: var(--ouro-velho);
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
-}
-
 /* Pilha de toasts (jogo.js, obterPilhaToasts): mesmo canto do Oráculo, mas
    começando ACIMA do avatar dele (56px + 8px da flutuação) — antes pintava por
    cima do mago. Não recebe clique: um aviso nunca bloqueia o que está embaixo.
@@ -510,13 +436,6 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
 /* Chat do Oráculo aberto (balão de 400px no lugar do avatar): a pilha sobe junto */
 body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400px + 0.75rem); }
 
-/* Opção marcada nos Julgamentos (jogo.js, marcarOpcaoJulgamento). 2 classes +
-   :hover pra vencer o creme do .btn-gotico:hover — o creme no ciano dava 1,14:1. */
-.btn-gotico.opcao-marcada, .btn-gotico.opcao-marcada:hover {
-  background: var(--ciano-mistico); color: var(--magia-profunda); /* ~14:1 */
-  border-color: #b8f6ff;
-  box-shadow: 0 0 0 2px rgba(6,7,10,0.85), 0 0 14px rgba(0,229,255,0.5);
-}
 /* Julgamento Supremo: rubro com texto branco (~5,4:1) — o creme no rubro dava 4:1 */
 .btn-gotico.opcao-marcada-suprema, .btn-gotico.opcao-marcada-suprema:hover {
   background: #c0392b; color: #fff;
@@ -893,7 +812,6 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
   .cronica-medalhao { width: 34px; height: 34px; font-size: 0.85rem; border-width: 2px; }
   .cronica-texto { padding: 1rem 1.1rem 1.25rem; font-size: 1.06rem; }
   .cronica-emblema { width: 46px; height: 46px; font-size: 1.2rem; }
-  .cronica-titulo { font-size: 1.2rem; }
   .cronica-subtitulo { font-size: 0.98rem; }
   .cronica-fecho { font-size: 1.5rem; }
   .cronica-rodape { padding: 0.55rem 0.7rem; }
@@ -1132,9 +1050,6 @@ body.flutuantes-recolhidos #oraculo-container {
 /* focus-visible ciano do site (seção 3) também aqui: o círculo precisa do anel redondo */
 .botao-som:focus-visible { border-radius: 50%; }
 
-/* Mudo ligado: aro apagado, pra "som desligado" se ler de longe */
-.botao-som-mudo.ativo { border-color: rgba(201,207,214,0.45); box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
-
 /* Botão do ambiente: menor. Desligado = esmaecido; ligado = aro ciano aceso */
 .botao-som-ambiente { width: 34px; height: 34px; font-size: 0.85rem; opacity: 0.85; background: linear-gradient(145deg, #4a5058, #262a30); }
 .botao-som-ambiente.ativo {
@@ -1252,7 +1167,6 @@ body > footer { padding: 2rem 1rem; }
   }
 
   /* Estados visuais (cosméticos — nenhum bloco fica travado) */
-  .tile-reino.estado-nao-iniciado { filter: saturate(0.6); }
   .tile-reino.estado-nao-iniciado .tile-cabecalho { opacity: 0.88; }
   .tile-reino.estado-completo .tile-estado {
     color: var(--ouro-velho); font-weight: bold;
@@ -1272,7 +1186,7 @@ body > footer { padding: 2rem 1rem; }
       0 0 26px rgba(212,175,55,0.45);
   }
 
-  /* Cor do reino no medalhão, no título e no brilho do tile aberto (fallback acima — ver seção 8) */
+  /* Cor do reino no medalhão e no brilho do tile aberto (fallback acima — ver seção 8) */
   @supports (color: color-mix(in srgb, red 50%, blue)) {
     .tile-numero {
       box-shadow:
@@ -1280,15 +1194,6 @@ body > footer { padding: 2rem 1rem; }
         0 0 14px color-mix(in srgb, var(--cor-reino, #d4af37) 40%, transparent),
         inset 0 1px 2px rgba(255,255,255,0.4),
         inset 0 -4px 8px rgba(0,0,0,0.45);
-    }
-    /* 40% + branco (era 72%): letra menor que a do acordeão (texto normal, pede
-       4,5:1) e o tile não iniciado tem opacidade 0,88 — com 72% os Blocos 0, 4 e 6
-       ficavam entre 3,1 e 3,5:1; com 45% o pior ponto da pedra (veio claro) ainda
-       dava 4,1:1 no Bloco 4. Com 40% o pior fica em ~4,5:1 e a sombra mais
-       fechada (0,9) segura o resto */
-    .tile-titulo {
-      color: color-mix(in srgb, var(--cor-reino, var(--pergaminho)) 40%, #fff);
-      text-shadow: 0 1px 3px rgba(0,0,0,0.9);
     }
     .tile-reino.tile-aberto {
       box-shadow:
@@ -1423,9 +1328,6 @@ body > footer { padding: 2rem 1rem; }
    Sem color-mix: a mesma mistura (60% + branco) já calculada pelo app.js
    (misturarCorReino) em --cor-reino-titulo; se faltar, pergaminho. */
 .titulo-reino { color: var(--cor-reino-titulo, var(--pergaminho)); }
-@supports (color: color-mix(in srgb, red 50%, blue)) {
-  .titulo-reino { color: color-mix(in srgb, var(--cor-reino, var(--pergaminho)) 60%, #fff); }
-}
 /* Ilha: o rubro #c93030 de sempre, clareado na mesma proporção (60% + branco).
    Valor fixo: o painel da Ilha no acordeão não tem --cor-reino e assim vale sem color-mix */
 .painel-ilha .titulo-reino { color: #df8383; }
@@ -1446,12 +1348,6 @@ body > footer { padding: 2rem 1rem; }
     linear-gradient(145deg, rgba(46,26,26,0.88), rgba(22,12,12,0.94)) padding-box,
     linear-gradient(135deg, rgba(160,32,32,0.75), rgba(74,16,16,0.4) 38%, rgba(255,160,160,0.4) 52%, rgba(74,16,16,0.4) 68%, rgba(160,32,32,0.65)) border-box;
 }
-.painel-ilha::before { border-color: rgba(160,32,32,0.18); }
-.painel-ilha:hover {
-  box-shadow: var(--sombra-3), 0 0 30px rgba(160,32,32,0.28);
-}
-
-.espada-card.runa-negra { border-color: rgba(160,32,32,0.35); }
 
 /* Modal de leitura da runa negra: pergaminho envelhecido com tinta de sangue */
 .modal-runa-negra {
@@ -1645,7 +1541,10 @@ body > footer { padding: 2rem 1rem; }
 }
 
 /* ---------- 25. Texturas de pedra e pergaminho (origem: Lovable) ---------- */
-/* Materialidade sem mudar cor, layout, borda, raio, sombra nem transição:
+/* Hoje a pedra só aparece na Ilha: a regra dela (com o fallback PNG) está no
+   pergaminho-2, seção 5; os outros painéis viraram madeira. Aqui ficam o
+   deslocamento dos veios da Ilha e o papel dos pergaminhos.
+   Materialidade sem mudar cor, layout, borda, raio, sombra nem transição:
    - pedra: só os veios de brasa (WebP com alfa, o fundo de ardósia é transparente),
      ENTRE o vidro e a moldura metálica. Como o --vidro-fundo tem alfa .72–.88,
      o veio aparece com 12% a 28% de força: brasa discreta sob vidro fumê;
@@ -1662,89 +1561,19 @@ body > footer { padding: 2rem 1rem; }
    Fallback da pedra: textura-pedra-veios.png (a mesma imagem em paleta de 64 cores
    com alfa, 13,5 KB; sobre a ardósia fica a 48 dB do WebP e nunca mais clara que
    ele). Vai pra quem NÃO entende image-set(... type()), o que inclui todo navegador
-   sem WebP (Safari ≤ 13, iPads presos no iOS 12): ver o @supports not logo abaixo
-   da Ilha. Cada navegador baixa uma imagem só (a regra que vence).
+   sem WebP (Safari ≤ 13, iPads presos no iOS 12): o @supports not fica junto da
+   regra da Ilha, no pergaminho-2. Cada navegador baixa uma imagem só (a que vence).
    Nos veios, o miolo dos nós de brasa teve a luminância limitada (0,22) na geração da
    imagem: assim nenhum ponto do painel fica mais claro do que já era sob o vidro e
    o contraste do texto (#d4c49d e os títulos na cor do reino) não cai. */
 
-/* Painéis de vidro (acordeão, tiles do mapa, painel aberto). Mesma lista da seção 8,
-   com a camada da pedra inserida antes da moldura. Fallback sem color-mix primeiro
-   (mesmo motivo da seção 8: não dá pra empilhar 2 declarações). */
-.painel-reino-premium {
-  background:
-    var(--vidro-fundo) padding-box,
-    url("imagens/textura-pedra-veios.webp") var(--veios-pos, 0 0) / 320px 320px repeat padding-box,
-    var(--borda-metal) border-box;
-}
-@supports (color: color-mix(in srgb, red 50%, blue)) {
-  .painel-reino-premium {
-    background:
-      linear-gradient(160deg, color-mix(in srgb, var(--cor-reino, transparent) 13%, transparent), transparent 58%) padding-box,
-      var(--vidro-fundo) padding-box,
-      url("imagens/textura-pedra-veios.webp") var(--veios-pos, 0 0) / 320px 320px repeat padding-box,
-      var(--borda-metal) border-box;
-  }
-}
-/* Reinos vizinhos não repetem o mesmo desenho de rachadura: tiles do mapa (.tile-pos-N)
-   e painéis do acordeão (data-bloco-id, setado pelo app.js). Deslocamentos que não são
-   múltiplos de 320px; o reino 0 e o painel aberto ficam no 0 0 padrão. */
-.tile-pos-1,    [data-bloco-id="bloco1"] { --veios-pos: 110px 40px; }
-.tile-pos-2,    [data-bloco-id="bloco2"] { --veios-pos: 230px 170px; }
-.tile-pos-3,    [data-bloco-id="bloco3"] { --veios-pos: 60px 250px; }
-.tile-pos-4,    [data-bloco-id="bloco4"] { --veios-pos: 180px 90px; }
-.tile-pos-5,    [data-bloco-id="bloco5"] { --veios-pos: 290px 210px; }
-.tile-pos-6,    [data-bloco-id="bloco6"] { --veios-pos: 140px 300px; }
-.tile-pos-ilha, [data-bloco-id="ilha"]   { --veios-pos: 250px 20px; }
-
-/* Ilha (seção 21): mesma camada sob o gradiente rubro. Tem que vir DEPOIS das regras
-   do .painel-reino-premium acima — as duas têm 1 classe, ganha a ordem.
-   1ª declaração simples = fallback, como na seção 21. */
-.painel-ilha {
-  background: linear-gradient(145deg, rgba(46,26,26,0.88), rgba(22,12,12,0.94));
-  background:
-    linear-gradient(145deg, rgba(46,26,26,0.88), rgba(22,12,12,0.94)) padding-box,
-    url("imagens/textura-pedra-veios.webp") var(--veios-pos, 0 0) / 320px 320px repeat padding-box,
-    linear-gradient(135deg, rgba(160,32,32,0.75), rgba(74,16,16,0.4) 38%, rgba(255,160,160,0.4) 52%, rgba(74,16,16,0.4) 68%, rgba(160,32,32,0.65)) border-box;
-}
-
-/* Fallback PNG da pedra (mesmas 3 regras de cima, só troca .webp por .png).
-   Não dá pra empilhar 2 declarações (a do image-set falharia só no valor
-   computado por causa do var(), e o painel ficaria sem fundo — seção 8): por
-   isso o @supports. Ordem igual à de cima: reino, reino com tinte, Ilha. */
-@supports not (background-image: image-set(url("imagens/textura-pedra-veios.webp") type("image/webp"))) {
-  .painel-reino-premium {
-    background:
-      var(--vidro-fundo) padding-box,
-      url("imagens/textura-pedra-veios.png") var(--veios-pos, 0 0) / 320px 320px repeat padding-box,
-      var(--borda-metal) border-box;
-  }
-  @supports (color: color-mix(in srgb, red 50%, blue)) {
-    .painel-reino-premium {
-      background:
-        linear-gradient(160deg, color-mix(in srgb, var(--cor-reino, transparent) 13%, transparent), transparent 58%) padding-box,
-        var(--vidro-fundo) padding-box,
-        url("imagens/textura-pedra-veios.png") var(--veios-pos, 0 0) / 320px 320px repeat padding-box,
-        var(--borda-metal) border-box;
-    }
-  }
-  .painel-ilha {
-    background: linear-gradient(145deg, rgba(46,26,26,0.88), rgba(22,12,12,0.94));
-    background:
-      linear-gradient(145deg, rgba(46,26,26,0.88), rgba(22,12,12,0.94)) padding-box,
-      url("imagens/textura-pedra-veios.png") var(--veios-pos, 0 0) / 320px 320px repeat padding-box,
-      linear-gradient(135deg, rgba(160,32,32,0.75), rgba(74,16,16,0.4) 38%, rgba(255,160,160,0.4) 52%, rgba(74,16,16,0.4) 68%, rgba(160,32,32,0.65)) border-box;
-  }
-}
+/* Onde começa o desenho dos veios na Ilha (tile do mapa e painel do acordeão).
+   Só o fundo de pedra do .painel-ilha (pergaminho-2) lê o --veios-pos; o painel
+   aberto fica no 0 0 padrão. */
+.tile-pos-ilha, [data-bloco-id="ilha"] { --veios-pos: 250px 20px; }
 
 /* Pergaminhos: gradientes de sempre + o papel por baixo. A textura é opaca, então o
    painel continua 100% opaco (o texto da página não aparece por baixo do modal). */
-.painel-leitura {
-  background:
-    radial-gradient(ellipse at top, rgba(255,255,255,0.22), transparent 60%),
-    linear-gradient(to bottom, rgba(241,228,195,0.86), rgba(212,196,157,0.90)),
-    url("imagens/textura-pergaminho.jpg") center / cover no-repeat;
-}
 .painel-pergaminho-velho {
   background:
     radial-gradient(circle at 20% 0%, rgba(107,26,26,0.06), transparent 40%),

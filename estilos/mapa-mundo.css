@@ -396,7 +396,6 @@
   .mm-pino { animation: mmPino 2.2s ease-in-out infinite; }
   .estado-completo .mm-ilustra .mm-halo { animation: mmHalo 3s ease-in-out infinite; }
 
-  .mm-estrada-seg.mm-acesa { animation: mmEstrada 1.6s linear infinite; }
   .mm-terreno .mm-navio { animation: mmNavio 26s ease-in-out infinite alternate; }
   .mm-terreno .mm-serpente { animation: mmSerpente 4.5s ease-in-out infinite; }
   .mm-terreno .mm-onda-mar { animation: mmOnda 4s ease-in-out infinite alternate; }
@@ -429,7 +428,6 @@
 @keyframes mmDeriva { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
 @keyframes mmPino { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @keyframes mmHalo { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
-@keyframes mmEstrada { to { stroke-dashoffset: -25; } }
 @keyframes mmNavio { from { transform: translate(0, 0); } to { transform: translate(-48px, 6px); } }
 @keyframes mmSerpente { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 @keyframes mmNuvem { from { transform: translateX(-60%); } to { transform: translateX(260%); } }
