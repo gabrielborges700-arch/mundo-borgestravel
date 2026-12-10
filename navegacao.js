@@ -104,23 +104,41 @@ function montarBarraNavegacao() {
   atualizarContadorProgresso();
 }
 
-// ---------- Indicador de "bloco ativo" na barra ----------
-// Observa os painéis dos blocos e acende o botão correspondente na barra
-// quando o painel cruza a faixa central da tela.
+// ---------- Indicador de "reino ativo" na barra (a gema acesa) ----------
+// Celular e tablet (trilha vertical): acende o reino cujo painel cruza a
+// faixa central da tela, conforme a pessoa rola.
+// Computador (Mapa do Reino: todos os reinos numa carta só): "o meio da tela"
+// não diz nada lá. O reino 4 mora no meio da carta e ficava SEMPRE aceso,
+// até depois de abrir outro reino (a câmera voava e a gema era escolhida no
+// meio do voo). Então ali a gema segue o reino ABERTO (o último aberto) e,
+// sem nenhum aberto, o reino do "Você está aqui" (o próximo da jornada).
 
 let observadorSecaoAtiva = null;
+
+function acenderGemaDoReino(blocoId) {
+  document.querySelectorAll(".botao-bloco-nav").forEach((botao) => {
+    botao.classList.toggle("ativo", botao.dataset.navBloco === blocoId);
+  });
+}
+
+function estaNoMapaDoComputador() {
+  return typeof modoMapaDesktop === "function" && modoMapaDesktop();
+}
+
+// blocosAbertosDesktop é do app.js; mapaMundo.reinoAtual é o "Você está aqui"
+function gemaDoMapaDoComputador() {
+  if (blocosAbertosDesktop.length) return blocosAbertosDesktop[blocosAbertosDesktop.length - 1];
+  return window.mapaMundo ? window.mapaMundo.reinoAtual() : null;
+}
 
 function configurarObservadorSecaoAtiva() {
   if (!("IntersectionObserver" in window)) return; // navegador antigo: só não acende, sem erro
 
   observadorSecaoAtiva = new IntersectionObserver(
     (entradas) => {
+      if (estaNoMapaDoComputador()) return; // no computador quem decide é o reino aberto
       entradas.forEach((entrada) => {
-        if (!entrada.isIntersecting) return;
-        const blocoId = entrada.target.dataset.blocoId;
-        document.querySelectorAll(".botao-bloco-nav").forEach((botao) => {
-          botao.classList.toggle("ativo", botao.dataset.navBloco === blocoId);
-        });
+        if (entrada.isIntersecting) acenderGemaDoReino(entrada.target.dataset.blocoId);
       });
     },
     // Só "conta" quando o painel cruza a faixa central da tela (10% do meio)
@@ -130,7 +148,9 @@ function configurarObservadorSecaoAtiva() {
 
 // Chamado pelo app.js no fim de cada renderizarListaBlocos(): o innerHTML
 // destrói os painéis antigos, então é preciso observar os recém-criados.
+// (Todo abrir/fechar de reino redesenha, então a gema do computador é decidida aqui.)
 function reobservarSecaoAtiva() {
+  if (estaNoMapaDoComputador()) acenderGemaDoReino(gemaDoMapaDoComputador());
   if (!observadorSecaoAtiva) return;
   observadorSecaoAtiva.disconnect();
   document

@@ -152,8 +152,8 @@ async function tirarPrint(navegador, base, nomeTamanho, viewport, tela, pasta) {
     // As transições do CSS (o voo da câmera do mapa leva 0,9 s) andam no tempo
     // REAL, e quem acende a gema do reino é o IntersectionObserver no meio do voo
     await pagina.waitForTimeout(1300);
-    // A gema acesa na barra dos reinos é decidida DURANTE o voo da câmera (defeito
-    // antigo, anotado para a etapa O3): no fim do voo, o site confere de novo
+    // No celular e no tablet a gema acesa segue o reino no MEIO da tela, e quem
+    // avisa é o navegador em tempo real: no fim, o site confere de novo
     await pagina.evaluate(() => { if (typeof reobservarSecaoAtiva === "function") reobservarSecaoAtiva(); });
     await pagina.waitForTimeout(250);
     await pagina.clock.runFor(2000);
