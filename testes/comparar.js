@@ -152,13 +152,24 @@ async function tirarPrint(navegador, base, nomeTamanho, viewport, tela, pasta) {
     // As transições do CSS (o voo da câmera do mapa leva 0,9 s) andam no tempo
     // REAL, e quem acende a gema do reino é o IntersectionObserver no meio do voo
     await pagina.waitForTimeout(1300);
+    // A gema acesa na barra dos reinos é decidida DURANTE o voo da câmera (defeito
+    // antigo, anotado para a etapa O3): no fim do voo, o site confere de novo
+    await pagina.evaluate(() => { if (typeof reobservarSecaoAtiva === "function") reobservarSecaoAtiva(); });
+    await pagina.waitForTimeout(250);
     await pagina.clock.runFor(2000);
     await pagina.waitForTimeout(250);
   }
   await pagina.clock.runFor(500);
 
+  // As estrelinhas do céu (efeitos.js) piscam sozinhas e ficavam 1 tom diferentes
+  // a cada print: são enfeite sorteado, então saem da comparação (só elas)
+  await pagina.addStyleTag({ content: "#fundo-magico .estrela { visibility: hidden !important; }" });
   const arquivos = [];
   const print = async (nome) => {
+    // Um último aviso de "rolou": quem se move com a rolagem (lua, estrelas)
+    // recalcula na posição FINAL (um aviso atrasado deixava a estrela torta)
+    await pagina.evaluate(() => window.dispatchEvent(new Event("scroll")));
+    await pagina.clock.runFor(300);
     await pagina.evaluate(congelarSVG);
     const arquivo = nomeTamanho + "-" + nome + ".png";
     await pagina.screenshot({ path: path.join(pasta, arquivo), animations: "disabled", caret: "hide" });
