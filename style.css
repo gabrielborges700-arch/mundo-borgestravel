@@ -13,15 +13,9 @@
 :root {
   --radius: 0.625rem;
   --font-display: "Cinzel", serif;
-  --font-body: "EB Garamond", "Nunito", Georgia, serif;
-  --font-blackletter: "UnifrakturCook", "Cormorant Unicase", "Cinzel Decorative", serif;
-  --font-unicase: "Cormorant Unicase", "Cinzel", serif;
-  --font-gotico: "UnifrakturMaguntia", cursive;
 
   --magia-profunda: #06070a;
   --purpura-arcana: #1a0b26;
-  --bg-ceu-noturno: radial-gradient(circle at 50% 0%, #1a0b26 0%, #06070a 100%);
-  --pedra-ardosia: #1c1e22;
   --pedra-clara: #2d3238;
   --pedra-gradiente: linear-gradient(145deg, #2d3238, #1c1e22);
   --pergaminho: #f1e4c3;
@@ -47,13 +41,6 @@
 
   /* Design System v2 — "Forja Real": elevação, vidro e metal */
   --transicao-suave: 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-  --vidro-fundo: linear-gradient(160deg, rgba(38, 42, 50, 0.72), rgba(17, 19, 25, 0.88));
-  --sombra-1: 0 2px 8px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.05);
-  --sombra-2: 0 10px 28px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.07);
-  --sombra-3: 0 24px 60px rgba(0,0,0,0.65), 0 6px 16px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.09);
-  --borda-metal: linear-gradient(135deg,
-    rgba(212,175,55,0.7), rgba(140,98,57,0.35) 35%,
-    rgba(255,242,196,0.6) 50%, rgba(140,98,57,0.3) 68%, rgba(212,175,55,0.6));
 
   /* Paleta extra "Manuscrito Iluminado" (origem: Base44) */
   --oxblood: #6b1a1a;
@@ -74,7 +61,6 @@
 body {
   font-family: var(--font-body);
   background: var(--bg-ceu-noturno);
-  color: var(--pergaminho);
   margin: 0;
   background-attachment: fixed;
   overflow-x: hidden;
@@ -85,10 +71,7 @@ body {
 /* ---------- 3. Acessibilidade ---------- */
 *:focus { outline: none; }
 *:focus-visible {
-  outline: 3px solid var(--ciano-mistico);
-  outline-offset: 2px;
   border-radius: 6px;
-  box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.25);
 }
 input[type="range"]:focus-visible {
   outline: 2px solid var(--ouro-velho);
@@ -100,8 +83,7 @@ input[type="range"]:focus-visible {
 }
 .skip-link {
   position: absolute; top: -100px; left: 1rem;
-  background: var(--ouro-velho); color: var(--magia-profunda);
-  padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 800;
+  padding: 0.75rem 1.25rem; border-radius: 8px;
   font-family: var(--font-display); z-index: 100;
   transition: top 0.2s ease;
 }
@@ -122,17 +104,10 @@ input[type="range"]:focus-visible {
 }
 .fundo-magico-fixo::before {
   content: ''; position: absolute; inset: 0;
-  background-image:
-    radial-gradient(ellipse at 20% 10%, rgba(171, 71, 188, 0.18), transparent 55%),
-    radial-gradient(ellipse at 80% 30%, rgba(0, 229, 255, 0.10), transparent 60%),
-    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-  background-size: auto, auto, 30px 30px, 30px 30px;
   pointer-events: none; z-index: 1;
 }
 .fundo-magico-fixo::after {
   content: ''; position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 50% 100%, rgba(6,7,10,0.9), transparent 60%);
   pointer-events: none; z-index: 2;
 }
 .estrela {
@@ -173,9 +148,8 @@ input[type="range"]:focus-visible {
 /* ---------- 6. Balão de fala do Oráculo ---------- */
 .balao-fala {
   position: relative;
-  background: linear-gradient(to bottom, rgba(241,228,195,0.92), rgba(212,196,157,0.96));
   border: 2px solid var(--bronze-envelhecido); border-radius: 14px;
-  color: #3e3222; box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+  color: #3e3222;
 }
 .balao-fala::after {
   content: ""; position: absolute; bottom: -10px; right: 24px; width: 18px; height: 18px;
@@ -183,66 +157,56 @@ input[type="range"]:focus-visible {
   border-right: 2px solid var(--bronze-envelhecido); border-bottom: 2px solid var(--bronze-envelhecido);
   transform: rotate(45deg);
 }
-.chat-input { background: rgba(0,0,0,0.06); border: 1px solid var(--bronze-envelhecido); color: #3e3222; }
-.chat-input:focus { outline: none; border-color: var(--ciano-mistico); box-shadow: 0 0 8px rgba(0,229,255,0.4); }
+.chat-input { border: 1px solid var(--bronze-envelhecido); }
+.chat-input:focus { outline: none; }
 
 /* ---------- 7. Cards (as "runas" clicáveis) ---------- */
 .espada-card {
-  background: linear-gradient(150deg, rgba(42,46,54,0.85), rgba(18,20,25,0.95));
-  border: 1px solid rgba(255,255,255,0.09);
-  border-radius: 10px; padding: 12px 16px; display: flex; align-items: center;
+  padding: 12px 16px; display: flex; align-items: center;
   gap: 13px; cursor: pointer; position: relative; overflow: hidden; width: 100%;
-  box-shadow: var(--sombra-1);
   transition: transform var(--transicao-suave), border-color var(--transicao-suave), box-shadow var(--transicao-suave);
 }
 
 /* Medalhinha do número da runa dentro do card */
 .runa-numero {
   flex-shrink: 0; min-width: 2.4rem; text-align: center;
-  padding: 0.18rem 0.4rem; border-radius: 8px;
-  font-size: 0.88rem; color: var(--ouro-velho);
-  background: rgba(212,175,55,0.09);
+  padding: 0.18rem 0.4rem;
+  font-size: 0.88rem;
   border: 1px solid rgba(212,175,55,0.32);
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
 }
 .espada-card::before {
   content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(0,229,255,0.08), transparent);
   transition: left 0.6s ease;
 }
 .espada-card:hover::before { left: 150%; }
 .espada-card:hover {
   border-color: rgba(0, 229, 255, 0.5);
-  box-shadow: 0 10px 24px rgba(0,0,0,0.75), 0 0 14px rgba(0, 229, 255, 0.35);
   transform: translateY(-3px);
 }
 /* Variações de cor por bloco — 1 tema por reino, cor batendo com o hex de cada bloco em dados.js */
-.theme-indigo:hover   { border-color: rgba(92, 107, 192, 0.6);  box-shadow: 0 8px 20px rgba(0,0,0,0.7), 0 0 12px rgba(92, 107, 192, 0.35); transform: translateY(-3px); }   /* Bloco 0 */
-.theme-laranja:hover  { border-color: rgba(255, 112, 67, 0.6);  box-shadow: 0 8px 20px rgba(0,0,0,0.7), 0 0 12px rgba(255, 112, 67, 0.35); transform: translateY(-3px); }   /* Bloco 1 */
-.theme-ambar:hover    { border-color: rgba(224, 168, 62, 0.6);  box-shadow: 0 8px 20px rgba(0,0,0,0.7), 0 0 12px rgba(224, 168, 62, 0.35); transform: translateY(-3px); }   /* Bloco 2 */
-.theme-cinza:hover    { border-color: rgba(158, 158, 158, 0.6); box-shadow: 0 8px 20px rgba(0,0,0,0.7), 0 0 12px rgba(158, 158, 158, 0.35); transform: translateY(-3px); }  /* Bloco 3 */
-.theme-vermelho:hover { border-color: rgba(192, 57, 43, 0.65);  box-shadow: 0 8px 20px rgba(0,0,0,0.7), inset 0 0 15px rgba(192, 57, 43, 0.2); transform: translateY(-3px); } /* Bloco 4 */
-.theme-ciano:hover    { border-color: rgba(0, 229, 255, 0.55);  box-shadow: 0 8px 20px rgba(0,0,0,0.7), 0 0 12px rgba(0, 229, 255, 0.35); transform: translateY(-3px); }     /* Bloco 5 */
-.theme-roxo:hover     { border-color: rgba(171, 71, 188, 0.6);  box-shadow: 0 8px 20px rgba(0,0,0,0.7), 0 0 12px rgba(171, 71, 188, 0.35); transform: translateY(-3px); }   /* Bloco 6 */
-.theme-oxblood:hover  { border-color: rgba(160, 32, 32, 0.65);  box-shadow: 0 8px 20px rgba(0,0,0,0.7), 0 0 12px rgba(160, 32, 32, 0.4); transform: translateY(-3px); }    /* Ilha Amaldiçoada */
+.theme-indigo:hover   { border-color: rgba(92, 107, 192, 0.6);  transform: translateY(-3px); }   /* Bloco 0 */
+.theme-laranja:hover  { border-color: rgba(255, 112, 67, 0.6);  transform: translateY(-3px); }   /* Bloco 1 */
+.theme-ambar:hover    { border-color: rgba(224, 168, 62, 0.6);  transform: translateY(-3px); }   /* Bloco 2 */
+.theme-cinza:hover    { border-color: rgba(158, 158, 158, 0.6); transform: translateY(-3px); }  /* Bloco 3 */
+.theme-vermelho:hover { border-color: rgba(192, 57, 43, 0.65);  transform: translateY(-3px); } /* Bloco 4 */
+.theme-ciano:hover    { border-color: rgba(0, 229, 255, 0.55);  transform: translateY(-3px); }     /* Bloco 5 */
+.theme-roxo:hover     { border-color: rgba(171, 71, 188, 0.6);  transform: translateY(-3px); }   /* Bloco 6 */
+.theme-oxblood:hover  { border-color: rgba(160, 32, 32, 0.65);  transform: translateY(-3px); }    /* Ilha Amaldiçoada */
 .escudo-modulo-bloqueado { filter: grayscale(0.85) brightness(0.4); opacity: 0.65; }
 
 /* ---------- 8. Painéis (contêineres dos blocos/reinos) ---------- */
-/* Vidro real com borda metálica: a moldura dourada vem de um gradiente
-   pintado só na área da borda (border-box), sob um vidro escuro (padding-box).
-   O tinte da cor do reino entra por --cor-reino (setada pelo app.js). */
+/* Forma e movimento dos quadros. O fundo de madeira e a moldura de latão
+   (gradiente pintado só na área da borda, border-box) ficam no pergaminho-1
+   e no pergaminho-2. O tinte da cor do reino entra por --cor-reino (setada
+   pelo app.js).
+   Esquema da cor do reino em todo o CSS: fallback simples fora e color-mix
+   dentro de @supports (Safari < 16.2, Chrome < 111 e Firefox < 113 não têm
+   color-mix). Não dá pra fazer o fallback com 2 declarações seguidas: a que
+   tem color-mix(var()) passa no parser por causa do var() e só falha no
+   valor computado — aí o painel ficava sem fundo e sem borda nenhuma. */
 .painel-reino-premium {
   border: 1px solid transparent;
   border-radius: 16px; padding: 25px 20px; width: 100%;
-  /* Fallback pra navegador sem color-mix (Safari < 16.2, Chrome < 111, Firefox < 113):
-     vidro + moldura metálica, só sem o tinte do reino, que entra no @supports logo abaixo.
-     Não dá pra fazer o fallback com 2 declarações seguidas: a que tem color-mix(var())
-     passa no parser por causa do var() e só falha no valor computado — aí o painel
-     ficava sem fundo e sem borda nenhuma. */
-  background: var(--vidro-fundo) padding-box, var(--borda-metal) border-box;
-  backdrop-filter: blur(10px) saturate(1.25);
-  -webkit-backdrop-filter: blur(10px) saturate(1.25);
-  box-shadow: var(--sombra-2);
   position: relative;
   transition: transform var(--transicao-suave), box-shadow var(--transicao-suave);
 }
@@ -252,7 +216,6 @@ input[type="range"]:focus-visible {
 }
 .painel-reino-premium:hover {
   transform: translateY(-3px);
-  box-shadow: var(--sombra-3), 0 0 28px rgba(212,175,55,0.24);
 }
 
 /* Painel "pergaminho" — pra ler os textos das runas.
@@ -261,24 +224,15 @@ input[type="range"]:focus-visible {
    de pergaminho que vai por baixo (seção 25); como a textura é opaca, o painel continua
    100% opaco. O brilho no topo continua dando o ar de pergaminho. */
 .painel-leitura {
-  background:
-    radial-gradient(ellipse at top, rgba(255,255,255,0.22), transparent 60%),
-    linear-gradient(to bottom, rgba(241,228,195,0.96), rgba(212,196,157,0.98));
-  color: #3e3222; border-radius: 12px; border: 1px solid var(--bronze-envelhecido);
-  box-shadow: inset 0 4px 10px rgba(0,0,0,0.25), inset 0 0 40px rgba(140,98,57,0.15), 0 12px 24px rgba(0,0,0,0.55);
+  border-radius: 12px; border: 1px solid var(--bronze-envelhecido);
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
 }
-.painel-leitura:hover { transform: translateY(-2px); border-color: #a87a45; }
+.painel-leitura:hover { transform: translateY(-2px); }
 
 /* Pergaminho velho — variação mais escura (origem: Base44) */
 .painel-pergaminho-velho {
-  background:
-    radial-gradient(circle at 20% 0%, rgba(107,26,26,0.06), transparent 40%),
-    radial-gradient(circle at 80% 100%, rgba(28,59,140,0.05), transparent 45%),
-    linear-gradient(160deg, var(--pergaminho-claro), var(--pergaminho-vinho));
   color: var(--tinta-carvao);
   border-radius: 10px; border: 1px solid var(--bronze-envelhecido);
-  box-shadow: inset 0 0 0 1px rgba(212,175,55,0.25), inset 0 6px 14px rgba(74,16,16,0.12), 0 10px 22px rgba(0,0,0,0.5);
 }
 
 /* ---------- 9. Anéis metalizados (progresso, decoração) ---------- */
@@ -292,7 +246,6 @@ input[type="range"]:focus-visible {
   position: relative; border-radius: 9999px;
   background: conic-gradient(from 0deg, #6b4a2c 0deg, #d4af37 45deg, #fff2c4 90deg, #d4af37 135deg, #8c6239 180deg, #d4af37 225deg, #fff2c4 270deg, #d4af37 315deg, #6b4a2c 360deg);
   padding: 2px;
-  box-shadow: 0 0 18px rgba(212,175,55,0.35), inset 0 0 6px rgba(0,0,0,0.55);
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
 }
 .anel-metalico::before {
@@ -303,31 +256,25 @@ input[type="range"]:focus-visible {
 .anel-metalico::after {
   content: ''; position: absolute; top: 50%; left: 50%; width: 140%; height: 140%; border-radius: 9999px;
   background: conic-gradient(from 0deg, transparent 0deg, transparent 60deg, rgba(255,255,255,0.55) 85deg, rgba(255,245,204,0.9) 90deg, rgba(255,255,255,0.55) 95deg, transparent 120deg, transparent 360deg);
-  filter: blur(6px); mix-blend-mode: screen;
+  filter: blur(6px);
   animation: especularAnel 5s linear infinite;
   pointer-events: none;
 }
-header:hover .anel-metalico { transform: translate(-50%, -50%) scale(1.02); box-shadow: 0 0 28px rgba(212,175,55,0.5), inset 0 0 8px rgba(0,0,0,0.6); }
+header:hover .anel-metalico { transform: translate(-50%, -50%) scale(1.02); }
 header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px); }
 
 /* ---------- 10. Divisores decorativos ---------- */
-.divisor-rune { height: 1px; background: linear-gradient(90deg, transparent, rgba(212,175,55,0.4), transparent); margin: 0.75rem 0; }
+.divisor-rune { height: 1px; margin: 0.75rem 0; }
 .divisor-losango { display: flex; align-items: center; gap: 0.75rem; justify-content: center; margin: 1rem 0; }
-.divisor-losango::before, .divisor-losango::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(212,175,55,0.5), transparent); }
-.divisor-losango > span { color: #d4af37; font-size: 0.85rem; transform: rotate(45deg); display: inline-block; }
+.divisor-losango::before, .divisor-losango::after { content: ""; flex: 1; height: 1px; }
+.divisor-losango > span { display: inline-block; }
 
 /* ---------- 11. Gótico — letras iluminadas, vitral, molduras ---------- */
 @keyframes vitralPulsar { 0%, 100% { opacity: 0.55; filter: saturate(1.1); } 50% { opacity: 0.85; filter: saturate(1.4); } }
 
 .vitral-hero-fundo {
   position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse at 20% 20%, rgba(30,58,138,0.45), transparent 45%),
-    radial-gradient(ellipse at 80% 25%, rgba(153,27,27,0.35), transparent 45%),
-    radial-gradient(ellipse at 30% 80%, rgba(20,83,45,0.35), transparent 45%),
-    radial-gradient(ellipse at 75% 78%, rgba(180,83,9,0.30), transparent 45%);
-  mix-blend-mode: screen; pointer-events: none;
-  animation: vitralPulsar 12s ease-in-out infinite;
+  pointer-events: none;
 }
 
 /* Capitular: 1ª letra do texto corrido da runa (o parágrafo depois do título e do subtítulo).
@@ -366,14 +313,13 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
 
 /* ---------- 12. Botões e selos ---------- */
 .btn-gotico {
-  font-family: var(--font-display); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700;
-  padding: 0.7rem 1.4rem; background: linear-gradient(180deg, #3a2410, #1c130a); color: #f5dc9a;
+  font-family: var(--font-display); text-transform: uppercase; font-weight: 700;
+  padding: 0.7rem 1.4rem; color: #f5dc9a;
   border: 1px solid #8c6239; border-radius: 4px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,245,204,0.15), inset 0 -2px 4px rgba(0,0,0,0.5);
   transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
   cursor: pointer;
 }
-.btn-gotico:hover { color: #fff5cc; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,245,204,0.25), 0 0 18px rgba(212,175,55,0.35); }
+.btn-gotico:hover { color: #fff5cc; transform: translateY(-1px); }
 
 .selo-cera {
   width: 44px; height: 44px; border-radius: 50%;
@@ -385,8 +331,8 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
 
 /* ---------- 13. Scrollbar customizada ---------- */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--magia-profunda); border-radius: 4px; }
-::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--bronze-envelhecido), #6b4a2c); border-radius: 4px; }
+::-webkit-scrollbar-track { border-radius: 4px; }
+::-webkit-scrollbar-thumb { border-radius: 4px; }
 
 /* ---------- 14. Responsivo ---------- */
 @media (max-width: 768px) {
@@ -399,8 +345,6 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
   position: absolute;
   width: 3px; height: 3px;
   border-radius: 50%;
-  background: var(--ouro-velho);
-  box-shadow: 0 0 6px rgba(212,175,55,0.8);
   animation: derivaDourada linear infinite;
   pointer-events: none;
 }
@@ -481,7 +425,6 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
   body.modo-impressao-certificado .painel-leitura {
     max-height: none !important;
     overflow: visible !important;
-    box-shadow: none !important;
   }
   .certificado-conteudo {
     width: 100%;
@@ -521,7 +464,6 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
 .hero-emblema-container::before {
   content: ''; position: absolute; inset: -60%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(212,175,55,0.30), rgba(212,175,55,0.10) 45%, transparent 72%);
   filter: blur(5px); pointer-events: none;
 }
 .hero-anel {
@@ -532,11 +474,9 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
   transition: width 0.35s ease, height 0.35s ease;
 }
 .hero-emblema-nucleo {
-  position: absolute; inset: 6px; border-radius: 50%;
-  background: linear-gradient(145deg, #2d3238, #0d0f12);
+  position: absolute; inset: 6px;
   border: 2px solid var(--ouro-velho);
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.7), 0 0 18px rgba(212,175,55,0.25);
 }
 .hero-emblema-nucleo > span {
   font-size: calc(var(--emblema-tamanho) * 0.34);
@@ -544,43 +484,31 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
 }
 
 .hero-divisor { max-width: 340px; margin: 0.9rem auto; }
-.hero-divisor > span { font-size: 1.05rem; text-shadow: 0 0 10px rgba(212,175,55,0.6); }
+.hero-divisor > span { font-size: 1.05rem; }
 .hero-divisor::before, .hero-divisor::after {
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.65), transparent);
-  box-shadow: 0 1px 0 rgba(0,0,0,0.6);
 }
 
 .hero-kicker {
-  display: block; font-size: 1.1rem; color: #e6c34a; margin-bottom: 0.6rem;
-  text-shadow: 0 0 14px rgba(212,175,55,0.55), 0 2px 4px rgba(0,0,0,0.7);
+  display: block; margin-bottom: 0.6rem;
 }
 
-.hero-titulo { margin: 0; line-height: 0.98; font-weight: 900; padding: 0 0.5rem; }
+.hero-titulo { margin: 0; line-height: 0.98; padding: 0 0.5rem; }
 .hero-titulo-linha1 {
-  display: block; font-size: clamp(1.45rem, 5.2vw, 3.3rem); letter-spacing: 0.04em;
+  display: block;
   /* Com line-height 0.98 o acento do "Á" sai por cima da caixa da linha, e o
      background-clip:text só pinta dentro da caixa — o acento sumia. O padding
      estica a área pintada pra cima; a margem negativa devolve o mesmo espaço,
      então nada se mexe na tela. Com 0.15em a ponta do acento ainda saía
      achatada; 0.3em pega o acento inteiro em todas as larguras. */
   padding-top: 0.3em; margin-top: -0.3em;
-  background: linear-gradient(to bottom, #ffffff 0%, #f7ecd0 32%, #e0bc4e 68%, #a8712f 100%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  filter:
-    drop-shadow(0 4px 10px rgba(0,0,0,0.9))
-    drop-shadow(0 0 26px rgba(212,175,55,0.35))
-    drop-shadow(0 0 60px rgba(212,175,55,0.18));
 }
 .hero-titulo-linha2 {
-  display: block; font-size: clamp(0.88rem, 2.6vw, 1.55rem); letter-spacing: 0.24em; margin-top: 0.45rem;
-  background: linear-gradient(to bottom, #e0bc4e 0%, #f7ecd0 50%, #e0bc4e 100%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 3px 7px rgba(0,0,0,0.85)) drop-shadow(0 0 16px rgba(212,175,55,0.22));
+  display: block;
 }
 
 .hero-subtitulo {
-  font-style: italic; color: rgba(241,228,195,0.85);
+  font-style: italic;
   max-width: 460px; margin: 0 auto; font-size: 0.95rem; letter-spacing: 0.02em;
 }
 
@@ -591,10 +519,6 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
 }
 .vitral-hero-fundo::after {
   content: ''; position: absolute; inset: -15%;
-  background:
-    radial-gradient(ellipse at 50% 8%, rgba(212,175,55,0.12), transparent 50%),
-    radial-gradient(ellipse at 12% 70%, rgba(0,229,255,0.08), transparent 42%),
-    radial-gradient(ellipse at 88% 62%, rgba(171,71,188,0.10), transparent 45%);
   animation: vitralPulsarLenta 19s ease-in-out infinite;
 }
 
@@ -629,20 +553,16 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
   margin: 0.6rem 0 0.1rem; padding: 0.45rem 0.9rem; min-height: 40px;
   font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.06em; font-weight: 700;
   color: #f5dc9a; cursor: pointer;
-  background: linear-gradient(180deg, rgba(58,36,16,0.85), rgba(28,19,10,0.9));
-  border: 1px solid rgba(212,175,55,0.55); border-radius: 999px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,245,204,0.12);
+  border-radius: 999px;
   transition: color var(--transicao-suave), box-shadow var(--transicao-suave), transform var(--transicao-suave);
 }
 .link-cronica-reino:hover {
   color: #fff5cc; transform: translateY(-1px);
-  box-shadow: 0 5px 14px rgba(0,0,0,0.6), 0 0 14px rgba(212,175,55,0.3);
 }
 
 /* Fundo escuro por cima de tudo (acima dos modais do jogo, z 70, e dos botões flutuantes) */
 .cronica-overlay {
   position: fixed; inset: 0; z-index: 80;
-  background: rgba(6,7,10,0.88);
   display: flex; align-items: center; justify-content: center;
   padding: 1rem;
   animation: cronicaSurgir 0.25s ease-out;
@@ -657,18 +577,8 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
   max-height: calc(100dvh - 2rem);
   display: flex; flex-direction: column;
   color: #3e3222;
-  background:
-    radial-gradient(ellipse at top, rgba(255,255,255,0.28), transparent 55%),
-    radial-gradient(circle at 12% 88%, rgba(140,98,57,0.14), transparent 40%),
-    radial-gradient(circle at 90% 70%, rgba(107,26,26,0.07), transparent 45%),
-    linear-gradient(to bottom, #f3e7c8, #e2d0a6);
   border: 1px solid var(--bronze-envelhecido);
   border-radius: 14px;
-  box-shadow:
-    inset 0 0 0 1px rgba(212,175,55,0.45),
-    inset 0 0 0 5px rgba(140,98,57,0.12),
-    inset 0 0 50px rgba(140,98,57,0.2),
-    var(--sombra-3);
   overflow: hidden;
   animation: cronicaAbrir 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -694,19 +604,17 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
 }
 .cronica-medalhao {
   position: relative;
-  width: 38px; height: 38px; border-radius: 50%;
+  width: 38px; height: 38px;
   font-family: var(--font-display); font-weight: 900; font-size: 0.95rem;
   color: #f5dc9a; cursor: pointer;
   background: radial-gradient(circle at 35% 30%, #3a3f47, #15171b 75%);
   border: 3px solid var(--cor-reino);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
   transition: transform var(--transicao-suave), box-shadow var(--transicao-suave);
 }
 .cronica-medalhao:hover { transform: translateY(-2px); }
 .cronica-medalhao.atual {
   transform: scale(1.12);
   color: #fff5cc;
-  box-shadow: 0 0 0 2px #f3e7c8, 0 0 0 4px var(--ouro-velho), 0 4px 12px rgba(0,0,0,0.5);
 }
 /* Marquinha dourada nos capítulos já lidos */
 .cronica-medalhao.lido::after {
@@ -733,17 +641,16 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
   font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; color: #f5dc9a;
   background: radial-gradient(circle at 35% 30%, #3a3f47, #15171b 75%);
   border: 3px solid var(--cor-reino);
-  box-shadow: 0 0 0 2px rgba(212,175,55,0.6), 0 4px 10px rgba(0,0,0,0.4);
 }
 /* Com o brasão desenhado (brasoes.js) não há moldura redonda: o escudo já tem a dele */
-.cronica-emblema-brasao { background: none; border: 0; box-shadow: none; border-radius: 0; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.4)); }
+.cronica-emblema-brasao { border: 0; border-radius: 0; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.4)); }
 .cronica-emblema-brasao svg { display: block; }
 .cronica-numero-capitulo {
   display: block; font-family: var(--font-display); font-size: 0.72rem; font-weight: 700;
   letter-spacing: 0.1em; text-transform: uppercase; color: #6b4a2c;
 }
 .cronica-titulo {
-  margin: 0.15rem 0 0; font-size: 1.45rem; line-height: 1.2; color: #2a1f14;
+  margin: 0.15rem 0 0;
   /* sublinhado na cor do reino, escurecido pra continuar visível no pergaminho */
   text-decoration: underline;
   text-decoration-color: #2a1f14;
@@ -782,8 +689,6 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
 .cronica-fecho {
   margin: 1.2rem 0 0.4rem; text-align: center;
   font-size: 1.9rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
-  color: #4a1d80;
-  text-shadow: 0 1px 0 rgba(255,245,204,0.9), 0 0 12px rgba(212,175,55,0.45);
 }
 
 /* Rodapé com ◀ página ▶ (sempre visível, mesmo com o texto rolando) */
@@ -835,17 +740,12 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
 .barra-navegacao {
   position: sticky; top: 0; z-index: 40;
   min-height: var(--altura-barra-nav);
-  background: linear-gradient(180deg, rgba(12,13,19,0.85), rgba(8,9,13,0.72));
-  backdrop-filter: blur(14px) saturate(1.35);
-  -webkit-backdrop-filter: blur(14px) saturate(1.35);
   padding: 0.5rem 0.9rem;
   display: flex; align-items: center; gap: 0.75rem;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 /* Fio de ouro na base da barra (borda inferior em gradiente) */
 .barra-navegacao::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.6) 25%, rgba(255,242,196,0.5) 50%, rgba(212,175,55,0.6) 75%, transparent);
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0;
   pointer-events: none;
 }
 
@@ -867,17 +767,12 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
   flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
   color: #fff; cursor: pointer; scroll-snap-align: center;
   border: 1px solid rgba(255,255,255,0.25);
-  background:
-    radial-gradient(circle at 32% 26%, rgba(255,255,255,0.55), transparent 42%),
-    radial-gradient(circle at 50% 125%, rgba(0,0,0,0.6), transparent 62%),
-    var(--cor-reino, #5c6bc0);
   box-shadow:
     0 3px 8px rgba(0,0,0,0.55),
     0 0 10px rgba(212,175,55,0.4),
     inset 0 1px 2px rgba(255,255,255,0.4),
     inset 0 -3px 6px rgba(0,0,0,0.45);
   font-family: var(--font-display); font-weight: bold; font-size: 0.8rem;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.85);
   transition: transform var(--transicao-suave), box-shadow var(--transicao-suave);
 }
 .botao-bloco-nav:hover {
@@ -935,7 +830,6 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
   white-space: nowrap; font-weight: bold; letter-spacing: 0.03em;
   padding: 0.28rem 0.65rem; border-radius: 999px;
   border: 1px solid rgba(212,175,55,0.35);
-  background: rgba(212,175,55,0.08);
   box-shadow: inset 0 1px 3px rgba(0,0,0,0.4);
 }
 
@@ -963,7 +857,6 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
 }
 .widget-diario {
   flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
-  background: linear-gradient(145deg, #2d3238, #14161a);
   color: var(--ouro-velho); border: 1px solid rgba(212,175,55,0.45);
   font-size: 0.9rem; cursor: pointer;
   box-shadow: var(--sombra-1);
@@ -971,7 +864,6 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
 }
 .widget-diario:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.6), 0 0 12px rgba(212,175,55,0.4);
 }
 
 /* Em tela estreita, as gemas ocupam a primeira linha inteira e os widgets
@@ -1035,27 +927,22 @@ body.flutuantes-recolhidos #oraculo-container {
 .botao-som {
   width: 42px; height: 42px; border-radius: 50%; padding: 0;
   display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(145deg, #2d3238, #14161a);
   color: var(--ouro-velho); border: 1px solid rgba(212,175,55,0.55);
   font-size: 1.05rem; line-height: 1; cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.5), 0 0 10px rgba(212,175,55,0.2);
   opacity: 0.88;
   transition: transform var(--transicao-suave), box-shadow var(--transicao-suave), opacity var(--transicao-suave);
 }
 .botao-som:hover, .botao-som:focus-visible {
   opacity: 1;
   transform: translateY(-1px);
-  box-shadow: 0 6px 14px rgba(0,0,0,0.6), 0 0 14px rgba(212,175,55,0.45);
 }
 /* focus-visible ciano do site (seção 3) também aqui: o círculo precisa do anel redondo */
 .botao-som:focus-visible { border-radius: 50%; }
 
 /* Botão do ambiente: menor. Desligado = esmaecido; ligado = aro ciano aceso */
-.botao-som-ambiente { width: 34px; height: 34px; font-size: 0.85rem; opacity: 0.85; background: linear-gradient(145deg, #4a5058, #262a30); }
+.botao-som-ambiente { width: 34px; height: 34px; font-size: 0.85rem; opacity: 0.85; }
 .botao-som-ambiente.ativo {
   opacity: 1;
-  border-color: var(--ciano-mistico);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.5), 0 0 12px rgba(0,229,255,0.45);
 }
 .botao-som[hidden] { display: none; }
 
@@ -1109,7 +996,6 @@ body > footer { padding: 2rem 1rem; }
   /* Grid fixo em serpentina: trilha 0→1→2→3 na linha de cima,
      desce pro 4 e volta 4→5→6 na linha de baixo (estilo mapa de RPG) */
   .mapa-reino-grid {
-    --trilha-cor: rgba(212, 175, 55, 0.78);
     --gap-mapa-x: 1.9rem;
     --gap-mapa-y: 2.3rem;
     display: grid;
@@ -1155,8 +1041,7 @@ body > footer { padding: 2rem 1rem; }
 
   .tile-titulo {
     margin: 0; font-size: 1.02rem; line-height: 1.18; font-weight: 700;
-    color: var(--pergaminho); /* sem color-mix: pergaminho; com, a cor do reino clareada (@supports abaixo) */
-    text-shadow: 0 1px 3px rgba(0,0,0,0.75);
+    color: var(--pergaminho); /* sem color-mix: pergaminho; com, a cor do reino clareada (@supports no pergaminho-1) */
   }
   .tile-subtitulo { margin: 0; font-size: 0.75rem; color: var(--pergaminho-escuro); opacity: 0.9; }
   .tile-estado {
@@ -1174,9 +1059,7 @@ body > footer { padding: 2rem 1rem; }
   }
   /* Fita de ouro no topo do reino conquistado */
   .tile-reino.estado-completo::before {
-    top: 0; left: 18%; right: 18%; bottom: auto; height: 2px; border: none; border-radius: 2px;
-    background: linear-gradient(90deg, transparent, rgba(212,175,55,0.9), rgba(255,242,196,0.9), rgba(212,175,55,0.9), transparent);
-    box-shadow: 0 0 10px rgba(212,175,55,0.6);
+    bottom: auto; border: none;
   }
   .tile-reino.tile-aberto {
     transform: translateY(-2px);
@@ -1212,8 +1095,6 @@ body > footer { padding: 2rem 1rem; }
   .tile-pos-5::after, .tile-pos-6::after {
     content: ''; position: absolute; top: 50%; height: 3px; margin-top: -1px;
     width: var(--gap-mapa-x); pointer-events: none; border-radius: 2px;
-    background: repeating-linear-gradient(90deg, var(--trilha-cor) 0 10px, rgba(212,175,55,0.12) 10px 18px);
-    filter: drop-shadow(0 0 4px rgba(212,175,55,0.55));
     animation: trilhaFluindoX 1.4s linear infinite;
   }
   /* linha de cima: o bloco anterior está à esquerda */
@@ -1227,13 +1108,11 @@ body > footer { padding: 2rem 1rem; }
   .tile-pos-4::after {
     content: ''; position: absolute; left: 50%; width: 3px; margin-left: -1px;
     height: var(--gap-mapa-y); top: calc(-1 * var(--gap-mapa-y)); pointer-events: none; border-radius: 2px;
-    background: repeating-linear-gradient(180deg, var(--trilha-cor) 0 10px, rgba(212,175,55,0.12) 10px 18px);
-    filter: drop-shadow(0 0 4px rgba(212,175,55,0.55));
     animation: trilhaFluindoY 1.4s linear infinite;
   }
 
   /* Painel largo com as runas do bloco aberto, abaixo do mapa */
-  .painel-runas-aberto { margin-bottom: 1.5rem; box-shadow: var(--sombra-3); }
+  .painel-runas-aberto { margin-bottom: 1.5rem; }
   .painel-runas-cabecalho {
     display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
   }
@@ -1248,8 +1127,6 @@ body > footer { padding: 2rem 1rem; }
   .tile-pos-ilha::after {
     content: ''; position: absolute; top: 50%; height: 3px; margin-top: -1px;
     right: calc(-1 * var(--gap-mapa-x)); width: var(--gap-mapa-x); pointer-events: none; border-radius: 2px;
-    background: repeating-linear-gradient(90deg, rgba(160,32,32,0.6) 0 6px, transparent 6px 15px);
-    filter: drop-shadow(0 0 3px rgba(160,32,32,0.5));
   }
 }
 
@@ -1265,7 +1142,6 @@ body > footer { padding: 2rem 1rem; }
 }
 .tile-brasao .brasao-svg {
   display: block; overflow: visible;
-  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
   transition: transform var(--transicao-suave, 0.3s ease), filter var(--transicao-suave, 0.3s ease);
 }
 
@@ -1276,7 +1152,6 @@ body > footer { padding: 2rem 1rem; }
   display: flex; align-items: center; justify-content: center;
   font-family: var(--font-display); font-weight: 700; font-size: 0.66rem; line-height: 1;
   color: var(--ouro-velho);
-  background: radial-gradient(circle at 35% 30%, #2d3238, var(--magia-profunda) 70%);
   border: 1px solid rgba(212,175,55,0.75);
   box-shadow: 0 2px 4px rgba(0,0,0,0.7);
 }
@@ -1343,18 +1218,11 @@ body > footer { padding: 2rem 1rem; }
    Mesma técnica de borda metálica do painel-reino-premium, só que em rubro. */
 .painel-ilha {
   border: 1px solid transparent;
-  background: linear-gradient(145deg, rgba(46,26,26,0.88), rgba(22,12,12,0.94));
-  background:
-    linear-gradient(145deg, rgba(46,26,26,0.88), rgba(22,12,12,0.94)) padding-box,
-    linear-gradient(135deg, rgba(160,32,32,0.75), rgba(74,16,16,0.4) 38%, rgba(255,160,160,0.4) 52%, rgba(74,16,16,0.4) 68%, rgba(160,32,32,0.65)) border-box;
 }
 
 /* Modal de leitura da runa negra: pergaminho envelhecido com tinta de sangue */
 .modal-runa-negra {
   border-color: #6b1a1a;
-  background:
-    radial-gradient(ellipse at top, rgba(255,255,255,0.18), transparent 60%),
-    linear-gradient(to bottom, rgba(232,214,186,0.96), rgba(199,175,144,0.98)); /* sobrescrito na seção 25 (com a textura de pergaminho) */
   box-shadow:
     inset 0 4px 10px rgba(74,16,16,0.3),
     inset 0 0 40px rgba(107,26,26,0.18),
@@ -1371,9 +1239,7 @@ body > footer { padding: 2rem 1rem; }
 .guardiao-avatar {
   flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
-  background: linear-gradient(145deg, #2d3238, #14161a);
   border: 2px solid var(--bronze-envelhecido);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.6), 0 0 10px rgba(212,175,55,0.15);
 }
 .guardiao-balao { padding: 0.6rem 0.85rem; font-size: 0.85rem; flex: 1; }
 .guardiao-balao::after { display: none; } /* sem o rabinho padrão do balão (aponta pro lado errado aqui) */
@@ -1387,15 +1253,13 @@ body > footer { padding: 2rem 1rem; }
 .caderno-textarea {
   width: 100%; min-height: 90px; resize: vertical; box-sizing: border-box;
   font-family: var(--font-body); font-size: 0.9rem; line-height: 1.45;
-  color: #3e3222; background: rgba(255, 252, 240, 0.55);
+  background: rgba(255, 252, 240, 0.55);
   border: 1px solid var(--bronze-envelhecido); border-radius: 8px;
   padding: 0.6rem 0.75rem;
   box-shadow: inset 0 2px 6px rgba(0,0,0,0.12);
 }
 .caderno-textarea:focus {
   outline: none;
-  border-color: var(--ouro-velho);
-  box-shadow: inset 0 2px 6px rgba(0,0,0,0.12), 0 0 8px rgba(212,175,55,0.35);
 }
 
 /* ---------- 23. Clima no mapa (estado visual dos reinos, só telas largas) ---------- */
@@ -1410,21 +1274,20 @@ body > footer { padding: 2rem 1rem; }
   /* Reino não iniciado: névoa cinzenta vagando por cima do tile */
   .tile-reino.estado-nao-iniciado .tile-clima::before {
     content: ''; position: absolute; inset: -20%;
-    background: linear-gradient(100deg, transparent 15%, rgba(158,158,158,0.18) 45%, transparent 75%);
     filter: blur(6px);
     animation: derivaNevoa 18s ease-in-out infinite alternate;
   }
 
   /* Reino em progresso: tocha acesa no canto */
   .tile-reino.estado-em-progresso .tile-clima::after {
-    content: '🔥'; position: absolute; bottom: 6px; right: 8px; font-size: 0.95rem;
+    content: '🔥'; position: absolute; bottom: 6px; font-size: 0.95rem;
     animation: flickerVela 1.7s ease-in-out infinite; transform-origin: bottom;
     filter: drop-shadow(0 0 6px rgba(255,106,0,0.5));
   }
 
   /* Reino completo: bandeira dourada tremulando */
   .tile-reino.estado-completo .tile-clima::after {
-    content: '⚑'; position: absolute; top: 6px; right: 10px; font-size: 1.05rem;
+    content: '⚑'; position: absolute; top: 6px; font-size: 1.05rem;
     color: var(--ouro-velho); text-shadow: 0 0 8px rgba(212,175,55,0.6);
     animation: flutuar 4s ease-in-out infinite;
   }
@@ -1665,7 +1528,7 @@ body > footer { padding: 2rem 1rem; }
 /* E.7: "Escolha as 3 peças pra testar" é instrução, mas a opacidade 0,5 inline deixava
    o texto em 3,2:1. Desabilitado continua parecendo desabilitado (tracejado, sem brilho) */
 .sim-painel #ponte-testar:disabled {
-  opacity: 1 !important; background: #2a2620; color: #e3d8bf;
+  opacity: 1 !important; color: #e3d8bf;
   border-style: dashed; box-shadow: none; transform: none; cursor: not-allowed;
 }
 
@@ -1746,7 +1609,7 @@ body > footer { padding: 2rem 1rem; }
    com prefers-reduced-motion) */
 .sim-painel .sim-visor {
   display: block; width: 100%; height: 68px; margin-top: 0.6rem;
-  background: #15171b; border: 1px solid rgba(212,175,55,0.3); border-radius: 6px;
+  border: 1px solid rgba(212,175,55,0.3); border-radius: 6px;
 }
 .sim-visor .sim-visor-anima { transition: transform 0.3s ease, opacity 0.3s ease; }
 /* Fadiga: brilho verde só com "∞"; trinca cresce do topo; partida separa as metades */
@@ -1832,7 +1695,7 @@ body > footer { padding: 2rem 1rem; }
    O !important vence o "border: 1px solid" inline do jogo.js sem mexer nele
    (largura e cor bronze continuam as do inline) */
 .selo-trancado { position: relative; border-style: dashed !important; }
-.selo-trancado .selo-icone { filter: grayscale(1); opacity: 0.45; }
+.selo-trancado .selo-icone { opacity: 0.45; }
 .selo-trancado .selo-nome { color: #a89c80; }
 .selo-cadeado {
   position: absolute; top: 4px; right: 4px; width: 14px; height: 14px; line-height: 0;
@@ -1954,13 +1817,12 @@ body > footer { padding: 2rem 1rem; }
   pointer-events: none;
 }
 /* Altura da cena = altura do castelo; montanhas e chão ficam presos embaixo */
-.horizonte-cena { position: relative; height: clamp(96px, 18vw, 150px); }
+.horizonte-cena { height: clamp(96px, 18vw, 150px); }
 /* Contraluz: um brilho baixo e parado atrás do castelo. Com os 7 vitrais
    apagados o castelo (#0e1014) sumia no céu escuro; com o brilho por trás a
    silhueta aparece, discreta (as montanhas e o castelo pintam por cima dele) */
 .horizonte-cena::before {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120%;
-  background: radial-gradient(ellipse 50% 92% at 50% 100%, rgba(212,175,55,0.2), rgba(140,98,57,0.09) 55%, transparent 80%);
   pointer-events: none;
 }
 /* Celular/tablet: a margem de cima somava com o padding de baixo do <main>
@@ -1993,15 +1855,11 @@ body > footer { padding: 2rem 1rem; }
 /* Legenda sobre o chão (fundo #0b0c0f: --pergaminho-escuro dá ≈ 11:1) e um
    esmaecer curto até o céu, onde o rodapé continua */
 .horizonte-legenda {
-  margin: 0; padding: 0.35rem 1rem 0.6rem;
-  background: #0b0c0f;
   text-align: center;
   font-family: var(--font-body); font-size: 0.8rem; line-height: 1.4;
-  color: var(--pergaminho-escuro);
 }
 .horizonte-reino::after {
   content: ""; display: block; height: 1.25rem;
-  background: linear-gradient(#0b0c0f, rgba(11, 12, 15, 0));
 }
 
 /* Recém-aceso: 2 pulsos do halo e fica nos 30% de opacidade do atributo */

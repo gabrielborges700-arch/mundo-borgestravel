@@ -58,7 +58,6 @@
   .hud-brasao-selo {
     flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 35% 30%, #d2463a, #8a1c16 70%);
     border: 2px solid #d4af37; box-shadow: 0 0 0 2px rgba(59, 36, 18, 0.8), 0 0 14px rgba(212, 175, 55, 0.45);
   }
   .hud-brasao-icone { font-size: 1.35rem; line-height: 1; }

@@ -70,9 +70,8 @@
 }
 .livro-aba:hover { background: rgba(246, 236, 210, 0.95); color: var(--tinta, #2b1d10); transform: translateY(-2px); }
 .livro-aba[aria-selected="true"] {
-  color: #fbf3dc; background: linear-gradient(180deg, #5a1a1a, #3a1010);
+  color: #fbf3dc;
   border-color: #3a1010; transform: translateY(-3px);
-  box-shadow: 0 -3px 0 #b8892c inset, 0 4px 10px rgba(58, 16, 16, 0.25);
 }
 .livro-aba:focus-visible { outline: 3px solid var(--vinho, #7a1f1f); outline-offset: 2px; }
 .livro-aba-icone { font-size: 1rem; line-height: 1; }

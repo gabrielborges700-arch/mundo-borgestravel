@@ -280,14 +280,6 @@ body > footer, #lista-blocos > p { --pergaminho-escuro: var(--tinta-suave); }
   font-size: clamp(0.78rem, 2.1vw, 1.15rem);
   letter-spacing: 0.12em;
   line-height: 1.3;
-  margin-top: 0.55rem;
-  background: none;
-  -webkit-background-clip: border-box;
-  background-clip: border-box;
-  -webkit-text-fill-color: currentColor;
-  color: var(--tinta-suave);
-  filter: none;
-  text-shadow: 0 1px 0 rgba(255,250,235,0.55);
 }
 .hero-subtitulo { color: var(--tinta-suave); }
 
@@ -322,7 +314,6 @@ body > footer, #lista-blocos > p { --pergaminho-escuro: var(--tinta-suave); }
 .hero-emblema-nucleo {
   background: radial-gradient(circle at 35% 30%, #b83434, var(--cera) 55%, #5c1010);
   border-color: var(--ouro-envelhecido);
-  box-shadow: 0 6px 16px rgba(58,36,18,0.45), inset 0 2px 4px rgba(255,170,170,0.3), inset 0 -3px 6px rgba(0,0,0,0.35);
 }
 .anel-metalico { box-shadow: 0 0 14px rgba(184,137,44,0.35), inset 0 0 6px rgba(43,29,16,0.5); }
 .anel-metalico::after { mix-blend-mode: soft-light; }
@@ -348,9 +339,6 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    o JavaScript usa essa medida para rolar até os reinos.
    Gemas, contador, XP e chama ficam iguais (letra clara sobre madeira). */
 .barra-navegacao {
-  background:
-    var(--veios-madeira),
-    linear-gradient(180deg, var(--couro), var(--madeira) 55%, #2a190b);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   box-shadow: 0 6px 18px rgba(43,29,16,0.38);
@@ -385,10 +373,6 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    fique escuro sobre a madeira escura.
    A textura de brasa (pedra) sai dos reinos comuns e fica só na Ilha. */
 .painel-reino-premium {
-  background:
-    var(--veios-madeira) padding-box,
-    linear-gradient(180deg, var(--madeira), var(--madeira-noite)) padding-box,
-    var(--borda-metal) border-box;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   box-shadow: 0 0 0 1px #1c1108, var(--sombra-2);
@@ -514,7 +498,6 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
   --ciano-mistico: #2e4620;
   background: var(--ruido-papel), var(--papel-claro);
   border: 1px solid var(--bronze-envelhecido);
-  box-shadow: 0 2px 0 rgba(140,98,57,0.45), 0 6px 12px rgba(0,0,0,0.32);
   color: var(--tinta);
 }
 .espada-card::before { background: linear-gradient(90deg, transparent, rgba(232,180,80,0.22), transparent); }
@@ -524,18 +507,13 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 
 /* Número da runa (ex.: 2.3): carimbo em vinho sobre a carta */
 .runa-numero {
-  color: var(--vinho);
   font-weight: 700;
-  background: rgba(122,31,31,0.07);
-  border-color: rgba(122,31,31,0.38);
-  box-shadow: inset 0 1px 2px rgba(43,29,16,0.18);
 }
 /* Runas negras (Ilha): carta de papel queimado. O número e o ✓ vermelhos
    (#e05555 e #c93030, escritos no style.css e no app.js) ficavam ilegíveis
    nesse papel; viram vinho (6,7:1). */
 .espada-card.runa-negra {
   background: var(--ruido-papel), var(--papel-queimado);
-  border-color: rgba(122,31,31,0.6);
 }
 .runa-negra > span[title="Já explorada"] { color: var(--vinho) !important; }
 
@@ -546,9 +524,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    "calços" do ✕ dos modais e dos botões pequenos dos reinos. */
 .btn-gotico {
   letter-spacing: 0.12em;
-  background: var(--veios-madeira), linear-gradient(180deg, #5a3a1c, var(--madeira) 60%, #2a190b);
   border-color: #1c1108;
-  box-shadow: 0 3px 0 #1c1108, 0 5px 12px rgba(43,29,16,0.35), inset 0 1px 0 rgba(255,220,160,0.22), inset 0 -2px 3px rgba(0,0,0,0.35);
 }
 .btn-gotico:hover {
   box-shadow: 0 4px 0 #1c1108, 0 6px 14px rgba(43,29,16,0.4), inset 0 1px 0 rgba(255,220,160,0.28), 0 0 18px rgba(232,180,80,0.45);
@@ -621,10 +597,6 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
   padding: 1.25rem 1rem 1.5rem;
   border-radius: 14px;
   border: 1px solid transparent;
-  background:
-    var(--veios-madeira) padding-box,
-    linear-gradient(180deg, var(--madeira), var(--madeira-noite)) padding-box,
-    var(--borda-metal) border-box;
   box-shadow: 0 0 0 1px #1c1108, var(--sombra-2);
   color: var(--pergaminho);
 }
@@ -648,7 +620,6 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 #botao-topo { --pedra-ardosia: var(--madeira); --bronze-envelhecido: var(--latao); }
 
 .botao-som {
-  background: radial-gradient(circle at 35% 30%, #6b4423, var(--madeira-noite) 78%);
   border-color: rgba(201,161,74,0.75);
   box-shadow: 0 4px 10px rgba(43,29,16,0.45), 0 0 8px rgba(201,161,74,0.2);
 }
