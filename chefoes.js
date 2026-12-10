@@ -47,9 +47,6 @@
   var VIDAS = 5;
   var GOLPE_MS = 450;
 
-  function movimentoReduzido() {
-    try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
-  }
 
   function montarArena(vilao, jaVencido) {
     var arena = document.createElement("div");
@@ -93,7 +90,7 @@
       }
     }
 
-    if (movimentoReduzido()) {
+    if (menosMovimento()) {
       for (var j = 0; j < acertos; j++) coracoes[j].classList.add("perdido");
       final();
       return;
@@ -138,7 +135,7 @@
       if (!achado) return; // faltou responder alguma pergunta: o jogo.js já avisou
       encenar(arena, vilao, Math.min(VIDAS, parseInt(achado[1], 10)));
       if (arena.scrollIntoView) {
-        try { arena.scrollIntoView({ block: "nearest", behavior: movimentoReduzido() ? "auto" : "smooth" }); } catch (e) { arena.scrollIntoView(); }
+        try { arena.scrollIntoView({ block: "nearest", behavior: menosMovimento() ? "auto" : "smooth" }); } catch (e) { arena.scrollIntoView(); }
       }
     });
   }

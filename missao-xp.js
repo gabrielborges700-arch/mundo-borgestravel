@@ -18,7 +18,7 @@
   "use strict";
   if (typeof atualizarBarraXP !== "function" || typeof obterEstadoJogo !== "function") return;
 
-  var movimento = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var movimento = !menosMovimento();
 
   // ---------------------------------------------------------------------
   // E3.1 · o número que voa

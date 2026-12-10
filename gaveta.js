@@ -20,7 +20,7 @@
  */
 (function () {
   "use strict";
-  var movimento = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var movimento = !menosMovimento();
 
   // ---------------------------------------------------------------------
   // D7 · dois efeitos novos no motor de som

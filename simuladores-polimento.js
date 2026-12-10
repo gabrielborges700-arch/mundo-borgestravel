@@ -90,7 +90,6 @@ const SIM_POLIR_REGRAS_SELECAO = [
   { seletor: "#mapa-reinos > button", ativo: (b) => String(b.style.background).includes("ciano") },
 ];
 
-const SIM_POLIR_SVG_NS = "http://www.w3.org/2000/svg";
 
 // Painéis já polidos (idempotência sem gravar nada no DOM)
 const SIM_POLIR_PAINEIS = new WeakSet();
@@ -125,7 +124,7 @@ function polirLimitar(valor, minimo, maximo) {
 
 // Cria um elemento SVG com atributos
 function polirSvg(tag, atributos) {
-  const el = document.createElementNS(SIM_POLIR_SVG_NS, tag);
+  const el = document.createElementNS(SVG_NS, tag);
   Object.keys(atributos || {}).forEach((nome) => el.setAttribute(nome, atributos[nome]));
   return el;
 }

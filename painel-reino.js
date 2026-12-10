@@ -22,7 +22,6 @@
  * consultados com typeof.
  */
 
-const ANEL_SVG_NS = "http://www.w3.org/2000/svg";
 
 // Anel do cabeçalho: viewBox 36, raio 15, traço 3,5 (o CSS fixa 34px; 28px em 320–374px)
 const ANEL_REINO_RAIO = 15;
@@ -58,13 +57,13 @@ const ANEL_COROA_RUBI = "#a02020";
 // texto central. Devolve as peças que mudam, pra atualizar sem redesenhar.
 function anelReinoCriarSVG(tamanhoViewBox, raio, traco, classe) {
   const centro = tamanhoViewBox / 2;
-  const svg = document.createElementNS(ANEL_SVG_NS, "svg");
+  const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("viewBox", `0 0 ${tamanhoViewBox} ${tamanhoViewBox}`);
   svg.setAttribute("class", classe);
   svg.setAttribute("aria-hidden", "true"); // quem fala é o role="img" do invólucro
   svg.setAttribute("focusable", "false");
 
-  const trilho = document.createElementNS(ANEL_SVG_NS, "circle");
+  const trilho = document.createElementNS(SVG_NS, "circle");
   trilho.setAttribute("class", "trilho");
   trilho.setAttribute("cx", centro);
   trilho.setAttribute("cy", centro);
@@ -72,7 +71,7 @@ function anelReinoCriarSVG(tamanhoViewBox, raio, traco, classe) {
   trilho.setAttribute("stroke-width", traco);
 
   const circunferencia = 2 * Math.PI * raio;
-  const preenchimento = document.createElementNS(ANEL_SVG_NS, "circle");
+  const preenchimento = document.createElementNS(SVG_NS, "circle");
   preenchimento.setAttribute("class", "preenchimento");
   preenchimento.setAttribute("cx", centro);
   preenchimento.setAttribute("cy", centro);
@@ -83,7 +82,7 @@ function anelReinoCriarSVG(tamanhoViewBox, raio, traco, classe) {
   preenchimento.style.strokeDashoffset = `${circunferencia}`;
 
   // dy .35em centraliza na vertical sem depender de dominant-baseline
-  const texto = document.createElementNS(ANEL_SVG_NS, "text");
+  const texto = document.createElementNS(SVG_NS, "text");
   texto.setAttribute("class", "anel-texto");
   texto.setAttribute("x", centro);
   texto.setAttribute("y", centro);
@@ -249,14 +248,14 @@ function painelDoReinoCriarCoroa(bloco, julgamento, supremo) {
   coroa.setAttribute("title", `${nome}: ${situacao}`);
   coroa.dataset.coroaBloco = bloco.id;
 
-  const svg = document.createElementNS(ANEL_SVG_NS, "svg");
+  const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("viewBox", "0 0 60 50");
   svg.setAttribute("class", "coroa-svg");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
 
   const forma = (tag, atributos) => {
-    const el = document.createElementNS(ANEL_SVG_NS, tag);
+    const el = document.createElementNS(SVG_NS, tag);
     Object.keys(atributos).forEach((k) => el.setAttribute(k, atributos[k]));
     svg.appendChild(el);
     return el;

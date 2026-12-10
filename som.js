@@ -54,7 +54,7 @@ let somRaizAmbiente = RAIZES_REINOS[0];
 function lerPreferenciasSom() {
   const padrao = { mudo: false, ambiente: false };
   try {
-    const salvo = typeof armazenamentoLer === "function" ? armazenamentoLer(CHAVE_SOM) : null;
+    const salvo = armazenamentoLer(CHAVE_SOM);
     const dados = salvo ? JSON.parse(salvo) : null;
     if (!dados || typeof dados !== "object") return padrao;
     return { mudo: dados.mudo === true, ambiente: dados.ambiente === true };
@@ -66,7 +66,6 @@ function lerPreferenciasSom() {
 const preferenciasSom = lerPreferenciasSom();
 
 function salvarPreferenciasSom() {
-  if (typeof armazenamentoGravar !== "function") return;
   armazenamentoGravar(CHAVE_SOM, JSON.stringify(preferenciasSom));
 }
 

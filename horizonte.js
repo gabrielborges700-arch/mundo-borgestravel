@@ -29,7 +29,6 @@
  * calcularProgressoBloco (app.js) — todos consultados com typeof.
  */
 
-const HORIZONTE_SVG_NS = "http://www.w3.org/2000/svg";
 const CHAVE_HORIZONTE = "borgestravel_horizonte";
 
 // Cores da Forja Real (o original usava #3D2B56/#4a3568)
@@ -165,14 +164,6 @@ function horizonteMarkup() {
 
 // ---------- Estado ----------
 
-function horizonteMovimentoReduzido() {
-  try {
-    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  } catch (erro) {
-    return false;
-  }
-}
-
 // Ids dos blocos com todas as runas lidas (mesma regra do mapa: app.js)
 function horizonteBlocosConcluidos() {
   if (typeof reinosDados === "undefined" || typeof calcularProgressoBloco !== "function") return [];
@@ -182,7 +173,6 @@ function horizonteBlocosConcluidos() {
 // Lista dos vitrais que a criança já VIU acesos; null se a chave não existe
 // (primeira visita) ou veio corrompida
 function horizonteLerVistos() {
-  if (typeof armazenamentoLer !== "function") return null;
   const texto = armazenamentoLer(CHAVE_HORIZONTE);
   if (texto === null || texto === undefined) return null;
   try {
@@ -194,7 +184,7 @@ function horizonteLerVistos() {
 }
 
 function horizonteGravarVistos(ids) {
-  if (typeof armazenamentoGravar === "function") armazenamentoGravar(CHAVE_HORIZONTE, JSON.stringify(ids));
+  armazenamentoGravar(CHAVE_HORIZONTE, JSON.stringify(ids));
 }
 
 // ---------- Atualização ----------
@@ -255,7 +245,7 @@ function horizonteRevelarRecemAcesos() {
   const novos = acesos.filter((id) => !vistos.includes(id));
   if (novos.length === 0) return;
 
-  if (!horizonteMovimentoReduzido()) {
+  if (!menosMovimento()) {
     novos.forEach((id) => {
       const g = horizonteSecao.querySelector(`[data-vitral="${id}"]`);
       if (g) horizonteAnimarUmaVez(g, "vitral-recem-aceso");

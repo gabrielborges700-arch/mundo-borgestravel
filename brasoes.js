@@ -14,7 +14,6 @@
  * blocoId aceita "bloco0".."bloco6", 0..6, "0".."6" ou "ilha".
  */
 
-const SVG_NS_BRASAO = "http://www.w3.org/2000/svg";
 
 // Cor clara das figuras (marfim) — contrasta com todos os campos escuros
 const COR_FIGURA_BRASAO = "#fff5cc";
@@ -80,7 +79,7 @@ function nomeReinoBrasao(blocoId) {
 
 // Atalho pra criar um nó SVG com atributos
 function elementoSVG(tag, atributos) {
-  const elemento = document.createElementNS(SVG_NS_BRASAO, tag);
+  const elemento = document.createElementNS(SVG_NS, tag);
   Object.keys(atributos || {}).forEach((nome) => elemento.setAttribute(nome, atributos[nome]));
   return elemento;
 }

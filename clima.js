@@ -79,14 +79,7 @@
   function hoje() { return fixo ? CLIMAS[fixo] : climaDoDia(new Date()); }
 
   // ---------- armazenamento ----------
-  function ler(chave) {
-    if (typeof armazenamentoLer === "function") return armazenamentoLer(chave);
-    try { return window.localStorage.getItem(chave); } catch (e) { return null; }
-  }
-  function gravar(chave, valor) {
-    if (typeof armazenamentoGravar === "function") return armazenamentoGravar(chave, valor);
-    try { window.localStorage.setItem(chave, valor); } catch (e) {}
-  }
+  var ler = armazenamentoLer, gravar = armazenamentoGravar; // kit comum (base.js)
   function lerJSON(chave) {
     try { var o = JSON.parse(ler(chave) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; }
   }

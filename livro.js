@@ -25,10 +25,7 @@
 (function () {
   "use strict";
 
-  function combina(consulta) {
-    try { return !!(window.matchMedia && window.matchMedia(consulta).matches); } catch (e) { return false; }
-  }
-  var movimento = !combina("(prefers-reduced-motion: reduce)");
+  var movimento = !menosMovimento();
 
   var PAGINAS = {
     normal: [

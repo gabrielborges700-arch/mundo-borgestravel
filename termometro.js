@@ -35,8 +35,7 @@
   };
 
   var CHAVE = "borgestravel_termometro";
-  var ler = typeof armazenamentoLer === "function" ? armazenamentoLer : function () { return null; };
-  var gravar = typeof armazenamentoGravar === "function" ? armazenamentoGravar : function () {};
+  var ler = armazenamentoLer, gravar = armazenamentoGravar; // kit comum (base.js)
 
   function respostas() {
     try { return JSON.parse(ler(CHAVE) || "{}") || {}; } catch (e) { return {}; }

@@ -156,10 +156,11 @@
 
   <!-- ===================== SCRIPTS ===================== -->
   <!-- Scripts comuns (SEM type="module") — a ordem de carregamento importa:
-       brasoes.js lê o dados.js; cronica.js, som.js e portal.js usam o wrapper de
-       armazenamento do navegacao.js; app.js e jogo.js chamam todos eles (sempre com typeof);
+       base.js (o kit comum: armazenamento, "menos movimento", SVG) vem antes de
+       todos; brasoes.js lê o dados.js; app.js e jogo.js chamam todos eles (sempre com typeof);
        simuladores-polimento.js vem logo depois do simuladores.js (encadeia criarPainelSimulacao);
        cadeados.js, painel-reino.js e horizonte.js vêm por último porque encadeiam funções do jogo.js -->
+  <script src="base.js?fr=30"></script>
   <script src="dados.js?fr=30"></script>
   <script src="brasoes.js?fr=30"></script>
   <script src="efeitos.js?fr=30"></script>

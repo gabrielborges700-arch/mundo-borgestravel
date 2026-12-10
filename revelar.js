@@ -35,11 +35,8 @@
 (function () {
   "use strict";
 
-  function combina(consulta) {
-    try { return !!(window.matchMedia && window.matchMedia(consulta).matches); } catch (e) { return false; }
-  }
   if (!("IntersectionObserver" in window) || typeof Set === "undefined") return;
-  if (combina("(prefers-reduced-motion: reduce)")) return;
+  if (menosMovimento()) return;
 
   var raiz = document.documentElement;
   var ativo = true;
@@ -187,7 +184,7 @@
 
   // Se a pessoa ligar "menos movimento" com a página aberta: tudo aparece e para
   function desligar() {
-    if (!combina("(prefers-reduced-motion: reduce)")) return;
+    if (!menosMovimento()) return;
     ativo = false;
     esperando.forEach(function (el) { observador.unobserve(el); el.classList.remove(ESPERANDO); });
     esperando.clear();
@@ -276,7 +273,7 @@
   function soltarEstrelaCadente() {
     if (!ativo) return;
     var fundo = document.getElementById("fundo-magico");
-    if (fundo && !document.hidden && combina("(min-width: 768px)") && !janelaAberta()) {
+    if (fundo && !document.hidden && combinaMidia("(min-width: 768px)") && !janelaAberta()) {
       if (!estrela) {
         estrela = document.createElement("div");
         estrela.className = "revelar-estrela-cadente";

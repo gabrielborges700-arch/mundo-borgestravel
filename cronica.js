@@ -221,7 +221,7 @@ let elementoFocoAntesCronica = null; // quem abriu a Crônica (o foco volta pra 
 
 function obterProgressoCronica() {
   try {
-    const salvo = typeof armazenamentoLer === "function" ? armazenamentoLer(CHAVE_CRONICA) : null;
+    const salvo = armazenamentoLer(CHAVE_CRONICA);
     const dados = salvo ? JSON.parse(salvo) : null;
     if (!dados || typeof dados !== "object") return { ultimo: 0, lidos: [] };
     const ultimo = Number.isInteger(dados.ultimo) && dados.ultimo >= 0 && dados.ultimo < cronicaCapitulos.length ? dados.ultimo : 0;
@@ -232,7 +232,6 @@ function obterProgressoCronica() {
 }
 
 function salvarProgressoCronica(indice) {
-  if (typeof armazenamentoGravar !== "function") return;
   const progresso = obterProgressoCronica();
   const blocoId = cronicaCapitulos[indice].blocoId;
   if (!progresso.lidos.includes(blocoId)) progresso.lidos.push(blocoId);

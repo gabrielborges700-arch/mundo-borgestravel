@@ -31,15 +31,12 @@
 
   if (typeof renderizarListaBlocos !== "function" || typeof reinosDados === "undefined") return;
 
-  function combina(consulta) {
-    try { return !!(window.matchMedia && window.matchMedia(consulta).matches); } catch (e) { return false; }
-  }
-  var movimento = !combina("(prefers-reduced-motion: reduce)");
+  var movimento = !menosMovimento();
   function ehMapaDesktop() {
-    return typeof modoMapaDesktop === "function" ? modoMapaDesktop() : combina("(min-width: 1024px)");
+    return typeof modoMapaDesktop === "function" ? modoMapaDesktop() : combinaMidia("(min-width: 1024px)");
   }
 
-  var NS = "http://www.w3.org/2000/svg";
+  var NS = SVG_NS;
   var TINTA = "#3b2412";
   var ID_ILHA = typeof ilhaAmaldicoada !== "undefined" ? ilhaAmaldicoada.id : "ilha";
   var ORDEM = reinosDados.map(function (b) { return b.id; });

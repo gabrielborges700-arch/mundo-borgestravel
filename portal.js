@@ -114,14 +114,6 @@ function anelInternoPortalSVG() {
 
 // ---------- Portal ----------
 
-function portalMovimentoReduzido() {
-  try {
-    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  } catch (erro) {
-    return false;
-  }
-}
-
 function portalAbrir(corHex, callbackOpcional) {
   // Um portal por vez: se já tem um na tela, encerra ele (e roda o callback dele)
   if (portalAtual) encerrarPortal();
@@ -134,7 +126,7 @@ function portalAbrir(corHex, callbackOpcional) {
 
   const hex = normalizarCorPortal(corHex);
   const rgb = rgbDaCorPortal(hex);
-  const reduzido = portalMovimentoReduzido();
+  const reduzido = menosMovimento();
 
   const elemento = document.createElement("div");
   elemento.className = "portal-magico" + (reduzido ? " portal-reduzido" : "");

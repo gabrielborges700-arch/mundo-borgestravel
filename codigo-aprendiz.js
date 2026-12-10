@@ -25,7 +25,7 @@
  */
 (function () {
   "use strict";
-  if (typeof abrirModalDiario !== "function" || typeof armazenamentoLer !== "function") return;
+  if (typeof abrirModalDiario !== "function") return;
 
   var PREFIXO = "borgestravel_";
 
@@ -38,7 +38,7 @@
         if (k && k.indexOf(PREFIXO) === 0) chaves[k] = true;
       }
     } catch (e) { /* navegador bloqueando: só a memória */ }
-    if (typeof armazenamentoMemoria === "object") Object.keys(armazenamentoMemoria).forEach(function (k) { if (k.indexOf(PREFIXO) === 0) chaves[k] = true; });
+    Object.keys(armazenamentoMemoria).forEach(function (k) { if (k.indexOf(PREFIXO) === 0) chaves[k] = true; });
     return Object.keys(chaves).sort();
   }
   function juntar() {
@@ -100,7 +100,7 @@
   function aplicar(dados) {
     chavesSalvas().forEach(function (k) {
       try { localStorage.removeItem(k); } catch (e) {}
-      if (typeof armazenamentoMemoria === "object") delete armazenamentoMemoria[k];
+      delete armazenamentoMemoria[k];
     });
     Object.keys(dados).forEach(function (k) { armazenamentoGravar(k, dados[k]); });
   }

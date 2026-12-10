@@ -31,10 +31,7 @@
   "use strict";
   if (!("IntersectionObserver" in window) || typeof Set === "undefined") return;
 
-  function combina(consulta) {
-    try { return !!(window.matchMedia && window.matchMedia(consulta).matches); } catch (e) { return false; }
-  }
-  var movimento = !combina("(prefers-reduced-motion: reduce)");
+  var movimento = !menosMovimento();
   var raiz = document.documentElement;
   if (movimento) raiz.classList.add("vida-ativa");
 

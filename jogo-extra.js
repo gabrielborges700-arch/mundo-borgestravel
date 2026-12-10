@@ -30,10 +30,9 @@
   "use strict";
   if (typeof reinosDados === "undefined") return;
 
-  var ler = typeof armazenamentoLer === "function" ? armazenamentoLer : function () { return null; };
-  var gravar = typeof armazenamentoGravar === "function" ? armazenamentoGravar : function () {};
+  var ler = armazenamentoLer, gravar = armazenamentoGravar; // kit comum (base.js)
   function lerJSON(k, padrao) { try { var v = JSON.parse(ler(k) || "null"); return v === null ? padrao : v; } catch (e) { return padrao; } }
-  var reduzido = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var reduzido = menosMovimento();
   function movimento() { return !reduzido && !document.documentElement.classList.contains("ex-menos-movimento"); }
   function tocar(t) { if (typeof somTocar === "function") somTocar(t); }
   function vibrar(p) { try { if (navigator.vibrate && movimento()) navigator.vibrate(p); } catch (e) {} }

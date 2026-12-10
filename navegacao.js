@@ -8,45 +8,13 @@
  *   (só se perde se limpar os dados do navegador).
  * - Contador "X / 45 runas lidas" na barra de navegação.
  * - Botão flutuante "voltar ao topo".
- * - armazenamentoLer() / armazenamentoGravar(): o ÚNICO caminho pro
- *   localStorage no site (jogo.js também usa). Este arquivo carrega antes
- *   de app.js e jogo.js, por isso o wrapper mora aqui.
+ * - O caminho seguro pro localStorage (armazenamentoLer/armazenamentoGravar)
+ *   mudou para o base.js, que carrega antes de todos.
  */
 
 const CHAVE_PROGRESSO = "borgestravel_runas_lidas";
 
-// ---------- Armazenamento seguro (localStorage com plano B em memória) ----------
-// Em alguns navegadores (file://, modo privado, webviews) o localStorage
-// não existe ou LANÇA exceção só de ser acessado. Quando a gravação falha,
-// o valor fica guardado neste objeto: o progresso funciona normal durante
-// a visita, só não sobrevive a fechar a aba.
-
-const armazenamentoMemoria = {};
-
-function armazenamentoLer(chave) {
-  // Se a última gravação dessa chave falhou, a memória tem o valor mais novo
-  if (Object.prototype.hasOwnProperty.call(armazenamentoMemoria, chave)) {
-    return armazenamentoMemoria[chave];
-  }
-  try {
-    return window.localStorage.getItem(chave);
-  } catch (erro) {
-    return null; // navegador bloqueando e nada gravado ainda nesta visita
-  }
-}
-
-function armazenamentoGravar(chave, valor) {
-  const texto = String(valor);
-  try {
-    window.localStorage.setItem(chave, texto);
-    // Gravou de verdade: o localStorage volta a ser a fonte (assim outra aba
-    // aberta do site continua enxergando o progresso mais recente)
-    delete armazenamentoMemoria[chave];
-  } catch (erro) {
-    // bloqueado (ou sem espaço): guarda só na memória desta visita
-    armazenamentoMemoria[chave] = texto;
-  }
-}
+// (o armazenamento seguro — armazenamentoLer/armazenamentoGravar — mora no base.js)
 
 // ---------- Progresso (localStorage) ----------
 

@@ -22,12 +22,10 @@
   "use strict";
   if (typeof aposRenderizarBlocos !== "function" || typeof reinosDados === "undefined") return;
 
-  var movimento = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var ler = typeof armazenamentoLer === "function" ? armazenamentoLer : function () { return null; };
-  var gravar = typeof armazenamentoGravar === "function" ? armazenamentoGravar : function () {};
+  var movimento = !menosMovimento();
+  var ler = armazenamentoLer, gravar = armazenamentoGravar; // kit comum (base.js)
   var ID_ILHA = typeof ilhaAmaldicoada !== "undefined" ? ilhaAmaldicoada.id : "ilha";
   var ORDEM = reinosDados.map(function (b) { return b.id; });
-  var NS = "http://www.w3.org/2000/svg";
 
   function blocoPorId(id) { return reinosDados.find(function (b) { return b.id === id; }); }
   function progresso(id) {

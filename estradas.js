@@ -34,16 +34,13 @@
   "use strict";
   if (typeof document === "undefined" || typeof reinosDados === "undefined") return;
 
-  var NS = "http://www.w3.org/2000/svg";
+  var NS = SVG_NS;
   var TINTA = "#3b2412";
   var CHAVE = "borgestravel_estradas";
   var ID_ILHA = typeof ilhaAmaldicoada !== "undefined" ? ilhaAmaldicoada.id : "ilha";
   var ORDEM = reinosDados.map(function (b) { return b.id; });
 
-  function combina(consulta) {
-    try { return !!(window.matchMedia && window.matchMedia(consulta).matches); } catch (e) { return false; }
-  }
-  function movimento() { return !combina("(prefers-reduced-motion: reduce)"); }
+  function movimento() { return !menosMovimento(); }
 
   var festaFixa = null; // festa forçada para testes ("todos", um id ou null)
   try {
@@ -52,19 +49,18 @@
   } catch (e) { /* navegador antigo */ }
 
   // ---------------------------------------------------------------------
-  // Save (mesmo invólucro do navegacao.js quando existe)
+  // Save (armazenamento seguro do kit comum, base.js)
   // ---------------------------------------------------------------------
   function ler() {
     try {
-      var bruto = typeof armazenamentoLer === "function" ? armazenamentoLer(CHAVE) : window.localStorage.getItem(CHAVE);
+      var bruto = armazenamentoLer(CHAVE);
       return bruto ? JSON.parse(bruto) : null;
     } catch (e) { return null; }
   }
   function gravar(estado) {
     try {
       var txt = JSON.stringify(estado);
-      if (typeof armazenamentoGravar === "function") armazenamentoGravar(CHAVE, txt);
-      else window.localStorage.setItem(CHAVE, txt);
+      armazenamentoGravar(CHAVE, txt);
     } catch (e) {}
   }
   function hojeIso() {

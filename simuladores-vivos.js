@@ -39,15 +39,12 @@
   "use strict";
   if (typeof criarPainelSimulacao !== "function") return;
 
-  var NS = "http://www.w3.org/2000/svg";
+  var NS = SVG_NS;
   var TINTA = "#3b2412";
   var CIANO = "#0097a7", CIANO_CLARO = "#00e5ff", VERMELHO = "#c62828";
   var contador = 0;
 
-  function combina(consulta) {
-    try { return !!(window.matchMedia && window.matchMedia(consulta).matches); } catch (e) { return false; }
-  }
-  var movimento = !combina("(prefers-reduced-motion: reduce)");
+  var movimento = !menosMovimento();
 
   function n1(v) { return Math.round(v * 10) / 10; }
   function limitar(v, a, b) { return Math.max(a, Math.min(b, v)); }

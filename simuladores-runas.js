@@ -28,7 +28,7 @@
   "use strict";
   if (typeof SIMULADORES_POR_RUNA === "undefined") return;
 
-  var NS = "http://www.w3.org/2000/svg";
+  var NS = SVG_NS;
   var TINTA = "#3b2412";
   var CIANO = "#0097a7", VERMELHO = "#c62828";
   var contador = 0;
@@ -1446,7 +1446,7 @@
     var bola = el("circle", { r: 13, fill: "#e3b84a", stroke: TINTA, "stroke-width": 1.8 }, esfera);
     var vento = el("g", null, svg);
     var ampl = 1, fase = 0, ultimo = 0, rodando = false;
-    var movimento = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var movimento = !menosMovimento();
 
     function desenhar(t) {
       var ang = Math.sin(t) * 3.2 * ampl;                     // graus de inclinação da torre (exagerado)

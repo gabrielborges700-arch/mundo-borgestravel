@@ -16,7 +16,7 @@
  */
 (function () {
   "use strict";
-  var movimento = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var movimento = !menosMovimento();
   var ORDEM = typeof reinosDados !== "undefined" ? reinosDados.map(function (b) { return b.id; }) : [];
 
   // ---------------------------------------------------------------------

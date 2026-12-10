@@ -59,7 +59,7 @@
   var XP_OURO = 10;
   var OBRAS = CAT.obras;
   var ORDEM = (CAT.ordem || Object.keys(OBRAS)).filter(function (id) { return !!OBRAS[id]; });
-  var movimento = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var movimento = !menosMovimento();
 
   // ---------------------------------------------------------------------
   // Números em português e utilidades
@@ -108,14 +108,7 @@
   //               <ajuste>: número }, laudo: {...}, xpDado, xpOuroDado,
   //               reconstruida, ouro, quedas, dia } }
   // ---------------------------------------------------------------------
-  function ler(chave) {
-    if (typeof armazenamentoLer === "function") return armazenamentoLer(chave);
-    try { return window.localStorage.getItem(chave); } catch (e) { return null; }
-  }
-  function gravar(chave, valor) {
-    if (typeof armazenamentoGravar === "function") return armazenamentoGravar(chave, valor);
-    try { window.localStorage.setItem(chave, valor); } catch (e) { /* bloqueado: segue só na memória */ }
-  }
+  var ler = armazenamentoLer, gravar = armazenamentoGravar; // kit comum (base.js)
   function obterEstadoObras() {
     try {
       var salvo = ler(CHAVE);

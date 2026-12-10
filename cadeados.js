@@ -28,7 +28,6 @@
  * todos consultados com typeof.
  */
 
-const CADEADO_SVG_NS = "http://www.w3.org/2000/svg";
 
 // Paleta do cadeado (bronze do EscudoModulo do Base44): contorno quase preto,
 // elos de bronze e corpo marfim — o marfim fica bem acima de 3:1 sobre o
@@ -65,7 +64,7 @@ const cadeadosRecemAbertos = new Set();
 function criarSvgCadeado(mini) {
   // Cria um elemento SVG com atributos (mesmo jeito do brasoes.js)
   const criarElementoCadeado = (tag, atributos) => {
-    const el = document.createElementNS(CADEADO_SVG_NS, tag);
+    const el = document.createElementNS(SVG_NS, tag);
     Object.keys(atributos || {}).forEach((nome) => el.setAttribute(nome, atributos[nome]));
     return el;
   };

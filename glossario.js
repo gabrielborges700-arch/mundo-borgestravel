@@ -130,7 +130,7 @@
   // ---------- Coleção (palavras já tocadas) ----------
   function lerColecao() {
     try {
-      var bruto = typeof armazenamentoLer === "function" ? armazenamentoLer(CHAVE) : window.localStorage.getItem(CHAVE);
+      var bruto = armazenamentoLer(CHAVE);
       var lista = bruto ? JSON.parse(bruto) : [];
       return Array.isArray(lista) ? lista.filter(function (id) { return porId[id]; }) : [];
     } catch (e) { return []; }
@@ -138,8 +138,7 @@
   function gravarColecao(lista) {
     var texto = JSON.stringify(lista);
     try {
-      if (typeof armazenamentoGravar === "function") armazenamentoGravar(CHAVE, texto);
-      else window.localStorage.setItem(CHAVE, texto);
+      armazenamentoGravar(CHAVE, texto);
     } catch (e) {}
   }
   // Devolve true se a palavra é nova na coleção
