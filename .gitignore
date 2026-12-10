@@ -28,3 +28,8 @@ Thumbs.db
 
 # Prints que o testes/testar.js tira (ficam só no computador)
 testes/prints/
+
+# Prints do comparador (testes/comparar.js): ficam só no computador
+testes/referencia/
+testes/atual/
+testes/diferencas/

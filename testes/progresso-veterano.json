@@ -1,0 +1,10 @@
+{
+  "borgestravel_bau": "{\"abertos\":[]}",
+  "borgestravel_clima": "{\"ultimaVerificacao\":\"2026-12-10\"}",
+  "borgestravel_estradas": "{\"vistos\":[],\"festas\":{}}",
+  "borgestravel_horizonte": "[]",
+  "borgestravel_jogo": "{\"xp\":180,\"runasComXP\":[\"0.1\",\"0.2\",\"0.3\",\"0.4\",\"0.5\",\"0.6\",\"0.7\",\"0.8\",\"0.9\",\"1.1\",\"1.2\",\"1.3\",\"1.4\",\"1.5\",\"1.6\",\"2.1\",\"2.2\",\"2.3\"],\"simuladoresComXP\":[],\"conquistas\":[\"primeiro-passo\",\"guardiao-bloco0\",\"guardiao-bloco1\"],\"missoesCompletas\":[],\"missoesBossCompletas\":[],\"desafiosResolvidos\":[],\"ultimaVisita\":\"2026-12-10\",\"streakDias\":1,\"streakRecorde\":1,\"consolosXP\":[],\"runasFavoritas\":[],\"sprintUltimoDia\":null,\"sprintRecorde\":0,\"constancia\":{},\"runasNegrasLidas\":[],\"torreRecorde\":0,\"torreUltimoDia\":null,\"notasRunas\":{}}",
+  "borgestravel_peao": "bloco2",
+  "borgestravel_portal_abertura": "1796925601000",
+  "borgestravel_runas_lidas": "[\"0.1\",\"0.2\",\"0.3\",\"0.4\",\"0.5\",\"0.6\",\"0.7\",\"0.8\",\"0.9\",\"1.1\",\"1.2\",\"1.3\",\"1.4\",\"1.5\",\"1.6\",\"2.1\",\"2.2\",\"2.3\"]"
+}
