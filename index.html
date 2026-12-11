@@ -160,67 +160,67 @@
        todos; brasoes.js lê o dados.js; app.js e jogo.js chamam todos eles (sempre com typeof);
        simuladores-polimento.js vem logo depois do simuladores.js (encadeia criarPainelSimulacao);
        cadeados.js, painel-reino.js e horizonte.js vêm por último porque encadeiam funções do jogo.js -->
-  <script src="base.js?fr=30"></script>
-  <script src="dados.js?fr=30"></script>
-  <script src="brasoes.js?fr=30"></script>
-  <script src="efeitos.js?fr=30"></script>
-  <script src="simuladores.js?fr=30"></script>
-  <script src="simuladores-polimento.js?fr=30"></script>
+  <script src="js/nucleo/base.js?fr=30"></script>
+  <script src="js/dados/dados.js?fr=30"></script>
+  <script src="js/ambiente/brasoes.js?fr=30"></script>
+  <script src="js/ambiente/efeitos.js?fr=30"></script>
+  <script src="js/simuladores/simuladores.js?fr=30"></script>
+  <script src="js/simuladores/simuladores-polimento.js?fr=30"></script>
   <!-- Cenas animadas dos simuladores (só leem os números do simulador; nada muda nos controles) -->
-  <script src="simuladores-vivos.js?fr=30"></script>
+  <script src="js/simuladores/simuladores-vivos.js?fr=30"></script>
   <!-- Um simulador para cada assunto (blocos 1 a 6). Tirar esta linha e o link do simuladores-runas.css desfaz -->
-  <script src="simuladores-runas.js?fr=30"></script>
-  <script src="oraculo.js?fr=30"></script>
+  <script src="js/simuladores/simuladores-runas.js?fr=30"></script>
+  <script src="js/leitura/oraculo.js?fr=30"></script>
   <!-- Grimório do Mago: ~130 perguntas e respostas (sem IA), curiosidade construtiva e perguntas prontas. Tirar estas 2 linhas e o link do grimorio.css volta ao Mago antigo -->
-  <script src="grimorio-dados.js?fr=30"></script>
-  <script src="grimorio.js?fr=30"></script>
-  <script src="navegacao.js?fr=30"></script>
-  <script src="cronica.js?fr=30"></script>
-  <script src="som.js?fr=30"></script>
-  <script src="portal.js?fr=30"></script>
-  <script src="app.js?fr=30"></script>
-  <script src="jogo.js?fr=30"></script>
-  <script src="cadeados.js?fr=30"></script>
-  <script src="painel-reino.js?fr=30"></script>
-  <script src="horizonte.js?fr=30"></script>
-  <script src="revelar.js?fr=30"></script>
-  <script src="glossario.js?fr=30"></script>
-  <script src="chefoes.js?fr=30"></script>
-  <script src="atlas.js?fr=30"></script>
-  <script src="vida.js?fr=30"></script>
+  <script src="js/dados/grimorio-dados.js?fr=30"></script>
+  <script src="js/leitura/grimorio.js?fr=30"></script>
+  <script src="js/nucleo/navegacao.js?fr=30"></script>
+  <script src="js/leitura/cronica.js?fr=30"></script>
+  <script src="js/ambiente/som.js?fr=30"></script>
+  <script src="js/ambiente/portal.js?fr=30"></script>
+  <script src="js/nucleo/app.js?fr=30"></script>
+  <script src="js/nucleo/jogo.js?fr=30"></script>
+  <script src="js/desafios/cadeados.js?fr=30"></script>
+  <script src="js/mapa/painel-reino.js?fr=30"></script>
+  <script src="js/mapa/horizonte.js?fr=30"></script>
+  <script src="js/ambiente/revelar.js?fr=30"></script>
+  <script src="js/leitura/glossario.js?fr=30"></script>
+  <script src="js/desafios/chefoes.js?fr=30"></script>
+  <script src="js/leitura/atlas.js?fr=30"></script>
+  <script src="js/ambiente/vida.js?fr=30"></script>
   <!-- mapa-mundo.js vem por último: encadeia renderizarListaBlocos e aposRenderizarBlocos depois de todos -->
-  <script src="mapa-mundo.js?fr=30"></script>
+  <script src="js/mapa/mapa-mundo.js?fr=30"></script>
   <!-- livro.js depois de atlas/glossário/vida: monta as abas quando eles já terminaram de mexer na runa -->
-  <script src="livro.js?fr=30"></script>
+  <script src="js/leitura/livro.js?fr=30"></script>
   <!-- obras.js por último: encadeia aposRenderizarBlocos depois do mapa-mundo, para os lugares do mapa já existirem -->
-  <script src="obras-catalogo.js?fr=30"></script>
-  <script src="obras.js?fr=30"></script>
+  <script src="js/dados/obras-catalogo.js?fr=30"></script>
+  <script src="js/desafios/obras.js?fr=30"></script>
   <!-- relogio.js depois de tudo: encadeia aposRenderizarBlocos por último -->
-  <script src="relogio.js?fr=30"></script>
+  <script src="js/ambiente/relogio.js?fr=30"></script>
   <!-- clima.js depois do relógio e das obras: usa os dois -->
-  <script src="clima.js?fr=30"></script>
+  <script src="js/ambiente/clima.js?fr=30"></script>
   <!-- arauto.js depois do clima: o pergaminho do dia novo (usa o visual do clima.css) -->
-  <script src="arauto.js?fr=30"></script>
+  <script src="js/ambiente/arauto.js?fr=30"></script>
   <!-- estradas.js por último: viajantes nas estradas acesas, fumaça e festa (lê o clima do dia) -->
-  <script src="estradas.js?fr=30"></script>
+  <script src="js/mapa/estradas.js?fr=30"></script>
   <!-- F3: Código do Aprendiz (guardar ou levar o progresso para outro aparelho). Encadeia abrirModalDiario -->
-  <script src="codigo-aprendiz.js?fr=30"></script>
+  <script src="js/desafios/codigo-aprendiz.js?fr=30"></script>
   <!-- F6: termômetro "Entendi?" no fim de cada runa (depois do livro.js, que monta as páginas) -->
-  <script src="termometro.js?fr=30"></script>
+  <script src="js/leitura/termometro.js?fr=30"></script>
   <!-- F7: Modo professor (link no rodapé ou endereço #professor) -->
-  <script src="professor.js?fr=30"></script>
+  <script src="js/leitura/professor.js?fr=30"></script>
   <!-- D1+D2: palco.js por último (muda de lugar as peças que os outros arquivos já montaram) -->
-  <script src="palco.js?fr=30"></script>
+  <script src="js/mapa/palco.js?fr=30"></script>
   <!-- E2.1+E3.1: diário de missão e Poder Rúnico que voa -->
-  <script src="missao-xp.js?fr=30"></script>
+  <script src="js/desafios/missao-xp.js?fr=30"></script>
   <!-- D3+E1.1+E1.2: placas que se abrem, peão que anda pela estrada e névoa que se desfaz -->
-  <script src="mapa-jogo.js?fr=30"></script>
+  <script src="js/mapa/mapa-jogo.js?fr=30"></script>
   <!-- D4+D5: brilho do selo e estrada que corre até o próximo reino -->
-  <script src="acabamento.js?fr=30"></script>
+  <script src="js/mapa/acabamento.js?fr=30"></script>
   <!-- D6+D7: gaveta do reino com prévia do simulador e sons de papel e clique -->
-  <script src="gaveta.js?fr=30"></script>
+  <script src="js/mapa/gaveta.js?fr=30"></script>
   <!-- Resto do Plano E (E1.3, E2.2, E2.3, E3.2, E3.3, E4.1, E4.2, E5.1, E5.2, E5.3) -->
-  <script src="jogo-extra.js?fr=30"></script>
+  <script src="js/desafios/jogo-extra.js?fr=30"></script>
 
 </body>
 </html>
