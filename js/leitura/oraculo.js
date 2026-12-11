@@ -128,7 +128,7 @@ function montarOraculo() {
   container.id = "oraculo-container";
   // z-index 60: o Mago fica disponível enquanto a criança lê uma runa, o Diário
   // ou uma missão (véus z 50) — no celular esses modais reservam espaço embaixo
-  // pra ele não cobrir o texto (style.css, seção 30). Fica ABAIXO das provas
+  // pra ele não cobrir o texto (tema-8-progresso.css, seção 30). Fica ABAIXO das provas
   // cronometradas e do certificado (70), da Crônica (80) e do portal (90).
   container.style.cssText = "position: fixed; bottom: 1rem; right: 1rem; z-index: 60; display:flex; flex-direction:column; align-items:flex-end; gap:0.5rem;";
   document.body.appendChild(container);
@@ -146,7 +146,7 @@ function renderizarOraculo() {
     balao.style.cssText = "width: min(90vw, 300px); height: 400px; display:flex; flex-direction:column; overflow:hidden;";
 
     // A área das mensagens não tem fundo próprio (antes #f4e8cc opaco): aparece o
-    // pergaminho com textura do .balao-fala (style.css, seção 25). As bolhas
+    // pergaminho com textura do .balao-fala (tema-6-portal-texturas.css, seção 25). As bolhas
     // continuam opacas, então o texto mantém o contraste de antes (~8,6:1)
     balao.innerHTML = `
       <div style="background:var(--pedra-ardosia, #1c1e22); color:var(--ouro-velho); padding:0.6rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--bronze-envelhecido);">

@@ -12,7 +12,7 @@
  *     app.js chama pelo nome ao abrir a runa), pelos avisos do base.js;
  *   - as cores inline do simulador não são reescritas pelo JS: o contraste
  *     vem de classes (.sim-mostrador, .sim-veredito, .sim-texto-ouro) e do
- *     CSS da seção 26 do style.css;
+ *     CSS da seção 26 do tema (tema-7-simuladores.css);
  *   - os visores (svg .sim-visor, aria-hidden) não têm nenhum texto nem
  *     número: só LEEM o que o simulador já escreveu no DOM.
  *

@@ -31,13 +31,21 @@
   <meta name="twitter:image" content="https://gabrielborges700-arch.github.io/mundo-borgestravel/imagens/og-borgestravel.png">
   <meta name="twitter:image:alt" content="Rosa dos ventos dourada cercada pelas gemas dos 7 reinos, ao lado do título Mundo Borgestrável">
   <!-- ?fr=30 força navegadores a buscarem a versão nova após cada grande atualização -->
-  <!-- Fontes do Google sem travar a página (antes: @import no style.css, que bloqueava tudo) -->
+  <!-- Fontes do Google sem travar a página (antes: @import no antigo style.css, que bloqueava tudo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&amp;family=Cinzel:wght@400;700&amp;family=MedievalSharp&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&amp;family=Cinzel:wght@400;700&amp;family=MedievalSharp&amp;display=swap"></noscript>
-  <link rel="stylesheet" href="style.css?fr=30">
-  <!-- Redesign "pergaminho", etapa 1 (cores e letras): vem DEPOIS do style.css pra ganhar dele. Tirar esta linha desfaz a etapa -->
+  <!-- Tema visual base: 8 partes seguidas (a lista e o porquê da ordem estão no tema-1-base.css) -->
+  <link rel="stylesheet" href="estilos/tema-1-base.css?fr=30">
+  <link rel="stylesheet" href="estilos/tema-2-pecas.css?fr=30">
+  <link rel="stylesheet" href="estilos/tema-3-capa-cronica.css?fr=30">
+  <link rel="stylesheet" href="estilos/tema-4-barra-som.css?fr=30">
+  <link rel="stylesheet" href="estilos/tema-5-mapa-reinos.css?fr=30">
+  <link rel="stylesheet" href="estilos/tema-6-portal-texturas.css?fr=30">
+  <link rel="stylesheet" href="estilos/tema-7-simuladores.css?fr=30">
+  <link rel="stylesheet" href="estilos/tema-8-progresso.css?fr=30">
+  <!-- Redesign "pergaminho", etapa 1 (cores e letras): vem DEPOIS do tema (tema-1 a tema-8) pra ganhar dele. Tirar esta linha desfaz a etapa -->
   <link rel="stylesheet" href="estilos/pergaminho-1-cores-fontes.css?fr=30">
   <!-- Redesign "pergaminho", etapa 2 (molduras e ornamentos): vem DEPOIS da etapa 1. Tirar esta linha desfaz a etapa -->
   <link rel="stylesheet" href="estilos/pergaminho-2-molduras.css?fr=30">
@@ -91,7 +99,7 @@
   <div class="fundo-magico-fixo" id="fundo-magico" aria-hidden="true"></div>
 
   <!-- ===================== CABEÇALHO ===================== -->
-  <!-- Estilos do hero ficam na seção 18 do style.css (classes .hero-*) -->
+  <!-- Estilos do hero ficam na seção 18 do tema (estilos/tema-3-capa-cronica.css, classes .hero-*) -->
   <header class="moldura-gotica hero-principal">
 
     <!-- Fundo de vitral (só CSS, sem imagem externa) -->
@@ -131,7 +139,7 @@
   </header>
 
   <!-- ===================== CONTEÚDO PRINCIPAL ===================== -->
-  <!-- Estilos do main ficam na seção 20 do style.css (#conteudo-principal) -->
+  <!-- Estilos do main ficam na seção 20 do tema (estilos/tema-5-mapa-reinos.css, #conteudo-principal) -->
   <main id="conteudo-principal">
 
     <!-- Aqui entram os 7 blocos e as 45 runas, renderizados dinamicamente pelo app.js na Fase 4 -->
@@ -148,7 +156,7 @@
   </main>
 
   <!-- ===================== RODAPÉ ===================== -->
-  <!-- O padding fica no style.css (seção 19b): no celular ele reserva o espaço dos botões flutuantes -->
+  <!-- O padding fica no tema (estilos/tema-4-barra-som.css, seção 19b): no celular ele reserva o espaço dos botões flutuantes -->
   <footer style="position: relative; z-index: 10; text-align: center; color: var(--pergaminho-escuro); font-size: 0.85rem;">
     <div class="divisor-rune" style="max-width: 300px; margin: 0 auto 1rem;"></div>
     Mundo Borgestrável — um projeto de engenharia + didática

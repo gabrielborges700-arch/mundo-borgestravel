@@ -1,0 +1,281 @@
+/* ==========================================================================
+   tema-8-progresso.css — Tema visual, parte 8 de 8 (seções 27 a 30):
+   escudos trancados (cadeados.js), anéis de progresso e coroas
+   (painel-reino.js), o Horizonte do Reino (horizonte.js) e o espaço do
+   Mago nos modais de leitura (celular).
+   A lista das 8 partes (e por que a ordem importa) está no tema-1-base.css.
+   ========================================================================== */
+
+/* ---------- 27. Escudos trancados (cadeados.js) ---------- */
+/* Brasão acorrentado com cadeado nas provas que o jogo JÁ trava
+   (Julgamento, Supremo, Sprint/Torre sem pool, Certificado, selos).
+   Só aviso visual: nada aqui é clicável nem bloqueia conteúdo. O brasão
+   escurece pelo .escudo-modulo-bloqueado (seção 7); o cadeado é um svg
+   irmão por cima, fora do filtro, pra não ficar cinza junto. */
+.prova-trancada {
+  display: flex; align-items: center; gap: 0.7rem;
+  margin-top: 0.75rem; padding: 0.55rem 0.75rem;
+  border: 1px dashed rgba(140,98,57,0.55); border-radius: 10px;
+  background: rgba(0,0,0,0.28);
+  color: var(--pergaminho-escuro); font-size: 0.8rem; line-height: 1.35;
+  cursor: default;
+}
+.prova-trancada strong {
+  display: block; color: var(--pergaminho); font-size: 0.85rem; letter-spacing: 0.04em;
+}
+.prova-trancada-texto { min-width: 0; flex: 1; }
+.escudo-trancado { position: relative; flex-shrink: 0; line-height: 0; }
+.escudo-trancado .brasao-svg { display: block; }
+.escudo-trancado .cadeado-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+}
+
+/* Trilho lidas/total na cor do reino (--cor-reino vem do painel) */
+.prova-trancada-trilho {
+  display: block; height: 5px; margin-top: 0.3rem; border-radius: 3px;
+  overflow: hidden; background: rgba(255,255,255,0.08);
+}
+.prova-trancada-trilho > span {
+  display: block; height: 100%; background: var(--cor-reino, var(--ouro-velho));
+}
+
+/* Versão compacta no tile do mapa desktop: uma linha, frase completa no title */
+.tile-reino .prova-compacta {
+  font-size: 0.75rem; padding: 0.35rem 0.5rem; margin-top: 0.55rem; gap: 0.4rem;
+  justify-content: center;
+}
+.tile-reino .prova-compacta .prova-trancada-texto {
+  flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Botão do jogo-5-julgamentos.js recém-destrancado nesta visita: 3 pulsos dourados e
+   depois brilho parado até o 1º clique. O !important na borda vence o
+   border-color inline do botão do Supremo (#c0392b, posto pelo jogo-5-julgamentos.js). */
+@keyframes brilho-recem-destrancado {
+  0%, 100% { box-shadow: 0 4px 12px rgba(0,0,0,0.7), 0 0 6px rgba(212,175,55,0.35); }
+  50%      { box-shadow: 0 4px 12px rgba(0,0,0,0.7), 0 0 20px rgba(212,175,55,0.85), 0 0 0 2px rgba(212,175,55,0.6); }
+}
+.btn-gotico.botao-recem-destrancado {
+  border-color: var(--ouro-velho) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.7), 0 0 10px rgba(212,175,55,0.5);
+  animation: brilho-recem-destrancado 1.1s ease-in-out 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-gotico.botao-recem-destrancado { animation: none; }
+}
+
+/* Selos ainda não conquistados: legíveis (sem a opacidade 0,35), com
+   borda tracejada e cadeado no canto. Nome em #a89c80 ≈ 6,1:1 sobre #1c1e22.
+   O !important vence o "border: 1px solid" inline do jogo-2-conquistas.js sem mexer nele
+   (largura e cor bronze continuam as do inline) */
+.selo-trancado { position: relative; border-style: dashed !important; }
+.selo-trancado .selo-icone { opacity: 0.45; }
+.selo-trancado .selo-nome { color: #a89c80; }
+.selo-cadeado {
+  position: absolute; top: 4px; right: 4px; width: 14px; height: 14px; line-height: 0;
+}
+.selo-cadeado svg, .selo-cadeado-mini svg, .certificado-cadeado svg { display: block; width: 100%; height: 100%; }
+
+/* Sprint e Torre sem nenhum reino completo: continuam clicáveis (o jogo-4-sprint-torre.js
+   explica no clique); só ganham o mini cadeado e ficam um pouco apagados */
+.selo-cadeado-mini {
+  display: inline-block; width: 12px; height: 12px; margin-right: 0.35rem;
+  vertical-align: -1px; line-height: 0;
+}
+.btn-gotico.botao-trancado { opacity: 0.85; }
+.btn-gotico.botao-trancado:hover, .btn-gotico.botao-trancado:focus-visible { opacity: 1; }
+
+/* Certificado: a meta no lugar do botão 🎓, até concluir tudo */
+.certificado-trancado { max-width: 420px; margin: 0.9rem auto 0; }
+.certificado-cadeado { flex-shrink: 0; width: 22px; height: 22px; line-height: 0; }
+
+
+/* ---------- 28. Anéis de progresso e Coroas (painel-reino.js) ---------- */
+/* Origem: AnelProgresso e Coroa do BORGESTR-VEL (trilho + preenchimento com
+   dasharray = circunferência, girado -90°), agora com números reais do save.
+   - .anel-reino: anel pequeno no cabeçalho do acordeão (só celular/tablet; no mapa
+     desktop o .tile-estado já mostra "◐ 3/6"). SEM transição: o cabeçalho é
+     redesenhado a cada runa lida e o arco piscaria "enchendo do zero".
+   - .painel-do-reino: anéis grandes + faixa de coroas dentro do Diário (pergaminho).
+     As cores dos arcos (lápis, verdigris, bronze) vêm inline do JS e foram escolhidas
+     pro fundo claro: ≥ 3:1 contra o papel; o texto #3e3222 fica bem acima de 4,5:1. */
+
+/* Cabeçalho do acordeão: entre o título e o ▾, sem encolher */
+.anel-reino {
+  display: inline-flex; flex: 0 0 auto;
+  width: 34px; height: 34px; margin: 0 0.45rem 0 0.4rem;
+}
+.anel-reino-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* Miolo escurecido: o "3/6" claro fica legível mesmo sobre os veios da pedra */
+.anel-reino .trilho { fill: rgba(0,0,0,0.35); stroke: rgba(0,0,0,0.45); }
+.anel-reino .preenchimento { fill: none; stroke: var(--cor-reino, #d4af37); stroke-linecap: round; }
+.painel-ilha .anel-reino .preenchimento { stroke: #c93030; } /* a Ilha não tem --cor-reino */
+.anel-reino .anel-texto {
+  font-family: var(--font-display); font-weight: 700; font-size: 10px;
+  fill: #f1e4c3; pointer-events: none;
+}
+/* Reino completo: arco de ouro velho, "✓" e brilho dourado ESTÁTICO */
+.anel-reino.anel-reino-completo .preenchimento { stroke: var(--ouro-velho); }
+.anel-reino.anel-reino-completo .anel-texto { font-size: 15px; fill: var(--ouro-velho); }
+.anel-reino.anel-reino-completo .anel-reino-svg { filter: drop-shadow(0 0 3px rgba(212,175,55,0.75)); }
+@media (max-width: 374px) {
+  /* 320–374px: anel menor pra sobrar linha pro título (o ▾ não cai pra baixo) */
+  .anel-reino { width: 28px; height: 28px; margin: 0 0.3rem 0 0.25rem; }
+}
+
+/* Painel do Reino (Diário): moldura tracejada discreta, no tom do bronze */
+.painel-do-reino {
+  margin: 0.75rem 0 0.5rem; padding: 0.75rem 0.5rem 0.6rem;
+  border: 1px dashed rgba(140,98,57,0.55); border-radius: 10px;
+  background: rgba(255,255,255,0.3); /* clareia o papel: o arco de bronze (o mais fraco) mede 4,1–4,3:1 ao lado dos anéis */
+}
+.painel-do-reino-titulo { font-size: 0.95rem; margin: 0 0 0.6rem; text-align: center; }
+
+/* Os 3 anéis: quebram linha no celular (sem rolagem horizontal). Caixa de 5,6rem:
+   em 320px ainda cabem 2 por linha (2 + 1), em vez de um embaixo do outro */
+.painel-do-reino-aneis {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;
+}
+.anel-progresso-grande {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  width: 5.6rem; min-width: 0;
+}
+.anel-grande-svg { display: block; width: 72px; height: 72px; }
+.anel-progresso-grande .trilho { fill: none; stroke: rgba(62,50,34,0.18); }
+.anel-progresso-grande .preenchimento {
+  fill: none; stroke-linecap: round;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.anel-progresso-grande .anel-texto {
+  font-family: var(--font-display); font-weight: 700; font-size: 14px; fill: #3e3222;
+}
+.anel-rotulo {
+  font-size: 0.7rem; font-weight: 700; line-height: 1.2; text-align: center; color: #3e3222;
+  overflow-wrap: break-word; max-width: 100%; /* "Simuladores" em Cinzel nunca vaza da caixa */
+}
+
+/* Faixa das 7 Coroas dos Julgamentos */
+.faixa-coroas {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+.coroa-julgamento { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+.coroa-svg { display: block; width: 40px; height: 34px; overflow: visible; }
+.coroa-apagada .coroa-svg { opacity: 0.55; } /* só o desenho: o número embaixo segue legível */
+.coroa-dourada .coroa-svg,
+.coroa-rubi .coroa-svg { filter: drop-shadow(0 0 3px rgba(212,175,55,0.8)); }
+.coroa-numero { font-size: 0.68rem; font-weight: 700; line-height: 1; color: #3e3222; }
+.faixa-coroas-legenda {
+  margin: 0.55rem 0 0; font-size: 0.75rem; font-style: italic; line-height: 1.35;
+  text-align: center; color: #3e3222;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Garantia extra além da regra global da seção 3: o anel já aparece cheio */
+  .anel-progresso-grande .preenchimento { transition: none; }
+}
+
+
+/* ---------- 29. Horizonte do Reino (horizonte.js) ---------- */
+/* Castelo, montanhas e chão no fim da página (antes do rodapé, fora do <main>).
+   Origem: CasteloElaborado/MontanhasFundo/ChaoDoReino do BORGESTR-VEL, recoloridos.
+   - 7 vitrais (Bloco 0 a 6): apagados ou acesos na cor do reino — as cores, o
+     halo e o estandarte vêm como atributos do horizonte.js; aqui só layout e
+     a animação de UMA vez (2 pulsos em 1,4 s, só opacity/transform no halo).
+   - Nada clicável (pointer-events none) e nenhuma animação contínua.
+   - z-index 10: acima do #fundo-magico (z 0), igual ao rodapé logo abaixo. */
+.horizonte-reino {
+  position: relative; z-index: 10;
+  margin-top: 2.5rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Altura da cena = altura do castelo; montanhas e chão ficam presos embaixo */
+.horizonte-cena { height: clamp(96px, 18vw, 150px); }
+/* Contraluz: um brilho baixo e parado atrás do castelo. Com os 7 vitrais
+   apagados o castelo (#0e1014) sumia no céu escuro; com o brilho por trás a
+   silhueta aparece, discreta (as montanhas e o castelo pintam por cima dele) */
+.horizonte-cena::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120%;
+  pointer-events: none;
+}
+/* Celular/tablet: a margem de cima somava com o padding de baixo do <main>
+   (4rem) e sobrava um vão de ~115px de céu vazio entre o Certificado e o
+   castelo. A cena sobe pra dentro desse padding (que é só espaço vazio) */
+@media (max-width: 1023px) {
+  .horizonte-reino { margin-top: -2rem; }
+}
+/* Telas largas: o mesmo vão (~122px); sobe um pouco menos que no celular,
+   porque ali o castelo é mais alto e o céu acima dele já conta como respiro */
+@media (min-width: 1024px) {
+  .horizonte-reino { margin-top: -1rem; }
+}
+.horizonte-montanhas {
+  position: absolute; left: 0; bottom: 0;
+  display: block; width: 100%; height: 70px;
+}
+.horizonte-castelo {
+  position: relative; display: block;
+  width: 100%; max-width: 640px; height: 100%;
+  margin: 0 auto;
+}
+.horizonte-chao {
+  position: absolute; left: 0; bottom: 0;
+  display: block; width: 100%; height: 12px;
+}
+@media (max-width: 600px) {
+  .horizonte-montanhas { height: 60px; }
+}
+/* Legenda sobre o chão (fundo #0b0c0f: --pergaminho-escuro dá ≈ 11:1) e um
+   esmaecer curto até o céu, onde o rodapé continua */
+.horizonte-legenda {
+  text-align: center;
+  font-family: var(--font-body); font-size: 0.8rem; line-height: 1.4;
+}
+.horizonte-reino::after {
+  content: ""; display: block; height: 1.25rem;
+}
+
+/* Recém-aceso: 2 pulsos do halo e fica nos 30% de opacidade do atributo */
+.horizonte-vitral .vitral-halo,
+.horizonte-estandarte { transform-box: fill-box; transform-origin: center; }
+@keyframes horizonte-vitral-pulso {
+  0% { opacity: 0; transform: scale(0.7); }
+  25% { opacity: 0.85; transform: scale(1.12); }
+  50% { opacity: 0.3; transform: scale(1); }
+  75% { opacity: 0.85; transform: scale(1.12); }
+  100% { opacity: 0.3; transform: scale(1); }
+}
+.horizonte-vitral.vitral-recem-aceso .vitral-halo {
+  animation: horizonte-vitral-pulso 1.4s ease-in-out 1;
+}
+/* Os 7 completos: o estandarte sobe do torreão (uma vez) */
+@keyframes horizonte-estandarte-sobe {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.horizonte-estandarte.estandarte-recem-hasteado {
+  animation: horizonte-estandarte-sobe 1.2s ease-out 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* o JS já nem põe as classes; isto é só garantia: acende sem animar */
+  .horizonte-vitral.vitral-recem-aceso .vitral-halo,
+  .horizonte-estandarte.estandarte-recem-hasteado { animation: none; }
+}
+
+/* ---------- 30. Espaço do Mago nos modais de leitura (celular) ---------- */
+/* O Oráculo (z 60) fica por cima dos modais de leitura (z 50) pra criança poder
+   perguntar enquanto lê. No celular o painel ocupa a largura toda, então os
+   modais reservam embaixo a altura do avatar (~64px + margem): o fim do texto
+   e os botões nunca ficam atrás do Mago. No tablet e no desktop o painel
+   (máx. 600px, centralizado) não chega no canto do avatar. */
+@media (max-width: 700px) {
+  #modal-overlay, #modal-diario-overlay, #modal-missao-overlay, #modal-missao-boss-overlay {
+    padding-bottom: 6rem !important;
+  }
+  #modal-overlay > .painel-leitura, #modal-diario-overlay > .painel-leitura,
+  #modal-missao-overlay > .painel-leitura, #modal-missao-boss-overlay > .painel-leitura {
+    max-height: calc(100vh - 7rem) !important;
+    max-height: calc(100dvh - 7rem) !important;
+  }
+}

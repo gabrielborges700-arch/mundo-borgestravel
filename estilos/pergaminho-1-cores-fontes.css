@@ -2,7 +2,7 @@
    pergaminho-1-cores-fontes.css — REDESIGN, ETAPA 1 de 3: CORES E LETRAS
    --------------------------------------------------------------------------
    O QUE É ESTE ARQUIVO
-   É uma "roupa nova" vestida POR CIMA do style.css. O style.css continua
+   É uma "roupa nova" vestida POR CIMA do tema (estilos/tema-1 a tema-8). O tema continua
    inteiro e intocado: este arquivo é carregado logo DEPOIS dele no index.html
    e, como vem depois, as regras daqui ganham das de lá.
 
@@ -176,7 +176,7 @@ body, button, input, textarea, select { font-variant-numeric: lining-nums; }
 html { background-color: var(--papel); }
 /* Cor da barra de rolagem SÓ no navegador que não entende ::-webkit-scrollbar
    (Firefox). No Chrome/Edge, "scrollbar-color" desligaria a barra fina de
-   8 px do style.css e todas as barras engordariam para 15 px — mudando a
+   8 px do tema e todas as barras engordariam para 15 px — mudando a
    largura útil dos painéis. Lá quem pinta é a seção 15. */
 @supports not selector(::-webkit-scrollbar) {
   html { scrollbar-color: var(--bronze-envelhecido) var(--papel-borda); }
@@ -203,7 +203,7 @@ body {
 /* Poeira de ouro: tom mais claro, meio transparente e com brilho, para
    parecer reflexo de ouro e não respingo de tinta parado no papel.
    (A transparência vai na própria cor: a "opacity" do elemento é animada
-   pelo style.css e não pode ser usada aqui.) */
+   pelo tema e não pode ser usada aqui.) */
 .particula-dourada {
   background: rgba(217,180,90,0.6);
   box-shadow: 0 0 4px rgba(217,180,90,0.6);
@@ -238,7 +238,7 @@ body > footer, #lista-blocos > p { --pergaminho-escuro: var(--tinta-suave); }
    (background-clip: text + text-fill transparente). Por isso as 5 coisas
    (fundo, os 2 clips, a cor de preenchimento e o filtro) são trocadas
    JUNTAS — trocar só a "color" não teria efeito nenhum.
-   O acento do Á continua protegido pelo padding-top .3em do style.css. */
+   O acento do Á continua protegido pelo padding-top .3em do tema. */
 .hero-kicker {
   font-family: var(--font-display);
   font-weight: 700;
@@ -285,7 +285,7 @@ body > footer, #lista-blocos > p { --pergaminho-escuro: var(--tinta-suave); }
 
 /* Vitral do fundo do herói: de luz colorida de igreja (que "acendia" o céu)
    para manchas de aquarela terrosa translúcidas sobre o papel.
-   (O "mix-blend-mode: screen" do style.css não fazia efeito nenhum: o topo
+   (O "mix-blend-mode: screen" do tema não fazia efeito nenhum: o topo
    é um grupo isolado, sem nada pintado atrás do vitral. Aqui fica a mistura
    normal, escrita para anular aquela; o visual é o mesmo.) */
 .vitral-hero-fundo {
@@ -366,7 +366,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    celular tem ~160 px: um tinte até 140 px cobria quase tudo). O ponto
    em 140 px fica para o fundo do quadro continuar com o mesmo tom de
    madeira. A cor pura do reino continua no brasão, nas gemas e no título.
-   Mesmo esquema do style.css: primeiro a versão simples (para navegador
+   Mesmo esquema do tema: primeiro a versão simples (para navegador
    antigo, sem mistura de cores) e, dentro do @supports, a versão com o
    tinte do reino.
    "color: var(--pergaminho)" garante que nenhum texto sem cor própria
@@ -386,13 +386,13 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
     box-shadow: 0 0 0 1px #1c1108, var(--sombra-3), 0 0 26px color-mix(in srgb, var(--cor-reino, #c9a14a) 30%, transparent);
   }
 }
-/* Título do reino sobre a madeira: o style.css clareava a cor do reino com
+/* Título do reino sobre a madeira: o tema clareava a cor do reino com
    BRANCO, o que dava pastéis frios (cinza puro, ciano neon, rosa, lavanda).
    Aqui ela é clareada com o CREME do pergaminho: o matiz de cada reino fica
    (o código da cor do reino não muda) e o tom esquenta. Contraste na
    madeira: acordeão ≥ 4,5:1 (título grande, pede 3:1); mapa do computador
-   entre 6:1 e 10:1. A Ilha mantém o #df8383 (regra mais forte do style.css).
-   Sem color-mix, vale a versão do style.css. */
+   entre 6:1 e 10:1. A Ilha mantém o #df8383 (regra mais forte do tema).
+   Sem color-mix, vale a versão do tema. */
 @supports (color: color-mix(in srgb, red 50%, blue)) {
   .titulo-reino { color: color-mix(in srgb, var(--cor-reino, var(--pergaminho)) 60%, #f1e4c3); }
   @media (min-width: 1024px) {
@@ -426,7 +426,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 .link-cronica-reino:hover { box-shadow: 0 5px 12px rgba(0,0,0,0.45), 0 0 12px rgba(201,161,74,0.4); }
 
 /* Avatar dos guardiões: de metal frio para medalhão de madeira com aro de latão
-   (o Cronista Caído, da Ilha, mantém o aro rubro do style.css) */
+   (o Cronista Caído, da Ilha, mantém o aro rubro do tema) */
 .guardiao-avatar {
   background: radial-gradient(circle at 35% 30%, #6b4423, var(--madeira-noite) 78%);
   border-color: var(--latao);
@@ -449,7 +449,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
   }
   .tile-titulo { text-shadow: 0 1px 2px rgba(0,0,0,0.85); }
 
-  /* Reino ainda não iniciado: o style.css apagava as cores do quadro
+  /* Reino ainda não iniciado: o tema apagava as cores do quadro
      INTEIRO (saturate 0,6) e passava uma névoa cinza por cima — a madeira e
      o latão viravam pedra cinzenta, e na 1ª visita 7 dos 8 quadros pareciam
      cinza. Agora só o cabeçalho (brasão + título, que já fica a 0,88 de
@@ -461,7 +461,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
     background: linear-gradient(100deg, transparent 15%, rgba(230,211,168,0.10) 45%, transparent 75%);
   }
 
-  /* Este arquivo vem depois do style.css, então o ":hover" dos quadros
+  /* Este arquivo vem depois do tema, então o ":hover" dos quadros
      (acima) passaria por cima de estados que lá ganhavam dele. Aqui eles
      são repetidos para continuarem valendo:
      - painel largo das runas abertas: mantém a sombra mais funda;
@@ -490,7 +490,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    aqui, SÓ dentro da carta, essas variáveis passam a valer tinta e musgo
    (um musgo mais escuro, #2e4620: a carta lida fica a 70% sobre a madeira
    e o ✓ fino precisava de folga acima do mínimo de contraste).
-   No hover, a BORDA na cor do reino continua vindo do style.css (por isso
+   No hover, a BORDA na cor do reino continua vindo do tema (por isso
    o .espada-card:hover daqui não mexe na borda de carta com tema); só a
    sombra preta e o brilho ciano viram marrom e dourado. */
 .espada-card {
@@ -510,7 +510,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
   font-weight: 700;
 }
 /* Runas negras (Ilha): carta de papel queimado. O número e o ✓ vermelhos
-   (#e05555 e #c93030, escritos no style.css e no app.js) ficavam ilegíveis
+   (#e05555 e #c93030, escritos no tema e no app.js) ficavam ilegíveis
    nesse papel; viram vinho (6,7:1). */
 .espada-card.runa-negra {
   background: var(--ruido-papel), var(--papel-queimado);
@@ -529,7 +529,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 .btn-gotico:hover {
   box-shadow: 0 4px 0 #1c1108, 0 6px 14px rgba(43,29,16,0.4), inset 0 1px 0 rgba(255,220,160,0.28), 0 0 18px rgba(232,180,80,0.45);
 }
-/* Botões que no style.css têm espaçamento próprio: as regras acima (que
+/* Botões que no tema têm espaçamento próprio: as regras acima (que
    vêm depois) passariam por cima. O ✕ da Crônica fica sem espaço extra
    (senão sai descentralizado) e o botão do topo mantém o seu .14em. */
 .btn-gotico.cronica-fechar { letter-spacing: 0; }
@@ -568,7 +568,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    O JavaScript escreve o véu direto no elemento, por isso o !important,
    que aqui mexe SÓ na cor de fundo (abrir/fechar e posição continuam com
    o JS). Fica dentro de @media screen: na impressão do certificado manda
-   a regra de papel branco do style.css. */
+   a regra de papel branco do tema. */
 @media screen {
   #modal-overlay, #modal-diario-overlay, #modal-missao-overlay, #modal-missao-boss-overlay,
   #modal-certificado-overlay, #modal-card-overlay, #modal-sprint-overlay, #modal-torre-overlay {
@@ -603,11 +603,11 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 #galeria-conquistas .divisor-rune { background: linear-gradient(90deg, transparent, rgba(201,161,74,0.6), transparent); }
 /* Selos trancados (galeria) e coroas apagadas (Diário): de cinza frio para
    gravura sépia. Continuam com cara de "apagado" (a transparência do
-   style.css fica); os conquistados e as coroas acesas não mudam. */
+   tema fica); os conquistados e as coroas acesas não mudam. */
 /* O jogo-2-conquistas.js escreve "filter: grayscale(1)" direto no ícone do selo, e o
    estilo escrito no elemento ganha da folha de estilos: o !important (só
    neste filtro) é o que deixa o sépia valer. A transparência continua a
-   do style.css. */
+   do tema. */
 .selo-trancado .selo-icone { filter: grayscale(1) sepia(0.6) !important; }
 .coroa-apagada .coroa-svg { filter: sepia(0.5); }
 
@@ -677,7 +677,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 .cronica-medalhao { box-shadow: 0 2px 6px rgba(43,29,16,0.4), inset 0 1px 0 rgba(255,235,190,0.15); }
 .cronica-medalhao.atual { box-shadow: 0 0 0 2px #f3e7c8, 0 0 0 4px var(--ouro-envelhecido), 0 4px 12px rgba(43,29,16,0.45); }
 .cronica-emblema { box-shadow: 0 0 0 2px rgba(184,137,44,0.7), 0 4px 10px rgba(43,29,16,0.4); }
-/* O emblema com brasão desenhado não tem fundo redondo (regra do style.css) */
+/* O emblema com brasão desenhado não tem fundo redondo (regra do tema) */
 .cronica-emblema-brasao { background: none; box-shadow: none; }
 .cronica-fecho {
   color: var(--vinho);
@@ -687,7 +687,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    o rótulo de cima ("CAPÍTULO 1 DE 7 · ..."), e a ordem de importância se
    invertia. Agora é vinho e maior, como os outros títulos em MedievalSharp
    (8,3:1 no papel; 6:1 no ponto mais escuro do pergaminho). O sublinhado
-   continua o do style.css. */
+   continua o do tema. */
 .cronica-titulo { color: var(--vinho); font-size: 1.75rem; line-height: 1.15; }
 @media (max-width: 600px) {
   .cronica-titulo { font-size: 1.45rem; }
@@ -838,7 +838,7 @@ input[type="range"]:focus-visible { outline-color: var(--vinho); }
 }
 
 /* Barra de rolagem (Chrome/Edge/Safari): trilho de papel queimado (a alça de
-   madeira fica no pergaminho-2). A largura de 8 px continua a do style.css. (No Firefox a cor
+   madeira fica no pergaminho-2). A largura de 8 px continua a do tema. (No Firefox a cor
    vem do "scrollbar-color" da seção 3.) */
 ::-webkit-scrollbar-track { background: var(--papel-borda); }
 

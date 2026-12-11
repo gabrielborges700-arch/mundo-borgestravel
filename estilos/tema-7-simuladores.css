@@ -1,0 +1,163 @@
+/* ==========================================================================
+   tema-7-simuladores.css — Tema visual, parte 7 de 8 (seção 26):
+   o polimento dos simuladores (classes do simuladores-polimento.js).
+   A lista das 8 partes (e por que a ordem importa) está no tema-1-base.css.
+   ========================================================================== */
+
+/* ---------- 26. Polimento dos simuladores (simuladores-polimento.js) ---------- */
+/* Tudo aqui só vale dentro de .sim-painel (classe posta pelo simuladores-polimento.js
+   depois que o simulador monta o painel). Nenhum controle, faixa, número ou texto muda:
+   só fundos, contraste, o slider da Forja e os visores desenhados (sem texto). */
+
+/* Mostradores: caixas rgba(0,0,0,.4/.5) sobre o pergaminho davam 1,2 a 2,2:1.
+   Fundo sólido de forja; o color do contêiner vai SEM !important, então os spans
+   com cor inline mantêm a cor deles e o texto sem cor própria ("Ciclos:") fica claro.
+   Sobre #15171b: verde #34d399 9,3:1 · âmbar #fbbf24 10,8:1 · #f87171 6,5:1 ·
+   ciano 11,7:1 · branco 50% 5,3:1 · #e05555 4,8:1 · laranja da forja 6,2:1 */
+.sim-painel .sim-mostrador {
+  background-color: #15171b !important;
+  border: 1px solid rgba(212,175,55,0.3);
+  color: var(--pergaminho);
+}
+/* Vereditos (equilíbrio, tolerância, fadiga, orçamento, selo): o fundo tingido inline
+   era translúcido sobre o pergaminho (1,1 a 2,5:1). O fundo escuro vence o inline;
+   a cor do texto continua a do simulador, e uma faixa nessa cor marca o tipo */
+.sim-painel .sim-veredito {
+  background-color: #15171b !important;
+  box-shadow: inset 3px 0 0 currentColor;
+}
+/* Contagem do mapa 0.1: ouro sobre pergaminho dava 1,74:1 → ouro escuro 6,4:1 */
+.sim-painel .sim-texto-ouro { color: #6b4e0f !important; }
+
+/* 0.9: "Compressão" clara sobre o ciano forte da viga carregada dava 1,4:1.
+   Etiqueta escura atrás de cada palavra (a viga continua com as cores dela) */
+.sim-painel #viga > div {
+  align-self: center; padding: 0 0.35rem; border-radius: 3px;
+  background-color: rgba(6,7,10,0.78);
+}
+/* 0.9: seta ▼ vermelho-escuro sobre a ardósia dava 2,8:1 → vermelho vivo 5,5:1 */
+.sim-painel #seta-carga { color: #ff5c5c !important; }
+/* 0.3: "TEMPESTADE!"/"FURACÃO!" em #cc0000 inline sobre o pergaminho (#eadfbf)
+   dava 4,4:1 → vermelho-sangue 6,1:1. A classe vem do JS, que só lê a cor que o
+   simulador escreveu (abaixo de 89 km/h a cor volta a ser a herdada) */
+.sim-painel #alerta-tempestade.sim-alerta-forte { color: #a30000 !important; }
+/* 0.3 a 320px: "Velocidade do Vento: 120 km/h" quebrava em 2 linhas com o
+   alerta no meio ("120 FURACÃO!" e o "km/h" sozinho embaixo). Agora o rótulo
+   nunca quebra e o alerta desce inteiro pra linha de baixo quando não cabe.
+   Só com :has (sem ele fica como era, sem risco de estourar a largura) */
+.sim-painel label:has(> #alerta-tempestade) { flex-wrap: wrap; column-gap: 0.5rem; }
+.sim-painel label:has(> #alerta-tempestade) > #label-vento { white-space: nowrap; }
+/* Bloco 4: "Ciclos: N" e "Vida à Fadiga (...): N" lado a lado não cabiam no
+   celular ("Ciclos:" partido em 2 linhas, a frase vermelha em 3 a 5). Agora,
+   quando a frase inteira não cabe ao lado, ela desce pra linha de baixo com a
+   largura toda; "Ciclos: N" nunca quebra */
+.sim-painel .sim-mostrador-empilhavel { flex-wrap: wrap; gap: 0.2rem 0.75rem; }
+.sim-painel .sim-mostrador-empilhavel > :first-child { white-space: nowrap; }
+.sim-painel .sim-mostrador-empilhavel > :last-child { flex: 1 1 auto; }
+/* 0.4: o creme do botão sobre o laranja puro do degradê dava 2,2:1 → forja escura (≥ 4,8:1) */
+.sim-painel #botao-forjar { background: linear-gradient(90deg, #7f1d1d, #a33f00) !important; }
+/* E.7: "Escolha as 3 peças pra testar" é instrução, mas a opacidade 0,5 inline deixava
+   o texto em 3,2:1. Desabilitado continua parecendo desabilitado (tracejado, sem brilho) */
+.sim-painel #ponte-testar:disabled {
+  opacity: 1 !important; color: #e3d8bf;
+  border-style: dashed; box-shadow: none; transform: none; cursor: not-allowed;
+}
+
+/* Celular estreito (320px): no 0.4, no 0.7 e no Bloco 4 os botões passavam da borda
+   do painel (o "R +" da coluna ficava cortado). As fileiras quebram linha e o campo
+   do nome encolhe; nenhum botão some nem muda de texto */
+.sim-painel .sim-linha-flexivel { flex-wrap: wrap; }
+.sim-painel .sim-linha-flexivel > * { flex-grow: 1; }
+/* 0.7: "L −" não se parte em duas linhas; no celular as 4 teclas ficam 2×2 */
+.sim-painel .sim-linha-flexivel > [id^="peso-"],
+.sim-painel .sim-linha-flexivel > [id^="col-"] { white-space: nowrap; letter-spacing: 0.06em; }
+.sim-painel #icones-selo { flex-wrap: wrap; }
+.sim-painel #nome-construtor { width: 100%; min-width: 0; }
+
+/* Slider da Forja: trilho de 8px dourado até o polegar (--sim-preenchimento, gravado
+   pelo JS), polegar de 22px num alvo de toque de 28px. O :focus-visible dourado da
+   seção 3 continua valendo. accent-color fica de reserva se o appearance falhar. */
+.sim-painel input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  height: 28px; padding: 0; background: transparent; cursor: pointer;
+  accent-color: var(--bronze-envelhecido);
+}
+.sim-painel input[type="range"]::-webkit-slider-runnable-track {
+  box-sizing: content-box; height: 8px; border-radius: 5px;
+  border: 1px solid var(--bronze-envelhecido);
+  background: linear-gradient(90deg, var(--ouro-velho) 0 var(--sim-preenchimento, 0%), #3a2a1a var(--sim-preenchimento, 0%));
+}
+.sim-painel input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  box-sizing: border-box; width: 22px; height: 22px; margin-top: -7px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff2c4, #d4af37 48%, #8c6239);
+  border: 2px solid #1c130a;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,245,204,0.6);
+  transition: transform 0.15s ease;
+}
+.sim-painel input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.1); }
+/* Firefox: trilho + progresso nativo */
+.sim-painel input[type="range"]::-moz-range-track {
+  height: 8px; border-radius: 5px; border: 1px solid var(--bronze-envelhecido); background: #3a2a1a;
+}
+.sim-painel input[type="range"]::-moz-range-progress {
+  height: 8px; border-radius: 5px; background: var(--ouro-velho);
+}
+.sim-painel input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box; width: 22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff2c4, #d4af37 48%, #8c6239);
+  border: 2px solid #1c130a; box-shadow: 0 2px 5px rgba(0,0,0,0.45);
+}
+
+/* Bloco 2: marca fina do alvo, sem texto. --sim-alvo é a fração 0–1 lida do
+   próprio parágrafo ("(75 mm)"); o calc põe a marca no centro do polegar quando
+   o cursor está exatamente no alvo. Risco bronze por fora do trilho e listra
+   clara/escura por dentro (aparece tanto no dourado quanto no marrom) */
+.sim-painel input[type="range"].sim-com-alvo {
+  --sim-alvo-pos: calc(11px + var(--sim-alvo, 0) * (100% - 22px));
+  background: linear-gradient(90deg, transparent calc(var(--sim-alvo-pos) - 1px),
+    #6b4e0f calc(var(--sim-alvo-pos) - 1px) calc(var(--sim-alvo-pos) + 1px), transparent calc(var(--sim-alvo-pos) + 1px));
+}
+.sim-painel input[type="range"].sim-com-alvo::-webkit-slider-runnable-track {
+  background:
+    linear-gradient(90deg, transparent calc(var(--sim-alvo-pos) - 2px),
+      #fff2c4 calc(var(--sim-alvo-pos) - 2px) calc(var(--sim-alvo-pos) - 1px),
+      #1c130a calc(var(--sim-alvo-pos) - 1px) calc(var(--sim-alvo-pos) + 1px),
+      #fff2c4 calc(var(--sim-alvo-pos) + 1px) calc(var(--sim-alvo-pos) + 2px),
+      transparent calc(var(--sim-alvo-pos) + 2px)),
+    linear-gradient(90deg, var(--ouro-velho) 0 var(--sim-preenchimento, 0%), #3a2a1a var(--sim-preenchimento, 0%));
+}
+.sim-painel input[type="range"].sim-com-alvo::-moz-range-track {
+  background:
+    linear-gradient(90deg, transparent calc(var(--sim-alvo-pos) - 1px),
+      #fff2c4 calc(var(--sim-alvo-pos) - 1px) calc(var(--sim-alvo-pos) + 1px), transparent calc(var(--sim-alvo-pos) + 1px)),
+    #3a2a1a;
+}
+
+/* Visores: svg decorativo (aria-hidden), sem texto nem número. Altura fixa e
+   "meet" do viewBox: no celular ocupa a largura, no desktop fica centrado.
+   Transições curtas, só transform/opacity (a regra da seção 3 zera tudo
+   com prefers-reduced-motion) */
+.sim-painel .sim-visor {
+  display: block; width: 100%; height: 68px; margin-top: 0.6rem;
+  border: 1px solid rgba(212,175,55,0.3); border-radius: 6px;
+}
+.sim-visor .sim-visor-anima { transition: transform 0.3s ease, opacity 0.3s ease; }
+/* Fadiga: brilho verde só com "∞"; trinca cresce do topo; partida separa as metades */
+.sim-visor-fadiga .sim-visor-brilho { opacity: 0; }
+.sim-visor-fadiga.sim-visor-integra .sim-visor-brilho { opacity: 1; }
+.sim-visor-fadiga .sim-visor-trinca { transform-origin: 150px 20px; }
+.sim-visor-fadiga .sim-visor-metade-esq { transform-origin: 20px 32px; }
+.sim-visor-fadiga .sim-visor-metade-dir { transform-origin: 280px 32px; }
+.sim-visor-fadiga.sim-visor-partida .sim-visor-metade-esq { transform: translate(-6px, 5px) rotate(-6deg); }
+.sim-visor-fadiga.sim-visor-partida .sim-visor-metade-dir { transform: translate(6px, 5px) rotate(6deg); }
+.sim-visor-fadiga.sim-visor-partida .sim-visor-trinca { opacity: 0; }
+/* Pilar-medidor: verde até 60%, âmbar até 100%, vermelho e inclinado no colapso */
+.sim-visor-pilar-medidor .sim-visor-preenche { transform-origin: 150px 62px; fill: #34d399; }
+.sim-visor-pilar-medidor.sim-visor-sem-margem .sim-visor-preenche { fill: #fbbf24; }
+.sim-visor-pilar-medidor.sim-visor-colapso .sim-visor-preenche { fill: #f87171; }
+.sim-visor-pilar-medidor .sim-visor-pilar { transform-origin: 150px 72px; }
+.sim-visor-pilar-medidor.sim-visor-colapso .sim-visor-pilar { transform: rotate(9deg); }
+/* Balança do Bloco 6: o escudo fica vermelho abaixo da segurança mínima */
+.sim-visor-balanca .sim-visor-braco { transform-origin: 150px 18px; }
+.sim-visor-balanca.sim-visor-perigo .sim-visor-escudo { fill: #f87171; }

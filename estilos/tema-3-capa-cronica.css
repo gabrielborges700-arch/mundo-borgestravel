@@ -1,0 +1,293 @@
+/* ==========================================================================
+   tema-3-capa-cronica.css — Tema visual, parte 3 de 8 (seções 18 e 18b):
+   a capa do site (hero) e a Crônica Fundadora.
+   A lista das 8 partes (e por que a ordem importa) está no tema-1-base.css.
+   ========================================================================== */
+
+/* ---------- 18. Fase Layout — Hero (estilos extraídos do index.html) ---------- */
+
+.hero-principal {
+  --emblema-tamanho: 108px;
+  position: relative; z-index: 10; overflow: hidden;
+  padding: clamp(3.25rem, 7vw, 5rem) 1rem 4.5rem; text-align: center;
+  transition: padding 0.35s ease;
+}
+
+.hero-emblema-container {
+  position: relative;
+  width: var(--emblema-tamanho); height: var(--emblema-tamanho);
+  margin: 0 auto 1.25rem;
+  transition: width 0.35s ease, height 0.35s ease;
+}
+/* Halo dourado difuso atrás do brasão — dá presença sem pesar */
+.hero-emblema-container::before {
+  content: ''; position: absolute; inset: -60%;
+  border-radius: 50%;
+  filter: blur(5px); pointer-events: none;
+}
+.hero-anel {
+  position: absolute; top: 50%; left: 50%;
+  width: var(--emblema-tamanho); height: var(--emblema-tamanho);
+  transform: translate(-50%, -50%);
+  padding: 3px; /* anel mais grosso que o padrão do .anel-metalico */
+  transition: width 0.35s ease, height 0.35s ease;
+}
+.hero-emblema-nucleo {
+  position: absolute; inset: 6px;
+  border: 2px solid var(--ouro-velho);
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-emblema-nucleo > span {
+  font-size: calc(var(--emblema-tamanho) * 0.34);
+  transition: font-size 0.35s ease;
+}
+
+.hero-divisor { max-width: 340px; margin: 0.9rem auto; }
+.hero-divisor > span { font-size: 1.05rem; }
+.hero-divisor::before, .hero-divisor::after {
+  height: 2px;
+}
+
+.hero-kicker {
+  display: block; margin-bottom: 0.6rem;
+}
+
+.hero-titulo { margin: 0; line-height: 0.98; padding: 0 0.5rem; }
+.hero-titulo-linha1 {
+  display: block;
+  /* Com line-height 0.98 o acento do "Á" sai por cima da caixa da linha, e o
+     background-clip:text só pinta dentro da caixa — o acento sumia. O padding
+     estica a área pintada pra cima; a margem negativa devolve o mesmo espaço,
+     então nada se mexe na tela. Com 0.15em a ponta do acento ainda saía
+     achatada; 0.3em pega o acento inteiro em todas as larguras. */
+  padding-top: 0.3em; margin-top: -0.3em;
+}
+.hero-titulo-linha2 {
+  display: block;
+}
+
+.hero-subtitulo {
+  font-style: italic;
+  max-width: 460px; margin: 0 auto; font-size: 0.95rem; letter-spacing: 0.02em;
+}
+
+/* Segunda camada de vitral, mais lenta e deslocada — dá profundidade ao fundo do hero */
+@keyframes vitralPulsarLenta {
+  0%, 100% { opacity: 0.35; transform: translateY(0); }
+  50% { opacity: 0.7; transform: translateY(-10px); }
+}
+.vitral-hero-fundo::after {
+  content: ''; position: absolute; inset: -15%;
+  animation: vitralPulsarLenta 19s ease-in-out infinite;
+}
+
+/* Versão compacta — ativada por efeitos.js quando a página rola (classe .hero-compacto) */
+.hero-principal.hero-compacto {
+  --emblema-tamanho: 52px;
+  padding: 1.25rem 1rem 1.75rem;
+}
+.hero-principal.hero-compacto .hero-emblema-nucleo { inset: 4px; }
+/* Usada só pelo navegacao.js (irParaBloco), por um instante, pra medir o hero
+   compacto sem animação — ver destinoRolagemComHeroCompacto() */
+.hero-sem-transicao, .hero-sem-transicao * { transition: none !important; }
+
+@media (max-width: 768px) {
+  .hero-principal { --emblema-tamanho: 80px; padding: 2.25rem 1rem 2.75rem; }
+}
+
+/* ---------- 18b. Crônica Fundadora (cronica.js) ---------- */
+/* Modal de pergaminho com o texto completo da Crônica, um capítulo por reino.
+   --cor-reino é definida pelo cronica.js no painel (cor do capítulo aberto)
+   e em cada medalhão (cor do reino daquele capítulo). */
+
+/* Botão "📜 Crônica do Reino" no hero, logo abaixo do subtítulo */
+.hero-acoes { margin-top: 1.1rem; display: flex; justify-content: center; position: relative; }
+.hero-botao-cronica { font-size: 0.78rem; letter-spacing: 0.14em; padding: 0.65rem 1.25rem; }
+.hero-principal.hero-compacto .hero-acoes { margin-top: 0.6rem; }
+.hero-principal.hero-compacto .hero-botao-cronica { font-size: 0.68rem; padding: 0.45rem 0.9rem; }
+
+/* Link "Ler a crônica deste reino" dentro do painel aberto (abaixo do guardião) */
+.link-cronica-reino {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  margin: 0.6rem 0 0.1rem; padding: 0.45rem 0.9rem; min-height: 40px;
+  font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.06em; font-weight: 700;
+  color: #f5dc9a; cursor: pointer;
+  border-radius: 999px;
+  transition: color var(--transicao-suave), box-shadow var(--transicao-suave), transform var(--transicao-suave);
+}
+.link-cronica-reino:hover {
+  color: #fff5cc; transform: translateY(-1px);
+}
+
+/* Fundo escuro por cima de tudo (acima dos modais do jogo, z 70, e dos botões flutuantes) */
+.cronica-overlay {
+  position: fixed; inset: 0; z-index: 80;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  animation: cronicaSurgir 0.25s ease-out;
+}
+
+/* O pergaminho: topo (títulos + ✕), medalhões, texto que rola e rodapé fixo */
+.cronica-pergaminho {
+  --cor-reino: #d4af37;
+  position: relative;
+  width: min(720px, 100%);
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  display: flex; flex-direction: column;
+  color: #3e3222;
+  border: 1px solid var(--bronze-envelhecido);
+  border-radius: 14px;
+  overflow: hidden;
+  animation: cronicaAbrir 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Faixa de cima, com um traço na cor do reino do capítulo */
+.cronica-topo {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem;
+  padding: 0.9rem 1rem 0.6rem 1.4rem;
+  background: linear-gradient(180deg, rgba(140,98,57,0.22), rgba(140,98,57,0.06));
+  border-bottom: 1px solid rgba(140,98,57,0.45);
+  box-shadow: inset 0 -2px 0 var(--cor-reino);
+}
+.cronica-topo-titulos { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.cronica-kicker { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; color: #6b1a1a; text-transform: uppercase; }
+.cronica-kicker-sub { font-size: 0.85rem; font-style: italic; color: #5b4a33; }
+.cronica-fechar { flex-shrink: 0; padding: 0.35rem 0.75rem; font-size: 0.9rem; letter-spacing: 0; min-width: 40px; min-height: 40px; }
+
+/* Medalhões numerados dos 7 capítulos */
+.cronica-capitulos {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid rgba(140,98,57,0.3);
+}
+.cronica-medalhao {
+  position: relative;
+  width: 38px; height: 38px;
+  font-family: var(--font-display); font-weight: 900; font-size: 0.95rem;
+  color: #f5dc9a; cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, #3a3f47, #15171b 75%);
+  border: 3px solid var(--cor-reino);
+  transition: transform var(--transicao-suave), box-shadow var(--transicao-suave);
+}
+.cronica-medalhao:hover { transform: translateY(-2px); }
+.cronica-medalhao.atual {
+  transform: scale(1.12);
+  color: #fff5cc;
+}
+/* Marquinha dourada nos capítulos já lidos */
+.cronica-medalhao.lido::after {
+  content: "✓"; position: absolute; right: -5px; bottom: -5px;
+  width: 16px; height: 16px; border-radius: 50%;
+  font-size: 0.6rem; line-height: 16px; text-align: center;
+  background: var(--ouro-velho); color: #1a1612; font-family: var(--font-body);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+/* Área do texto: é ela que rola, os botões de cima e de baixo ficam fixos */
+.cronica-texto {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 1.25rem 2rem 1.5rem;
+  font-family: var(--font-body); font-size: 1.15rem; line-height: 1.6;
+}
+.cronica-texto:focus-visible { outline-offset: -3px; }
+.cronica-texto.cronica-virando { animation: cronicaVirarPagina 0.35s ease-out; }
+
+.cronica-cabecalho-capitulo { display: flex; align-items: center; gap: 0.9rem; }
+.cronica-emblema {
+  flex-shrink: 0; width: 54px; height: 54px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; color: #f5dc9a;
+  background: radial-gradient(circle at 35% 30%, #3a3f47, #15171b 75%);
+  border: 3px solid var(--cor-reino);
+}
+/* Com o brasão desenhado (brasoes.js) não há moldura redonda: o escudo já tem a dele */
+.cronica-emblema-brasao { border: 0; border-radius: 0; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.4)); }
+.cronica-emblema-brasao svg { display: block; }
+.cronica-numero-capitulo {
+  display: block; font-family: var(--font-display); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: #6b4a2c;
+}
+.cronica-titulo {
+  margin: 0.15rem 0 0;
+  /* sublinhado na cor do reino, escurecido pra continuar visível no pergaminho */
+  text-decoration: underline;
+  text-decoration-color: #2a1f14;
+  text-decoration-thickness: 3px; text-underline-offset: 6px;
+}
+/* Tons da cor do reino misturados ao pergaminho — só onde o navegador entende color-mix */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .cronica-topo { box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--cor-reino) 55%, transparent); }
+  .cronica-titulo { text-decoration-color: color-mix(in srgb, var(--cor-reino) 75%, #2a1f14); }
+  .cronica-citacao { border-left-color: color-mix(in srgb, var(--cor-reino) 70%, #3e3222); }
+}
+.cronica-subtitulo { margin: 0.45rem 0 0; font-style: italic; color: #5b4a33; font-size: 1.05rem; }
+.cronica-divisor { margin: 0.9rem 0 1rem; }
+
+/* Linhas curtas do autor: cada uma é um parágrafo, com pouco espaço entre elas */
+.cronica-paragrafo { margin: 0 0 0.6rem; }
+/* Capitular iluminada só no 1º parágrafo do capítulo (mesmo estilo da runa) */
+.cronica-capitular { display: flow-root; }
+.cronica-capitular::first-letter {
+  font-family: var(--font-blackletter); font-size: 3.4em; float: left; line-height: 0.85;
+  padding: 0.05em 0.12em 0 0; margin: 0.04em 0.06em 0 0; color: #7a1414; font-weight: 700;
+  text-shadow: 0 0 1px #d4af37, 2px 2px 0 rgba(255,245,204,0.8), 3px 3px 0 rgba(212,175,55,0.5), 4px 4px 6px rgba(0,0,0,0.3);
+}
+
+/* Frases gravadas em pedra/bronze (itálico no original) */
+.cronica-citacao {
+  margin: 1rem 0 1.1rem; padding: 0.85rem 1.1rem;
+  font-style: italic; font-size: 1.12em; line-height: 1.5; color: #4a1010; text-align: center;
+  background: linear-gradient(160deg, rgba(255,250,235,0.55), rgba(212,175,55,0.12));
+  border-top: 1px solid rgba(140,98,57,0.55); border-bottom: 1px solid rgba(140,98,57,0.55);
+  border-left: 4px solid var(--cor-reino);
+  border-radius: 4px;
+}
+
+/* A última palavra da Crônica */
+.cronica-fecho {
+  margin: 1.2rem 0 0.4rem; text-align: center;
+  font-size: 1.9rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
+}
+
+/* Rodapé com ◀ página ▶ (sempre visível, mesmo com o texto rolando) */
+.cronica-rodape {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+  padding: 0.65rem 1rem;
+  background: linear-gradient(0deg, rgba(140,98,57,0.22), rgba(140,98,57,0.06));
+  border-top: 1px solid rgba(140,98,57,0.45);
+}
+.cronica-rodape .btn-gotico { font-size: 0.72rem; letter-spacing: 0.12em; padding: 0.55rem 0.9rem; min-height: 40px; }
+.cronica-rodape .btn-gotico:disabled { opacity: 0.4; cursor: default; transform: none; box-shadow: none; }
+.cronica-paginacao { font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: #5b4a33; letter-spacing: 0.1em; }
+
+@keyframes cronicaSurgir { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cronicaAbrir { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes cronicaVirarPagina { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+
+/* Celular: pergaminho quase em tela cheia, letra um pouco menor */
+@media (max-width: 600px) {
+  .cronica-overlay { padding: 0.5rem; }
+  .cronica-pergaminho { max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); border-radius: 12px; }
+  .cronica-topo { padding: 0.7rem 0.7rem 0.5rem 1rem; }
+  .cronica-kicker { font-size: 0.72rem; }
+  .cronica-kicker-sub { font-size: 0.78rem; }
+  .cronica-capitulos { gap: 0.3rem; padding: 0.5rem; }
+  .cronica-medalhao { width: 34px; height: 34px; font-size: 0.85rem; border-width: 2px; }
+  .cronica-texto { padding: 1rem 1.1rem 1.25rem; font-size: 1.06rem; }
+  .cronica-emblema { width: 46px; height: 46px; font-size: 1.2rem; }
+  .cronica-subtitulo { font-size: 0.98rem; }
+  .cronica-fecho { font-size: 1.5rem; }
+  .cronica-rodape { padding: 0.55rem 0.7rem; }
+}
+/* Telas bem estreitas: os botões ◀ ▶ ficam só com a seta */
+@media (max-width: 360px) {
+  .cronica-rodape .cronica-rotulo-botao { display: none; }
+}
+
+/* Sem animação pra quem pediu menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .cronica-overlay, .cronica-pergaminho, .cronica-texto.cronica-virando { animation: none; }
+  .cronica-medalhao, .link-cronica-reino { transition: none; }
+  .cronica-medalhao:hover, .link-cronica-reino:hover { transform: none; }
+}

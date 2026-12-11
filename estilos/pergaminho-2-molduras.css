@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    O QUE É ESTE ARQUIVO
    A segunda "roupa" vestida por cima do site. Ordem de carregamento no
-   index.html: style.css → pergaminho-1-cores-fontes.css (etapa 1: cores e
+   index.html: tema-1 … tema-8 → pergaminho-1-cores-fontes.css (etapa 1: cores e
    letras) → ESTE arquivo. Como vem por último, as regras daqui ganham.
    Os outros dois arquivos continuam intocados.
 
@@ -449,7 +449,7 @@
     filter: none;
   }
   /* A bandeira ⚑ (reino completo) e a tocha 🔥 (reino em progresso) do
-     style.css ficavam em cima das cantoneiras de latão: elas andam um
+     tema ficavam em cima das cantoneiras de latão: elas andam um
      pouco para dentro, ao lado da cantoneira (mesmo canto e tamanho). */
   .tile-reino.estado-completo .tile-clima::after { right: 28px; }
   .tile-reino.estado-em-progresso .tile-clima::after { right: 28px; }
@@ -669,7 +669,7 @@
    (anéis de sombra POR FORA: o livro não muda de tamanho e cabe no
    espaço de 8 px que a janela já deixa no celular). Os medalhões dos
    capítulos viram lacres de cera (o aro na cor do reino continua; a
-   marquinha ✓ dos lidos continua a do style.css). */
+   marquinha ✓ dos lidos continua a do tema). */
 .cronica-pergaminho {
   border-color: #2a1a0c;
   box-shadow:

@@ -132,7 +132,7 @@ function abrirModalMissao(blocoId) {
       botaoOpcao.addEventListener("click", () => {
         respostas[indicePergunta] = indiceOpcao;
         // marca visualmente qual opção está selecionada nessa pergunta (classe
-        // .opcao-marcada do style.css: tinta escura no ciano, que vence até o
+        // .opcao-marcada do pergaminho-1-cores-fontes.css: tinta escura no ciano, que vence até o
         // creme do :hover — antes o texto creme no ciano dava contraste 1,14:1)
         marcarOpcaoJulgamento(opcoesContainer, botaoOpcao, "opcao-marcada");
       });

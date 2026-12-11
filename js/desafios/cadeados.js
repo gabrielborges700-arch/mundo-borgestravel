@@ -291,7 +291,7 @@ function decorarGaleriaComCadeados() {
     if (!item || conquistas.includes(def.id) || item.classList.contains("selo-trancado")) return;
     item.classList.add("selo-trancado");
     item.style.opacity = "";      // tira o 0,35 inline: a diferença agora é tracejado + cadeado
-    // O tracejado vem só do CSS (.selo-trancado, seção 27). Zerar borderStyle aqui
+    // O tracejado vem só do CSS (.selo-trancado, tema-8-progresso.css, seção 27). Zerar borderStyle aqui
     // partia o "border: 1px solid var(...)" inline em longhands vazios
     const [icone, nome] = item.querySelectorAll(":scope > span");
     if (icone) icone.classList.add("selo-icone");

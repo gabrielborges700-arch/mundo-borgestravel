@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    O QUE É ESTE ARQUIVO
    A terceira "roupa" do site, carregada DEPOIS do pergaminho-2 (ordem:
-   style.css → pergaminho-1 → pergaminho-2 → ESTE). Ele trabalha junto com
+   tema-1 … tema-8 → pergaminho-1 → pergaminho-2 → ESTE). Ele trabalha junto com
    o revelar.js (a parte que precisa de JavaScript). Nenhum outro arquivo
    muda.
 
@@ -64,7 +64,7 @@
 }
 @keyframes distribuirCarta { from { opacity: 0; translate: 0 10px; rotate: -1.5deg; } }
 
-/* Painel largo das runas (computador): o style.css fazia ele "piscar"
+/* Painel largo das runas (computador): o tema fazia ele "piscar"
    (sumir e voltar) a CADA runa lida. Agora só anima quando abre. Sem
    mudança no resto: ele continua sem subir com o mouse, como antes. */
 .revelar-ativo .painel-runas-aberto.animate-fadeIn { animation: none; }
@@ -94,7 +94,7 @@
 /* ---------- 4. Janelas que se desenrolam ----------
    Véu esmaece (200 ms) e o pergaminho se desenrola de cima (280 ms).
    SEM "forwards": no fim a animação some e o "passar o mouse" do painel
-   (sobe 2 px, style.css) continua funcionando. A Crônica já tem a dela. */
+   (sobe 2 px, tema) continua funcionando. A Crônica já tem a dela. */
 @media (prefers-reduced-motion: no-preference) {
   #modal-overlay, #modal-diario-overlay, #modal-missao-overlay, #modal-missao-boss-overlay,
   #modal-certificado-overlay, #modal-card-overlay, #modal-sprint-overlay, #modal-torre-overlay {
@@ -143,7 +143,7 @@
   }
 
   /* Carta sobe 3 px e inclina 0,6°. Especificidade 0,3,0: vence os
-     ".theme-*:hover" do style.css. Só mexe no movimento: a sombra (com o
+     ".theme-*:hover" do tema. Só mexe no movimento: a sombra (com o
      marcador na cor do reino) continua a do pergaminho-2. */
   .espada-card[class*="theme-"]:hover { transform: translateY(-3px) rotate(-0.6deg); }
 
@@ -230,7 +230,7 @@
 }
 
 /* (c) Faíscas douradas (~0,8 s) quando a criança completa um reino.
-   O anel reaproveita o "sparkBoom" do style.css (classe .booms-faisca). */
+   O anel reaproveita o "sparkBoom" do tema-1-base.css (classe .booms-faisca). */
 .revelar-faiscas {
   position: absolute;
   z-index: 10;

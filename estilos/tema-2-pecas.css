@@ -1,0 +1,307 @@
+/* ==========================================================================
+   tema-2-pecas.css — Tema visual, parte 2 de 8 (seções 6 a 17):
+   balão de fala, cards das runas, painéis, anéis, divisores, gótico,
+   botões e selos, barra de rolagem, responsivo, efeitos ambientais,
+   lista de runas e as peças do jogo (modais, avisos, certificado, impressão).
+   A lista das 8 partes (e por que a ordem importa) está no tema-1-base.css.
+   ========================================================================== */
+
+/* ---------- 6. Balão de fala do Oráculo ---------- */
+.balao-fala {
+  position: relative;
+  border: 2px solid var(--bronze-envelhecido); border-radius: 14px;
+  color: #3e3222;
+}
+.balao-fala::after {
+  content: ""; position: absolute; bottom: -10px; right: 24px; width: 18px; height: 18px;
+  background: var(--pergaminho-escuro);
+  border-right: 2px solid var(--bronze-envelhecido); border-bottom: 2px solid var(--bronze-envelhecido);
+  transform: rotate(45deg);
+}
+.chat-input { border: 1px solid var(--bronze-envelhecido); }
+.chat-input:focus { outline: none; }
+
+/* ---------- 7. Cards (as "runas" clicáveis) ---------- */
+.espada-card {
+  padding: 12px 16px; display: flex; align-items: center;
+  gap: 13px; cursor: pointer; position: relative; overflow: hidden; width: 100%;
+  transition: transform var(--transicao-suave), border-color var(--transicao-suave), box-shadow var(--transicao-suave);
+}
+
+/* Medalhinha do número da runa dentro do card */
+.runa-numero {
+  flex-shrink: 0; min-width: 2.4rem; text-align: center;
+  padding: 0.18rem 0.4rem;
+  font-size: 0.88rem;
+  border: 1px solid rgba(212,175,55,0.32);
+}
+.espada-card::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+  transition: left 0.6s ease;
+}
+.espada-card:hover::before { left: 150%; }
+.espada-card:hover {
+  border-color: rgba(0, 229, 255, 0.5);
+  transform: translateY(-3px);
+}
+/* Variações de cor por bloco — 1 tema por reino, cor batendo com o hex de cada bloco em dados.js */
+.theme-indigo:hover   { border-color: rgba(92, 107, 192, 0.6);  transform: translateY(-3px); } /* Bloco 0 */
+.theme-laranja:hover  { border-color: rgba(255, 112, 67, 0.6);  transform: translateY(-3px); } /* Bloco 1 */
+.theme-ambar:hover    { border-color: rgba(224, 168, 62, 0.6);  transform: translateY(-3px); } /* Bloco 2 */
+.theme-cinza:hover    { border-color: rgba(158, 158, 158, 0.6); transform: translateY(-3px); } /* Bloco 3 */
+.theme-vermelho:hover { border-color: rgba(192, 57, 43, 0.65);  transform: translateY(-3px); } /* Bloco 4 */
+.theme-ciano:hover    { border-color: rgba(0, 229, 255, 0.55);  transform: translateY(-3px); } /* Bloco 5 */
+.theme-roxo:hover     { border-color: rgba(171, 71, 188, 0.6);  transform: translateY(-3px); } /* Bloco 6 */
+.theme-oxblood:hover  { border-color: rgba(160, 32, 32, 0.65);  transform: translateY(-3px); } /* Ilha Amaldiçoada */
+.escudo-modulo-bloqueado { filter: grayscale(0.85) brightness(0.4); opacity: 0.65; }
+
+/* ---------- 8. Painéis (contêineres dos blocos/reinos) ---------- */
+/* Forma e movimento dos quadros. O fundo de madeira e a moldura de latão
+   (gradiente pintado só na área da borda, border-box) ficam no pergaminho-1
+   e no pergaminho-2. O tinte da cor do reino entra por --cor-reino (setada
+   pelo app.js).
+   Esquema da cor do reino em todo o CSS: fallback simples fora e color-mix
+   dentro de @supports (Safari < 16.2, Chrome < 111 e Firefox < 113 não têm
+   color-mix). Não dá pra fazer o fallback com 2 declarações seguidas: a que
+   tem color-mix(var()) passa no parser por causa do var() e só falha no
+   valor computado — aí o painel ficava sem fundo e sem borda nenhuma. */
+.painel-reino-premium {
+  border: 1px solid transparent;
+  border-radius: 16px; padding: 25px 20px; width: 100%;
+  position: relative;
+  transition: transform var(--transicao-suave), box-shadow var(--transicao-suave);
+}
+.painel-reino-premium::before {
+  content: ''; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.10); border-radius: 10px; pointer-events: none;
+}
+.painel-reino-premium:hover {
+  transform: translateY(-3px);
+}
+
+/* Painel "pergaminho" — pra ler os textos das runas.
+   Opaco de verdade: com 0.7 o texto da página aparecia por baixo do modal e brigava
+   com a leitura. Hoje o gradiente "corpo" tem alfa .86–.90 só pra deixar ver a textura
+   de pergaminho que vai por baixo (seção 25); como a textura é opaca, o painel continua
+   100% opaco. O brilho no topo continua dando o ar de pergaminho. */
+.painel-leitura {
+  border-radius: 12px; border: 1px solid var(--bronze-envelhecido);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.painel-leitura:hover { transform: translateY(-2px); }
+
+/* Pergaminho velho — variação mais escura (origem: Base44) */
+.painel-pergaminho-velho {
+  color: var(--tinta-carvao);
+  border-radius: 10px; border: 1px solid var(--bronze-envelhecido);
+}
+
+/* ---------- 9. Anéis metalizados (progresso, decoração) ---------- */
+@keyframes especularAnel {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.anel-runico { animation: girarAnel 24s linear infinite; transform-origin: center; }
+.anel-runico-interno { animation: girarAnelReverso 18s linear infinite; transform-origin: center; }
+.anel-metalico {
+  position: relative; border-radius: 9999px;
+  background: conic-gradient(from 0deg, #6b4a2c 0deg, #d4af37 45deg, #fff2c4 90deg, #d4af37 135deg, #8c6239 180deg, #d4af37 225deg, #fff2c4 270deg, #d4af37 315deg, #6b4a2c 360deg);
+  padding: 2px;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+}
+.anel-metalico::before {
+  content: ''; position: absolute; inset: 2px; border-radius: 9999px;
+  background: radial-gradient(circle at 50% 50%, transparent 62%, rgba(0,0,0,0.75) 100%);
+  pointer-events: none;
+}
+.anel-metalico::after {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 140%; height: 140%; border-radius: 9999px;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 60deg, rgba(255,255,255,0.55) 85deg, rgba(255,245,204,0.9) 90deg, rgba(255,255,255,0.55) 95deg, transparent 120deg, transparent 360deg);
+  filter: blur(6px);
+  animation: especularAnel 5s linear infinite;
+  pointer-events: none;
+}
+header:hover .anel-metalico { transform: translate(-50%, -50%) scale(1.02); }
+header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px); }
+
+/* ---------- 10. Divisores decorativos ---------- */
+.divisor-rune { height: 1px; margin: 0.75rem 0; }
+.divisor-losango { display: flex; align-items: center; gap: 0.75rem; justify-content: center; margin: 1rem 0; }
+.divisor-losango::before, .divisor-losango::after { content: ""; flex: 1; height: 1px; }
+.divisor-losango > span { display: inline-block; }
+
+/* ---------- 11. Gótico — letras iluminadas, vitral, molduras ---------- */
+@keyframes vitralPulsar { 0%, 100% { opacity: 0.55; filter: saturate(1.1); } 50% { opacity: 0.85; filter: saturate(1.4); } }
+
+.vitral-hero-fundo {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+
+/* Capitular: 1ª letra do texto corrido da runa (o parágrafo depois do título e do subtítulo).
+   Não vai no painel inteiro (.capitular::first-letter) porque aí pegava o início do h2 —
+   e todo título de modal começa com emoji (🗺️, ⚔️...), que virava uma capitular gigante. */
+.capitular > h2 + p + p::first-letter {
+  font-family: var(--font-blackletter); font-size: 3.6em; float: left; line-height: 0.85;
+  padding: 0.05em 0.15em 0 0; margin: 0.05em 0.08em 0 0; color: #7a1414;
+  text-shadow: 0 0 1px #d4af37, 2px 2px 0 rgba(255,245,204,0.8), 3px 3px 0 rgba(212,175,55,0.5), 4px 4px 6px rgba(0,0,0,0.35);
+  font-weight: 700;
+}
+/* Parágrafo curto (2 linhas) não "vaza" a capitular flutuante pro divisor de baixo */
+.capitular > h2 + p + p { display: flow-root; }
+
+/* Modal da runa: o ✕ (e o ☆) ficam absolutos no canto de cima, na altura da 1ª linha do h2.
+   Um calço flutuante no começo do título reserva esse espaço — só na 1ª linha,
+   sem roubar largura das outras (no celular o título já quebra em várias). */
+#modal-overlay .painel-leitura > h2:first-of-type::before {
+  content: ''; float: right; width: 1.6rem; height: 1em; /* só o ✕ */
+}
+#modal-overlay .painel-leitura > #botao-favoritar-runa ~ h2:first-of-type::before { width: 4.25rem; } /* ☆ + ✕ */
+
+/* Modais do jogo (jogo-2 a jogo-5: Julgamentos, Diário, Sprint, Torre, Certificado): mesmo ✕ no canto, mesmo calço.
+   Mais largo que o da runa porque esses painéis têm padding lateral menor (1.5rem–2rem).
+   No modal da runa continua valendo a regra de cima, que é mais específica. */
+.painel-leitura > [id^="fechar-modal"] ~ h2:first-of-type::before,
+#area-nao-imprimir > [id^="fechar-modal"] ~ h2:first-of-type::before {
+  content: ''; float: right; width: 2rem; height: 1em;
+}
+/* Card de Conquistas: o título é centralizado e o calço tiraria a 1ª linha do centro —
+   lá o recuo vai igual dos dois lados */
+#modal-card-overlay .painel-leitura > h2 { padding: 0 2rem; }
+#modal-card-overlay .painel-leitura > h2::before { content: none; }
+
+.moldura-gotica { position: relative; }
+
+/* ---------- 12. Botões e selos ---------- */
+.btn-gotico {
+  font-family: var(--font-display); text-transform: uppercase; font-weight: 700;
+  padding: 0.7rem 1.4rem; color: #f5dc9a;
+  border: 1px solid #8c6239; border-radius: 4px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+}
+.btn-gotico:hover { color: #fff5cc; transform: translateY(-1px); }
+
+.selo-cera {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #c93030, var(--oxblood) 72%);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,170,170,0.4), inset 0 -3px 6px rgba(0,0,0,0.4);
+  border: 2px solid #7a1414;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.7));
+}
+
+/* ---------- 13. Scrollbar customizada ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { border-radius: 4px; }
+::-webkit-scrollbar-thumb { border-radius: 4px; }
+
+/* ---------- 14. Responsivo ---------- */
+@media (max-width: 768px) {
+  .espada-card { padding: 10px 12px; gap: 10px; }
+  .painel-reino-premium { padding: 18px 14px; }
+}
+
+/* ---------- 15. Fase 3 — Efeitos ambientais (partículas, névoa) ---------- */
+.particula-dourada {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  animation: derivaDourada linear infinite;
+  pointer-events: none;
+}
+
+.nevoa {
+  position: absolute;
+  bottom: 0; left: -20%;
+  width: 140%; height: 200px;
+  background: linear-gradient(to top, rgba(28,30,34,0.55), transparent);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+/* ---------- 16. Fase 4 — Lista de runas dentro do bloco ---------- */
+.lista-runas {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .lista-runas { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- 17. Fase 9 — Sistema de jogo: desafios resolvidos, certificado e impressão ---------- */
+
+/* Pilha de toasts (jogo-2-conquistas.js, obterPilhaToasts): mesmo canto do Oráculo, mas
+   começando ACIMA do avatar dele (56px + 8px da flutuação) — antes pintava por
+   cima do mago. Não recebe clique: um aviso nunca bloqueia o que está embaixo.
+   O jogo-2-conquistas.js deixa no máximo 4 toasts visíveis. */
+#pilha-toasts {
+  position: fixed; bottom: calc(1rem + 56px + 0.85rem); right: 1rem; z-index: 60;
+  max-width: calc(100vw - 2rem); pointer-events: none;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;
+}
+/* Chat do Oráculo aberto (balão de 400px no lugar do avatar): a pilha sobe junto */
+body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400px + 0.75rem); }
+
+/* Julgamento Supremo: rubro com texto branco (~5,4:1) — o creme no rubro dava 4:1 */
+.btn-gotico.opcao-marcada-suprema, .btn-gotico.opcao-marcada-suprema:hover {
+  background: #c0392b; color: #fff;
+  border-color: #f0a090;
+  box-shadow: 0 0 0 2px rgba(6,7,10,0.85), 0 0 14px rgba(192,57,43,0.55);
+}
+
+/* Diário, "Progresso por reino" (jogo-3-diario.js): o nome na cor pura do reino sobre o
+   pergaminho dava 1,1 a 3,8:1 (ciano e dourado ~1,1–1,5:1). Como o fundo é
+   claro, o TEXTO é escurecido mantendo o matiz: 30% da cor do reino + preto
+   (só preto, pra não desviar o matiz), calculado pelo jogo-3-diario.js (misturarCorReino)
+   e posto inline em --cor-reino-texto. Sobre o pergaminho mais escuro (#e0d2af)
+   dá 7,2 a 11:1 e, na linha de reino completo (opacidade 0,85), 5,2 a 7,9:1 —
+   o pior é o ciano. O marcador redondo leva o hex puro (--cor-reino; o aro
+   escuro o mantém visível até no dourado e no ciano). Sem a variável: tinta escura */
+.diario-reino { font-weight: bold; color: var(--cor-reino-texto, #2a1f14); }
+.diario-reino::before {
+  content: ""; display: inline-block;
+  width: 0.75em; height: 0.75em; margin-right: 0.35em; vertical-align: -0.05em;
+  border-radius: 50%; background: var(--cor-reino, var(--bronze-envelhecido));
+  box-shadow: 0 0 0 1.5px rgba(42,31,20,0.7);
+}
+
+/* Certificado: escondido na tela normal, só aparece na hora de imprimir */
+#certificado-imprimivel { display: none; }
+
+@media print {
+  /* Esconde tudo do site, exceto o overlay do certificado */
+  body.modo-impressao-certificado > *:not(#modal-certificado-overlay) {
+    display: none !important;
+  }
+  body.modo-impressao-certificado #modal-certificado-overlay {
+    position: static !important;
+    background: #fff !important;
+    padding: 0 !important;
+  }
+  body.modo-impressao-certificado #area-nao-imprimir {
+    display: none !important;
+  }
+  body.modo-impressao-certificado #certificado-imprimivel {
+    display: block !important;
+  }
+  body.modo-impressao-certificado .painel-leitura {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .certificado-conteudo {
+    width: 100%;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .certificado-borda {
+    border: 6px double #b07a3c;
+    padding: 3rem 2rem;
+    text-align: center;
+    color: #1c1e22;
+    background: #fdf6e3;
+    width: 100%;
+  }
+  .certificado-borda h1 { font-size: 1.8rem; margin: 0.5rem 0; }
+  .certificado-borda h2 { font-size: 1.4rem; color: #8a6d1a; margin: 0.75rem 0; }
+}

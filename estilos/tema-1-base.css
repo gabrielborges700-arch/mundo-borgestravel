@@ -1,0 +1,162 @@
+/* ==========================================================================
+   tema-1-base.css — Tema visual do Mundo Borgestrável, parte 1 de 8
+   (seções 1 a 5): cores e fontes, reset, acessibilidade, fundo mágico
+   (céu, estrelas, lua) e animações (keyframes).
+   Consolidado a partir de Lovable (base, mais refinado/acessível) e
+   Base44 (efeitos extras: vela, névoa, manuscrito iluminado).
+   Sem Tailwind, sem frameworks — CSS puro.
+
+   O tema era um arquivo só (o antigo style.css). Agora são 8 partes
+   seguidas, que o index.html carrega nesta ordem — e a ordem importa:
+   quando duas regras empatam, ganha a que vem depois.
+     tema-1-base.css             seções 1–5    cores, reset, acessibilidade, fundo, animações
+     tema-2-pecas.css            seções 6–17   balão, cards, painéis, botões, peças do jogo
+     tema-3-capa-cronica.css     seções 18–18b capa (hero) e Crônica Fundadora
+     tema-4-barra-som.css        seções 19–19b barra de navegação e botões de som
+     tema-5-mapa-reinos.css      seções 20–23  mapa, brasões, Ilha, Guardiões, Caderno, clima
+     tema-6-portal-texturas.css  seções 24–25  transição de portal e texturas
+     tema-7-simuladores.css      seção 26      polimento dos simuladores
+     tema-8-progresso.css        seções 27–30  cadeados, anéis e coroas, horizonte, Mago
+   Depois delas vêm os pergaminho-*.css (o redesign, vestido por cima do
+   tema) e os outros arquivos de estilos/.
+   ========================================================================== */
+
+/* As fontes do Google são carregadas no <head> do index.html, sem bloquear a página:
+   numa rede lenta ou bloqueada (comum em escolas) o site aparece na hora com as
+   fontes de reserva e troca quando as do Google chegarem. */
+
+/* ---------- 1. Variáveis de cor e fonte (o "DNA" visual do mundo) ---------- */
+:root {
+  --radius: 0.625rem;
+  --font-display: "Cinzel", serif;
+
+  --magia-profunda: #06070a;
+  --purpura-arcana: #1a0b26;
+  --pedra-clara: #2d3238;
+  --pedra-gradiente: linear-gradient(145deg, #2d3238, #1c1e22);
+  --pergaminho: #f1e4c3;
+  --pergaminho-escuro: #d4c49d;
+  --bronze-envelhecido: #8c6239;
+  --ouro-velho: #d4af37;
+  --laranja-forja: #ff6a00;
+  --vermelho-incandescente: #cc0000;
+  --ciano-mistico: #00e5ff;
+  --roxo-acento: #ab47bc;
+
+  --background: #06070a;
+  --foreground: #f1e4c3;
+  --border: #2d3238;
+  --primary: #d4af37;
+  --primary-foreground: #1c1e22;
+  --muted: #1c1e22;
+  --muted-foreground: #d4c49d;
+  --accent: #00e5ff;
+  --accent-foreground: #06070a;
+  --card: #1c1e22;
+  --card-foreground: #f1e4c3;
+
+  /* Design System v2 — "Forja Real": elevação, vidro e metal */
+  --transicao-suave: 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Paleta extra "Manuscrito Iluminado" (origem: Base44) */
+  --oxblood: #6b1a1a;
+  --oxblood-escuro: #4a1010;
+  --verdigris: #3a6b5a;
+  --lapis: #1c3b8c;
+  --ouro-folha: #d4af37;
+  --ouro-folha-brilho: #f7e08a;
+  --tinta-carvao: #1a1612;
+  --cera-vermelha: #a02020;
+  --pergaminho-claro: #f5e9c8;
+  --pergaminho-vinho: #efe2bd;
+}
+
+/* ---------- 2. Reset básico ---------- */
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-ceu-noturno);
+  margin: 0;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+.font-display { font-family: var(--font-display); }
+
+/* ---------- 3. Acessibilidade ---------- */
+*:focus { outline: none; }
+*:focus-visible {
+  border-radius: 6px;
+}
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--ouro-velho);
+  outline-offset: 4px;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; top: -100px; left: 1rem;
+  padding: 0.75rem 1.25rem; border-radius: 8px;
+  font-family: var(--font-display); z-index: 100;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- 4. Fundo mágico fixo (céu, estrelas, lua) ---------- */
+.fundo-magico-fixo {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background: var(--bg-ceu-noturno);
+}
+.fundo-magico-fixo::before {
+  content: ''; position: absolute; inset: 0;
+  pointer-events: none; z-index: 1;
+}
+.fundo-magico-fixo::after {
+  content: ''; position: absolute; inset: 0;
+  pointer-events: none; z-index: 2;
+}
+.estrela {
+  position: absolute; border-radius: 50%; background: #e0f7fa;
+  box-shadow: 0 0 4px rgba(224,247,250,0.5);
+  animation: twinkle 3s ease-in-out infinite;
+}
+.lua {
+  position: absolute; width: 48px; height: 48px; border-radius: 50%;
+  background: #e0f7fa; opacity: 0.85;
+  animation: luaPulsar 6s ease-in-out infinite;
+}
+
+/* ---------- 5. Animações (keyframes) ---------- */
+@keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+@keyframes girarAnel { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes girarAnelReverso { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes sparkBoom { 0% { transform: scale(0.5); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes derivaDourada {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.5; }
+  100% { transform: translate(24px, -48px); opacity: 0; }
+}
+@keyframes luaPulsar { 0%, 100% { filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.2)); } 50% { filter: drop-shadow(0 0 20px rgba(0, 229, 255, 0.5)); } }
+/* Vela / névoa / raios de luz (origem: Base44) */
+@keyframes flickerVela { 0%,100% { opacity:0.82; transform: scaleY(1);} 25%{opacity:1;transform:scaleY(1.08);} 50%{opacity:0.68;transform:scaleY(0.94);} 75%{opacity:0.94;transform:scaleY(1.04);} }
+@keyframes derivaNevoa { from { transform: translateX(-12%);} to { transform: translateX(12%);} }
+
+.animate-fadeIn { animation: fadeIn 0.4s ease-out forwards; }
+.flutuando { animation: flutuar 4s ease-in-out infinite; }
+.booms-faisca { animation: sparkBoom 0.8s ease-out forwards; }
+.nevoa-drift { animation: derivaNevoa 32s ease-in-out infinite alternate; }
+.nevoa-drift-2 { animation: derivaNevoa 46s ease-in-out infinite alternate-reverse; }

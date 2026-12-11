@@ -1,0 +1,177 @@
+/* ==========================================================================
+   tema-6-portal-texturas.css — Tema visual, parte 6 de 8 (seções 24 e 25):
+   a transição de portal entre os reinos e as texturas de pedra e pergaminho.
+   A lista das 8 partes (e por que a ordem importa) está no tema-1-base.css.
+   ========================================================================== */
+
+/* ---------- 24. Transição de Portal (portal.js) ---------- */
+/* Overlay curto ao entrar num reino e na abertura do site. O JS cria
+   .portal-magico com as cores do reino em --portal-cor*, e REMOVE o elemento
+   ao terminar (ou quando a criança clica/aperta tecla pra pular). */
+.portal-magico {
+  position: fixed; inset: 0; z-index: 90;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; perspective: 1400px;
+  pointer-events: none; /* o toque passa pra página; o portal.js só usa o toque pra pular a animação */
+  --portal-ease-anel: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.portal-magico > * { position: absolute; pointer-events: none; will-change: transform, opacity; }
+.portal-magico.portal-saindo {
+  pointer-events: none; /* pulou: a página já volta a receber clique */
+  opacity: 0; transition: opacity 0.14s ease-out;
+}
+
+/* Véu escuro de imersão */
+.portal-veu {
+  inset: 0; background: var(--magia-profunda, #06070a); opacity: 0;
+  animation: portal-veu var(--portal-duracao, 850ms) ease-in-out forwards;
+}
+/* Flash de luz radial na cor do reino */
+.portal-flash {
+  inset: 0; opacity: 0;
+  background: radial-gradient(circle at center, var(--portal-cor-brilho), transparent 55%);
+  animation: portal-flash var(--portal-duracao, 850ms) ease-out forwards;
+}
+/* Anéis rúnicos 3D (externo gira num sentido, interno no outro) */
+.portal-anel { transform-style: preserve-3d; opacity: 0; }
+.portal-anel-externo { animation: portal-anel-externo var(--portal-duracao, 850ms) var(--portal-ease-anel) forwards; }
+.portal-anel-interno { animation: portal-anel-interno var(--portal-duracao, 850ms) var(--portal-ease-anel) forwards; }
+.portal-svg { display: block; overflow: visible; filter: drop-shadow(0 0 10px var(--portal-cor)); }
+.portal-traco-forte, .portal-traco-fraco {
+  fill: none; stroke: var(--portal-cor-clara); stroke-linecap: round; stroke-linejoin: round;
+}
+.portal-traco-forte { stroke-width: 2.2; opacity: 0.95; }
+.portal-traco-fraco { stroke-width: 1.2; opacity: 0.55; }
+.portal-glifo { stroke-width: 1.8; }
+/* Redemoinho de energia */
+.portal-redemoinho {
+  width: 14rem; height: 14rem; border-radius: 50%; opacity: 0;
+  background: conic-gradient(from 0deg, transparent, var(--portal-cor-forte), transparent,
+    var(--portal-cor-media), transparent);
+  filter: blur(6px);
+  animation: portal-redemoinho var(--portal-duracao, 850ms) ease-in-out forwards;
+}
+/* Estouro de luz no centro. Degradê num círculo grande em vez de box-shadow
+   num pontinho escalado 14x (o Chrome rasteriza a sombra pequena e ela
+   aparece em "tijolos" com emendas quando cresce) */
+.portal-estouro {
+  width: 24rem; height: 24rem; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fff7d6 0 15%, var(--portal-cor-forte) 24%,
+    var(--portal-cor-brilho) 42%, transparent 68%);
+  animation: portal-estouro calc(var(--portal-duracao, 850ms) * 0.92) ease-out forwards;
+}
+
+@keyframes portal-veu {
+  0% { opacity: 0; } 45% { opacity: 0.88; } 100% { opacity: 0; }
+}
+@keyframes portal-flash {
+  0% { opacity: 0; transform: scale(0.4); }
+  45% { opacity: 0.9; transform: scale(1.3); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes portal-anel-externo {
+  0% { opacity: 0; transform: rotateX(80deg) rotateZ(0deg) scale(0.2); }
+  50% { opacity: 1; transform: rotateX(25deg) rotateZ(180deg) scale(1.4); }
+  100% { opacity: 0; transform: rotateX(0deg) rotateZ(360deg) scale(3.4); }
+}
+@keyframes portal-anel-interno {
+  0% { opacity: 0; transform: rotateX(-40deg) rotateZ(180deg) scale(0.5); }
+  50% { opacity: 0.75; transform: rotateX(10deg) rotateZ(-180deg) scale(1.1); }
+  100% { opacity: 0; transform: rotateX(0deg) rotateZ(-540deg) scale(2.2); }
+}
+@keyframes portal-redemoinho {
+  0% { opacity: 0; transform: rotate(0deg) scale(0); }
+  50% { opacity: 0.85; transform: rotate(360deg) scale(1.2); }
+  100% { opacity: 0; transform: rotate(720deg) scale(2.4); }
+}
+@keyframes portal-estouro {
+  0% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.75); }
+}
+
+/* Movimento reduzido: o JS só põe o véu, que nem recebe clique.
+   O !important + seletor mais forte vence a regra geral da seção 3
+   (0.01ms) pra o fade de 150ms continuar visível. */
+.portal-magico.portal-reduzido { pointer-events: none; perspective: none; }
+@keyframes portal-veu-reduzido {
+  0% { opacity: 0; } 50% { opacity: 0.35; } 100% { opacity: 0; }
+}
+.portal-magico.portal-reduzido .portal-veu {
+  animation: portal-veu-reduzido 150ms ease-in-out forwards !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Garantia extra: mesmo se um portal completo escapar, nada gira nem cresce */
+  .portal-magico .portal-flash, .portal-magico .portal-anel,
+  .portal-magico .portal-redemoinho, .portal-magico .portal-estouro { display: none; }
+}
+
+/* ---------- 25. Texturas de pedra e pergaminho (origem: Lovable) ---------- */
+/* Hoje a pedra só aparece na Ilha: a regra dela (com o fallback PNG) está no
+   pergaminho-2, seção 5; os outros painéis viraram madeira. Aqui ficam o
+   deslocamento dos veios da Ilha e o papel dos pergaminhos.
+   Materialidade sem mudar cor, layout, borda, raio, sombra nem transição:
+   - pedra: só os veios de brasa (WebP com alfa, o fundo de ardósia é transparente),
+     ENTRE o vidro e a moldura metálica. Como o --vidro-fundo tem alfa .72–.88,
+     o veio aparece com 12% a 28% de força: brasa discreta sob vidro fumê;
+   - pergaminho: JPEG opaco embaixo dos gradientes de sempre (o "corpo" passou de
+     .96–.98 pra .86–.90 de alfa, deixando as manchas aparecerem de leve).
+   Regras de composição (medidas no Chrome, 375 e 1366 px):
+   - sempre alfa normal, SEM background-blend-mode: o multiply do Lovable escurecia
+     as manchas e derrubava o texto pra ~3,6:1;
+   - SEM a animação brilhoBorda do Lovable: box-shadow animado em todo painel faz
+     repaint contínuo no celular. Aqui é tudo imagem estática (~48 KB no total);
+   - url() escrito direto em cada regra, nunca guardado numa custom property (url()
+     relativo dentro de var() é pegadinha de resolução de caminho). Caminho relativo
+     a este arquivo (../imagens/, porque ele mora em estilos/): funciona em
+     file:// e na subpasta do GitHub Pages.
+   Fallback da pedra: textura-pedra-veios.png (a mesma imagem em paleta de 64 cores
+   com alfa, 13,5 KB; sobre a ardósia fica a 48 dB do WebP e nunca mais clara que
+   ele). Vai pra quem NÃO entende image-set(... type()), o que inclui todo navegador
+   sem WebP (Safari ≤ 13, iPads presos no iOS 12): o @supports not fica junto da
+   regra da Ilha, no pergaminho-2. Cada navegador baixa uma imagem só (a que vence).
+   Nos veios, o miolo dos nós de brasa teve a luminância limitada (0,22) na geração da
+   imagem: assim nenhum ponto do painel fica mais claro do que já era sob o vidro e
+   o contraste do texto (#d4c49d e os títulos na cor do reino) não cai. */
+
+/* Onde começa o desenho dos veios na Ilha (tile do mapa e painel do acordeão).
+   Só o fundo de pedra do .painel-ilha (pergaminho-2) lê o --veios-pos; o painel
+   aberto fica no 0 0 padrão. */
+.tile-pos-ilha, [data-bloco-id="ilha"] { --veios-pos: 250px 20px; }
+
+/* Pergaminhos: gradientes de sempre + o papel por baixo. A textura é opaca, então o
+   painel continua 100% opaco (o texto da página não aparece por baixo do modal). */
+.painel-pergaminho-velho {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(107,26,26,0.06), transparent 40%),
+    radial-gradient(circle at 80% 100%, rgba(28,59,140,0.05), transparent 45%),
+    linear-gradient(160deg, rgba(245,233,200,0.86), rgba(239,226,189,0.90)), /* --pergaminho-claro → --pergaminho-vinho */
+    url("../imagens/textura-pergaminho.jpg") center / cover no-repeat;
+}
+.cronica-pergaminho {
+  background:
+    radial-gradient(ellipse at top, rgba(255,255,255,0.28), transparent 55%),
+    radial-gradient(circle at 12% 88%, rgba(140,98,57,0.14), transparent 40%),
+    radial-gradient(circle at 90% 70%, rgba(107,26,26,0.07), transparent 45%),
+    linear-gradient(to bottom, rgba(243,231,200,0.86), rgba(226,208,166,0.90)), /* #f3e7c8 → #e2d0a6 */
+    url("../imagens/textura-pergaminho.jpg") center / cover no-repeat;
+}
+/* Runa negra: mantém o tom envelhecido. Vem depois do .painel-leitura (o modal tem as 2 classes) */
+.modal-runa-negra {
+  background:
+    radial-gradient(ellipse at top, rgba(255,255,255,0.18), transparent 60%),
+    linear-gradient(to bottom, rgba(232,214,186,0.86), rgba(199,175,144,0.90)),
+    url("../imagens/textura-pergaminho.jpg") center / cover no-repeat;
+}
+/* Balão do Oráculo e dos guardiões (no chat aberto do Oráculo a área das
+   mensagens é transparente: o papel aparece atrás das bolhas, que são opacas) */
+.balao-fala {
+  background:
+    linear-gradient(to bottom, rgba(241,228,195,0.86), rgba(212,196,157,0.90)),
+    url("../imagens/textura-pergaminho.jpg") center / cover no-repeat;
+}
+
+/* Impressão: papel branco liso (o certificado sai limpo, sem mancha nem tinta gasta) */
+@media print {
+  .painel-leitura, .painel-pergaminho-velho { background: #fff !important; }
+}

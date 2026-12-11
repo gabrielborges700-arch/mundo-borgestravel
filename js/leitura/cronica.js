@@ -27,7 +27,7 @@
  * Depende de reinosDados (js/dados) e do wrapper de armazenamento
  * (navegacao.js). Se brasoes.js estiver carregado, o capítulo mostra o
  * brasão do reino no cabeçalho; sem ele, aparece o medalhão numerado.
- * Estilos na seção "Crônica Fundadora" do style.css (classes .cronica-*).
+ * Estilos na seção 18b, "Crônica Fundadora", do tema-3-capa-cronica.css (classes .cronica-*).
  */
 
 const CHAVE_CRONICA = "borgestravel_cronica";

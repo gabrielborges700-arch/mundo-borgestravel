@@ -1,0 +1,329 @@
+/* ==========================================================================
+   tema-5-mapa-reinos.css — Tema visual, parte 5 de 8 (seções 20 a 23):
+   o Mapa do Reino (telas largas), os brasões desenhados, a Ilha
+   Amaldiçoada, os Guardiões, o Caderno do Aprendiz e o clima no mapa.
+   A lista das 8 partes (e por que a ordem importa) está no tema-1-base.css.
+   ========================================================================== */
+
+/* ---------- 20. Fase Layout — Mapa do Reino (só telas largas) ---------- */
+
+/* Estilos base do <main>, extraídos do inline do index.html pra permitir
+   alargar o conteúdo no modo mapa */
+#conteudo-principal {
+  position: relative; z-index: 10;
+  max-width: 900px; margin: 0 auto; padding: 0 1rem 4rem;
+}
+
+@keyframes trilhaFluindoX { to { background-position-x: 16px; } }
+@keyframes trilhaFluindoY { to { background-position-y: 16px; } }
+
+@media (min-width: 1024px) {
+  #conteudo-principal { max-width: 1120px; }
+
+  /* Grid fixo em serpentina: trilha 0→1→2→3 na linha de cima,
+     desce pro 4 e volta 4→5→6 na linha de baixo (estilo mapa de RPG) */
+  .mapa-reino-grid {
+    --gap-mapa-x: 1.9rem;
+    --gap-mapa-y: 2.3rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      "b0 b1 b2 b3"
+      "ilha b6 b5 b4";
+    gap: var(--gap-mapa-y) var(--gap-mapa-x);
+    margin-bottom: 2.25rem;
+  }
+  .tile-pos-0 { grid-area: b0; }
+  .tile-pos-1 { grid-area: b1; }
+  .tile-pos-2 { grid-area: b2; }
+  .tile-pos-3 { grid-area: b3; }
+  .tile-pos-4 { grid-area: b4; }
+  .tile-pos-5 { grid-area: b5; }
+  .tile-pos-6 { grid-area: b6; }
+
+  .tile-reino { padding: 18px 15px 15px; position: relative; min-height: 150px; }
+  .tile-cabecalho {
+    cursor: pointer;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0.45rem; text-align: center;
+  }
+
+  /* Medalhão do reino: mesmo material das gemas da nav, maior */
+  .tile-numero {
+    width: 44px; height: 44px; border-radius: 50%;
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: bold; font-size: 1rem;
+    border: 1px solid rgba(255,255,255,0.28);
+    background:
+      radial-gradient(circle at 32% 26%, rgba(255,255,255,0.5), transparent 45%),
+      radial-gradient(circle at 50% 125%, rgba(0,0,0,0.55), transparent 62%),
+      var(--cor-reino, #5c6bc0);
+    box-shadow:
+      0 4px 10px rgba(0,0,0,0.55),
+      0 0 14px rgba(212,175,55,0.4),
+      inset 0 1px 2px rgba(255,255,255,0.4),
+      inset 0 -4px 8px rgba(0,0,0,0.45);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.85);
+  }
+
+  .tile-titulo {
+    margin: 0; font-size: 1.02rem; line-height: 1.18; font-weight: 700;
+    color: var(--pergaminho); /* sem color-mix: pergaminho; com, a cor do reino clareada (@supports no pergaminho-1) */
+  }
+  .tile-subtitulo { margin: 0; font-size: 0.75rem; color: var(--pergaminho-escuro); opacity: 0.9; }
+  .tile-estado {
+    font-size: 0.72rem; color: var(--pergaminho-escuro);
+    padding: 0.18rem 0.55rem; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(0,0,0,0.3);
+  }
+
+  /* Estados visuais (cosméticos — nenhum bloco fica travado) */
+  .tile-reino.estado-nao-iniciado .tile-cabecalho { opacity: 0.88; }
+  .tile-reino.estado-completo .tile-estado {
+    color: var(--ouro-velho); font-weight: bold;
+    border-color: rgba(212,175,55,0.45); background: rgba(212,175,55,0.1);
+  }
+  /* Fita de ouro no topo do reino conquistado */
+  .tile-reino.estado-completo::before {
+    bottom: auto; border: none;
+  }
+  .tile-reino.tile-aberto {
+    transform: translateY(-2px);
+    box-shadow:
+      var(--sombra-3),
+      0 0 0 1px rgba(212,175,55,0.55),
+      0 0 26px rgba(212,175,55,0.45);
+  }
+
+  /* Cor do reino no medalhão e no brilho do tile aberto (fallback acima — ver seção 8) */
+  @supports (color: color-mix(in srgb, red 50%, blue)) {
+    .tile-numero {
+      box-shadow:
+        0 4px 10px rgba(0,0,0,0.55),
+        0 0 14px color-mix(in srgb, var(--cor-reino, #d4af37) 40%, transparent),
+        inset 0 1px 2px rgba(255,255,255,0.4),
+        inset 0 -4px 8px rgba(0,0,0,0.45);
+    }
+    .tile-reino.tile-aberto {
+      box-shadow:
+        var(--sombra-3),
+        0 0 0 1px rgba(212,175,55,0.55),
+        0 0 26px color-mix(in srgb, var(--cor-reino, #d4af37) 45%, transparent);
+    }
+  }
+
+  /* Botões de Julgamento (injetados pelo jogo-5-julgamentos.js na raiz do tile) — versão compacta */
+  .tile-reino .btn-gotico { font-size: 0.62rem !important; padding: 0.4rem 0.5rem; letter-spacing: 0.08em; }
+
+  /* Trilha tracejada "fluindo" ligando os blocos na ordem 0→6.
+     Tracejado via repeating-linear-gradient (borda dashed não anima). */
+  .tile-pos-1::after, .tile-pos-2::after, .tile-pos-3::after,
+  .tile-pos-5::after, .tile-pos-6::after {
+    content: ''; position: absolute; top: 50%; height: 3px; margin-top: -1px;
+    width: var(--gap-mapa-x); pointer-events: none; border-radius: 2px;
+    animation: trilhaFluindoX 1.4s linear infinite;
+  }
+  /* linha de cima: o bloco anterior está à esquerda */
+  .tile-pos-1::after, .tile-pos-2::after, .tile-pos-3::after { left: calc(-1 * var(--gap-mapa-x)); }
+  /* linha de baixo: o bloco anterior está à direita, então a trilha flui invertida */
+  .tile-pos-5::after, .tile-pos-6::after {
+    right: calc(-1 * var(--gap-mapa-x));
+    animation-direction: reverse;
+  }
+  /* descida 3→4: trilha vertical */
+  .tile-pos-4::after {
+    content: ''; position: absolute; left: 50%; width: 3px; margin-left: -1px;
+    height: var(--gap-mapa-y); top: calc(-1 * var(--gap-mapa-y)); pointer-events: none; border-radius: 2px;
+    animation: trilhaFluindoY 1.4s linear infinite;
+  }
+
+  /* Painel largo com as runas do bloco aberto, abaixo do mapa */
+  .painel-runas-aberto { margin-bottom: 1.5rem; }
+  .painel-runas-cabecalho {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  }
+  .painel-runas-identidade { display: flex; align-items: center; gap: 0.8rem; }
+  .painel-runas-medalhao { width: 38px; height: 38px; font-size: 0.9rem; flex-shrink: 0; }
+  .painel-runas-aberto .lista-runas { grid-template-columns: repeat(3, 1fr); }
+
+  /* Tile da Ilha Amaldiçoada: célula "ilha" do grid + trilha morta */
+  .tile-pos-ilha { grid-area: ilha; }
+  /* Tracejado rubro irregular apontando pro Reino 6 — sem animação de fluxo:
+     é uma trilha morta, ninguém deveria tê-la percorrido */
+  .tile-pos-ilha::after {
+    content: ''; position: absolute; top: 50%; height: 3px; margin-top: -1px;
+    right: calc(-1 * var(--gap-mapa-x)); width: var(--gap-mapa-x); pointer-events: none; border-radius: 2px;
+  }
+}
+
+/* ---------- 20b. Brasões desenhados dos reinos (brasoes.js) ---------- */
+/* O brasão entra no lugar da gema redonda do medalhão (.tile-numero) no
+   mapa desktop e no painel aberto, e ao lado do título no acordeão do
+   celular. As regras usam .tile-brasao (2 classes) pra vencer o .tile-numero
+   da seção 20 sem !important — inclusive o box-shadow do @supports. */
+.tile-numero.tile-brasao {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: auto; height: auto; flex-shrink: 0; line-height: 0;
+  border: none; border-radius: 0; background: none; box-shadow: none; text-shadow: none;
+}
+.tile-brasao .brasao-svg {
+  display: block; overflow: visible;
+  transition: transform var(--transicao-suave, 0.3s ease), filter var(--transicao-suave, 0.3s ease);
+}
+
+/* Gema pequena com o número do reino, no canto de baixo do escudo */
+.brasao-numero {
+  position: absolute; right: -9px; bottom: -2px;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.66rem; line-height: 1;
+  color: var(--ouro-velho);
+  border: 1px solid rgba(212,175,55,0.75);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.7);
+}
+
+/* Mapa desktop: o reino aberto brilha na cor dele; passar o mouse ergue o escudo */
+.tile-reino:hover .tile-brasao .brasao-svg { transform: translateY(-2px) scale(1.04); }
+.tile-reino.tile-aberto .tile-brasao .brasao-svg {
+  filter: drop-shadow(0 0 7px rgba(212,175,55,0.65)) drop-shadow(0 3px 5px rgba(0,0,0,0.6));
+}
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .tile-reino.tile-aberto .tile-brasao .brasao-svg {
+    filter:
+      drop-shadow(0 0 7px color-mix(in srgb, var(--cor-reino, #d4af37) 75%, transparent))
+      drop-shadow(0 3px 5px rgba(0,0,0,0.6));
+  }
+}
+
+/* Painel aberto: o .painel-runas-medalhao fixa 38×38 — o brasão manda no tamanho */
+.painel-runas-medalhao.tile-brasao { width: auto; height: auto; }
+
+/* Acordeão (celular/tablet): brasão + título lado a lado */
+.cabecalho-identidade { display: flex; align-items: center; gap: 0.8rem; min-width: 0; flex: 1; }
+.cabecalho-identidade > div { min-width: 0; }
+@media (max-width: 374px) {
+  /* 320–360px: escudo um pouco menor pra sobrar linha pro título */
+  .cabecalho-identidade { gap: 0.6rem; }
+  .cabecalho-identidade .brasao-svg { width: 34px; height: 41px; }
+  .cabecalho-identidade .brasao-numero { width: 16px; height: 16px; font-size: 0.6rem; right: -7px; }
+}
+
+/* Lema do reino: legenda discreta, só no painel aberto */
+.lema-reino {
+  margin: 0.35rem 0 0; line-height: 1.35;
+  font-family: var(--font-display); font-size: 0.66rem; font-weight: 700;
+  letter-spacing: 0.14em; color: var(--ouro-velho); opacity: 0.9;
+}
+.lema-traducao {
+  font-family: var(--font-body); font-style: italic; font-weight: 400;
+  font-size: 0.8rem; letter-spacing: 0; color: var(--pergaminho-escuro);
+  white-space: nowrap;
+}
+.painel-ilha .lema-latim { color: #e8806e; } /* rubro claro: legível no vidro escuro da Ilha */
+
+/* Título do reino no acordeão e no painel aberto (classe posta pelo app.js; no
+   mapa desktop o .tile-titulo da seção 20 faz o mesmo). A cor pura do reino
+   sobre o vidro escuro dava 2,2 a 2,8:1 nos Blocos 0, 4 e 6 e na Ilha (medido
+   no Chrome): só o TEXTO é clareado com branco, mantendo o matiz. O brasão, a
+   gema e as bordas continuam com o hex puro do dados.js (--cor-reino).
+   Sem color-mix: a mesma mistura (60% + branco) já calculada pelo app.js
+   (misturarCorReino) em --cor-reino-titulo; se faltar, pergaminho. */
+.titulo-reino { color: var(--cor-reino-titulo, var(--pergaminho)); }
+/* Ilha: o rubro #c93030 de sempre, clareado na mesma proporção (60% + branco).
+   Valor fixo: o painel da Ilha no acordeão não tem --cor-reino e assim vale sem color-mix */
+.painel-ilha .titulo-reino { color: #df8383; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-brasao .brasao-svg { transition: none; }
+  .tile-reino:hover .tile-brasao .brasao-svg { transform: none; }
+}
+
+/* ---------- 21. Ilha Amaldiçoada (Reino dos Erros Famosos) ---------- */
+
+/* Painel/tile sombrio — vale no acordeão (celular) e no mapa (desktop).
+   Mesma técnica de borda metálica do painel-reino-premium, só que em rubro. */
+.painel-ilha {
+  border: 1px solid transparent;
+}
+
+/* Modal de leitura da runa negra: pergaminho envelhecido com tinta de sangue */
+.modal-runa-negra {
+  border-color: #6b1a1a;
+  box-shadow:
+    inset 0 4px 10px rgba(74,16,16,0.3),
+    inset 0 0 40px rgba(107,26,26,0.18),
+    0 12px 24px rgba(0,0,0,0.55);
+}
+.modal-runa-negra.capitular > h2 + p + p::first-letter { color: #4a1010; }
+
+/* ---------- 22. Guardiões dos Reinos ---------- */
+
+.guardiao-faixa {
+  display: flex; align-items: flex-start; gap: 0.6rem;
+  margin: 0.75rem 0 0.25rem;
+}
+.guardiao-avatar {
+  flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+  border: 2px solid var(--bronze-envelhecido);
+}
+.guardiao-balao { padding: 0.6rem 0.85rem; font-size: 0.85rem; flex: 1; }
+.guardiao-balao::after { display: none; } /* sem o rabinho padrão do balão (aponta pro lado errado aqui) */
+.guardiao-nome { display: block; font-size: 0.8rem; margin-bottom: 0.15rem; color: #6b1a1a; letter-spacing: 0.04em; }
+
+/* O Cronista Caído fala em tom mais sombrio */
+.painel-ilha .guardiao-avatar { border-color: #6b1a1a; box-shadow: 0 4px 10px rgba(0,0,0,0.6), 0 0 10px rgba(160,32,32,0.25); }
+
+/* ---------- 22b. Caderno do Aprendiz (anotações no modal da runa) ---------- */
+
+.caderno-textarea {
+  width: 100%; min-height: 90px; resize: vertical; box-sizing: border-box;
+  font-family: var(--font-body); font-size: 0.9rem; line-height: 1.45;
+  background: rgba(255, 252, 240, 0.55);
+  border: 1px solid var(--bronze-envelhecido); border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.12);
+}
+.caderno-textarea:focus {
+  outline: none;
+}
+
+/* ---------- 23. Clima no mapa (estado visual dos reinos, só telas largas) ---------- */
+
+@media (min-width: 1024px) {
+  .tile-clima {
+    position: absolute; inset: 0;
+    pointer-events: none; overflow: hidden;
+    border-radius: inherit;
+  }
+
+  /* Reino não iniciado: névoa cinzenta vagando por cima do tile */
+  .tile-reino.estado-nao-iniciado .tile-clima::before {
+    content: ''; position: absolute; inset: -20%;
+    filter: blur(6px);
+    animation: derivaNevoa 18s ease-in-out infinite alternate;
+  }
+
+  /* Reino em progresso: tocha acesa no canto */
+  .tile-reino.estado-em-progresso .tile-clima::after {
+    content: '🔥'; position: absolute; bottom: 6px; font-size: 0.95rem;
+    animation: flickerVela 1.7s ease-in-out infinite; transform-origin: bottom;
+    filter: drop-shadow(0 0 6px rgba(255,106,0,0.5));
+  }
+
+  /* Reino completo: bandeira dourada tremulando */
+  .tile-reino.estado-completo .tile-clima::after {
+    content: '⚑'; position: absolute; top: 6px; font-size: 1.05rem;
+    color: var(--ouro-velho); text-shadow: 0 0 8px rgba(212,175,55,0.6);
+    animation: flutuar 4s ease-in-out infinite;
+  }
+
+  /* A Ilha vive sob névoa rubra perpétua — amaldiçoada é amaldiçoada */
+  .tile-pos-ilha .tile-clima::before {
+    content: ''; position: absolute; inset: -20%;
+    background: linear-gradient(100deg, transparent 15%, rgba(160,32,32,0.16) 45%, transparent 75%);
+    filter: blur(7px);
+    animation: derivaNevoa 24s ease-in-out infinite alternate-reverse;
+  }
+}

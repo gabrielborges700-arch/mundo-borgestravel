@@ -5,7 +5,7 @@
  * na cor do reino, anel rúnico girando e se abrindo em 3D, redemoinho de
  * energia e um estouro de luz no centro. Adaptado do <PortalTransicao />
  * do protótipo Base44 (React + framer-motion), aqui em JS + CSS puros
- * (keyframes .portal-* na seção "Transição de Portal" do style.css).
+ * (keyframes .portal-* na seção 24, "Transição de Portal", do tema-6-portal-texturas.css).
  *
  * - Toca quando a criança ENTRA num reino (app.js chama portalAoAbrirReino)
  *   e na abertura do site, 1x por sessão (ver JANELA_SESSAO_PORTAL).

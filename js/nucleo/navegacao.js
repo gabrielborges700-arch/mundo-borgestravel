@@ -183,7 +183,7 @@ function irParaBloco(blocoId) {
 }
 
 // Onde a página deve parar pra mostrar o bloco logo abaixo da barra (lê o
-// scroll-margin-top do style.css como folga). Rolando de perto do topo, o efeitos.js compacta
+// scroll-margin-top do tema-4-barra-som.css como folga). Rolando de perto do topo, o efeitos.js compacta
 // o hero NO MEIO do caminho (.hero-compacto) e tudo abaixo dele sobe ~60px (~150px
 // no PC); o scrollIntoView calculava o ponto antes disso e o título do reino
 // terminava escondido embaixo da barra. Então a conta já é feita com o hero
@@ -236,7 +236,7 @@ function montarBotaoVoltarTopo() {
 // botões de Julgamento quando eles passavam pelo pé da tela. Agora, abaixo de
 // 1024 px, eles descem e somem enquanto a pessoa rola PARA BAIXO e voltam ao
 // rolar para cima ou ao parar de rolar (0,7 s). Só mexe numa classe do <body>;
-// o CSS (style.css, "Flutuantes recolhidos") faz o resto.
+// o CSS (tema-4-barra-som.css, "Flutuantes recolhidos") faz o resto.
 // Nunca recolhe com o chat do Mago aberto nem com o foco do teclado num deles.
 function configurarFlutuantesRecolhiveis() {
   const celular = window.matchMedia ? window.matchMedia("(max-width: 1023.98px)") : null;

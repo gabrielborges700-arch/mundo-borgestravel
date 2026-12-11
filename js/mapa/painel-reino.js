@@ -26,7 +26,7 @@
 // Anel do cabeçalho: viewBox 36, raio 15, traço 3,5 (o CSS fixa 34px; 28px em 320–374px)
 const ANEL_REINO_RAIO = 15;
 const ANEL_REINO_TRACO = 3.5;
-// Cor do arco no cabeçalho fica no CSS (seção 28): var(--cor-reino), que o app.js
+// Cor do arco no cabeçalho fica no CSS (tema-8-progresso.css, seção 28): var(--cor-reino), que o app.js
 // já põe no painel; a Ilha não tem essa variável e usa o rubro #c93030 (o mesmo
 // do .painel-ilha .anel-reino; o título da Ilha agora é o clareado #df8383).
 
@@ -328,7 +328,7 @@ function painelDoReinoCriar() {
 
 // Enche os anéis: o dashoffset parte da circunferência (vazio) e vai ao valor
 // no quadro seguinte, com a transition de 1,2s do CSS. Com movimento reduzido,
-// a regra global da seção 3 do style.css zera a duração e o anel já aparece cheio.
+// a regra global da seção 3 do tema (tema-1-base.css) zera a duração e o anel já aparece cheio.
 function painelDoReinoAnimar(secao) {
   const arcos = [...secao.querySelectorAll(".anel-progresso-grande .preenchimento")];
   const circunferencia = 2 * Math.PI * ANEL_GRANDE_RAIO;

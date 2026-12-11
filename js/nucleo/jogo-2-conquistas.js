@@ -117,7 +117,7 @@ function verificarConquistas() {
 // Coluna fixa no canto onde os toasts se empilham. Antes cada toast era fixed no
 // mesmo bottom/right, e os disparados juntos (ex.: conquista + "Julgamento
 // superado") nasciam um por cima do outro, cortados.
-// Posição no style.css (#pilha-toasts): a coluna começa ACIMA do avatar do
+// Posição no tema-2-pecas.css (#pilha-toasts): a coluna começa ACIMA do avatar do
 // Oráculo, que mora no mesmo canto, abaixo dos toasts (Oráculo z 48, toasts z 60).
 const MAXIMO_TOASTS_VISIVEIS = 4;
 
