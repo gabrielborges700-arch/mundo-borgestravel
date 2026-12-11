@@ -53,8 +53,8 @@ linha que você quer mudar.
 | a lista dos reinos e a janela da runa | `nucleo/app.js` |
 | barra de navegação e as runas já lidas | `nucleo/navegacao.js` |
 | a runa em forma de livro com abas | `leitura/livro.js` |
-| o Mago Aurelius (o Oráculo) | `leitura/oraculo.js` |
-| como o Mago acha a resposta certa | `leitura/grimorio.js` |
+| o Mago: botão, janela de conversa e como ele acha a resposta | `leitura/grimorio.js` |
+| o Mago: saudação, curiosidades gerais e o lugar dele na tela | `leitura/oraculo.js` |
 | a tela da Crônica | `leitura/cronica.js` |
 | palavras difíceis sublinhadas (glossário) | `leitura/glossario.js` |
 | Atlas das Maravilhas | `leitura/atlas.js` |

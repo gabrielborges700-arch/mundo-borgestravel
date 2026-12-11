@@ -14,9 +14,10 @@
  *   4. embaixo, 3 perguntas prontas do reino em que a criança está.
  *
  * REGRAS
- *  - O oraculo.js não é editado: este arquivo troca a função global
- *    renderizarOraculo (mesmos ids: #oraculo-container, #mensagens-oraculo,
- *    #form-oraculo, #input-oraculo) e usa historicoChat e SAUDACAO_INICIAL.
+ *  - O oraculo.js guarda a base do Mago (a conversa, a saudação, as
+ *    curiosidades e o #oraculo-container); este arquivo troca a função
+ *    global renderizarOraculo (lá, só um lugar reservado) pela dele, com os
+ *    ids #mensagens-oraculo, #form-oraculo e #input-oraculo.
  *  - Cada resposta do Mago é UMA bolha (os botões vão dentro dela).
  *  - Nada é salvo: o que já foi perguntado vale só para esta visita.
  *
