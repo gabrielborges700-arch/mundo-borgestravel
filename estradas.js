@@ -489,14 +489,7 @@
     ocupado = false;
   }
 
-  if (typeof aposRenderizarBlocos === "function") {
-    var aposOriginal = aposRenderizarBlocos;
-    aposRenderizarBlocos = function () {
-      var resultado = aposOriginal.apply(this, arguments);
-      try { decorar(); } catch (e) {}
-      return resultado;
-    };
-  }
+  depoisDeRodar("aposRenderizarBlocos", function () { decorar(); });
 
   // A trilha do celular é redesenhada pelo mapa-mundo.js depois de um quadro
   // (e a cada mudança de tamanho): quando o SVG dela perde os viajantes, eles voltam.

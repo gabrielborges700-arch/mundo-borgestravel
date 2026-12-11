@@ -10,6 +10,8 @@
  *   combinaMidia("(min-width: 768px)") true se a tela combina com a consulta
  *   menosMovimento()                 true se a pessoa pediu "reduzir movimento"
  *   SVG_NS                           o endereço oficial do SVG (para desenhar pelo código)
+ *   anunciarFuncao("nome")           a função global passa a avisar quando roda (O3)
+ *   depoisDeRodar("nome", fn)        fn roda logo depois dela (antesDeRodar: logo antes)
  */
 
 // ---------- Armazenamento (veio do navegacao.js) ----------
@@ -59,3 +61,48 @@ function menosMovimento() {
 
 // ---------- Desenho ----------
 const SVG_NS = "http://www.w3.org/2000/svg";
+
+// ---------- Avisos: "depois que tal função rodar, faça isto" (etapa O3) ----------
+// Antes, cada arquivo que queria agir depois de uma função do jogo a
+// EMBRULHAVA: guardava a antiga e punha outra no lugar. Funcionava, mas
+// prendia tudo à ordem exata dos <script>, e um erro num embrulho derrubava
+// os que vinham depois. Agora o arquivo dono da função a deixa avisar, uma vez:
+//     anunciarFuncao("aposRenderizarBlocos");               (no topo do jogo.js)
+// e quem precisa se inscreve, em qualquer arquivo:
+//     depoisDeRodar("aposRenderizarBlocos", function () { decorar(); });
+// Os inscritos rodam na ordem em que se inscreveram (a dos <script> no
+// index.html) e recebem (resultado, ...os argumentos da chamada). Um erro num
+// inscrito vai para o console e não impede os outros. antesDeRodar() é igual,
+// mas roda antes da função e recebe só os argumentos.
+const inscritosAntes = {};
+const inscritosDepois = {};
+
+function antesDeRodar(nome, fn) {
+  (inscritosAntes[nome] || (inscritosAntes[nome] = [])).push(fn);
+}
+
+function depoisDeRodar(nome, fn) {
+  (inscritosDepois[nome] || (inscritosDepois[nome] = [])).push(fn);
+}
+
+function rodarInscritos(lista, rotulo, valores) {
+  if (!lista) return;
+  lista.slice().forEach(function (fn) {
+    try { fn.apply(null, valores); }
+    catch (erro) { if (window.console) console.error(rotulo + ":", erro); }
+  });
+}
+
+// Só funciona com função declarada com "function nome() {}" num <script>
+// comum: ela é uma propriedade do window. Chamar no TOPO do arquivo dono
+// (a declaração já existe ali), antes que alguém guarde a versão sem aviso.
+function anunciarFuncao(nome) {
+  const original = window[nome];
+  window[nome] = function () {
+    const argumentos = Array.prototype.slice.call(arguments);
+    rodarInscritos(inscritosAntes[nome], "antes de " + nome, argumentos);
+    const resultado = original.apply(this, arguments);
+    rodarInscritos(inscritosDepois[nome], "depois de " + nome, [resultado].concat(argumentos));
+    return resultado;
+  };
+}

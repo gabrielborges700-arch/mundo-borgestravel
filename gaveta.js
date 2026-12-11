@@ -177,15 +177,7 @@
     abertas = vistas;
   }
 
-  if (typeof aposRenderizarBlocos === "function") {
-    var original = aposRenderizarBlocos;
-    aposRenderizarBlocos = function () {
-      var r = original.apply(this, arguments);
-      cuidarGavetas();
-      return r;
-    };
-    window.aposRenderizarBlocos = aposRenderizarBlocos;
-  }
+  depoisDeRodar("aposRenderizarBlocos", function () { cuidarGavetas(); });
   // na primeira carga não toca som nem rola (nada foi aberto agora)
   function primeira() {
     gavetasAbertas().forEach(function (par) {

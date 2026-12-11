@@ -140,12 +140,5 @@
     });
   }
 
-  if (typeof abrirModalMissaoBoss === "function") {
-    var abrirModalMissaoBossSemChefe = abrirModalMissaoBoss;
-    abrirModalMissaoBoss = function (blocoId) {
-      var resultado = abrirModalMissaoBossSemChefe.apply(this, arguments);
-      try { aposAbrirJulgamentoSupremo(blocoId); } catch (erro) {}
-      return resultado;
-    };
-  }
+  depoisDeRodar("abrirModalMissaoBoss", function (resultado, blocoId) { aposAbrirJulgamentoSupremo(blocoId); });
 })();

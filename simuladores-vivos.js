@@ -1075,12 +1075,8 @@
     try { atualizar(); } catch (e) {}
   }
 
-  var criarSemCena = criarPainelSimulacao;
-  criarPainelSimulacao = function (runaId) {
-    var painel = criarSemCena.apply(this, arguments);
-    if (painel) {
-      try { montarCena(painel, runaId); } catch (e) { /* a cena nunca derruba o simulador */ }
-    }
-    return painel;
-  };
+  // Depois de criar o painel (aviso do base.js); a cena nunca derruba o simulador
+  depoisDeRodar("criarPainelSimulacao", function (painel, runaId) {
+    if (painel) montarCena(painel, runaId);
+  });
 })();

@@ -150,14 +150,7 @@
     try { veus(); medalhao(p); janelas(); } catch (e) { /* enfeite: nunca derruba o mapa */ }
   }
 
-  if (typeof aposRenderizarBlocos === "function") {
-    var aposOriginal = aposRenderizarBlocos;
-    aposRenderizarBlocos = function () {
-      var resultado = aposOriginal.apply(this, arguments);
-      try { decorar(); } catch (e) {}
-      return resultado;
-    };
-  }
+  depoisDeRodar("aposRenderizarBlocos", function () { decorar(); });
   decorar();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorar);
   setInterval(decorar, 60000);

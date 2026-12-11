@@ -381,29 +381,13 @@ function decorarGaleriaComCadeados() {
   }
 }
 
-// ---------- Encadeamento com o jogo.js (sem editar jogo.js nem app.js) ----------
+// ---------- Ligação com o jogo.js (avisos do base.js) ----------
 
-// Por que funciona: aposRenderizarBlocos e atualizarGaleriaConquistas são
-// declarações de função de script comum, ou seja, propriedades globais
-// regraváveis. O app.js chama aposRenderizarBlocos (com typeof) no fim de
-// todo renderizarListaBlocos, e o jogo.js a chama direto depois de vencer um
-// Julgamento, SEM re-render — as duas chamadas procuram o nome global na
-// hora, então caem neste invólucro. A original roda UMA vez só, antes;
-// um erro aqui nunca derruba o jogo.
-if (typeof aposRenderizarBlocos === "function") {
-  const aposRenderizarBlocosSemCadeados = aposRenderizarBlocos;
-  aposRenderizarBlocos = function () {
-    aposRenderizarBlocosSemCadeados.apply(this, arguments);
-    try { desenharCadeadosReinos(); } catch (erro) {}
-  };
-}
+// aposRenderizarBlocos roda no fim de todo renderizarListaBlocos (app.js) e
+// direto depois de vencer um Julgamento, SEM re-render: nos dois casos os
+// cadeados são redesenhados logo depois.
+depoisDeRodar("aposRenderizarBlocos", function () { desenharCadeadosReinos(); });
 
 // Mesmo esquema pra galeria: montarGaleriaConquistas, verificarConquistas e
-// os Julgamentos chamam atualizarGaleriaConquistas pelo nome global.
-if (typeof atualizarGaleriaConquistas === "function") {
-  const atualizarGaleriaConquistasSemCadeados = atualizarGaleriaConquistas;
-  atualizarGaleriaConquistas = function () {
-    atualizarGaleriaConquistasSemCadeados.apply(this, arguments);
-    try { decorarGaleriaComCadeados(); } catch (erro) {}
-  };
-}
+// os Julgamentos chamam atualizarGaleriaConquistas.
+depoisDeRodar("atualizarGaleriaConquistas", function () { decorarGaleriaComCadeados(); });

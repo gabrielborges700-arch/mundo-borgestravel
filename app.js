@@ -10,6 +10,10 @@
  * (carregado antes deste arquivo no index.html).
  */
 
+// renderizarListaBlocos avisa quando roda (base.js): o mapa-mundo se inscreve
+// antes (um quadro aberto só na carta) e a missao-xp depois.
+anunciarFuncao("renderizarListaBlocos");
+
 let blocoAbertoId = null; // qual bloco está expandido (modo lista/celular)
 let blocosAbertosDesktop = []; // ids abertos no Mapa do Reino (telas largas), em ordem de abertura
 

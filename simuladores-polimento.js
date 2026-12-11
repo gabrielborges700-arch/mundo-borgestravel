@@ -500,16 +500,8 @@ function polirPainelSimulacao(painel, runaId) {
   return painel;
 }
 
-// Encadeia o ponto de entrada global: o app.js chama criarPainelSimulacao
-// pelo nome, então reatribuir a função basta. Se o polimento falhar, o
+// Depois de criar o painel (aviso do base.js). Se o polimento falhar, o
 // painel original segue intacto.
-if (typeof criarPainelSimulacao === "function") {
-  const criarPainelSimulacaoSemPolimento = criarPainelSimulacao;
-  criarPainelSimulacao = function (runaId) {
-    const painel = criarPainelSimulacaoSemPolimento(runaId);
-    if (painel) {
-      try { polirPainelSimulacao(painel, runaId); } catch (erro) { /* polimento nunca derruba o simulador */ }
-    }
-    return painel;
-  };
-}
+depoisDeRodar("criarPainelSimulacao", function (painel, runaId) {
+  if (painel) polirPainelSimulacao(painel, runaId);
+});

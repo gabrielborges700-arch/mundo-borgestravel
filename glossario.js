@@ -331,11 +331,5 @@
     if (depoisDe && depoisDe.parentNode === painel) painel.insertBefore(secao, depoisDe.nextSibling);
     else painel.appendChild(secao);
   }
-  if (typeof abrirModalDiario === "function") {
-    var abrirModalDiarioSemGlossario = abrirModalDiario;
-    abrirModalDiario = function () {
-      abrirModalDiarioSemGlossario.apply(this, arguments);
-      try { inserirColecaoNoDiario(); } catch (erro) {}
-    };
-  }
+  depoisDeRodar("abrirModalDiario", function () { inserirColecaoNoDiario(); });
 })();

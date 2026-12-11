@@ -903,30 +903,20 @@
   }
 
   // 1. Na carta só cabe UM quadro aberto: fica o último que a criança pediu
-  var renderizarOriginal = window.renderizarListaBlocos;
-  window.renderizarListaBlocos = function () {
-    try {
-      if (ehMapaDesktop() && typeof blocosAbertosDesktop !== "undefined" && Array.isArray(blocosAbertosDesktop)) {
-        var pedido = typeof blocoAbertoId !== "undefined" && blocoAbertoId && blocosAbertosDesktop.indexOf(blocoAbertoId) === -1
-          ? blocoAbertoId
-          : blocosAbertosDesktop[blocosAbertosDesktop.length - 1];
-        if (blocosAbertosDesktop.length > 1 || (pedido && blocosAbertosDesktop.indexOf(pedido) === -1)) {
-          blocosAbertosDesktop = pedido ? [pedido] : [];
-        }
+  //    (roda ANTES de cada renderizarListaBlocos — aviso do base.js)
+  antesDeRodar("renderizarListaBlocos", function () {
+    if (ehMapaDesktop() && typeof blocosAbertosDesktop !== "undefined" && Array.isArray(blocosAbertosDesktop)) {
+      var pedido = typeof blocoAbertoId !== "undefined" && blocoAbertoId && blocosAbertosDesktop.indexOf(blocoAbertoId) === -1
+        ? blocoAbertoId
+        : blocosAbertosDesktop[blocosAbertosDesktop.length - 1];
+      if (blocosAbertosDesktop.length > 1 || (pedido && blocosAbertosDesktop.indexOf(pedido) === -1)) {
+        blocosAbertosDesktop = pedido ? [pedido] : [];
       }
-    } catch (e) { /* o desenho original segue mesmo se algo falhar aqui */ }
-    return renderizarOriginal.apply(this, arguments);
-  };
+    }
+  });
 
   // 2. Depois de cada desenho (e de cada vitória de Julgamento), decora
-  if (typeof aposRenderizarBlocos === "function") {
-    var aposOriginal = aposRenderizarBlocos;
-    aposRenderizarBlocos = function () {
-      var resultado = aposOriginal.apply(this, arguments);
-      try { decorar(); } catch (e) { /* enfeite nunca derruba o jogo */ }
-      return resultado;
-    };
-  }
+  depoisDeRodar("aposRenderizarBlocos", function () { decorar(); });
 
   // 3. Clique/tecla num lugar: lembra quem foi aberto por ação da criança
   //    (para rolar até o quadro só nesse caso)

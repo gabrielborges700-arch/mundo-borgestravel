@@ -73,15 +73,7 @@
     });
   }
 
-  if (typeof aposRenderizarBlocos === "function") {
-    var original = aposRenderizarBlocos;
-    aposRenderizarBlocos = function () {
-      var r = original.apply(this, arguments);
-      try { marcarRumo(); } catch (e) { if (window.console) console.error("acabamento:", e); }
-      return r;
-    };
-    window.aposRenderizarBlocos = aposRenderizarBlocos;
-  }
+  depoisDeRodar("aposRenderizarBlocos", function () { marcarRumo(); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(marcarRumo, 0); });
   else marcarRumo();
   window.addEventListener("load", marcarRumo);

@@ -145,15 +145,7 @@
   }
 
   // O brasão do canto acompanha o nível
-  if (typeof atualizarBrasaoAvatar === "function") {
-    var originalBrasao = atualizarBrasaoAvatar;
-    atualizarBrasaoAvatar = function () {
-      var r = originalBrasao.apply(this, arguments);
-      copiarBrasao();
-      return r;
-    };
-    window.atualizarBrasaoAvatar = atualizarBrasaoAvatar;
-  }
+  depoisDeRodar("atualizarBrasaoAvatar", function () { copiarBrasao(); });
 
   function iniciar() {
     aplicar();

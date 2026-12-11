@@ -68,18 +68,15 @@
     anim.onfinish = function () { n.remove(); brilhar(alvo.el); };
   }
 
-  var barraOriginal = atualizarBarraXP;
-  atualizarBarraXP = function () {
-    var r = barraOriginal.apply(this, arguments);
+  // Depois de cada atualização da barra de XP (aviso do base.js)
+  depoisDeRodar("atualizarBarraXP", function () {
     try {
       var xp = obterEstadoJogo().xp;
       if (xpAnterior !== null && xp > xpAnterior) voar(xp - xpAnterior);
       xpAnterior = xp;
     } catch (e) {}
     atualizarMissao();
-    return r;
-  };
-  window.atualizarBarraXP = atualizarBarraXP;
+  });
 
   // ---------------------------------------------------------------------
   // E2.1 · o diário de missão
@@ -127,15 +124,7 @@
     chip.classList.toggle("mx-concluido", !passo || !passo.acao);
   }
 
-  if (typeof renderizarListaBlocos === "function") {
-    var renderOriginal = renderizarListaBlocos;
-    renderizarListaBlocos = function () {
-      var r = renderOriginal.apply(this, arguments);
-      atualizarMissao();
-      return r;
-    };
-    window.renderizarListaBlocos = renderizarListaBlocos;
-  }
+  depoisDeRodar("renderizarListaBlocos", function () { atualizarMissao(); });
 
   function iniciar() {
     posicionar();

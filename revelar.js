@@ -163,14 +163,8 @@
     cartasAntes = abertasAgora;
   }
 
-  // Encadeia sem substituir os outros invólucros; um erro aqui nunca derruba o jogo
-  if (typeof aposRenderizarBlocos === "function") {
-    var aposRenderizarBlocosSemRevelar = aposRenderizarBlocos;
-    aposRenderizarBlocos = function () {
-      aposRenderizarBlocosSemRevelar.apply(this, arguments);
-      try { aoDesenhar(); } catch (erro) {}
-    };
-  }
+  // Depois de cada desenho dos reinos (aviso do base.js)
+  depoisDeRodar("aposRenderizarBlocos", function () { aoDesenhar(); });
 
   // Galeria e rodapé já existem; o castelo nasce no DOMContentLoaded do horizonte.js (antes deste)
   esperar(document.getElementById("galeria-conquistas"), true);

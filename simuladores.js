@@ -14,6 +14,10 @@
  * decidir qual função chamar. Isso é lido em app.js.
  */
 
+// criarPainelSimulacao avisa quando roda (base.js): o simuladores-polimento e
+// o simuladores-vivos se inscrevem e recebem (painel, runaId).
+anunciarFuncao("criarPainelSimulacao");
+
 // Mapa: id da runa -> função que constrói o simulador dela
 const SIMULADORES_POR_RUNA = {
   "0.1": painelMapaInicial,

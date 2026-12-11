@@ -359,28 +359,11 @@ function inserirPainelDoReinoNoDiario() {
   painelDoReinoAnimar(secao);
 }
 
-// ---------- Encadeamento com app.js/jogo.js (sem editar nenhum dos dois) ----------
+// ---------- Ligação com app.js/jogo.js (avisos do base.js) ----------
 
-// aposRenderizarBlocos: o app.js chama (com typeof) no fim de todo
-// renderizarListaBlocos e o jogo.js chama direto depois de vencer um
-// Julgamento — as duas procuram o nome global na hora, então caem aqui.
-// A anterior (jogo.js, ou o invólucro do cadeados.js) roda primeiro, uma vez;
-// um erro nosso nunca derruba o jogo.
-if (typeof aposRenderizarBlocos === "function") {
-  const aposRenderizarBlocosSemAneis = aposRenderizarBlocos;
-  aposRenderizarBlocos = function () {
-    aposRenderizarBlocosSemAneis.apply(this, arguments);
-    try { desenharAneisDosReinos(); } catch (erro) {}
-  };
-}
+// aposRenderizarBlocos roda no fim de todo renderizarListaBlocos e direto
+// depois de vencer um Julgamento: os anéis são redesenhados logo depois.
+depoisDeRodar("aposRenderizarBlocos", function () { desenharAneisDosReinos(); });
 
-// abrirModalDiario: o jogo.js liga o botão 📖 com
-// addEventListener("click", abrirModalDiario) DENTRO do DOMContentLoaded, que
-// roda depois deste arquivo — então o botão já pega esta versão encadeada.
-if (typeof abrirModalDiario === "function") {
-  const abrirModalDiarioSemPainel = abrirModalDiario;
-  abrirModalDiario = function () {
-    abrirModalDiarioSemPainel.apply(this, arguments);
-    try { inserirPainelDoReinoNoDiario(); } catch (erro) {}
-  };
-}
+// abrirModalDiario: o painel do reino entra no Diário assim que ele abre.
+depoisDeRodar("abrirModalDiario", function () { inserirPainelDoReinoNoDiario(); });

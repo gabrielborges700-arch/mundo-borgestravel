@@ -194,7 +194,7 @@
   }
 
   // ---------------------------------------------------------------------
-  // Encadeia o fim de cada desenho do mapa
+  // Depois de cada desenho do mapa (aviso do base.js)
   // ---------------------------------------------------------------------
   function depoisDoDesenho() {
     var lista = document.getElementById("lista-blocos");
@@ -206,13 +206,7 @@
     } catch (e) { if (window.console) console.error("mapa-jogo:", e); }
   }
 
-  var aposOriginal = aposRenderizarBlocos;
-  aposRenderizarBlocos = function () {
-    var r = aposOriginal.apply(this, arguments);
-    depoisDoDesenho();
-    return r;
-  };
-  window.aposRenderizarBlocos = aposRenderizarBlocos;
+  depoisDeRodar("aposRenderizarBlocos", function () { depoisDoDesenho(); });
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(depoisDoDesenho, 0); });
   else depoisDoDesenho();

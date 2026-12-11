@@ -468,30 +468,17 @@
   }
 
   // ---------------------------------------------------------------------
-  // Encadeamentos
+  // Avisos do base.js: depois de desenhar os reinos e de mexer no XP
   // ---------------------------------------------------------------------
-  if (typeof aposRenderizarBlocos === "function") {
-    var aposOriginal = aposRenderizarBlocos;
-    aposRenderizarBlocos = function () {
-      var r = aposOriginal.apply(this, arguments);
-      try { bandeiras(); conferirBaus(); } catch (e) { if (window.console) console.error("jogo-extra:", e); }
-      return r;
-    };
-    window.aposRenderizarBlocos = aposRenderizarBlocos;
-  }
-  if (typeof atualizarBarraXP === "function") {
-    var xpAntes = null;
-    try { xpAntes = estadoJogo().xp; } catch (e) {}
-    var barraOriginal = atualizarBarraXP;
-    atualizarBarraXP = function () {
-      var r = barraOriginal.apply(this, arguments);
-      var xp = estadoJogo().xp;
-      if (xpAntes !== null && xp > xpAntes) vibrar(25);
-      xpAntes = xp;
-      return r;
-    };
-    window.atualizarBarraXP = atualizarBarraXP;
-  }
+  depoisDeRodar("aposRenderizarBlocos", function () { bandeiras(); conferirBaus(); });
+
+  var xpAntes = null;
+  try { xpAntes = estadoJogo().xp; } catch (e) {}
+  depoisDeRodar("atualizarBarraXP", function () {
+    var xp = estadoJogo().xp;
+    if (xpAntes !== null && xp > xpAntes) vibrar(25);
+    xpAntes = xp;
+  });
 
   function iniciar() {
     if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) document.documentElement.classList.add("ex-cursor");

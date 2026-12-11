@@ -24,6 +24,16 @@
  * carregados antes.
  */
 
+// Funções que avisam quando rodam (base.js): outros arquivos se inscrevem com
+// depoisDeRodar("nome", ...) em vez de embrulhar a função.
+anunciarFuncao("aposRenderizarBlocos");       // cadeados, painel-reino, horizonte, revelar, mapa-mundo, obras, relogio, estradas, mapa-jogo, acabamento, gaveta, jogo-extra
+anunciarFuncao("abrirModalDiario");           // painel-reino, glossario, codigo-aprendiz
+anunciarFuncao("atualizarBarraXP");           // missao-xp, jogo-extra
+anunciarFuncao("atualizarGaleriaConquistas"); // cadeados
+anunciarFuncao("abrirModalMissaoBoss");       // chefoes
+anunciarFuncao("concederConquistaPonte");     // obras
+anunciarFuncao("atualizarBrasaoAvatar");      // palco
+
 const CHAVE_JOGO = "borgestravel_jogo";
 
 // Mínimos de PR de cada nível. Sem atividades diárias dá pra juntar ≈1345 PR

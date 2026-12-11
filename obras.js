@@ -756,14 +756,7 @@
     abrirModalObra(alvo.getAttribute("data-ob-abrir"));
   });
 
-  if (typeof aposRenderizarBlocos === "function") {
-    var aposOriginal = aposRenderizarBlocos;
-    aposRenderizarBlocos = function () {
-      var resultado = aposOriginal.apply(this, arguments);
-      try { decorar(); } catch (e) { /* a obra nunca derruba o jogo */ }
-      return resultado;
-    };
-  }
+  depoisDeRodar("aposRenderizarBlocos", function () { decorar(); });
   if (document.readyState !== "loading") { try { decorar(); } catch (e) {} }
 
   // Selo "Mestre de Obras": as 7 obras de pé (com ressalva também conta).
@@ -782,14 +775,7 @@
     if (typeof atualizarGaleriaConquistas === "function") { try { atualizarGaleriaConquistas(); } catch (e) {} }
   }
   // a ponte da Ilha aparece na hora em que a conquista é ganha
-  if (typeof concederConquistaPonte === "function") {
-    var concederOriginal = concederConquistaPonte;
-    concederConquistaPonte = function () {
-      var resultado = concederOriginal.apply(this, arguments);
-      try { decorar(); } catch (e) {}
-      return resultado;
-    };
-  }
+  depoisDeRodar("concederConquistaPonte", function () { decorar(); });
 
   window.obrasReino = {
     OBRAS: OBRAS, ORDEM: ORDEM,

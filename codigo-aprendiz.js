@@ -205,14 +205,10 @@
     painel.appendChild(sec);
   }
 
-  var original = abrirModalDiario;
-  abrirModalDiario = function () {
-    var r = original.apply(this, arguments);
+  depoisDeRodar("abrirModalDiario", function () {
     var painel = document.querySelector("#modal-diario-overlay .painel-leitura");
     if (painel && !painel.querySelector(".ca-secao")) montarSecao(painel);
-    return r;
-  };
-  window.abrirModalDiario = abrirModalDiario;
+  });
 
   window.codigoAprendiz = { gerar: gerar, ler: ler, juntar: juntar };
 })();

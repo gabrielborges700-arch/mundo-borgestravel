@@ -305,17 +305,9 @@ document.addEventListener("DOMContentLoaded", () => {
   try { montarHorizonte(); } catch (erro) {}
 });
 
-// ---------- Encadeamento com app.js/jogo.js (sem editar nenhum dos dois) ----------
+// ---------- Ligação com app.js/jogo.js (avisos do base.js) ----------
 
-// aposRenderizarBlocos: o app.js chama (com typeof) no fim de todo
-// renderizarListaBlocos — inclusive logo depois de marcar uma runa como lida —
-// e o jogo.js chama direto depois de vencer um Julgamento. A anterior
-// (jogo.js, ou os invólucros do cadeados.js/painel-reino.js) roda primeiro,
-// uma vez; um erro nosso nunca derruba o jogo.
-if (typeof aposRenderizarBlocos === "function") {
-  const aposRenderizarBlocosSemHorizonte = aposRenderizarBlocos;
-  aposRenderizarBlocos = function () {
-    aposRenderizarBlocosSemHorizonte.apply(this, arguments);
-    try { atualizarHorizonte(); } catch (erro) {}
-  };
-}
+// aposRenderizarBlocos roda no fim de todo renderizarListaBlocos — inclusive
+// logo depois de marcar uma runa como lida — e direto depois de vencer um
+// Julgamento: o castelo do horizonte acompanha.
+depoisDeRodar("aposRenderizarBlocos", function () { atualizarHorizonte(); });
