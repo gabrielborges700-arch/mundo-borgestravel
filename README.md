@@ -1,0 +1,160 @@
+# Mundo Borgestrável — mapa do código
+
+Site educativo de engenharia estrutural, num mundo medieval:
+https://gabrielborges700-arch.github.io/mundo-borgestravel/
+
+Este arquivo é o **mapa**: diz onde fica cada coisa, para achar rápido a
+linha que você quer mudar.
+
+## Como o site funciona (em 4 frases)
+
+1. É só HTML, CSS e JavaScript puro: **não tem instalação nem "build"**.
+   Abrir o `index.html` no navegador já roda o site.
+2. O `index.html` carrega os arquivos **numa ordem fixa** (os `<link>` do
+   CSS e os `<script>` do JS). **A ordem importa** (veja as regras de ouro).
+3. O progresso fica salvo **só no navegador** de quem joga (localStorage,
+   chaves `borgestravel_...`). Não há servidor nem dado pessoal.
+4. O `?fr=30` no fim dos endereços obriga o navegador a baixar a versão
+   nova: a cada publicação grande ele sobe (`?fr=31`, `?fr=32`...).
+
+## Quer mudar...? É aqui.
+
+### Conteúdo (os textos) — pasta `js/dados/`
+
+| Quer mudar... | Arquivo |
+|---|---|
+| texto de uma runa, nome e cores de um reino, brasão, missões, perguntas do Julgamento, guardião | `reino-0-portal.js` ... `reino-6-grande-alianca.js` (um por reino) |
+| as runas negras da Ilha Amaldiçoada | `ilha-amaldicoada.js` |
+| a Crônica Fundadora e as curiosidades do Mago | `cronica-fundadora.js` |
+| perguntas e respostas do Grimório do Mago | `grimorio-dados.js` |
+| as 7 obras da Mesa de Projeto (dados e desenhos) | `obras-catalogo.js` |
+| as listas vazias que os reinos preenchem | `reinos-comeco.js` |
+
+### O jogo — pastas `js/nucleo/` e `js/desafios/`
+
+| Quer mudar... | Arquivo |
+|---|---|
+| XP (Poder Rúnico), níveis, o que o jogo salva, Chama do Forjador | `nucleo/jogo-1-estado.js` |
+| conquistas, avisos que sobem no canto, barra de XP, galeria, certificado | `nucleo/jogo-2-conquistas.js` |
+| Diário, runas favoritas, brasão do avatar, "próximo passo" | `nucleo/jogo-3-diario.js` |
+| Sprint Rúnico e Torre do Desafio | `nucleo/jogo-4-sprint-torre.js` |
+| Julgamento do Reino, Julgamento Supremo e o que roda ao abrir a página | `nucleo/jogo-5-julgamentos.js` |
+| cadeados nas provas ainda fechadas | `desafios/cadeados.js` |
+| vilões do Julgamento Supremo | `desafios/chefoes.js` |
+| Mesa de Projeto (o motor das obras) | `desafios/obras.js` |
+| Código do Aprendiz (levar o progresso para outro aparelho) | `desafios/codigo-aprendiz.js` |
+| Diário de Missão e o Poder Rúnico que voa | `desafios/missao-xp.js` |
+| tela de abertura, visita guiada e outros extras | `desafios/jogo-extra.js` |
+
+### Leitura — pastas `js/nucleo/` e `js/leitura/`
+
+| Quer mudar... | Arquivo |
+|---|---|
+| a lista dos reinos e a janela da runa | `nucleo/app.js` |
+| barra de navegação e as runas já lidas | `nucleo/navegacao.js` |
+| a runa em forma de livro com abas | `leitura/livro.js` |
+| o Mago Aurelius (o Oráculo) | `leitura/oraculo.js` |
+| como o Mago acha a resposta certa | `leitura/grimorio.js` |
+| a tela da Crônica | `leitura/cronica.js` |
+| palavras difíceis sublinhadas (glossário) | `leitura/glossario.js` |
+| Atlas das Maravilhas | `leitura/atlas.js` |
+| "Entendeu esta runa?" (termômetro) | `leitura/termometro.js` |
+| Modo Professor (roteiros de aula) | `leitura/professor.js` |
+
+### Simuladores — pasta `js/simuladores/`
+
+| Quer mudar... | Arquivo |
+|---|---|
+| os simuladores de física (sliders, botões, cálculos) | `simuladores.js` |
+| acabamento dos 16 painéis (leitor de tela, contraste, visores desenhados) | `simuladores-polimento.js` |
+| as cenas animadas dos simuladores | `simuladores-vivos.js` |
+| um simulador para cada assunto (reinos 1 a 6) | `simuladores-runas.js` |
+
+### Mapa — pasta `js/mapa/`
+
+| Quer mudar... | Arquivo |
+|---|---|
+| o mapa-mundo ilustrado | `mapa-mundo.js` |
+| anéis de progresso e Painel do Reino (coroas) | `painel-reino.js` |
+| o castelo do Horizonte do Reino | `horizonte.js` |
+| estradas com viajantes | `estradas.js` |
+| o mapa como palco e o painel de jogo | `palco.js` |
+| placas que se abrem, peão e névoa | `mapa-jogo.js` |
+| brilho do selo e caminhos vivos | `acabamento.js` |
+| a gaveta do reino e os sons da interface | `gaveta.js` |
+
+### Ambiente — pastas `js/ambiente/` e `js/nucleo/`
+
+| Quer mudar... | Arquivo |
+|---|---|
+| brasões desenhados dos reinos | `ambiente/brasoes.js` |
+| estrelas, lua e partículas do fundo | `ambiente/efeitos.js` |
+| sons (todos feitos no próprio navegador) | `ambiente/som.js` |
+| a transição de portal | `ambiente/portal.js` |
+| quadros que surgem ao rolar e cartas que entram em cascata | `ambiente/revelar.js` |
+| "vida no mapa" (as 20 animações) | `ambiente/vida.js` |
+| a hora do reino (amanhecer, dia, noite) | `ambiente/relogio.js` |
+| o clima do dia | `ambiente/clima.js` |
+| o pergaminho do Arauto (o recado do dia) | `ambiente/arauto.js` |
+| o kit comum: salvar, "menos movimento", avisos | `nucleo/base.js` |
+
+### Visual (CSS) — pasta `estilos/`
+
+O visual vem em 3 camadas, nesta ordem (a de baixo ganha da de cima):
+
+| Camada | Arquivos |
+|---|---|
+| 1. o tema base (era o antigo `style.css`) | `tema-1-base.css` ... `tema-8-progresso.css` |
+| 2. o redesign "pergaminho", vestido por cima | `pergaminho-1-cores-fontes.css`, `pergaminho-2-molduras.css`, `pergaminho-3-animacoes.css` |
+| 3. um arquivo por recurso | mesmo nome do JS: `obras.css`, `relogio.css`, `gaveta.css`... |
+
+As 8 partes do tema:
+
+| Quer mudar... | Arquivo |
+|---|---|
+| cores e fontes (as variáveis), reset, acessibilidade, fundo, animações | `tema-1-base.css` (seções 1–5) |
+| balão de fala, cards, painéis, botões, janelas e avisos do jogo | `tema-2-pecas.css` (6–17) |
+| a capa do site e a Crônica | `tema-3-capa-cronica.css` (18–18b) |
+| barra de navegação e botões de som | `tema-4-barra-som.css` (19–19b) |
+| mapa, brasões, Ilha, Guardiões, Caderno, clima | `tema-5-mapa-reinos.css` (20–23) |
+| transição de portal e texturas | `tema-6-portal-texturas.css` (24–25) |
+| simuladores | `tema-7-simuladores.css` (26) |
+| cadeados, anéis e coroas, horizonte, espaço do Mago | `tema-8-progresso.css` (27–30) |
+
+## O que fica salvo no navegador
+
+| Chave | O que guarda | Quem cuida |
+|---|---|---|
+| `borgestravel_jogo` | XP, conquistas, missões, favoritas, dias seguidos | `nucleo/jogo-1-estado.js` |
+| `borgestravel_runas_lidas` | runas já lidas | `nucleo/navegacao.js` |
+| `borgestravel_obras` | obras da Mesa de Projeto | `desafios/obras.js` |
+| `borgestravel_termometro` | respostas do "Entendeu?" | `leitura/termometro.js` |
+| outras (`_som`, `_horizonte`, `_glossario`, `_bau`...) | preferências e lembretes pequenos | o arquivo do recurso |
+
+O Código do Aprendiz (`desafios/codigo-aprendiz.js`) junta todas elas num
+código só, para levar o progresso a outro aparelho.
+
+## Regras de ouro (para não quebrar nada)
+
+1. **A ordem dos arquivos importa.** No JS: `base.js` primeiro, depois os
+   dados (`js/dados`), depois quem usa. No CSS: tema → pergaminho → recursos.
+   Quando duas regras de CSS empatam, ganha a que vem depois.
+2. **Nada de `type="module"`**: o site precisa abrir direto do arquivo,
+   sem servidor.
+3. **Avisos em vez de embrulhos** (`base.js`). O arquivo dono da função
+   escreve, no topo, `anunciarFuncao("nome")`. Quem quer agir depois dela
+   escreve `depoisDeRodar("nome", function (resultado) { ... })`. Os
+   inscritos rodam na ordem dos `<script>`.
+4. **Função de outro arquivo? Use com `typeof`**, por exemplo
+   `if (typeof mostrarToast === "function") mostrarToast(...)`: um arquivo
+   faltando não derruba o resto.
+5. **Imagem no CSS**: o caminho é contado a partir do arquivo CSS. De
+   dentro de `estilos/`, use `../imagens/...`.
+6. **Cuidado com quem usa**: respeitar "menos movimento" (`menosMovimento()`),
+   teclado e leitor de tela; texturas com menos de 100 KB; nenhum dado
+   pessoal (o público é jovem — LGPD).
+7. **Antes de publicar, os testes** (precisam do Node e do Playwright; o
+   jeito de instalar está no topo do `testes/testar.js`):
+   - `node testes/testar.js` — tem que terminar em "TUDO CERTO";
+   - `node testes/comparar.js` — prints iguais à referência, quando a
+     mudança não deveria mexer no visual.
