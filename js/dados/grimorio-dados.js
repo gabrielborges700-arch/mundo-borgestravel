@@ -6,7 +6,7 @@
  * O reino sai do número da runa ("4.4" -> bloco4).
  *
  * REGRA: toda resposta foi escrita a partir do texto JÁ CONFERIDO das runas
- * (dados.js) ou do banco CURIOSIDADES_DIVERSOES. Nada de fato novo aqui.
+ * (js/dados) ou do banco CURIOSIDADES_DIVERSOES. Nada de fato novo aqui.
  * A "curiosidade construtiva" não fica neste arquivo: o grimorio.js a tira
  * das curiosidades secretas da mesma runa (ou do banco de curiosidades).
  */

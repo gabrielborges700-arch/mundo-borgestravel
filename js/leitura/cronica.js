@@ -3,7 +3,7 @@
  *
  * Mostra o texto COMPLETO da Crônica Fundadora num modal de pergaminho,
  * um capítulo por reino (blocos 0 a 6, na mesma ordem do mapa). A versão
- * condensada (CRONICA_FUNDADORA, em dados.js) continua lá, mas hoje nenhum
+ * condensada (CRONICA_FUNDADORA, em js/dados/cronica-fundadora.js) continua lá, mas hoje nenhum
  * script a usa; aqui fica o texto inteiro, fiel ao original do autor (é o canon do
  * universo: nada foi inventado, só organizado em capítulos).
  *
@@ -24,7 +24,7 @@
  *   "borgestravel_cronica" via armazenamentoLer/armazenamentoGravar
  *   (navegacao.js), no formato {"ultimo":2,"lidos":["bloco0","bloco1"]}.
  *
- * Depende de reinosDados (dados.js) e do wrapper de armazenamento
+ * Depende de reinosDados (js/dados) e do wrapper de armazenamento
  * (navegacao.js). Se brasoes.js estiver carregado, o capítulo mostra o
  * brasão do reino no cabeçalho; sem ele, aparece o medalhão numerado.
  * Estilos na seção "Crônica Fundadora" do style.css (classes .cronica-*).

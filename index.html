@@ -156,12 +156,23 @@
 
   <!-- ===================== SCRIPTS ===================== -->
   <!-- Scripts comuns (SEM type="module") — a ordem de carregamento importa:
-       base.js (o kit comum: armazenamento, "menos movimento", SVG) vem antes de
-       todos; brasoes.js lê o dados.js; app.js e jogo.js chamam todos eles (sempre com typeof);
-       simuladores-polimento.js vem logo depois do simuladores.js (encadeia criarPainelSimulacao);
-       cadeados.js, painel-reino.js e horizonte.js vêm por último porque encadeiam funções do jogo.js -->
+       base.js (o kit comum: armazenamento, "menos movimento", SVG e avisos) vem antes de
+       todos; depois vem o conteúdo (js/dados: reinos-comeco.js cria as listas vazias e
+       cada reino põe a sua parte, do 0 ao 6, depois a Ilha e a Crônica); brasoes.js lê
+       esse conteúdo; app.js e jogo.js chamam todos eles (sempre com typeof).
+       Quem age depois de uma função do jogo se inscreve nos avisos do base.js
+       (depoisDeRodar), e os avisos rodam na ordem destes <script> -->
   <script src="js/nucleo/base.js?fr=30"></script>
-  <script src="js/dados/dados.js?fr=30"></script>
+  <script src="js/dados/reinos-comeco.js?fr=30"></script>
+  <script src="js/dados/reino-0-portal.js?fr=30"></script>
+  <script src="js/dados/reino-1-vilarejo.js?fr=30"></script>
+  <script src="js/dados/reino-2-condado-mectec.js?fr=30"></script>
+  <script src="js/dados/reino-3-nexus.js?fr=30"></script>
+  <script src="js/dados/reino-4-musculos.js?fr=30"></script>
+  <script src="js/dados/reino-5-esqueletos.js?fr=30"></script>
+  <script src="js/dados/reino-6-grande-alianca.js?fr=30"></script>
+  <script src="js/dados/ilha-amaldicoada.js?fr=30"></script>
+  <script src="js/dados/cronica-fundadora.js?fr=30"></script>
   <script src="js/ambiente/brasoes.js?fr=30"></script>
   <script src="js/ambiente/efeitos.js?fr=30"></script>
   <script src="js/simuladores/simuladores.js?fr=30"></script>

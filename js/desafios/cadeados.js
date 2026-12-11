@@ -22,7 +22,7 @@
  *
  * Carregar DEPOIS do jogo.js: age depois de aposRenderizarBlocos e
  * atualizarGaleriaConquistas (avisos do base.js; ver o fim do arquivo). Depende de reinosDados,
- * dadosEspecificosCards (dados.js), criarBrasaoSVG (brasoes.js),
+ * dadosEspecificosCards (js/dados), criarBrasaoSVG (brasoes.js),
  * runaFoiLida (navegacao.js), blocoAbertoId/modoMapaDesktop (app.js) e
  * obterEstadoJogo/montarPoolSprint/concluiuTudo/mostrarToast (jogo.js) —
  * todos consultados com typeof.

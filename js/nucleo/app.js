@@ -6,7 +6,7 @@
  * abre um modal de leitura com o conteúdo completo (curiosidades, dica,
  * desafio quando existir).
  *
- * Usa reinosDados e dadosEspecificosCards, que vêm do dados.js
+ * Usa reinosDados e dadosEspecificosCards, que vêm de js/dados
  * (carregado antes deste arquivo no index.html).
  */
 

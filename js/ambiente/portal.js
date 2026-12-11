@@ -16,7 +16,7 @@
  * - Só decoração: aria-hidden, não rouba foco, não toca som.
  *
  * Carregar DEPOIS do navegacao.js (usa armazenamentoLer/armazenamentoGravar)
- * e do dados.js (reinosDados, ilhaAmaldicoada). Funções públicas:
+ * e de js/dados (reinosDados, ilhaAmaldicoada). Funções públicas:
  *   portalAbrir(corHex, callbackOpcional) — abre o portal na cor dada; o
  *     callback roda 1x quando ele termina (ou é pulado)
  *   portalAoAbrirReino(blocoId)           — atalho: acha a cor do reino e abre

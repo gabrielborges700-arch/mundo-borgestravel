@@ -25,7 +25,7 @@
  *
  * Carregar DEPOIS do jogo.js (e do cadeados.js/painel-reino.js, se existirem):
  * age depois de aposRenderizarBlocos (avisos do base.js; fim do arquivo). Depende de reinosDados
- * (dados.js), armazenamentoLer/armazenamentoGravar (navegacao.js) e
+ * (js/dados), armazenamentoLer/armazenamentoGravar (navegacao.js) e
  * calcularProgressoBloco (app.js) — todos consultados com typeof.
  */
 
@@ -202,7 +202,7 @@ function atualizarHorizonte() {
     const aceso = concluidos.includes(bloco.id);
     g.classList.toggle("vitral-aceso", aceso);
     g.querySelector("title").textContent = horizonteTituloVitral(bloco, aceso);
-    // as cores dos reinos vêm do dados.js e não mudam
+    // as cores dos reinos vêm de js/dados e não mudam
     g.querySelector(".vitral-vidro").setAttribute("fill", aceso ? bloco.hex : HORIZONTE_VIDRO_APAGADO);
     const halo = g.querySelector(".vitral-halo");
     halo.setAttribute("fill", bloco.hex);

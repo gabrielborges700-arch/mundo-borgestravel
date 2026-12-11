@@ -1,12 +1,12 @@
 /**
  * brasoes.js — Brasões heráldicos desenhados dos 7 reinos + Ilha Amaldiçoada
  *
- * Desenha em SVG o escudo de cada reino a partir de brasoesPorBloco (dados.js):
+ * Desenha em SVG o escudo de cada reino a partir de brasoesPorBloco (js/dados):
  * campo (degradê campo → campoEscuro), borda metálica, chefe escurecido e a
  * figura (carga) do reino. Origem do desenho: componente <Brasao /> do Lovable,
  * redesenhado com traços mais grossos pra continuar legível em 36–46px.
  *
- * Carregar DEPOIS do dados.js e ANTES do app.js. Funções públicas:
+ * Carregar DEPOIS de js/dados e ANTES do app.js. Funções públicas:
  *   criarBrasaoSVG(blocoId, tamanho, opcoes) → elemento <svg>
  *   brasaoHTML(blocoId, tamanho, opcoes)     → o mesmo <svg> como texto (pros templates do app.js)
  *   medalhaoBrasaoHTML(blocoId, tamanho)     → brasão + gema com o número, no lugar do .tile-numero

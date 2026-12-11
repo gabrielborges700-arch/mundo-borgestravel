@@ -16,7 +16,7 @@
  *
  * Carregar DEPOIS do jogo.js (e do cadeados.js, se existir): age depois de
  * aposRenderizarBlocos e abrirModalDiario (avisos do base.js; fim do arquivo). Depende de
- * reinosDados, dadosEspecificosCards, ilhaAmaldicoada (dados.js),
+ * reinosDados, dadosEspecificosCards, ilhaAmaldicoada (js/dados),
  * obterRunasLidas (navegacao.js), modoMapaDesktop, calcularProgressoBloco,
  * calcularProgressoIlha (app.js) e obterEstadoJogo (jogo.js) — todos
  * consultados com typeof.

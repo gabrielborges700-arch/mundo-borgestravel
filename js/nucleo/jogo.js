@@ -13,13 +13,13 @@
  *   selo especial e um bônus de XP.
  * - Quizzes (Julgamentos, Sprint, Torre): a ORDEM das opções é embaralhada
  *   a cada vez que a pergunta aparece; a correção usa sempre o índice
- *   original (p.correta), então dados.js não muda.
+ *   original (p.correta), então js/dados não muda.
  *
  * Guarda tudo numa única chave do localStorage: "borgestravel_jogo" (só o
  * nome do certificado fica à parte, em "borgestravel_nome"). Todo acesso
  * passa por armazenamentoLer/armazenamentoGravar (navegacao.js), que caem
  * pra memória quando o navegador bloqueia o localStorage.
- * Depende de reinosDados, missoesPorBloco (dados.js), obterRunasLidas(),
+ * Depende de reinosDados, missoesPorBloco (js/dados), obterRunasLidas(),
  * runaFoiLida() e do wrapper de armazenamento (navegacao.js) já estarem
  * carregados antes.
  */
@@ -1039,7 +1039,7 @@ function embaralhar(lista) {
 }
 
 // Opções de uma pergunta na ordem de EXIBIÇÃO (embaralhada a cada chamada).
-// Quase todas as respostas certas em dados.js estão na opção do meio; sem
+// Quase todas as respostas certas em js/dados estão na opção do meio; sem
 // isso dava pra acertar tudo no chute. Cada item leva o índice ORIGINAL,
 // que é o que p.correta usa — a correção continua igual.
 function opcoesEmbaralhadas(pergunta) {

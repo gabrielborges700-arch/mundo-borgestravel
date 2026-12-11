@@ -13,7 +13,7 @@
  *   - "Imprimir roteiro": versão limpa para papel.
  *
  * REGRAS
- *  - Nenhum fato novo: todo texto vem do dados.js. Os tempos são sugestões.
+ *  - Nenhum fato novo: todo texto vem de js/dados. Os tempos são sugestões.
  *  - Nenhum .js existente é editado. Esc fecha (primeiro a projeção, depois o modo).
  *
  * PARA TESTES: window.modoProfessor.abrir(blocoId), .projetar(runaId), .fechar()

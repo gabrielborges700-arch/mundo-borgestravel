@@ -8,7 +8,7 @@
  *      com o radical da palavra e peso maior para as palavras-chave);
  *   2. responde curto e pergunta "Quer saber uma curiosidade construtiva?";
  *      com "sim" (botão ou digitado), conta uma curiosidade da MESMA runa
- *      (as curiosidades secretas do dados.js), escolhendo a que menos repete
+ *      (as curiosidades secretas de js/dados), escolhendo a que menos repete
  *      a resposta; se acabarem, usa o banco de curiosidades do oraculo.js;
  *   3. sem resposta boa, mostra 3 perguntas parecidas para clicar;
  *   4. embaixo, 3 perguntas prontas do reino em que a criança está.
