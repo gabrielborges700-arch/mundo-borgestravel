@@ -60,6 +60,7 @@ linha que você quer mudar.
 | Atlas das Maravilhas | `leitura/atlas.js` |
 | "Entendeu esta runa?" (termômetro) | `leitura/termometro.js` |
 | Modo Professor (roteiros de aula) | `leitura/professor.js` |
+| leitura fácil (letra simples e mais espaço; botão "Aa" na runa e item 👓 no menu ⚙️) | `leitura/leitura-facil.js` e `estilos/leitura-facil.css` |
 
 ### Simuladores — pasta `js/simuladores/`
 
@@ -129,7 +130,7 @@ As 8 partes do tema:
 | `borgestravel_runas_lidas` | runas já lidas | `nucleo/navegacao.js` |
 | `borgestravel_obras` | obras da Mesa de Projeto | `desafios/obras.js` |
 | `borgestravel_termometro` | respostas do "Entendeu?" | `leitura/termometro.js` |
-| outras (`_som`, `_horizonte`, `_glossario`, `_bau`...) | preferências e lembretes pequenos | o arquivo do recurso |
+| outras (`_som`, `_horizonte`, `_glossario`, `_bau`, `_leitura_facil`...) | preferências e lembretes pequenos | o arquivo do recurso |
 
 O Código do Aprendiz (`desafios/codigo-aprendiz.js`) junta todas elas num
 código só, para levar o progresso a outro aparelho.

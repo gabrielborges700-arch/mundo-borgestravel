@@ -1,0 +1,155 @@
+/* =====================================================================
+   leitura-facil.css — LEITURA FÁCIL (par do js/leitura/leitura-facil.js)
+   ---------------------------------------------------------------------
+   Tudo aqui só vale com a classe "leitura-facil" no <html> (o JS põe e
+   tira), menos a seção 1: o botão "Aa", que aparece sempre na janela
+   da runa para ligar e desligar o modo.
+
+   ONDE VALE: só onde tem texto para ler. Cada lista de seletores abaixo
+   repete as mesmas 10 janelas, nesta ordem:
+     runa e runa negra (cada pedaço da janela, MENOS o simulador),
+     Crônica, Mago, Diário, Atlas, Julgamento, Julgamento Supremo,
+     Sprint, Torre e o balão do glossário.
+   O mapa, a capa, os títulos do site e os simuladores não mudam.
+   ===================================================================== */
+
+/* A letra simples: Verdana (Windows, Mac, iPhone). Onde ela não existe,
+   a DejaVu Sans (Linux) ou a Roboto (Android), que são parecidas. */
+:root {
+  --letra-simples: Verdana, "DejaVu Sans", Roboto, Arial, sans-serif;
+}
+
+/* ---------- 1. Botão "Aa" na janela da runa ----------
+   Fica na fileira do ☆ e do ✕, à esquerda deles (na runa negra, que não
+   tem ☆, fica no lugar dele). O "Aa" já vem na letra simples: é uma
+   amostra do que o botão faz. Ligado, vira papel claro com borda vinho
+   (como a opção marcada dos Julgamentos). */
+#modal-overlay .painel-leitura > #botao-leitura-facil {
+  position: absolute; top: 0.75rem; right: 3.4rem;
+  min-width: 2.6rem; padding: 0.3rem 0.5rem; font-size: 0.9rem;
+  font-family: var(--letra-simples); text-transform: none; letter-spacing: 0;
+}
+#modal-overlay .painel-leitura > #botao-favoritar-runa ~ #botao-leitura-facil { right: 6.3rem; }
+#modal-overlay .painel-leitura > #botao-leitura-facil[aria-pressed="true"] {
+  background: var(--ruido-papel), var(--papel-claro);
+  color: var(--tinta); text-shadow: none;
+  border-color: var(--vinho);
+  box-shadow: 0 0 0 2px var(--vinho);
+}
+/* A fita marcadora do livro (livro.css) passa para a esquerda dos botões */
+#modal-overlay .painel-leitura > #botao-leitura-facil ~ .livro-fita { right: 6.45rem; }
+#modal-overlay .painel-leitura > #botao-favoritar-runa ~ #botao-leitura-facil ~ .livro-fita { right: 9.35rem; }
+/* O calço do título (tema-2-pecas.css) cresce: a 1ª linha do título não
+   passa por baixo da fita nem dos botões */
+#modal-overlay .painel-leitura > #botao-leitura-facil ~ h2:first-of-type::before { width: 5.75rem; } /* fita, Aa, ✕ */
+#modal-overlay .painel-leitura > #botao-favoritar-runa ~ #botao-leitura-facil ~ h2:first-of-type::before { width: 8.65rem; } /* fita, Aa, ☆, ✕ */
+@media (max-width: 600px) { /* no celular o livro tem menos margem à direita */
+  #modal-overlay .painel-leitura > #botao-leitura-facil ~ h2:first-of-type::before { width: 6.55rem; }
+  #modal-overlay .painel-leitura > #botao-favoritar-runa ~ #botao-leitura-facil ~ h2:first-of-type::before { width: 9.45rem; }
+}
+
+/* ---------- 2. Letra simples e mais espaço entre palavras e linhas ----------
+   As letras do site moram em variáveis (--font-body, --font-display...):
+   dentro das janelas de leitura todas passam a ser a letra simples. */
+html.leitura-facil #modal-overlay .painel-leitura > :not(.sim-painel),
+html.leitura-facil #cronica-overlay .cronica-pergaminho,
+html.leitura-facil #oraculo-container .gm-balao,
+html.leitura-facil #modal-diario-overlay .painel-leitura,
+html.leitura-facil #modal-atlas-overlay .painel-leitura,
+html.leitura-facil #modal-missao-overlay .painel-leitura,
+html.leitura-facil #modal-missao-boss-overlay .painel-leitura,
+html.leitura-facil #modal-sprint-overlay .painel-leitura,
+html.leitura-facil #modal-torre-overlay .painel-leitura,
+html.leitura-facil #glossario-balao {
+  --font-body: var(--letra-simples);
+  --font-display: var(--letra-simples);
+  --font-titulo: var(--letra-simples);
+  --font-blackletter: var(--letra-simples);
+  --font-unicase: var(--letra-simples);
+  --font-gotico: var(--letra-simples);
+  font-family: var(--letra-simples);
+  word-spacing: 0.16em;
+  line-height: 1.7;
+}
+/* Texto corrido que já tinha a altura de linha própria (mais apertada) */
+html.leitura-facil #modal-overlay .painel-leitura > :not(.sim-painel) p,
+html.leitura-facil #modal-overlay .painel-leitura > :not(.sim-painel) li,
+html.leitura-facil #cronica-overlay .cronica-texto,
+html.leitura-facil #cronica-overlay .cronica-citacao,
+html.leitura-facil #oraculo-container .gm-bolha,
+html.leitura-facil #modal-diario-overlay .painel-leitura p,
+html.leitura-facil #modal-atlas-overlay .painel-leitura p,
+html.leitura-facil #modal-missao-overlay .painel-leitura p,
+html.leitura-facil #modal-missao-boss-overlay .painel-leitura p,
+html.leitura-facil #modal-sprint-overlay .painel-leitura p,
+html.leitura-facil #modal-torre-overlay .painel-leitura p {
+  line-height: 1.7;
+}
+/* Os botões do alto da runa (✕, ☆, Aa) não crescem com o espaço novo */
+html.leitura-facil #modal-overlay .painel-leitura > button.btn-gotico {
+  line-height: normal;
+}
+/* Títulos com linhas mais juntas (senão o título de 2 linhas parece 2 títulos) */
+html.leitura-facil #modal-overlay .painel-leitura > h2,
+html.leitura-facil #modal-overlay .painel-leitura > h3,
+html.leitura-facil #cronica-overlay .cronica-pergaminho h2,
+html.leitura-facil #modal-diario-overlay .painel-leitura h2,
+html.leitura-facil #modal-diario-overlay .painel-leitura h3,
+html.leitura-facil #modal-atlas-overlay .painel-leitura h2,
+html.leitura-facil #modal-atlas-overlay .painel-leitura h3,
+html.leitura-facil #modal-missao-overlay .painel-leitura h2,
+html.leitura-facil #modal-missao-boss-overlay .painel-leitura h2,
+html.leitura-facil #modal-sprint-overlay .painel-leitura h2,
+html.leitura-facil #modal-torre-overlay .painel-leitura h2 {
+  line-height: 1.3;
+}
+
+/* ---------- 3. Mais espaço entre os parágrafos ----------
+   Sem !important: onde o parágrafo tem margem escrita no próprio HTML,
+   ela continua valendo. */
+html.leitura-facil #modal-overlay .painel-leitura > p,
+html.leitura-facil #cronica-overlay .cronica-paragrafo,
+html.leitura-facil #modal-diario-overlay .painel-leitura > p,
+html.leitura-facil #modal-atlas-overlay .painel-leitura > p,
+html.leitura-facil #modal-missao-overlay .painel-leitura > p,
+html.leitura-facil #modal-missao-boss-overlay .painel-leitura > p,
+html.leitura-facil #modal-sprint-overlay .painel-leitura > p,
+html.leitura-facil #modal-torre-overlay .painel-leitura > p {
+  margin-bottom: 1.2em;
+}
+
+/* ---------- 4. Sem itálico ----------
+   !important porque alguns itálicos estão escritos no próprio HTML. */
+html.leitura-facil #modal-overlay .painel-leitura > :not(.sim-painel),
+html.leitura-facil #modal-overlay .painel-leitura > :not(.sim-painel) *,
+html.leitura-facil #cronica-overlay .cronica-pergaminho *,
+html.leitura-facil #oraculo-container .gm-balao *,
+html.leitura-facil #modal-diario-overlay .painel-leitura *,
+html.leitura-facil #modal-atlas-overlay .painel-leitura *,
+html.leitura-facil #modal-missao-overlay .painel-leitura *,
+html.leitura-facil #modal-missao-boss-overlay .painel-leitura *,
+html.leitura-facil #modal-sprint-overlay .painel-leitura *,
+html.leitura-facil #modal-torre-overlay .painel-leitura *,
+html.leitura-facil #glossario-balao * {
+  font-style: normal !important;
+}
+/* O texto-guia das caixas de escrever (Caderno da runa e pergunta ao Mago).
+   Regra separada: navegador que não conhece ::placeholder ignora só ela. */
+html.leitura-facil #modal-overlay .painel-leitura ::placeholder,
+html.leitura-facil #oraculo-container .gm-balao ::placeholder {
+  font-style: normal !important;
+}
+
+/* ---------- 5. Sem capitular ----------
+   A 1ª letra do texto da runa e da Crônica volta a ser uma letra comum
+   (as capitulares estão em tema-2-pecas, tema-3-capa-cronica, tema-5,
+   pergaminho-1 e livro.css). */
+html.leitura-facil .capitular > p::first-letter,
+html.leitura-facil .cronica-capitular::first-letter {
+  float: none !important;
+  margin: 0 !important; padding: 0 !important;
+  border: 0 !important; background: none !important;
+  font-family: inherit !important; font-size: inherit !important;
+  font-weight: inherit !important; line-height: inherit !important;
+  color: inherit !important; text-shadow: inherit !important;
+}

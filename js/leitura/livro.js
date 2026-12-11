@@ -65,7 +65,7 @@
     var usadas = {};
 
     filhos.forEach(function (el) {
-      if (el.matches("button[id^='fechar-modal'], #botao-favoritar-runa, .livro-abas, .livro-rodape, .livro-folha, .livro-fita")) return;
+      if (el.matches("button[id^='fechar-modal'], #botao-favoritar-runa, #botao-leitura-facil, .livro-abas, .livro-rodape, .livro-folha, .livro-fita")) return;
       if (cabecaVista < 2 && (el.tagName === "H2" || (cabecaVista === 1 && el.tagName === "P"))) {
         cabecaVista++;
         if (cabecaVista === 2) atual = "historia";

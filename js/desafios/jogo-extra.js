@@ -383,6 +383,8 @@
     if (mudo) chave("🔇 Som desligado", mudo.classList.contains("ativo"), function () { mudo.click(); });
     chave("🐢 Menos movimento", !!pref.calma, function (v) { pref.calma = v; salvarPref(); });
     chave("🔠 Letra maior", !!pref.letra, function (v) { pref.letra = v; salvarPref(); });
+    // F5: o modo mora no leitura-facil.js, que guarda a escolha numa chave própria
+    if (window.leituraFacil) chave("👓 Leitura fácil", window.leituraFacil.ligada(), function (v) { window.leituraFacil.ligar(v); });
     item("🃏 Álbum de cartas", function () { abrirAlbum(); });
     item("🐉 Bestiário", function () { abrirBestiario(); });
     if (typeof abrirModalDiario === "function") item("🔑 Código do Aprendiz (Diário)", function () { fecharTodas(); abrirModalDiario(); });

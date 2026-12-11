@@ -4,6 +4,8 @@
  * Roda o site num navegador de verdade (sem você clicar em nada) e confere:
  *   1. a página abre sem erro no computador, no tablet e no celular;
  *   2. todas as 45 runas e as 7 runas negras abrem sem erro;
+ *   2b. a leitura fácil: o botão "Aa" liga e desliga, e ligada nenhuma runa
+ *       passa da largura nem fica com itálico;
  *   3. todos os simuladores: cada controle no mínimo, no meio e no máximo,
  *      sem erro, sem "NaN"/"undefined" na tela e sem passar da largura;
  *   4. as missões dos simuladores que têm uma resposta conhecida;
@@ -89,6 +91,46 @@ async function abrir(navegador, url, viewport) {
       return { total: ids.length, problemas };
     });
     runas.problemas.forEach((p) => falhou(nome + " / runa", p));
+
+    // Leitura fácil (F5): o "Aa" liga e desliga; ligada, nenhuma página de runa
+    // passa da largura e não sobra itálico fora dos simuladores
+    const leitura = await pagina.evaluate(async () => {
+      const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+      if (!window.leituraFacil) return ["o leitura-facil.js não carregou"];
+      const problemas = [];
+      const ligada = () => document.documentElement.classList.contains("leitura-facil");
+      abrirModalRuna("0.1"); await espera(60);
+      const aa = document.querySelector("#modal-overlay #botao-leitura-facil");
+      if (!aa) problemas.push("a runa abriu sem o botão Aa");
+      else {
+        aa.click(); if (!ligada() || aa.getAttribute("aria-pressed") !== "true") problemas.push("o Aa não ligou");
+        aa.click(); if (ligada() || aa.getAttribute("aria-pressed") !== "false") problemas.push("o Aa não desligou");
+      }
+      fecharModalRuna();
+      leituraFacil.ligar(true);
+      // sem animação: a folha que vira desliza de lado e enganaria a medida da largura
+      const parado = document.createElement("style");
+      parado.textContent = "*, *::before, *::after { animation: none !important; transition: none !important; }";
+      document.head.appendChild(parado);
+      const abrir = [];
+      reinosDados.forEach((b) => b.subtemas.forEach((r) => abrir.push([r.id, () => abrirModalRuna(r.id)])));
+      if (typeof ilhaAmaldicoada !== "undefined") ilhaAmaldicoada.runasNegras.forEach((r) => abrir.push([r.id, () => abrirModalRunaNegra(r.id)]));
+      for (const [id, abre] of abrir) {
+        abre(); await espera(40);
+        const painel = document.querySelector("#modal-overlay .painel-leitura");
+        for (const pg of ["historia", "segredos", "simulador", "desafio"]) {
+          if (window.livroRuna) livroRuna.irPara(pg);
+          if (painel.scrollWidth > painel.clientWidth + 1) problemas.push(id + " (" + pg + "): o texto passa da largura");
+        }
+        const inclinado = Array.from(painel.querySelectorAll("*")).find((e) => !e.closest(".sim-painel") && e.textContent.trim() && getComputedStyle(e).fontStyle !== "normal");
+        if (inclinado) problemas.push(id + ": sobrou itálico em «" + inclinado.textContent.trim().slice(0, 30) + "»");
+        fecharModalRuna();
+      }
+      parado.remove();
+      leituraFacil.ligar(false);
+      return problemas;
+    });
+    leitura.forEach((p) => falhou(nome + " / leitura fácil", p));
 
     // Todos os simuladores, controle por controle
     const sims = await pagina.evaluate(async () => {
