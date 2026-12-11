@@ -23,7 +23,7 @@
  * (uma animação só, 1,4 s) e a lista é regravada. Na primeira visita (sem a
  * chave) o estado atual é gravado sem animar; com movimento reduzido, só acende.
  *
- * Carregar DEPOIS do jogo.js (e do cadeados.js/painel-reino.js, se existirem):
+ * Carregar DEPOIS das 5 partes do jogo (e do cadeados.js/painel-reino.js, se existirem):
  * age depois de aposRenderizarBlocos (avisos do base.js; fim do arquivo). Depende de reinosDados
  * (js/dados), armazenamentoLer/armazenamentoGravar (navegacao.js) e
  * calcularProgressoBloco (app.js) — todos consultados com typeof.
@@ -305,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
   try { montarHorizonte(); } catch (erro) {}
 });
 
-// ---------- Ligação com app.js/jogo.js (avisos do base.js) ----------
+// ---------- Ligação com app.js/jogo-5-julgamentos.js (avisos do base.js) ----------
 
 // aposRenderizarBlocos roda no fim de todo renderizarListaBlocos — inclusive
 // logo depois de marcar uma runa como lida — e direto depois de vencer um

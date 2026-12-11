@@ -10,7 +10,7 @@
  *     (o que caiu e o que resistiu; vem do clima.js);
  *   - quantos dias a pessoa ficou fora e como está a Chama do Forjador (🔥);
  *   - as obras em ruína que esperam reforma de graça;
- *   - o próximo passo (sugerirProximoPasso do jogo.js);
+ *   - o próximo passo (sugerirProximoPasso do jogo-3-diario.js);
  *   - o clima de hoje e, se ainda vier, o dia da tempestade da semana.
  *  Um pergaminho por dia; se uma tempestade chega com o site aberto, ele
  *  aparece de novo só para ela.
@@ -59,7 +59,7 @@
     var chama = jogo ? (jogo.streakDias || 0) : 0, recorde = jogo ? (jogo.streakRecorde || 0) : 0;
     var fora = est.ultimaVisita && est.ultimaVisita < hojeIso ? diasEntre(est.ultimaVisita, hojeIso) : null;
     var linhaFora;
-    // a frase da Chama segue o número real do jogo.js (streakDias), não um palpite
+    // a frase da Chama segue o número real do jogo-1-estado.js (streakDias), não um palpite
     var acesa = "A Chama do Forjador segue acesa: <strong>" + chama + " dia" + (chama === 1 ? "" : "s") + " seguido" + (chama === 1 ? "" : "s") + "</strong> 🔥";
     var recomecou = "A Chama do Forjador recomeçou hoje" + (recorde > 1 ? " (o teu recorde é de " + recorde + " dias seguidos)" : "") + ". Volta amanhã para ela crescer 🔥";
     var inicio = fora === 1 ? "Estiveste no reino ontem. " : fora > 1 ? "Ficaste <strong>" + fora + " dias</strong> longe do reino. " : "";
@@ -143,7 +143,7 @@
     return true;
   }
 
-  // abre um pouco depois de carregar (o jogo.js já contou a visita do dia);
+  // abre um pouco depois de carregar (o atualizarStreak do jogo-1-estado.js já contou a visita do dia);
   // se outra janela estiver aberta, tenta de novo mais tarde
   var tentativas = 0;
   function tentar() {

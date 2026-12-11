@@ -1,6 +1,6 @@
 /**
  * professor.js — O MODO PROFESSOR (etapa F7, 30/11/2026)
- * O visual fica em estilos/professor.css. Carregar DEPOIS do jogo.js.
+ * O visual fica em estilos/professor.css. Carregar DEPOIS das 5 partes do jogo.
  *
  * O QUE ELE FAZ
  *  Leva o Mundo Borgestrável para a sala de aula:

@@ -1,30 +1,30 @@
 /**
  * cadeados.js — Escudos trancados: cadeado nas provas que o jogo JÁ trava
  *
- * Camada só visual por cima do jogo.js: não tranca nada novo. Mostra um
+ * Camada só visual por cima do jogo (jogo-1 a jogo-5): não tranca nada novo. Mostra um
  * brasão acorrentado com cadeado onde hoje existe uma prova ainda fechada,
  * pra criança enxergar a meta ("leia mais 3 runas") em vez de um vazio:
  * - Julgamento do Reino: reino com runas ainda não lidas.
  * - Julgamento Supremo: reino completo, mas com o Julgamento ainda não vencido.
  * - Sprint e Torre: sem nenhum reino completo (continuam clicáveis; o aviso
- *   do jogo.js continua igual).
+ *   do jogo-4-sprint-torre.js continua igual).
  * - Certificado: enquanto concluiuTudo() for falso.
  * - Selos ainda não conquistados da Galeria (e ficam legíveis: antes a
  *   opacidade 0,35 deixava o nome com ≈2,8:1 de contraste).
  * Runas, simuladores, reinos, a Ilha e a Crônica NUNCA recebem cadeado.
  *
  * Os cadeados são informativos: <div role="note">, sem clique, sem botão e
- * SEM data-bloco-id (esse atributo é o contrato dos painéis com jogo.js/app.js,
+ * SEM data-bloco-id (esse atributo é o contrato dos painéis com jogo-5-julgamentos.js/app.js,
  * e o teste conta os botões filhos diretos de [data-bloco-id]).
  *
  * "Destrancou nesta visita" fica só em memória (nada vai pro armazenamento):
  * toast 🔓 + brilho dourado no botão recém-liberado até o primeiro clique.
  *
- * Carregar DEPOIS do jogo.js: age depois de aposRenderizarBlocos e
+ * Carregar DEPOIS das 5 partes do jogo: age depois de aposRenderizarBlocos e
  * atualizarGaleriaConquistas (avisos do base.js; ver o fim do arquivo). Depende de reinosDados,
  * dadosEspecificosCards (js/dados), criarBrasaoSVG (brasoes.js),
  * runaFoiLida (navegacao.js), blocoAbertoId/modoMapaDesktop (app.js) e
- * obterEstadoJogo/montarPoolSprint/concluiuTudo/mostrarToast (jogo.js) —
+ * obterEstadoJogo (jogo-1), montarPoolSprint (jogo-4), concluiuTudo e mostrarToast (jogo-2) —
  * todos consultados com typeof.
  */
 
@@ -51,7 +51,7 @@ const CADEADO_DICA_DESAFIOS = "Trancado: leia todas as runas de um reino para de
 let cadeadosEstadoAnterior = null;
 
 // Provas destrancadas nesta visita ("bloco0:julgamento", "bloco0:supremo"):
-// o botão do jogo.js ganha brilho até o primeiro clique. Só em memória.
+// o botão do jogo-5-julgamentos.js ganha brilho até o primeiro clique. Só em memória.
 const cadeadosRecemAbertos = new Set();
 
 // ---------- Desenho do cadeado ----------
@@ -215,7 +215,7 @@ function desenharCadeadosReinos() {
     if (!tipo) return;
     trancadosAgora[tipo].add(bloco.id); // o estado vale pra todos os reinos, mesmo os que não mostram nada
 
-    // Sempre no MESMO lugar onde o botão do jogo.js nasce ao destrancar: no fim do painel/tile
+    // Sempre no MESMO lugar onde o botão do jogo-5-julgamentos.js nasce ao destrancar: no fim do painel/tile
     if (mapa) {
       // Mapa desktop: versão compacta em todos os tiles dos 7 reinos
       const tile = lista.querySelector(`.tile-reino[data-bloco-id="${bloco.id}"]`);
@@ -231,7 +231,7 @@ function desenharCadeadosReinos() {
   // passada (abertura da página) só guarda o estado, sem toast.
   if (cadeadosEstadoAnterior) {
     reinosDados.forEach((bloco) => {
-      const nome = (bloco.title.split("—")[1] || bloco.title).trim(); // igual ao jogo.js
+      const nome = (bloco.title.split("—")[1] || bloco.title).trim(); // igual ao jogo-2 e ao jogo-3
       if (cadeadosEstadoAnterior.julgamento.has(bloco.id) && !trancadosAgora.julgamento.has(bloco.id)) {
         cadeadosRecemAbertos.add(`${bloco.id}:julgamento`);
         if (typeof mostrarToast === "function") mostrarToast(`Julgamento destrancado: ${nome}!`, "🔓");
@@ -251,7 +251,7 @@ function desenharCadeadosReinos() {
   });
   cadeadosEstadoAnterior = trancadosAgora;
 
-  // Brilho dourado nos botões do jogo.js recém-destrancados (sem som novo:
+  // Brilho dourado nos botões do jogo-5-julgamentos.js recém-destrancados (sem som novo:
   // a conquista Guardião já toca no mesmo instante). O 1º botão
   // .botao-julgamento-reino do painel/tile é o Julgamento; o 2º, o Supremo.
   cadeadosRecemAbertos.forEach((chave) => {
@@ -260,7 +260,7 @@ function desenharCadeadosReinos() {
       const botao = painelDom.querySelectorAll(".botao-julgamento-reino")[tipo === "supremo" ? 1 : 0];
       if (!botao) return;
       botao.classList.add("botao-recem-destrancado");
-      // Listener próprio (o do jogo.js continua abrindo o Julgamento normalmente)
+      // Listener próprio (o do jogo-5-julgamentos.js continua abrindo o Julgamento normalmente)
       botao.addEventListener("click", () => {
         cadeadosRecemAbertos.delete(chave);
         botao.classList.remove("botao-recem-destrancado");
@@ -275,7 +275,7 @@ function desenharCadeadosReinos() {
 
 // ---------- Galeria de Conquistas ----------
 
-// Decora a galeria que o atualizarGaleriaConquistas (jogo.js) acabou de montar
+// Decora a galeria que o atualizarGaleriaConquistas (jogo-2-conquistas.js) acabou de montar
 function decorarGaleriaComCadeados() {
   const secao = document.getElementById("galeria-conquistas");
   const grade = document.getElementById("grade-conquistas");
@@ -310,7 +310,7 @@ function decorarGaleriaComCadeados() {
     item.appendChild(leitor);
   });
 
-  // Sprint e Torre: continuam clicáveis (o jogo.js já explica no clique);
+  // Sprint e Torre: continuam clicáveis (o jogo-4-sprint-torre.js já explica no clique);
   // aqui só ganham o cadeado enquanto não há nenhuma pergunta liberada.
   const botoes = [...secao.querySelectorAll(":scope > button")];
   const botaoSprint = botoes.find((b) => b.textContent.includes("Sprint"));
@@ -381,7 +381,7 @@ function decorarGaleriaComCadeados() {
   }
 }
 
-// ---------- Ligação com o jogo.js (avisos do base.js) ----------
+// ---------- Ligação com jogo-2-conquistas.js e jogo-5-julgamentos.js (avisos do base.js) ----------
 
 // aposRenderizarBlocos roda no fim de todo renderizarListaBlocos (app.js) e
 // direto depois de vencer um Julgamento, SEM re-render: nos dois casos os

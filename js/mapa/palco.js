@@ -18,7 +18,7 @@
  *    mesmos ids e os mesmos cliques): as gemas, os botões da capa e os
  *    widgets do jogo. Ao voltar para o celular, cada peça volta para casa.
  *  - O brasão do canto copia o ícone do #brasao-avatar (age depois de
- *    atualizarBrasaoAvatar do jogo.js, pelos avisos do base.js).
+ *    atualizarBrasaoAvatar do jogo-3-diario.js, pelos avisos do base.js).
  *  - Mede a altura da barra e grava em --altura-barra-nav (a rolagem até um
  *    reino continua parando logo abaixo dela).
  *  - Tirar a linha do palco.js e a do palco.css do index.html desfaz tudo.

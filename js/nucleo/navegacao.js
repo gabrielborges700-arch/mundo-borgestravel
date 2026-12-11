@@ -41,7 +41,7 @@ function marcarRunaComoLida(runaId) {
     armazenamentoGravar(CHAVE_PROGRESSO, JSON.stringify(lidas));
   }
   atualizarContadorProgresso();
-  // Hook do sistema de jogo (jogo.js) — concede XP só na primeira leitura da runa
+  // Hook do sistema de jogo (jogo-1-estado.js) — concede XP só na primeira leitura da runa
   if (!jaEstavaLida && typeof concederXPLeitura === "function") {
     concederXPLeitura(runaId);
   }
@@ -75,7 +75,7 @@ function montarBarraNavegacao() {
     botao.title = bloco.title;
     botao.className = "botao-bloco-nav";
     // "data-nav-bloco" (e NÃO "data-bloco-id") de propósito: o atributo
-    // data-bloco-id é o contrato dos painéis com jogo.js/app.js, e usá-lo
+    // data-bloco-id é o contrato dos painéis com jogo-5-julgamentos.js/app.js, e usá-lo
     // aqui faria os botões da barra serem confundidos com os painéis.
     botao.dataset.navBloco = bloco.id;
     // A cor vem dos dados de cada bloco; o CSS deriva gradiente e brilho dela

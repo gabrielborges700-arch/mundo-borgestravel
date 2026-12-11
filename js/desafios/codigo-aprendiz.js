@@ -1,6 +1,6 @@
 /**
  * codigo-aprendiz.js — O CÓDIGO DO APRENDIZ (etapa F3, 30/11/2026)
- * O visual fica em estilos/codigo-aprendiz.css. Carregar DEPOIS do jogo.js.
+ * O visual fica em estilos/codigo-aprendiz.css. Carregar DEPOIS das 5 partes do jogo.
  *
  * O QUE ELE FAZ
  *  O progresso fica só no navegador. Trocar de celular ou limpar o navegador

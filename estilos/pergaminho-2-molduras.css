@@ -575,8 +575,8 @@
 /* Botões de Julgamento (dentro dos quadros dos reinos): placa de LACRE.
    - Julgamento liberado: cera vermelha, letra #f5dc9a (6,9:1);
    - Julgamento Supremo (sempre o 2º botão seguido): lacre PRETO; o aro
-     rubro #c0392b continua vindo do jogo.js;
-   - já superados (o jogo.js deixa a 60% de transparência): voltam a ser
+     rubro #c0392b continua vindo do jogo-5-julgamentos.js;
+   - já superados (o jogo-5-julgamentos.js deixa a 60% de transparência): voltam a ser
      madeira, porque cera a 60% sobre madeira não teria contraste. */
 .botao-julgamento-reino {
   background:

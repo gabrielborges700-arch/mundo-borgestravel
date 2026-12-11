@@ -62,7 +62,7 @@ function criarPainelSimulacao(runaId) {
 
   construtor(painel);
 
-  // Hook do sistema de jogo (jogo.js) — concede XP na primeira interação real
+  // Hook do sistema de jogo (jogo-1-estado.js) — concede XP na primeira interação real
   // (mover slider, clicar botão) dentro do painel de simulação dessa runa.
   const notificarInteracao = () => {
     if (typeof notificarSimuladorUsado === "function") notificarSimuladorUsado(runaId);

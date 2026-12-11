@@ -51,7 +51,7 @@ function renderizarListaBlocos() {
     renderizarAcordeaoBlocos(container);
   }
 
-  // Hook do sistema de jogo (jogo.js) — injeta botões de missão nos blocos
+  // Hook do sistema de jogo (jogo-5-julgamentos.js) — injeta botões de missão nos blocos
   // completos toda vez que a lista de blocos é (re)desenhada.
   if (typeof aposRenderizarBlocos === "function") aposRenderizarBlocos();
 

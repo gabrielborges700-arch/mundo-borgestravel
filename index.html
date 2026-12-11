@@ -142,7 +142,7 @@
       </p>
     </section>
 
-    <!-- Galeria de conquistas — populada dinamicamente pelo jogo.js -->
+    <!-- Galeria de conquistas — populada dinamicamente pelo jogo-2-conquistas.js -->
     <section id="galeria-conquistas" aria-label="Conquistas" style="margin-top:2.5rem;"></section>
 
   </main>
@@ -159,7 +159,7 @@
        base.js (o kit comum: armazenamento, "menos movimento", SVG e avisos) vem antes de
        todos; depois vem o conteúdo (js/dados: reinos-comeco.js cria as listas vazias e
        cada reino põe a sua parte, do 0 ao 6, depois a Ilha e a Crônica); brasoes.js lê
-       esse conteúdo; app.js e jogo.js chamam todos eles (sempre com typeof).
+       esse conteúdo; app.js e o jogo (jogo-1 a jogo-5) chamam todos eles (sempre com typeof).
        Quem age depois de uma função do jogo se inscreve nos avisos do base.js
        (depoisDeRodar), e os avisos rodam na ordem destes <script> -->
   <script src="js/nucleo/base.js?fr=30"></script>
@@ -190,7 +190,11 @@
   <script src="js/ambiente/som.js?fr=30"></script>
   <script src="js/ambiente/portal.js?fr=30"></script>
   <script src="js/nucleo/app.js?fr=30"></script>
-  <script src="js/nucleo/jogo.js?fr=30"></script>
+  <script src="js/nucleo/jogo-1-estado.js?fr=30"></script>
+  <script src="js/nucleo/jogo-2-conquistas.js?fr=30"></script>
+  <script src="js/nucleo/jogo-3-diario.js?fr=30"></script>
+  <script src="js/nucleo/jogo-4-sprint-torre.js?fr=30"></script>
+  <script src="js/nucleo/jogo-5-julgamentos.js?fr=30"></script>
   <script src="js/desafios/cadeados.js?fr=30"></script>
   <script src="js/mapa/painel-reino.js?fr=30"></script>
   <script src="js/mapa/horizonte.js?fr=30"></script>

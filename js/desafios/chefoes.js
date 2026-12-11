@@ -6,7 +6,7 @@
  *  (um por pergunta). A criança responde tudo e, ao CONFIRMAR, cada acerto
  *  vira um golpe: o vilão treme e perde um coração. Com 4 golpes ou mais ele
  *  é derrotado (é a mesma regra de sempre: 4 de 5 para passar).
- *  Nada da regra do jogo muda: o resultado continua vindo do jogo.js, e este
+ *  Nada da regra do jogo muda: o resultado continua vindo do jogo-5-julgamentos.js, e este
  *  arquivo só "encena" a luta. Quem pediu "menos movimento" no aparelho vê o
  *  resultado direto, sem tremer nem cair.
  *
@@ -128,11 +128,11 @@
 
     var confirmar = painel.querySelector("#confirmar-missao-boss");
     if (!confirmar) return;
-    // Este "ouvinte" é ligado DEPOIS do do jogo.js: quando ele roda, o resultado já foi escrito
+    // Este "ouvinte" é ligado DEPOIS do do jogo-5-julgamentos.js: quando ele roda, o resultado já foi escrito
     confirmar.addEventListener("click", function () {
       var resultado = painel.querySelector("#resultado-missao-boss strong");
       var achado = resultado && /(\d+)\s*\/\s*5/.exec(resultado.textContent);
-      if (!achado) return; // faltou responder alguma pergunta: o jogo.js já avisou
+      if (!achado) return; // faltou responder alguma pergunta: o jogo-5-julgamentos.js já avisou
       encenar(arena, vilao, Math.min(VIDAS, parseInt(achado[1], 10)));
       if (arena.scrollIntoView) {
         try { arena.scrollIntoView({ block: "nearest", behavior: menosMovimento() ? "auto" : "smooth" }); } catch (e) { arena.scrollIntoView(); }

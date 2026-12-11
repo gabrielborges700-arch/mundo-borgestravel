@@ -263,7 +263,7 @@
   .mm-mapa > .tile-reino .tile-cabecalho:hover .tile-subtitulo,
   .mm-mapa > .tile-reino .tile-cabecalho:focus-visible .tile-subtitulo { display: block; animation: mmAparece 0.2s ease both; }
 
-  /* Botões de Julgamento (jogo.js) viram estandartes pequenos sob o nome */
+  /* Botões de Julgamento (jogo-5-julgamentos.js) viram estandartes pequenos sob o nome */
   .mm-mapa > .tile-reino > .btn-gotico {
     display: block; width: max-content !important; max-width: 160%; margin: 0.35rem auto 0 !important;
     position: relative; left: 50%; transform: translateX(-50%);

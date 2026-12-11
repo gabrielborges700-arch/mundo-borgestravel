@@ -16,7 +16,7 @@
  *   (navegacao.js), no formato {"mudo":false,"ambiente":false}.
  * - Navegador sem Web Audio (ou que bloqueia): tudo vira silêncio, sem erro.
  *
- * API pública (funções de topo, chamadas por app.js, jogo.js e navegacao.js
+ * API pública (funções de topo, chamadas por app.js, pelas partes do jogo e navegacao.js
  * sempre com guarda `typeof somTocar === "function"`):
  *   somTocar(tipo, blocoId?) — tipo: "runa" | "xp" | "conquista" | "acerto" |
  *                              "erro" | "reino" (blocoId afina o tom do reino)

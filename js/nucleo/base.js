@@ -67,7 +67,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 // EMBRULHAVA: guardava a antiga e punha outra no lugar. Funcionava, mas
 // prendia tudo à ordem exata dos <script>, e um erro num embrulho derrubava
 // os que vinham depois. Agora o arquivo dono da função a deixa avisar, uma vez:
-//     anunciarFuncao("aposRenderizarBlocos");               (no topo do jogo.js)
+//     anunciarFuncao("aposRenderizarBlocos");               (no topo do jogo-5-julgamentos.js)
 // e quem precisa se inscreve, em qualquer arquivo:
 //     depoisDeRodar("aposRenderizarBlocos", function () { decorar(); });
 // Os inscritos rodam na ordem em que se inscreveram (a dos <script> no

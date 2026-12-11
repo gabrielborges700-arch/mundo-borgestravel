@@ -4,7 +4,7 @@
  * Fica FORA de reinosDados e de dadosEspecificosCards de propósito:
  * o certificado final e o contador "X/45 runas lidas" derivam daquelas
  * estruturas, e as runas negras não podem inflar essas contas.
- * A leitura das runas negras é guardada em runasNegrasLidas (jogo.js),
+ * A leitura das runas negras é guardada em runasNegrasLidas (jogo-1-estado.js),
  * nunca em borgestravel_runas_lidas.
  *
  * Neste arquivo: a Ilha com as 7 runas negras (E.1 a E.7) e o guardião

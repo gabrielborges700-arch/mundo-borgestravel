@@ -297,7 +297,7 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
 }
 #modal-overlay .painel-leitura > #botao-favoritar-runa ~ h2:first-of-type::before { width: 4.25rem; } /* ☆ + ✕ */
 
-/* Modais do jogo.js (Julgamentos, Diário, Sprint, Torre, Certificado): mesmo ✕ no canto, mesmo calço.
+/* Modais do jogo (jogo-2 a jogo-5: Julgamentos, Diário, Sprint, Torre, Certificado): mesmo ✕ no canto, mesmo calço.
    Mais largo que o da runa porque esses painéis têm padding lateral menor (1.5rem–2rem).
    No modal da runa continua valendo a regra de cima, que é mais específica. */
 .painel-leitura > [id^="fechar-modal"] ~ h2:first-of-type::before,
@@ -368,10 +368,10 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
 
 /* ---------- 17. Fase 9 — Sistema de jogo: desafios resolvidos, certificado e impressão ---------- */
 
-/* Pilha de toasts (jogo.js, obterPilhaToasts): mesmo canto do Oráculo, mas
+/* Pilha de toasts (jogo-2-conquistas.js, obterPilhaToasts): mesmo canto do Oráculo, mas
    começando ACIMA do avatar dele (56px + 8px da flutuação) — antes pintava por
    cima do mago. Não recebe clique: um aviso nunca bloqueia o que está embaixo.
-   O jogo.js deixa no máximo 4 toasts visíveis. */
+   O jogo-2-conquistas.js deixa no máximo 4 toasts visíveis. */
 #pilha-toasts {
   position: fixed; bottom: calc(1rem + 56px + 0.85rem); right: 1rem; z-index: 60;
   max-width: calc(100vw - 2rem); pointer-events: none;
@@ -387,10 +387,10 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
   box-shadow: 0 0 0 2px rgba(6,7,10,0.85), 0 0 14px rgba(192,57,43,0.55);
 }
 
-/* Diário, "Progresso por reino" (jogo.js): o nome na cor pura do reino sobre o
+/* Diário, "Progresso por reino" (jogo-3-diario.js): o nome na cor pura do reino sobre o
    pergaminho dava 1,1 a 3,8:1 (ciano e dourado ~1,1–1,5:1). Como o fundo é
    claro, o TEXTO é escurecido mantendo o matiz: 30% da cor do reino + preto
-   (só preto, pra não desviar o matiz), calculado pelo jogo.js (misturarCorReino)
+   (só preto, pra não desviar o matiz), calculado pelo jogo-3-diario.js (misturarCorReino)
    e posto inline em --cor-reino-texto. Sobre o pergaminho mais escuro (#e0d2af)
    dá 7,2 a 11:1 e, na linha de reino completo (opacidade 0,85), 5,2 a 7,9:1 —
    o pior é o ciano. O marcador redondo leva o hex puro (--cor-reino; o aro
@@ -833,7 +833,7 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
   box-shadow: inset 0 1px 3px rgba(0,0,0,0.4);
 }
 
-/* Widgets do jogo na barra (classes aplicadas pelo jogo.js) */
+/* Widgets do jogo na barra (classes aplicadas pelo jogo-1, jogo-2 e jogo-3) */
 .widget-chama {
   font-size: 0.72rem; color: #ff9166; white-space: nowrap; font-weight: bold;
   flex-shrink: 0; text-shadow: 0 0 10px rgba(255,106,0,0.5);
@@ -1086,7 +1086,7 @@ body > footer { padding: 2rem 1rem; }
     }
   }
 
-  /* Botões de Julgamento (injetados pelo jogo.js na raiz do tile) — versão compacta */
+  /* Botões de Julgamento (injetados pelo jogo-5-julgamentos.js na raiz do tile) — versão compacta */
   .tile-reino .btn-gotico { font-size: 0.62rem !important; padding: 0.4rem 0.5rem; letter-spacing: 0.08em; }
 
   /* Trilha tracejada "fluindo" ligando os blocos na ordem 0→6.
@@ -1633,7 +1633,7 @@ body > footer { padding: 2rem 1rem; }
 
 
 /* ---------- 27. Escudos trancados (cadeados.js) ---------- */
-/* Brasão acorrentado com cadeado nas provas que o jogo.js JÁ trava
+/* Brasão acorrentado com cadeado nas provas que o jogo JÁ trava
    (Julgamento, Supremo, Sprint/Torre sem pool, Certificado, selos).
    Só aviso visual: nada aqui é clicável nem bloqueia conteúdo. O brasão
    escurece pelo .escudo-modulo-bloqueado (seção 7); o cadeado é um svg
@@ -1674,9 +1674,9 @@ body > footer { padding: 2rem 1rem; }
   flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
-/* Botão do jogo.js recém-destrancado nesta visita: 3 pulsos dourados e
+/* Botão do jogo-5-julgamentos.js recém-destrancado nesta visita: 3 pulsos dourados e
    depois brilho parado até o 1º clique. O !important na borda vence o
-   border-color inline do botão do Supremo (#c0392b, posto pelo jogo.js). */
+   border-color inline do botão do Supremo (#c0392b, posto pelo jogo-5-julgamentos.js). */
 @keyframes brilho-recem-destrancado {
   0%, 100% { box-shadow: 0 4px 12px rgba(0,0,0,0.7), 0 0 6px rgba(212,175,55,0.35); }
   50%      { box-shadow: 0 4px 12px rgba(0,0,0,0.7), 0 0 20px rgba(212,175,55,0.85), 0 0 0 2px rgba(212,175,55,0.6); }
@@ -1692,7 +1692,7 @@ body > footer { padding: 2rem 1rem; }
 
 /* Selos ainda não conquistados: legíveis (sem a opacidade 0,35), com
    borda tracejada e cadeado no canto. Nome em #a89c80 ≈ 6,1:1 sobre #1c1e22.
-   O !important vence o "border: 1px solid" inline do jogo.js sem mexer nele
+   O !important vence o "border: 1px solid" inline do jogo-2-conquistas.js sem mexer nele
    (largura e cor bronze continuam as do inline) */
 .selo-trancado { position: relative; border-style: dashed !important; }
 .selo-trancado .selo-icone { opacity: 0.45; }
@@ -1702,7 +1702,7 @@ body > footer { padding: 2rem 1rem; }
 }
 .selo-cadeado svg, .selo-cadeado-mini svg, .certificado-cadeado svg { display: block; width: 100%; height: 100%; }
 
-/* Sprint e Torre sem nenhum reino completo: continuam clicáveis (o jogo.js
+/* Sprint e Torre sem nenhum reino completo: continuam clicáveis (o jogo-4-sprint-torre.js
    explica no clique); só ganham o mini cadeado e ficam um pouco apagados */
 .selo-cadeado-mini {
   display: inline-block; width: 12px; height: 12px; margin-right: 0.35rem;

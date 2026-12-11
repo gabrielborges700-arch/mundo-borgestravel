@@ -14,11 +14,11 @@
  * Ficaram de fora de propósito: CardTempo (dado inventado), AguiaDecorativa
  * (flutuação infinita) e GaleriaReinos (reinos "EM BREVE" trancados).
  *
- * Carregar DEPOIS do jogo.js (e do cadeados.js, se existir): age depois de
+ * Carregar DEPOIS das 5 partes do jogo (e do cadeados.js, se existir): age depois de
  * aposRenderizarBlocos e abrirModalDiario (avisos do base.js; fim do arquivo). Depende de
  * reinosDados, dadosEspecificosCards, ilhaAmaldicoada (js/dados),
  * obterRunasLidas (navegacao.js), modoMapaDesktop, calcularProgressoBloco,
- * calcularProgressoIlha (app.js) e obterEstadoJogo (jogo.js) — todos
+ * calcularProgressoIlha (app.js) e obterEstadoJogo (jogo-1-estado.js) — todos
  * consultados com typeof.
  */
 
@@ -359,7 +359,7 @@ function inserirPainelDoReinoNoDiario() {
   painelDoReinoAnimar(secao);
 }
 
-// ---------- Ligação com app.js/jogo.js (avisos do base.js) ----------
+// ---------- Ligação com app.js, jogo-3-diario.js e jogo-5-julgamentos.js (avisos do base.js) ----------
 
 // aposRenderizarBlocos roda no fim de todo renderizarListaBlocos e direto
 // depois de vencer um Julgamento: os anéis são redesenhados logo depois.
