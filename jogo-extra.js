@@ -24,7 +24,7 @@
  *
  * Chaves novas: borgestravel_guia, borgestravel_bau, borgestravel_preferencias.
  * Nenhum texto de conteúdo novo: cartas e vilões vêm do dados.js e do chefoes.js.
- * Encadeia aposRenderizarBlocos e atualizarBarraXP. Tirar esta linha e a do CSS desfaz.
+ * Age depois de aposRenderizarBlocos e atualizarBarraXP (avisos do base.js). Tirar esta linha e a do CSS desfaz.
  */
 (function () {
   "use strict";

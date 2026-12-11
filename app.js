@@ -10,9 +10,12 @@
  * (carregado antes deste arquivo no index.html).
  */
 
-// renderizarListaBlocos avisa quando roda (base.js): o mapa-mundo se inscreve
-// antes (um quadro aberto só na carta) e a missao-xp depois.
-anunciarFuncao("renderizarListaBlocos");
+// Funções que avisam quando rodam (base.js): outros arquivos se inscrevem com
+// antesDeRodar/depoisDeRodar("nome", ...) em vez de embrulhar a função.
+anunciarFuncao("renderizarListaBlocos"); // antes: mapa-mundo (um quadro aberto só na carta) · depois: missao-xp
+anunciarFuncao("abrirModalRuna");        // glossario, atlas, vida, livro, termometro (nessa ordem: o termômetro usa o rodapé do livro)
+anunciarFuncao("abrirModalRunaNegra");   // glossario, atlas, vida, livro, termometro
+anunciarFuncao("fecharModalRuna");       // vida (carimbo de cera)
 
 let blocoAbertoId = null; // qual bloco está expandido (modo lista/celular)
 let blocosAbertosDesktop = []; // ids abertos no Mapa do Reino (telas largas), em ordem de abertura

@@ -13,17 +13,17 @@
  *   - no celular/tablet o mapa vira uma TRILHA vertical em zigue-zague: cada
  *     reino é uma parada da trilha e o quadro das runas abre ali mesmo.
  *
- * Nenhum .js existente é editado: este arquivo só ENCADEIA funções globais
- * (renderizarListaBlocos e aposRenderizarBlocos) e decora o DOM que o
- * app.js já desenha. Os contratos com os testes e com os outros arquivos
+ * Este arquivo só se inscreve nos avisos de funções globais (base.js: antes
+ * de renderizarListaBlocos e depois de aposRenderizarBlocos) e decora o DOM
+ * que o app.js já desenha. Os contratos com os testes e com os outros arquivos
  * ficam intactos: [data-bloco-id], .tile-reino, .tile-cabecalho,
  * .cabecalho-bloco, .painel-runas-aberto e os botões de Julgamento.
  * Tudo o que é desenho é aria-hidden; o nome acessível continua sendo o
  * aria-label do .tile-cabecalho (desktop) e o <h2> do reino.
  *
- * Carregar POR ÚLTIMO (depois do vida.js): assim o encadeamento de
- * aposRenderizarBlocos roda depois de jogo.js, cadeados.js, painel-reino.js,
- * horizonte.js, revelar.js e vida.js já terem mexido nos quadros.
+ * Carregar DEPOIS do vida.js: assim, no aviso de aposRenderizarBlocos, ele
+ * roda depois que cadeados.js, painel-reino.js, horizonte.js, revelar.js e
+ * vida.js já mexeram nos quadros.
  * CSS: estilos/mapa-mundo.css.
  */
 (function () {
@@ -717,7 +717,7 @@
       palco.appendChild(grade);
     }
 
-    // Só UM reino aberto por vez na carta (o encadeamento abaixo garante isso)
+    // Só UM reino aberto por vez na carta (o antesDeRodar lá embaixo garante isso)
     var painel = lista.querySelector(".painel-runas-aberto");
     var tileAberto = grade.querySelector(".tile-reino.tile-aberto");
     var idAberto = tileAberto ? tileAberto.getAttribute("data-bloco-id") : null;
@@ -892,7 +892,7 @@
   }
 
   // ---------------------------------------------------------------------
-  // Encadeamentos
+  // Avisos (base.js)
   // ---------------------------------------------------------------------
   function decorar() {
     var lista = document.getElementById("lista-blocos");

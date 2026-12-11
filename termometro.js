@@ -22,8 +22,8 @@
  *  As respostas aparecem na aba "Respostas" do formulário (dá para abrir
  *  numa planilha e ver quais runas estão difíceis).
  *
- * REGRAS: nenhum .js existente é editado; encadeia abrirModalRuna e
- * abrirModalRunaNegra, depois que o livro.js montou as páginas.
+ * REGRAS: age depois de abrirModalRuna e abrirModalRunaNegra (avisos do
+ * base.js), depois que o livro.js montou as páginas.
  */
 (function () {
   "use strict";
@@ -106,15 +106,8 @@
     if (rodape) painel.insertBefore(caixa, rodape); else painel.appendChild(caixa);
   }
 
-  ["abrirModalRuna", "abrirModalRunaNegra"].forEach(function (nome) {
-    var original = window[nome];
-    if (typeof original !== "function") return;
-    window[nome] = function (runa) {
-      var r = original.apply(this, arguments);
-      try { montar(String(runa)); } catch (e) { if (window.console) console.error("termometro:", e); }
-      return r;
-    };
-  });
+  depoisDeRodar("abrirModalRuna", function (resultado, runa) { montar(String(runa)); });
+  depoisDeRodar("abrirModalRunaNegra", function (resultado, runa) { montar(String(runa)); });
 
   window.termometroRunas = { respostas: respostas, FORMULARIO: FORMULARIO };
 })();

@@ -15,7 +15,7 @@
  *     ganha bandeirolas e fogos de artifício em rajadas a cada ~6 s.
  *
  * REGRAS
- *  - Nenhum arquivo antigo é alterado: encadeia aposRenderizarBlocos e
+ *  - Age depois de aposRenderizarBlocos (avisos do base.js) e
  *    acrescenta peças ao DOM que o mapa-mundo.js já desenhou. Tudo é
  *    aria-hidden. Um erro aqui nunca derruba o mapa.
  *  - Com prefers-reduced-motion os viajantes ficam PARADOS na estrada, a

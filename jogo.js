@@ -26,13 +26,15 @@
 
 // Funções que avisam quando rodam (base.js): outros arquivos se inscrevem com
 // depoisDeRodar("nome", ...) em vez de embrulhar a função.
-anunciarFuncao("aposRenderizarBlocos");       // cadeados, painel-reino, horizonte, revelar, mapa-mundo, obras, relogio, estradas, mapa-jogo, acabamento, gaveta, jogo-extra
+anunciarFuncao("aposRenderizarBlocos");       // cadeados, painel-reino, horizonte, revelar, vida, mapa-mundo, obras, relogio, estradas, mapa-jogo, acabamento, gaveta, jogo-extra
 anunciarFuncao("abrirModalDiario");           // painel-reino, glossario, codigo-aprendiz
 anunciarFuncao("atualizarBarraXP");           // missao-xp, jogo-extra
 anunciarFuncao("atualizarGaleriaConquistas"); // cadeados
-anunciarFuncao("abrirModalMissaoBoss");       // chefoes
+anunciarFuncao("abrirModalMissao");           // vida
+anunciarFuncao("abrirModalMissaoBoss");       // chefoes, vida
 anunciarFuncao("concederConquistaPonte");     // obras
 anunciarFuncao("atualizarBrasaoAvatar");      // palco
+anunciarFuncao("mostrarToast");               // vida (o Mago comemora)
 
 const CHAVE_JOGO = "borgestravel_jogo";
 

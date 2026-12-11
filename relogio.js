@@ -13,7 +13,7 @@
  *  Confere a hora a cada minuto e ao voltar para a aba.
  *
  * REGRAS
- *  - Nenhum arquivo antigo é alterado: encadeia aposRenderizarBlocos (o
+ *  - Age depois de aposRenderizarBlocos, pelos avisos do base.js (o
  *    render refaz a lista dos reinos) e só usa globais com typeof.
  *  - Nada é salvo: a hora vem sempre do relógio do aparelho.
  *

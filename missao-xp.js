@@ -11,8 +11,8 @@
  *        pessoa tocou e voa até a barra de XP, que brilha ao receber.
  *        Quem pediu "menos movimento" no aparelho vê só o brilho.
  *
- * REGRAS: nenhum .js existente é editado. Encadeia atualizarBarraXP (jogo.js),
- * renderizarListaBlocos (app.js) e usa sugerirProximoPasso (jogo.js).
+ * REGRAS: age depois de atualizarBarraXP (jogo.js) e renderizarListaBlocos
+ * (app.js), pelos avisos do base.js, e usa sugerirProximoPasso (jogo.js).
  */
 (function () {
   "use strict";

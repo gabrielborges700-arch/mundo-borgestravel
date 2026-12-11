@@ -15,8 +15,8 @@
  *        missão e nos botões da prévia.
  *      Respeitam o botão de silenciar (somTocar não toca com o mudo ligado).
  *
- * Nenhum .js existente é editado: acrescenta 2 efeitos ao EFEITOS_SOM e
- * encadeia aposRenderizarBlocos.
+ * Acrescenta 2 efeitos ao EFEITOS_SOM e age depois de aposRenderizarBlocos
+ * (avisos do base.js).
  */
 (function () {
   "use strict";

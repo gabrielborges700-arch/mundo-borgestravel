@@ -12,6 +12,9 @@
  *   mudou para o base.js, que carrega antes de todos.
  */
 
+// irParaBloco avisa quando roda (base.js): o vida.js se inscreve (o "pouso" no reino)
+anunciarFuncao("irParaBloco");
+
 const CHAVE_PROGRESSO = "borgestravel_runas_lidas";
 
 // (o armazenamento seguro — armazenamentoLer/armazenamentoGravar — mora no base.js)

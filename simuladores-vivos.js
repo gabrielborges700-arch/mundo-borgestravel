@@ -32,8 +32,8 @@
  * mostradores) e são aria-hidden. Os desenhos antigos (decorativos) ficam
  * escondidos por CSS, sem sair do DOM.
  *
- * Carregar logo DEPOIS do simuladores-polimento.js: encadeia a função
- * global criarPainelSimulacao. CSS: estilos/simuladores-vivos.css.
+ * Carregar logo DEPOIS do simuladores-polimento.js: age depois da função
+ * global criarPainelSimulacao (avisos do base.js). CSS: estilos/simuladores-vivos.css.
  */
 (function () {
   "use strict";

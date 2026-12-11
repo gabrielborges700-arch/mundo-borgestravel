@@ -17,9 +17,9 @@
  *  Navegação:  19 virar a página na Crônica · 20 "pouso" no reino da gema
  *
  * REGRAS SEGUIDAS
- *  - Nenhum .js existente é editado: este arquivo encadeia funções do jogo
- *    (abrirModalRuna, fecharModalRuna, irParaBloco, mostrarToast...), do
- *    mesmo jeito do painel-reino.js e do revelar.js.
+ *  - Age depois de funções do jogo (abrirModalRuna, fecharModalRuna,
+ *    irParaBloco, mostrarToast...) pelos avisos do base.js (depoisDeRodar),
+ *    como o painel-reino.js e o revelar.js.
  *  - Só se anima transparência e as propriedades translate/rotate/scale
  *    (nunca o "transform" que o JavaScript do jogo usa).
  *  - Quem pediu "menos movimento" no aparelho: nada se mexe. As dicas do
@@ -37,18 +37,6 @@
 
   function janelaAberta() {
     return !!document.querySelector('#modal-overlay, [id^="modal-"][id$="-overlay"], .cronica-overlay, .portal-magico, .vida-nivel');
-  }
-  // Encadeia uma função global do jogo sem substituir os outros encadeamentos
-  function encadear(nome, depois, antes) {
-    var original = window[nome];
-    if (typeof original !== "function") return;
-    window[nome] = function () {
-      var dado;
-      try { if (antes) dado = antes.apply(this, arguments); } catch (e) {}
-      var resultado = original.apply(this, arguments);
-      try { if (depois) depois.call(this, arguments, dado); } catch (e) {}
-      return resultado;
-    };
   }
   function criar(tag, classe, pai, html) {
     var el = document.createElement(tag);
@@ -157,22 +145,26 @@
   // 10. Título da runa escrito à mão quando a janela abre
   // =====================================================================
   var carimboPendente = null;
+  var runaEraNova = false;     // anotado logo antes da janela abrir
+  var janelaHavia = false;     // anotado logo antes da janela fechar
   function runaJaLida(id) {
     try {
       if (/^E\./.test(id)) return typeof runaNegraFoiLida === "function" && runaNegraFoiLida(id);
       return typeof obterRunasLidas === "function" && obterRunasLidas().indexOf(id) >= 0;
     } catch (e) { return true; }
   }
-  function aposAbrirRuna(args, eraNova) {
-    var id = args[0];
+  function aposAbrirRuna(id, eraNova) {
     if (eraNova) carimboPendente = id;
     var titulo = document.querySelector("#modal-overlay .painel-leitura > h2");
     if (titulo && movimento) animarUmaVez(titulo, "vida-escrever", 1200);
   }
-  encadear("abrirModalRuna", aposAbrirRuna, function (id) { return !runaJaLida(id); });
-  encadear("abrirModalRunaNegra", aposAbrirRuna, function (id) { return !runaJaLida(id); });
-  encadear("fecharModalRuna", function (args, havia) {
-    if (!havia || !carimboPendente) return;
+  ["abrirModalRuna", "abrirModalRunaNegra"].forEach(function (nome) {
+    antesDeRodar(nome, function (id) { runaEraNova = !runaJaLida(id); });
+    depoisDeRodar(nome, function (resultado, id) { aposAbrirRuna(id, runaEraNova); });
+  });
+  antesDeRodar("fecharModalRuna", function () { janelaHavia = !!document.getElementById("modal-overlay"); });
+  depoisDeRodar("fecharModalRuna", function () {
+    if (!janelaHavia || !carimboPendente) return;
     var id = carimboPendente;
     carimboPendente = null;
     if (!movimento) return;
@@ -187,7 +179,7 @@
         break;
       }
     }, 60);
-  }, function () { return !!document.getElementById("modal-overlay"); });
+  });
 
   // =====================================================================
   // 8, 11, 16. Números que sobem um por um (contador de runas e Poder
@@ -334,7 +326,7 @@
     trilhasFeitas = agora;
   }
 
-  encadear("aposRenderizarBlocos", function () { marcarGema(); guardioesFalando(); trilhas(); });
+  depoisDeRodar("aposRenderizarBlocos", function () { marcarGema(); guardioesFalando(); trilhas(); });
 
   // =====================================================================
   // 12. Mago vivo: dicas de vez em quando e comemoração nas vitórias
@@ -373,8 +365,8 @@
     var avatar = document.querySelector("#oraculo-container .avatar-mago");
     if (avatar) animarUmaVez(avatar, "vida-comemora", 900);
   }
-  encadear("mostrarToast", function (args) {
-    var texto = String(args[0] || "");
+  depoisDeRodar("mostrarToast", function (resultado, mensagem) {
+    var texto = String(mensagem || "");
     if (/superad|Conquista|destrancad/i.test(texto)) comemorar();
   });
 
@@ -396,8 +388,8 @@
       }
     });
   }
-  encadear("abrirModalMissao", function () { aposAbrirJulgamento("#confirmar-missao", "#resultado-missao"); });
-  encadear("abrirModalMissaoBoss", function () { aposAbrirJulgamento("#confirmar-missao-boss", "#resultado-missao-boss"); });
+  depoisDeRodar("abrirModalMissao", function () { aposAbrirJulgamento("#confirmar-missao", "#resultado-missao"); });
+  depoisDeRodar("abrirModalMissaoBoss", function () { aposAbrirJulgamento("#confirmar-missao-boss", "#resultado-missao-boss"); });
 
   // =====================================================================
   // 19. Crônica: virar a página ao trocar de capítulo
@@ -421,9 +413,8 @@
   // 20. Gema → reino: a rolagem já "voa" até ele; no fim, o quadro pisca
   //     um anel de luz para a criança ver onde chegou
   // =====================================================================
-  encadear("irParaBloco", function (args) {
+  depoisDeRodar("irParaBloco", function (resultado, id) {
     if (!movimento) return;
-    var id = args[0];
     setTimeout(function () {
       var alvo = document.querySelector('#lista-blocos [data-bloco-id="' + id + '"]');
       if (!alvo) return;

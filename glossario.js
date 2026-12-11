@@ -21,8 +21,8 @@
  *  do glossário, as primeiras da lista ganham o sublinhado.
  *
  * Sem bibliotecas e sem "module": funciona abrindo o index.html direto.
- * Nenhum .js existente é editado: este arquivo "encadeia" abrirModalRuna,
- * abrirModalRunaNegra e abrirModalDiario (o mesmo jeito do painel-reino.js).
+ * Age depois de abrirModalRuna, abrirModalRunaNegra e abrirModalDiario, pelos
+ * avisos do base.js (o mesmo jeito do painel-reino.js).
  */
 (function () {
   "use strict";
@@ -289,21 +289,14 @@
   }, true);
   window.addEventListener("resize", function () { fecharBalao(false); });
 
-  // ---------- Encadeia nas janelas de runa ----------
+  // ---------- Depois que uma janela de runa abre (avisos do base.js) ----------
   function aposAbrirRuna() {
     fecharBalao(false);
     var painel = document.querySelector("#modal-overlay .painel-leitura");
     if (painel) marcarTermos(painel);
   }
-  ["abrirModalRuna", "abrirModalRunaNegra"].forEach(function (nome) {
-    var original = window[nome];
-    if (typeof original !== "function") return;
-    window[nome] = function () {
-      var resultado = original.apply(this, arguments);
-      try { aposAbrirRuna(); } catch (erro) {}
-      return resultado;
-    };
-  });
+  depoisDeRodar("abrirModalRuna", function () { aposAbrirRuna(); });
+  depoisDeRodar("abrirModalRunaNegra", function () { aposAbrirRuna(); });
 
   // ---------- Coleção no Diário ----------
   function inserirColecaoNoDiario() {

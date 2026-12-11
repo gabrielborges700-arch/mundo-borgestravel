@@ -32,9 +32,9 @@
  *  resumo, itens (HTML), nota }.
  *
  * REGRAS
- *  - Nenhum arquivo antigo é alterado: este arquivo encadeia
- *    aposRenderizarBlocos (carregado DEPOIS do mapa-mundo.js, para os lugares
- *    do mapa já existirem) e só usa as funções globais com typeof.
+ *  - Age depois de aposRenderizarBlocos, pelos avisos do base.js (carregado
+ *    DEPOIS do mapa-mundo.js, para os lugares do mapa já existirem), e só usa
+ *    as funções globais com typeof.
  *  - Chave no localStorage: borgestravel_obras, pelo wrapper do navegacao.js.
  *    O formato é o mesmo da etapa A1 ({ bloco3: { estado, fraca, cfg, laudo,
  *    ... } }), então o save da Ponte dos Tendões continua valendo.
@@ -746,7 +746,7 @@
   }
 
   // ---------------------------------------------------------------------
-  // Encadeamentos
+  // Cliques e avisos (base.js)
   // ---------------------------------------------------------------------
   document.addEventListener("click", function (ev) {
     var alvo = ev.target && ev.target.closest ? ev.target.closest("[data-ob-abrir]") : null;

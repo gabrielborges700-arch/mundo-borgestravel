@@ -21,7 +21,7 @@
  *  latitude vira y), por isso a conta para pôr o ponto no lugar é simples.
  *
  * Sem bibliotecas e sem "module": funciona abrindo o index.html direto.
- * Nenhum .js existente é editado (encadeia abrirModalRuna e abrirModalRunaNegra).
+ * Age depois de abrirModalRuna e abrirModalRunaNegra, pelos avisos do base.js.
  */
 (function () {
   "use strict";
@@ -333,13 +333,6 @@
     if (divisores.length > 1) painel.insertBefore(caixa, divisores[1]);
     else painel.appendChild(caixa);
   }
-  ["abrirModalRuna", "abrirModalRunaNegra"].forEach(function (nome) {
-    var original = window[nome];
-    if (typeof original !== "function") return;
-    window[nome] = function (runaId) {
-      var resultado = original.apply(this, arguments);
-      try { aposAbrirRuna(runaId); } catch (erro) {}
-      return resultado;
-    };
-  });
+  depoisDeRodar("abrirModalRuna", function (resultado, runaId) { aposAbrirRuna(runaId); });
+  depoisDeRodar("abrirModalRunaNegra", function (resultado, runaId) { aposAbrirRuna(runaId); });
 })();

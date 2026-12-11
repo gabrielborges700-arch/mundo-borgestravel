@@ -12,7 +12,7 @@
  *      trilha). Os trechos já acesos correm devagar (CSS).
  *
  * Quem pediu "menos movimento": nada corre nem pulsa; o brilho fica parado.
- * Nenhum .js existente é editado (encadeia aposRenderizarBlocos).
+ * Age depois de aposRenderizarBlocos, pelos avisos do base.js (depoisDeRodar).
  */
 (function () {
   "use strict";

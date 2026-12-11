@@ -14,8 +14,8 @@
  * Ficaram de fora de propósito: CardTempo (dado inventado), AguiaDecorativa
  * (flutuação infinita) e GaleriaReinos (reinos "EM BREVE" trancados).
  *
- * Carregar DEPOIS do jogo.js (e do cadeados.js, se existir): encadeia
- * aposRenderizarBlocos e abrirModalDiario (ver o fim do arquivo). Depende de
+ * Carregar DEPOIS do jogo.js (e do cadeados.js, se existir): age depois de
+ * aposRenderizarBlocos e abrirModalDiario (avisos do base.js; fim do arquivo). Depende de
  * reinosDados, dadosEspecificosCards, ilhaAmaldicoada (dados.js),
  * obterRunasLidas (navegacao.js), modoMapaDesktop, calcularProgressoBloco,
  * calcularProgressoIlha (app.js) e obterEstadoJogo (jogo.js) — todos
@@ -153,7 +153,7 @@ function anelReinoDesenharNoPainel(painel) {
   anel.setAttribute("title", rotulo);
 }
 
-// Chamado (pelo encadeamento) no fim de todo renderizarListaBlocos — inclusive
+// Chamado (pelo aviso de aposRenderizarBlocos) no fim de todo renderizarListaBlocos — inclusive
 // a cada runa lida — e direto depois de vencer um Julgamento, sem re-render.
 // Sem animação aqui de propósito: o cabeçalho é redesenhado a cada leitura e o
 // arco "encheria do zero" toda vez, piscando.

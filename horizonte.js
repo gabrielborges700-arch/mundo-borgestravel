@@ -24,7 +24,7 @@
  * chave) o estado atual é gravado sem animar; com movimento reduzido, só acende.
  *
  * Carregar DEPOIS do jogo.js (e do cadeados.js/painel-reino.js, se existirem):
- * encadeia aposRenderizarBlocos (ver o fim do arquivo). Depende de reinosDados
+ * age depois de aposRenderizarBlocos (avisos do base.js; fim do arquivo). Depende de reinosDados
  * (dados.js), armazenamentoLer/armazenamentoGravar (navegacao.js) e
  * calcularProgressoBloco (app.js) — todos consultados com typeof.
  */

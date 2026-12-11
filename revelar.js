@@ -24,9 +24,8 @@
  *  - Se o foco do teclado cair num quadro escondido, ele aparece na hora.
  *
  * Sem bibliotecas e sem "module": funciona abrindo o index.html direto.
- * Carregar DEPOIS do horizonte.js: encadeia aposRenderizarBlocos sem
- * substituir os invólucros do cadeados.js, painel-reino.js e horizonte.js.
- * Nenhum outro .js do site é editado.
+ * Carregar DEPOIS do horizonte.js: age depois de aposRenderizarBlocos
+ * (avisos do base.js), depois do cadeados.js, painel-reino.js e horizonte.js.
  *
  * EXTRAS (o dono ainda pode vetar): estrela cadente rara e faíscas ao
  * completar um reino. Ficam no fim, na seção "EXTRAS"; para tirar, apague

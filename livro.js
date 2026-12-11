@@ -17,9 +17,10 @@
  *     o rodapé com ‹ › e uma folha decorativa para a animação;
  *   - sem JavaScript ou com erro aqui, a runa abre inteira como antes.
  *
- * Carregar DEPOIS de atlas.js, glossario.js e vida.js (eles também
- * encadeiam abrirModalRuna/abrirModalRunaNegra e precisam ter terminado
- * de mexer no painel quando o livro for montado). O index.html carrega
+ * Carregar DEPOIS de atlas.js, glossario.js e vida.js (eles também agem
+ * depois de abrirModalRuna/abrirModalRunaNegra e precisam ter terminado
+ * de mexer no painel quando o livro for montado; os avisos do base.js
+ * rodam na ordem dos <script>). O index.html carrega
  * este arquivo no fim, junto com o mapa-mundo.js.
  */
 (function () {
@@ -252,17 +253,9 @@
     painel._livroIrPara = function (id) { irPara(ordem.indexOf(id), false); };
   }
 
-  function encadear(nome, negra) {
-    var original = window[nome];
-    if (typeof original !== "function") return;
-    window[nome] = function () {
-      var resultado = original.apply(this, arguments);
-      try { montarLivro(negra); } catch (e) { /* sem livro, a runa abre inteira como antes */ }
-      return resultado;
-    };
-  }
-  encadear("abrirModalRuna", false);
-  encadear("abrirModalRunaNegra", true);
+  // Se montarLivro der erro, o aviso só registra no console: a runa abre inteira, como antes
+  depoisDeRodar("abrirModalRuna", function () { montarLivro(false); });
+  depoisDeRodar("abrirModalRunaNegra", function () { montarLivro(true); });
 
   window.livroRuna = {
     irPara: function (id) {

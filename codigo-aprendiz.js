@@ -18,7 +18,7 @@
  *  Nenhum dado pessoal sai do aparelho: o código fica com o próprio jovem.
  *
  * REGRAS
- *  - jogo.js não é editado: este arquivo encadeia abrirModalDiario.
+ *  - Age depois de abrirModalDiario, pelos avisos do base.js (depoisDeRodar).
  *  - Ler/gravar sempre por armazenamentoLer/armazenamentoGravar (navegacao.js).
  *
  * PARA TESTES: window.codigoAprendiz.gerar() e .ler(codigo) (devolvem Promises).

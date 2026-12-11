@@ -1,7 +1,7 @@
 /**
  * mapa-jogo.js — PLACAS QUE SE ABREM, PEÃO E NÉVOA (etapas D3, E1.1 e E1.2, 30/11/2026)
  * O visual fica em estilos/mapa-jogo.css. Carregar DEPOIS do mapa-mundo.js,
- * do obras.js e do relogio.js (encadeia aposRenderizarBlocos depois deles).
+ * do obras.js e do relogio.js (no aviso de aposRenderizarBlocos, roda depois deles).
  *
  * D3 · PLACAS QUE SE ABREM (mapa do computador): parado, cada reino mostra o
  *      desenho, o nome e um ANEL de progresso. Ao passar o mouse, focar pelo

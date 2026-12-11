@@ -20,8 +20,8 @@
  * "Destrancou nesta visita" fica só em memória (nada vai pro armazenamento):
  * toast 🔓 + brilho dourado no botão recém-liberado até o primeiro clique.
  *
- * Carregar DEPOIS do jogo.js: encadeia aposRenderizarBlocos e
- * atualizarGaleriaConquistas (ver o fim do arquivo). Depende de reinosDados,
+ * Carregar DEPOIS do jogo.js: age depois de aposRenderizarBlocos e
+ * atualizarGaleriaConquistas (avisos do base.js; ver o fim do arquivo). Depende de reinosDados,
  * dadosEspecificosCards (dados.js), criarBrasaoSVG (brasoes.js),
  * runaFoiLida (navegacao.js), blocoAbertoId/modoMapaDesktop (app.js) e
  * obterEstadoJogo/montarPoolSprint/concluiuTudo/mostrarToast (jogo.js) —

@@ -13,8 +13,8 @@
  * COMO MEXER NOS VILÕES
  *  Na lista VILOES: nome, ícone, a provocação (fala) e a frase da derrota.
  *
- * Sem bibliotecas e sem "module". Nenhum .js existente é editado: este
- * arquivo encadeia abrirModalMissaoBoss (o mesmo jeito do painel-reino.js).
+ * Sem bibliotecas e sem "module". Age depois de abrirModalMissaoBoss, pelos
+ * avisos do base.js (o mesmo jeito do painel-reino.js).
  */
 (function () {
   "use strict";
