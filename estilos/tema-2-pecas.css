@@ -185,7 +185,7 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
 .selo-cera {
   width: 44px; height: 44px; border-radius: 50%;
   background: radial-gradient(circle at 38% 32%, #c93030, var(--oxblood) 72%);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,170,170,0.4), inset 0 -3px 6px rgba(0,0,0,0.4);
+  box-shadow: var(--sombra-elev-2), inset 0 2px 4px rgba(255,170,170,0.4), inset 0 -3px 6px rgba(0,0,0,0.4);
   border: 2px solid #7a1414;
   filter: drop-shadow(0 3px 6px rgba(0,0,0,0.7));
 }

@@ -47,7 +47,7 @@
     color: var(--cor-pergaminho); font-size: var(--letra-sm); line-height: 1.3;
     background: linear-gradient(180deg, rgba(74, 47, 22, 0.97), rgba(38, 24, 11, 0.97));
     border: 1px solid rgba(212, 175, 55, 0.75); border-top: 3px solid var(--cor-reino, var(--cor-ouro)); border-radius: var(--canto-md);
-    box-shadow: 0 10px 24px rgba(43, 22, 8, 0.4);
+    box-shadow: var(--sombra-elev-3);
     opacity: 0; visibility: hidden; pointer-events: none;
     transform: translate(-50%, -6px) scale(0.96); transform-origin: top center;
     transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.3, 0.8, 0.3, 1.2), visibility 0s linear 0.25s;

@@ -303,7 +303,7 @@
 .hero-emblema-nucleo {
   border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
   box-shadow:
-    0 6px 16px rgba(58,36,18,0.45),
+    var(--sombra-elev-3),
     inset 0 0 0 4px rgba(92,16,16,0.35),
     inset 0 0 0 5px rgba(255,190,170,0.16),
     inset 0 2px 4px rgba(255,170,170,0.3),
@@ -470,7 +470,7 @@
      tachinha de ferro. */
 .espada-card {
   border-radius: 3px 8px 4px 9px / 7px 3px 8px 4px;
-  box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), 0 2px 0 rgba(140,98,57,0.45), 0 6px 12px rgba(43,29,16,0.32);
+  box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), 0 2px 0 rgba(140,98,57,0.45), var(--sombra-elev-2);
 }
 .espada-card::after {
   content: "";
@@ -487,20 +487,20 @@
 }
 .espada-card.runa-negra {
   border-color: rgba(74,20,10,0.75);
-  box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), inset 0 0 12px rgba(74,30,10,0.45), 0 2px 0 rgba(60,20,10,0.5), 0 6px 12px rgba(28,17,8,0.4);
+  box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), inset 0 0 12px rgba(74,30,10,0.45), 0 2px 0 rgba(60,20,10,0.5), var(--sombra-elev-2);
 }
 .espada-card.runa-negra::after { background: radial-gradient(circle at 35% 35%, #8a7c72, #3a322d 55%, #0d0807); }
 .espada-card:hover {
-  box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), 0 2px 0 rgba(140,98,57,0.45), 0 10px 20px rgba(43,29,16,0.4), 0 0 14px rgba(232,180,80,0.35);
+  box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), 0 2px 0 rgba(140,98,57,0.45), var(--sombra-elev-3), 0 0 14px rgba(232,180,80,0.35);
 }
-.theme-indigo:hover   { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), 0 8px 18px rgba(20,12,4,0.5), 0 0 12px rgba(92, 107, 192, 0.35); }
-.theme-laranja:hover  { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), 0 8px 18px rgba(20,12,4,0.5), 0 0 12px rgba(255, 112, 67, 0.35); }
-.theme-ambar:hover    { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), 0 8px 18px rgba(20,12,4,0.5), 0 0 12px rgba(224, 168, 62, 0.35); }
-.theme-cinza:hover    { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), 0 8px 18px rgba(20,12,4,0.5), 0 0 12px rgba(158, 158, 158, 0.35); }
-.theme-vermelho:hover { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), 0 8px 18px rgba(20,12,4,0.5), inset 0 0 15px rgba(192, 57, 43, 0.2); }
-.theme-ciano:hover    { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), 0 8px 18px rgba(20,12,4,0.5), 0 0 12px rgba(0, 229, 255, 0.35); }
-.theme-roxo:hover     { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), 0 8px 18px rgba(20,12,4,0.5), 0 0 12px rgba(171, 71, 188, 0.35); }
-.theme-oxblood:hover  { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), inset 0 0 12px rgba(74,30,10,0.45), 0 8px 18px rgba(20,12,4,0.5), 0 0 12px rgba(160, 32, 32, 0.4); }
+.theme-indigo:hover   { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), var(--sombra-elev-3), 0 0 12px rgba(92, 107, 192, 0.35); }
+.theme-laranja:hover  { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), var(--sombra-elev-3), 0 0 12px rgba(255, 112, 67, 0.35); }
+.theme-ambar:hover    { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), var(--sombra-elev-3), 0 0 12px rgba(224, 168, 62, 0.35); }
+.theme-cinza:hover    { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), var(--sombra-elev-3), 0 0 12px rgba(158, 158, 158, 0.35); }
+.theme-vermelho:hover { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), var(--sombra-elev-3), inset 0 0 15px rgba(192, 57, 43, 0.2); }
+.theme-ciano:hover    { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), var(--sombra-elev-3), 0 0 12px rgba(0, 229, 255, 0.35); }
+.theme-roxo:hover     { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), var(--sombra-elev-3), 0 0 12px rgba(171, 71, 188, 0.35); }
+.theme-oxblood:hover  { box-shadow: inset -4px 0 0 var(--cor-reino, var(--cera)), inset 0 0 12px rgba(74,30,10,0.45), var(--sombra-elev-3), 0 0 12px rgba(160, 32, 32, 0.4); }
 .espada-card.runa-desafio-resolvido {
   border-color: var(--ouro-envelhecido);
   box-shadow:
@@ -508,7 +508,7 @@
     0 0 0 1px var(--ouro-envelhecido),
     0 0 0 3px var(--papel-claro),
     0 0 0 4px var(--ouro-envelhecido),
-    0 6px 12px rgba(43,29,16,0.32);
+    var(--sombra-elev-2);
 }
 
 .runa-numero {
@@ -516,7 +516,7 @@
   background: radial-gradient(circle at 35% 30%, #b83434, var(--cera) 58%, #5c1010);
   border-color: #4a0e0e;
   border-radius: 46% 54% 44% 56% / 58% 46% 54% 42%;
-  box-shadow: 0 1px 2px rgba(43,29,16,0.45), inset 0 1px 1px rgba(255,190,170,0.35), inset 0 -2px 3px rgba(0,0,0,0.3);
+  box-shadow: var(--sombra-elev-1), inset 0 1px 1px rgba(255,190,170,0.35), inset 0 -2px 3px rgba(0,0,0,0.3);
   text-shadow: 0 1px 0 rgba(43,8,8,0.6);
 }
 .runa-negra .runa-numero {
@@ -543,7 +543,7 @@
   text-shadow: 0 -1px 0 rgba(0,0,0,0.6), 0 1px 0 rgba(255,220,160,0.12);
   box-shadow:
     0 3px 0 var(--cor-noite),
-    0 5px 12px rgba(43,29,16,0.35),
+    var(--sombra-elev-2),
     inset 0 1px 0 rgba(255,220,160,0.25),
     inset 1px 0 0 rgba(255,220,160,0.08),
     inset -1px 0 0 rgba(0,0,0,0.3),
@@ -551,7 +551,7 @@
 }
 .btn-gotico:active:not(:disabled) {
   transform: translateY(1px);
-  box-shadow: 0 1px 0 var(--cor-noite), 0 2px 5px rgba(43,29,16,0.3), inset 0 2px 4px rgba(0,0,0,0.45);
+  box-shadow: 0 1px 0 var(--cor-noite), var(--sombra-elev-1), inset 0 2px 4px rgba(0,0,0,0.45);
 }
 .btn-gotico.opcao-marcada { text-shadow: none; }
 /* Placas PRINCIPAIS com os 4 pregos de latão: o botão "Crônica do Reino"
@@ -720,7 +720,7 @@
     var(--orn-prego) right 5px center / 8px 8px no-repeat,
     var(--veios-madeira),
     linear-gradient(180deg, #4a2e16, var(--madeira-noite));
-  box-shadow: 0 2px 0 var(--cor-noite), 0 4px 10px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,220,160,0.15);
+  box-shadow: 0 2px 0 var(--cor-noite), var(--sombra-elev-2), inset 0 1px 0 rgba(255,220,160,0.15);
 }
 @media (max-width: 374px) {
   #galeria-conquistas > h2 {
@@ -734,7 +734,7 @@
 #grade-conquistas > div {
   position: relative;
   border-radius: 10px 10px 24px 24px / 10px 10px 16px 16px !important;
-  box-shadow: inset 0 0 0 1px rgba(201,161,74,0.16), 0 3px 6px rgba(0,0,0,0.4);
+  box-shadow: inset 0 0 0 1px rgba(201,161,74,0.16), var(--sombra-elev-2);
 }
 #grade-conquistas > div::before {
   content: "";
@@ -809,7 +809,7 @@
     0 0 0 5px var(--cor-noite),
     inset 0 0 0 1px rgba(184,137,44,0.28),
     inset 0 6px 14px rgba(74,16,16,0.12),
-    0 6px 14px rgba(43,29,16,0.3);
+    var(--sombra-elev-3);
 }
 
 

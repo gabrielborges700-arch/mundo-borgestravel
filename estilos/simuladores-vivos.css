@@ -157,7 +157,7 @@
    ===================================================================== */
 .sv-palco, .sv-caixa-cena {
   border: 1px solid var(--cor-tinta-madeira) !important;
-  box-shadow: 0 0 0 3px #f4e8cc, 0 0 0 4px rgba(59, 36, 18, 0.55), 0 6px 14px rgba(43, 22, 8, 0.2) !important;
+  box-shadow: 0 0 0 3px #f4e8cc, 0 0 0 4px rgba(59, 36, 18, 0.55), var(--sombra-elev-3) !important;
   margin-left: 4px; margin-right: 4px;
 }
 .sv-palco::after, .sv-caixa-cena::after {

@@ -7,10 +7,10 @@
   color: var(--cor-tinta-madeira); font: inherit; line-height: 1.25;
   background: linear-gradient(180deg, var(--cor-papel), #ead8ad);
   border: 1px solid rgba(140, 98, 57, 0.75); border-left: 5px solid var(--cor-lacre);
-  box-shadow: 0 4px 12px rgba(40, 20, 5, 0.35);
+  box-shadow: var(--sombra-elev-2);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.mx-missao:hover, .mx-missao:focus-visible { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(40, 20, 5, 0.45); }
+.mx-missao:hover, .mx-missao:focus-visible { transform: translateY(-1px); box-shadow: var(--sombra-elev-3); }
 .mx-missao-rotulo { font-family: var(--font-display, serif); font-size: var(--letra-2xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cor-lacre); }
 .mx-missao-texto { font-size: var(--letra-sm); font-weight: 700; }
 .mx-missao.mx-concluido { border-left-color: var(--cor-latao); }

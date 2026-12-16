@@ -293,7 +293,7 @@
   border-radius: var(--canto-md);
   background: var(--papel-claro);
   color: var(--tinta);
-  box-shadow: 0 8px 20px rgba(43,29,16,0.4);
+  box-shadow: var(--sombra-elev-3);
   font-size: var(--letra-md);
   line-height: 1.4;
 }

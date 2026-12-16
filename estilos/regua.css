@@ -39,4 +39,12 @@
   --cor-pergaminho:    #f1e4c3;  /* pergaminho */
   --cor-papel:         #fbf3dc;  /* papel claro */
   --cor-papel-claro:   #fff6d8;  /* papel iluminado */
+
+  /* ---------- Sombras de elevação (4 níveis) ----------
+     A "altura" de cada peça sobre o papel. Mesma tinta quente em todas;
+     brilhos dourados, anéis e sombras internas continuam em cada peça. */
+  --sombra-elev-1: 0 2px 4px rgba(43, 22, 8, 0.3);    /* encostado: selos, etiquetas */
+  --sombra-elev-2: 0 4px 12px rgba(43, 22, 8, 0.32);  /* botões e cartões */
+  --sombra-elev-3: 0 8px 20px rgba(43, 22, 8, 0.36);  /* painéis flutuantes */
+  --sombra-elev-4: 0 16px 40px rgba(43, 22, 8, 0.4);  /* janelas por cima de tudo */
 }

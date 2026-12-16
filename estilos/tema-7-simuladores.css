@@ -92,7 +92,7 @@
   box-sizing: border-box; width: 22px; height: 22px; margin-top: -7px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff2c4, var(--cor-ouro) 48%, var(--cor-bronze));
   border: 2px solid var(--cor-noite);
-  box-shadow: 0 2px 5px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,245,204,0.6);
+  box-shadow: var(--sombra-elev-1), inset 0 1px 0 rgba(255,245,204,0.6);
   transition: transform 0.15s ease;
 }
 .sim-painel input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.1); }
@@ -106,7 +106,7 @@
 .sim-painel input[type="range"]::-moz-range-thumb {
   box-sizing: border-box; width: 22px; height: 22px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff2c4, var(--cor-ouro) 48%, var(--cor-bronze));
-  border: 2px solid var(--cor-noite); box-shadow: 0 2px 5px rgba(0,0,0,0.45);
+  border: 2px solid var(--cor-noite); box-shadow: var(--sombra-elev-1);
 }
 
 /* Bloco 2: marca fina do alvo, sem texto. --sim-alvo é a fração 0–1 lida do

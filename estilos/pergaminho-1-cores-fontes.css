@@ -341,7 +341,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 .barra-navegacao {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  box-shadow: 0 6px 18px rgba(43,29,16,0.38);
+  box-shadow: var(--sombra-elev-3);
   color: var(--pergaminho);
 }
 /* Número branco das gemas: ganha um contorno escuro (sombra justa), para
@@ -355,7 +355,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
   background: radial-gradient(circle at 35% 30%, #6b4423, var(--madeira-noite) 78%);
   border-color: var(--latao);
 }
-.widget-diario:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.45), 0 0 12px rgba(201,161,74,0.45); }
+.widget-diario:hover { box-shadow: var(--sombra-elev-2), 0 0 12px rgba(201,161,74,0.45); }
 
 
 /* ---------- 6. Quadros dos reinos (madeira) ----------
@@ -421,18 +421,18 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 .link-cronica-reino {
   background: linear-gradient(180deg, #6b4423, #4a2e16);
   border: 1px solid var(--latao);
-  box-shadow: 0 3px 8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,235,190,0.18);
+  box-shadow: var(--sombra-elev-2), inset 0 1px 0 rgba(255,235,190,0.18);
 }
-.link-cronica-reino:hover { box-shadow: 0 5px 12px rgba(0,0,0,0.45), 0 0 12px rgba(201,161,74,0.4); }
+.link-cronica-reino:hover { box-shadow: var(--sombra-elev-2), 0 0 12px rgba(201,161,74,0.4); }
 
 /* Avatar dos guardiões: de metal frio para medalhão de madeira com aro de latão
    (o Cronista Caído, da Ilha, mantém o aro rubro do tema) */
 .guardiao-avatar {
   background: radial-gradient(circle at 35% 30%, #6b4423, var(--madeira-noite) 78%);
   border-color: var(--latao);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+  box-shadow: var(--sombra-elev-2);
 }
-.balao-fala { box-shadow: 0 8px 20px rgba(43,29,16,0.45); }
+.balao-fala { box-shadow: var(--sombra-elev-3); }
 
 /* Mapa do computador (telas largas): a trilha entre os reinos vira um
    tracejado de tinta vinho, como rota desenhada num mapa do tesouro. */
@@ -527,7 +527,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
   border-color: var(--cor-noite);
 }
 .btn-gotico:hover {
-  box-shadow: 0 4px 0 var(--cor-noite), 0 6px 14px rgba(43,29,16,0.4), inset 0 1px 0 rgba(255,220,160,0.28), 0 0 18px rgba(232,180,80,0.45);
+  box-shadow: 0 4px 0 var(--cor-noite), var(--sombra-elev-3), inset 0 1px 0 rgba(255,220,160,0.28), 0 0 18px rgba(232,180,80,0.45);
 }
 /* Botões que no tema têm espaçamento próprio: as regras acima (que
    vêm depois) passariam por cima. O ✕ da Crônica fica sem espaço extra
@@ -537,7 +537,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 /* Botão recém-destrancado: o brilho dourado parado continua com o mouse
    em cima (sem isto, o hover genérico acima apagava o brilho). */
 .btn-gotico.botao-recem-destrancado:hover {
-  box-shadow: 0 4px 12px rgba(43,29,16,0.5), 0 0 10px rgba(212,175,55,0.5);
+  box-shadow: var(--sombra-elev-2), 0 0 10px rgba(212,175,55,0.5);
 }
 
 /* Opção escolhida nos Julgamentos: era ciano. Agora é uma carta CLARA
@@ -621,13 +621,13 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 
 .botao-som {
   border-color: rgba(201,161,74,0.75);
-  box-shadow: 0 4px 10px rgba(43,29,16,0.45), 0 0 8px rgba(201,161,74,0.2);
+  box-shadow: var(--sombra-elev-2), 0 0 8px rgba(201,161,74,0.2);
 }
 .botao-som:hover, .botao-som:focus-visible {
-  box-shadow: 0 6px 14px rgba(43,29,16,0.5), 0 0 14px rgba(201,161,74,0.45);
+  box-shadow: var(--sombra-elev-3), 0 0 14px rgba(201,161,74,0.45);
 }
 /* Mudo ligado: aro apagado, pra "som desligado" se ler de longe */
-.botao-som-mudo.ativo { border-color: rgba(212,196,157,0.45); box-shadow: 0 4px 10px rgba(43,29,16,0.45); }
+.botao-som-mudo.ativo { border-color: rgba(212,196,157,0.45); box-shadow: var(--sombra-elev-2); }
 /* Música ambiente: o ícone 🎶 não muda ao ligar, então o estado tem de ser
    lido pelo aro — e sem depender só da cor (verde e latão ficam iguais
    para quem tem daltonismo vermelho-verde). Por isso a diferença é de
@@ -638,7 +638,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 .botao-som-ambiente:not(.ativo) { border-color: rgba(201,161,74,0.4); }
 .botao-som-ambiente.ativo {
   border-color: var(--papel-claro);
-  box-shadow: 0 0 0 2px #9cb86a, 0 4px 10px rgba(43,29,16,0.45), 0 0 14px rgba(156,184,106,0.6);
+  box-shadow: 0 0 0 2px #9cb86a, var(--sombra-elev-2), 0 0 14px rgba(156,184,106,0.6);
 }
 
 /* Mago Aurelius: medalhão de madeira; a borda das mensagens da criança
@@ -674,9 +674,9 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 .cronica-medalhao, .cronica-emblema {
   background: radial-gradient(circle at 35% 30%, #6b4423, var(--madeira-noite) 75%);
 }
-.cronica-medalhao { box-shadow: 0 2px 6px rgba(43,29,16,0.4), inset 0 1px 0 rgba(255,235,190,0.15); }
-.cronica-medalhao.atual { box-shadow: 0 0 0 2px var(--cor-pergaminho), 0 0 0 4px var(--ouro-envelhecido), 0 4px 12px rgba(43,29,16,0.45); }
-.cronica-emblema { box-shadow: 0 0 0 2px rgba(184,137,44,0.7), 0 4px 10px rgba(43,29,16,0.4); }
+.cronica-medalhao { box-shadow: var(--sombra-elev-2), inset 0 1px 0 rgba(255,235,190,0.15); }
+.cronica-medalhao.atual { box-shadow: 0 0 0 2px var(--cor-pergaminho), 0 0 0 4px var(--ouro-envelhecido), var(--sombra-elev-2); }
+.cronica-emblema { box-shadow: 0 0 0 2px rgba(184,137,44,0.7), var(--sombra-elev-2); }
 /* O emblema com brasão desenhado não tem fundo redondo (regra do tema) */
 .cronica-emblema-brasao { background: none; box-shadow: none; }
 .cronica-fecho {
@@ -704,7 +704,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    cinza-oliva embaixo de cada caixa no papel. Vira sombra sépia, curta.
    (Na impressão nada muda: o certificado não usa esta caixa.) */
 .painel-pergaminho-velho {
-  box-shadow: inset 0 0 0 1px rgba(184,137,44,0.28), inset 0 6px 14px rgba(74,16,16,0.12), 0 6px 14px rgba(43,29,16,0.26);
+  box-shadow: inset 0 0 0 1px rgba(184,137,44,0.28), inset 0 6px 14px rgba(74,16,16,0.12), var(--sombra-elev-3);
 }
 /* Botões e campos criados pelos simuladores sem letra própria (materiais,
    monumentos, peças do arco, estandartes e o "Nome do Construtor" da
@@ -792,7 +792,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    botão (ele parecia "afundar" ao receber o Tab). Aqui o halo é SOMADO à
    sombra de madeira, e o botão continua em pé. */
 .btn-gotico:not(.opcao-marcada):focus-visible {
-  box-shadow: 0 0 0 2px var(--papel-claro), 0 3px 0 var(--cor-noite), 0 5px 12px rgba(43,29,16,0.35);
+  box-shadow: 0 0 0 2px var(--papel-claro), 0 3px 0 var(--cor-noite), var(--sombra-elev-2);
 }
 .barra-navegacao :focus-visible,
 .painel-reino-premium :focus-visible,
@@ -812,12 +812,12 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 #botao-topo:focus-visible {
   outline-color: var(--vinho);
   --bronze-envelhecido: var(--papel-claro);
-  box-shadow: 0 0 0 2px var(--papel-claro), 0 4px 10px rgba(43,29,16,0.5) !important;
+  box-shadow: 0 0 0 2px var(--papel-claro), var(--sombra-elev-2) !important;
 }
 .som-controles .botao-som:focus-visible {
   outline-color: var(--vinho);
   border-color: var(--papel-claro);
-  box-shadow: 0 0 0 2px var(--papel-claro), 0 6px 14px rgba(43,29,16,0.5);
+  box-shadow: 0 0 0 2px var(--papel-claro), var(--sombra-elev-3);
 }
 /* Dentro do chat do Mago, o campo e o ✨ ficam sobre papel: voltam ao vinho.
    O próprio avatar do Mago flutua sobre o papel: vinho também. */

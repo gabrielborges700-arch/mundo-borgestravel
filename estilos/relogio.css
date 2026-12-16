@@ -74,7 +74,7 @@
   margin: 0 auto 0.8rem; padding: 0.3rem 0.8rem 0.3rem 0.35rem;
   background: linear-gradient(180deg, var(--cor-tinta-madeira), #24160a); color: #f5dc9a;
   border: 1px solid var(--latao, var(--cor-ouro-fosco)); border-radius: var(--canto-pilula);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 235, 190, 0.18);
+  box-shadow: var(--sombra-elev-2), inset 0 1px 0 rgba(255, 235, 190, 0.18);
   position: relative; z-index: 4;
 }
 /* no computador: selo no meio da carta, logo acima da borda de baixo */

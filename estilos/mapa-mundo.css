@@ -83,7 +83,7 @@
   margin-top: 2px; padding: 0.08rem 0.4rem; white-space: nowrap;
   font-family: var(--font-unicase, "Cinzel", Georgia, serif); font-size: var(--letra-2xs); letter-spacing: 0.08em;
   color: var(--cor-papel); background: var(--cor-lacre); border-radius: var(--canto-xs);
-  box-shadow: 0 2px 4px rgba(43, 22, 8, 0.35);
+  box-shadow: var(--sombra-elev-1);
 }
 
 /* Texto escondido só da vista (o leitor de tela continua lendo) */
@@ -114,7 +114,7 @@
       var(--cor-pergaminho);
     box-shadow:
       0 0 0 1px rgba(59, 36, 18, 0.55),
-      0 18px 40px rgba(43, 22, 8, 0.3);
+      var(--sombra-elev-4);
     isolation: isolate;
   }
 
@@ -255,7 +255,7 @@
     width: max-content; max-width: 220px; padding: 0.35rem 0.6rem;
     font-size: var(--letra-xs); line-height: 1.25; color: var(--tinta, var(--cor-tinta)); text-align: center;
     background: var(--cor-papel); border: 1px solid rgba(59, 36, 18, 0.55); border-radius: var(--canto-sm);
-    box-shadow: 0 8px 20px rgba(43, 22, 8, 0.25);
+    box-shadow: var(--sombra-elev-3);
     display: none; transform: translate(-50%, 0);
     pointer-events: none;
   }
@@ -319,7 +319,7 @@
     flex: 1; min-width: 0; padding: 0.55rem 0.75rem;
     background: var(--cor-papel); border: 1px solid rgba(59, 36, 18, 0.6);
     border-left: 4px solid var(--cor-reino, var(--cor-latao)); border-radius: var(--canto-sm);
-    box-shadow: 0 3px 0 rgba(59, 36, 18, 0.12), 0 8px 16px rgba(43, 22, 8, 0.14);
+    box-shadow: 0 3px 0 rgba(59, 36, 18, 0.12), var(--sombra-elev-3);
   }
   #lista-blocos.mm-trilha > .mm-no.mm-lado-dir:not(.mm-aberto) .cabecalho-identidade {
     border-left-width: 1px; border-right: 4px solid var(--cor-reino, var(--cor-latao)); text-align: right;

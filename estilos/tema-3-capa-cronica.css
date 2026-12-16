@@ -181,7 +181,7 @@
   width: 16px; height: 16px; border-radius: 50%;
   font-size: var(--letra-2xs); line-height: 16px; text-align: center;
   background: var(--ouro-velho); color: #1a1612; font-family: var(--font-body);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  box-shadow: var(--sombra-elev-1);
 }
 
 /* Área do texto: é ela que rola, os botões de cima e de baixo ficam fixos */
