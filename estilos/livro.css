@@ -62,7 +62,7 @@
   display: flex; align-items: center; justify-content: center; gap: 0.4rem;
   margin-bottom: -2px; padding: 0.55rem 0.75rem 0.5rem;
   font-family: var(--font-unicase, "Cinzel", Georgia, serif); font-weight: 700;
-  font-size: 0.78rem; letter-spacing: 0.05em; color: var(--tinta-suave, #5a4228);
+  font-size: var(--letra-sm); letter-spacing: 0.05em; color: var(--tinta-suave, #5a4228);
   background: rgba(234, 220, 184, 0.75);
   border: 1px solid rgba(122, 31, 31, 0.35); border-bottom: 0; border-radius: 9px 9px 0 0;
   cursor: pointer;
@@ -74,11 +74,11 @@
   border-color: #3a1010; transform: translateY(-3px);
 }
 .livro-aba:focus-visible { outline: 3px solid var(--vinho, #7a1f1f); outline-offset: 2px; }
-.livro-aba-icone { font-size: 1rem; line-height: 1; }
+.livro-aba-icone { font-size: var(--letra-base); line-height: 1; }
 .livro-aba-num {
   display: none; position: absolute; top: -7px; right: -5px;
   width: 17px; height: 17px; border-radius: 50%;
-  font-size: 0.62rem; line-height: 17px; text-align: center; color: #fbf3dc; background: #8b1a1a;
+  font-size: var(--letra-2xs); line-height: 17px; text-align: center; color: #fbf3dc; background: #8b1a1a;
 }
 
 /* Rodapé: ‹ anterior · pontos · próxima › */
@@ -90,7 +90,7 @@
 .livro-virar {
   justify-self: start; display: inline-flex; align-items: center; gap: 0.35rem;
   padding: 0.45rem 0.8rem; border-radius: 8px;
-  font-family: var(--font-unicase, "Cinzel", Georgia, serif); font-weight: 700; font-size: 0.74rem;
+  font-family: var(--font-unicase, "Cinzel", Georgia, serif); font-weight: 700; font-size: var(--letra-xs);
   color: var(--vinho, #7a1f1f); background: transparent; border: 1px solid rgba(122, 31, 31, 0.45);
   cursor: pointer; transition: background 0.2s ease, color 0.2s ease;
 }
@@ -125,13 +125,13 @@
   #modal-overlay > .painel-leitura.livro { padding: 1.4rem 1.05rem 1rem 2.05rem !important; min-height: 78vh; }
   .livro-abas { gap: 0.25rem; margin: 0 -0.3rem 1rem; }
   .livro-aba {
-    min-width: 0; padding: 0.5rem 0.2rem 0.45rem; font-size: 0.6rem; flex-direction: column; gap: 0.15rem; letter-spacing: 0;
+    min-width: 0; padding: 0.5rem 0.2rem 0.45rem; font-size: var(--letra-2xs); flex-direction: column; gap: 0.15rem; letter-spacing: 0;
   }
   .livro-aba-nome { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .painel-leitura.livro > [data-livro-pg="simulador"] { margin: 0 0 0.5rem !important; }
-  .livro-aba-icone { font-size: 1.05rem; }
+  .livro-aba-icone { font-size: var(--letra-base); }
   .livro-virar span { display: none; }
-  .livro-virar { padding: 0.5rem 0.9rem; font-size: 1rem; }
+  .livro-virar { padding: 0.5rem 0.9rem; font-size: var(--letra-base); }
 }
 
 /* ---------- 4. Movimento: a página vira ---------- */
@@ -243,7 +243,7 @@
 /* Fólio em algarismos romanos sob os pontinhos */
 .livro-meio { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
 .livro-folio {
-  font-family: var(--font-body, Georgia, serif); font-style: italic; font-size: 0.78rem;
+  font-family: var(--font-body, Georgia, serif); font-style: italic; font-size: var(--letra-sm);
   color: var(--tinta-suave, #5a4228); letter-spacing: 0.04em; white-space: nowrap;
 }
 .livro-folio::before, .livro-folio::after { content: "❦"; margin: 0 0.4em; color: #8b1a1a; font-style: normal; }

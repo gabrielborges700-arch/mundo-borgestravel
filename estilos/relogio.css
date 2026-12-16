@@ -89,8 +89,8 @@
 [data-hora-reino="dia"] .rr-astro-disco { fill: #5a7f9a; }
 [data-hora-reino="entardecer"] .rr-astro-disco { fill: #b8642a; }
 .rr-medalhao-texto { display: flex; flex-direction: column; line-height: 1.15; }
-.rr-medalhao-texto strong { font-family: var(--font-unicase, "Cinzel", serif); font-size: 0.72rem; letter-spacing: 0.08em; color: #fff1c9; }
-.rr-medalhao-texto span { font-size: 0.72rem; color: #e8d3a3; font-variant-numeric: tabular-nums; }
+.rr-medalhao-texto strong { font-family: var(--font-unicase, "Cinzel", serif); font-size: var(--letra-xs); letter-spacing: 0.08em; color: #fff1c9; }
+.rr-medalhao-texto span { font-size: var(--letra-xs); color: #e8d3a3; font-variant-numeric: tabular-nums; }
 
 /* ---------- 4. Sem movimento e impressão ---------- */
 @media (prefers-reduced-motion: reduce) {

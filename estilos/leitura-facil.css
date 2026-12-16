@@ -26,7 +26,7 @@
    (como a opção marcada dos Julgamentos). */
 #modal-overlay .painel-leitura > #botao-leitura-facil {
   position: absolute; top: 0.75rem; right: 3.4rem;
-  min-width: 2.6rem; padding: 0.3rem 0.5rem; font-size: 0.9rem;
+  min-width: 2.6rem; padding: 0.3rem 0.5rem; font-size: var(--letra-md);
   font-family: var(--letra-simples); text-transform: none; letter-spacing: 0;
 }
 #modal-overlay .painel-leitura > #botao-favoritar-runa ~ #botao-leitura-facil { right: 6.3rem; }

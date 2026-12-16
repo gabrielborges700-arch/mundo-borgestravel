@@ -11,8 +11,8 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .mx-missao:hover, .mx-missao:focus-visible { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(40, 20, 5, 0.45); }
-.mx-missao-rotulo { font-family: var(--font-display, serif); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8a1c16; }
-.mx-missao-texto { font-size: 0.85rem; font-weight: 700; }
+.mx-missao-rotulo { font-family: var(--font-display, serif); font-size: var(--letra-2xs); letter-spacing: 0.14em; text-transform: uppercase; color: #8a1c16; }
+.mx-missao-texto { font-size: var(--letra-sm); font-weight: 700; }
 .mx-missao.mx-concluido { border-left-color: #b8892c; }
 
 @media (min-width: 768px) {
@@ -27,7 +27,7 @@
 /* ---------- E3.1 · o número que voa até a barra ---------- */
 .mx-voo {
   position: fixed; z-index: 90; pointer-events: none; white-space: nowrap;
-  font-family: var(--font-display, serif); font-weight: 700; font-size: 1.15rem; color: #ffe9a3;
+  font-family: var(--font-display, serif); font-weight: 700; font-size: var(--letra-lg); color: #ffe9a3;
   text-shadow: 0 0 8px rgba(212, 175, 55, 0.9), 0 2px 3px rgba(40, 20, 5, 0.9);
 }
 @keyframes mxRecebeu {

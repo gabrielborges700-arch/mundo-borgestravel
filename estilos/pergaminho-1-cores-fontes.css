@@ -159,7 +159,7 @@ body, button, input, textarea, select { font-variant-numeric: lining-nums; }
   text-transform: none;
   letter-spacing: 0.01em;
   font-weight: 400;
-  font-size: 0.95rem !important;
+  font-size: var(--letra-md) !important;
   line-height: 1.35;
 }
 
@@ -242,7 +242,7 @@ body > footer, #lista-blocos > p { --pergaminho-escuro: var(--tinta-suave); }
 .hero-kicker {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: var(--letra-md);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--vinho);
@@ -251,7 +251,7 @@ body > footer, #lista-blocos > p { --pergaminho-escuro: var(--tinta-suave); }
 /* No celular o "Crônica de Engenharia" fica menor, para não ter a mesma
    largura do título (o título é quem manda no topo). */
 @media (max-width: 480px) {
-  .hero-kicker { font-size: 0.74rem; letter-spacing: 0.12em; }
+  .hero-kicker { font-size: var(--letra-xs); letter-spacing: 0.12em; }
 }
 /* A MedievalSharp é fina: no mesmo tamanho do tema antigo o título perdia
    força. Ele cresce (de 5,2vw para 8,6vw, teto 4,2rem — a caixa mista é
@@ -657,8 +657,8 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    longo ficava pequeno para 11 anos: sobe para 0,875rem (14 px). O
    !important vale SÓ para o tamanho e a entrelinha (vence o escrito no JS);
    o balão continua com a mesma altura e rola por dentro como antes. */
-#mensagens-oraculo > div { font-size: 0.875rem !important; line-height: 1.45 !important; }
-#input-oraculo { font-size: 0.875rem !important; }
+#mensagens-oraculo > div { font-size: var(--letra-md) !important; line-height: 1.45 !important; }
+#input-oraculo { font-size: var(--letra-md) !important; }
 
 /* Caderno do Aprendiz (em todo modal de runa): mesmo tratamento do campo
    do Mago — texto em tinta e a dica "Escreva aqui..." em tinta suave
@@ -688,9 +688,9 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    invertia. Agora é vinho e maior, como os outros títulos em MedievalSharp
    (8,3:1 no papel; 6:1 no ponto mais escuro do pergaminho). O sublinhado
    continua o do tema. */
-.cronica-titulo { color: var(--vinho); font-size: 1.75rem; line-height: 1.15; }
+.cronica-titulo { color: var(--vinho); font-size: var(--letra-3xl); line-height: 1.15; }
 @media (max-width: 600px) {
-  .cronica-titulo { font-size: 1.45rem; }
+  .cronica-titulo { font-size: var(--letra-2xl); }
 }
 
 
@@ -734,7 +734,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 #ponte-paleta .btn-gotico {
   font-family: var(--font-body);
   text-transform: none;
-  font-size: 0.9rem !important;
+  font-size: var(--letra-md) !important;
   line-height: 1.3;
 }
 .sim-painel .sim-mostrador,

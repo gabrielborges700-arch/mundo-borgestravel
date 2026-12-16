@@ -46,7 +46,7 @@
   background: var(--papel-claro);
   color: var(--tinta);
   box-shadow: 0 8px 20px rgba(43,29,16,0.35);
-  font-size: 0.92rem;
+  font-size: var(--letra-md);
   font-style: normal;
   font-weight: 400;
   line-height: 1.45;
@@ -58,12 +58,12 @@
   display: block;
   margin-bottom: 0.2rem;
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: var(--letra-sm);
   letter-spacing: 0.04em;
   color: var(--vinho);
 }
 .glossario-balao-texto { display: block; }
-.glossario-balao-novo { display: block; margin-top: 0.35rem; font-size: 0.8rem; font-weight: 700; color: var(--ouro-tinta); }
+.glossario-balao-novo { display: block; margin-top: 0.35rem; font-size: var(--letra-sm); font-weight: 700; color: var(--ouro-tinta); }
 .glossario-balao-fechar {
   position: absolute;
   top: 0.3rem;
@@ -72,20 +72,20 @@
   border: 0;
   background: none;
   color: var(--tinta-suave);
-  font-size: 0.85rem;
+  font-size: var(--letra-sm);
   line-height: 1;
   cursor: pointer;
 }
 
 /* A coleção no Diário: as palavras viram "fichinhas" */
-.glossario-diario-dica { font-size: 0.8rem; color: var(--tinta-suave); margin: 0.2rem 0 0.4rem; }
+.glossario-diario-dica { font-size: var(--letra-sm); color: var(--tinta-suave); margin: 0.2rem 0 0.4rem; }
 .glossario-diario-lista { display: flex; flex-wrap: wrap; gap: 0.35rem 0.45rem; margin-bottom: 0.8rem; }
 .termo-glossario.termo-colecao {
   padding: 0.15rem 0.6rem;
   border: 1px solid rgba(122,31,31,0.35);
   border-radius: 999px;
   background: rgba(250,243,224,0.65);
-  font-size: 0.8rem;
+  font-size: var(--letra-sm);
   cursor: pointer;
 }
 
@@ -118,18 +118,18 @@
 }
 .chefe-icone { display: block; font-size: 2rem; line-height: 1; }
 .chefe-info { min-width: 0; }
-.chefe-nome { margin: 0; font-family: var(--font-titulo); font-size: 1.05rem; line-height: 1.2; color: #f3d9a4; }
-.chefe-vida { margin: 0.3rem 0; font-size: 1.25rem; line-height: 1; letter-spacing: 0.12em; }
+.chefe-nome { margin: 0; font-family: var(--font-titulo); font-size: var(--letra-base); line-height: 1.2; color: #f3d9a4; }
+.chefe-vida { margin: 0.3rem 0; font-size: var(--letra-xl); line-height: 1; letter-spacing: 0.12em; }
 .chefe-coracao { display: inline-block; color: #e04848; text-shadow: 0 1px 0 #3a0c0c; transition: opacity 0.3s, scale 0.3s, color 0.3s; }
 .chefe-coracao.perdido { color: #8a7560; opacity: 0.5; scale: 0.8; text-shadow: none; }
-.chefe-fala { margin: 0; font-size: 0.88rem; font-style: italic; color: var(--papel-claro); }
-.chefe-marca { margin: 0.3rem 0 0; font-size: 0.78rem; color: #c9e3a0; }
+.chefe-fala { margin: 0; font-size: var(--letra-md); font-style: italic; color: var(--papel-claro); }
+.chefe-marca { margin: 0.3rem 0 0; font-size: var(--letra-sm); color: #c9e3a0; }
 .chefe-dano {
   position: absolute;
   top: -4px;
   right: -8px;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: var(--letra-base);
   color: #ffd27a;
   text-shadow: 0 1px 2px #000;
   pointer-events: none;
@@ -196,10 +196,10 @@
 }
 
 .atlas-intro { margin: 0.2rem 0 0.2rem; }
-.atlas-legenda { white-space: nowrap; font-size: 0.85rem; }
+.atlas-legenda { white-space: nowrap; font-size: var(--letra-sm); }
 .atlas-leg-maravilha { color: var(--ouro-tinta); font-weight: 700; margin-left: 0.3rem; }
 .atlas-leg-erro { color: var(--vinho); font-weight: 700; margin-left: 0.5rem; }
-.atlas-contagem { margin: 0 0 0.4rem; font-size: 0.85rem; color: var(--tinta-suave); }
+.atlas-contagem { margin: 0 0 0.4rem; font-size: var(--letra-sm); color: var(--tinta-suave); }
 
 /* Abas das regiões */
 .atlas-abas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0.7rem; }
@@ -210,7 +210,7 @@
   background: rgba(250,243,224,0.7);
   color: var(--tinta);
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: var(--letra-xs);
   font-weight: 700;
   letter-spacing: 0.05em;
   cursor: pointer;
@@ -282,7 +282,7 @@
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #f4dc94, #c9a14a 60%, #8a6a2a);
   color: #3a2412;
-  font-size: 0.85rem;
+  font-size: var(--letra-sm);
   line-height: 1;
   box-shadow: 0 2px 4px rgba(43,29,16,0.45);
   cursor: pointer;
@@ -303,7 +303,7 @@
   padding: 0 3px;
   border-radius: 8px;
   font-family: var(--font-body);
-  font-size: 0.6rem;
+  font-size: var(--letra-2xs);
   font-weight: 700;
   line-height: 15px;
   text-align: center;
@@ -317,7 +317,7 @@
   left: 50%;
   translate: -50% 3px;
   font-family: var(--font-body);
-  font-size: 0.66rem;
+  font-size: var(--letra-2xs);
   font-weight: 700;
   color: var(--tinta);
   white-space: nowrap;
@@ -330,14 +330,14 @@
    escrita pelo atlas.js na própria janela, só no celular.) */
 @media (max-width: 520px) {
   .atlas-ponto-nome { display: none; }
-  .atlas-ponto { width: 21px; height: 21px; font-size: 0.72rem; }
+  .atlas-ponto { width: 21px; height: 21px; font-size: var(--letra-xs); }
   .painel-leitura.atlas-painel { padding: 1.5rem 0.85rem !important; }
   .atlas-painel > h2 { padding-right: 2.6rem; }
 }
 
 /* A ficha da obra (embaixo do mapa) */
 .atlas-ficha { margin-top: 0.8rem; }
-.atlas-ficha-vazia { margin: 0; font-size: 0.85rem; font-style: italic; color: var(--tinta-suave); }
+.atlas-ficha-vazia { margin: 0; font-size: var(--letra-sm); font-style: italic; color: var(--tinta-suave); }
 .atlas-obra {
   margin-bottom: 0.6rem;
   padding: 0.75rem 0.9rem;
@@ -347,16 +347,16 @@
   background: rgba(250,243,224,0.65);
 }
 .atlas-obra-erro { border-left-color: var(--cera); }
-.atlas-obra h3 { margin: 0; font-size: 1.05rem; color: var(--vinho); }
-.atlas-obra-onde { margin: 0.15rem 0 0.4rem; font-size: 0.82rem; font-style: italic; color: var(--tinta-suave); }
+.atlas-obra h3 { margin: 0; font-size: var(--letra-base); color: var(--vinho); }
+.atlas-obra-onde { margin: 0.15rem 0 0.4rem; font-size: var(--letra-sm); font-style: italic; color: var(--tinta-suave); }
 .atlas-obra-frase { margin: 0 0 0.6rem; }
-.atlas-ler { padding: 0.45rem 0.8rem; font-size: 0.72rem; }
-.atlas-obra-lida { margin-left: 0.4rem; font-size: 0.78rem; font-weight: 700; color: var(--musgo); white-space: nowrap; }
+.atlas-ler { padding: 0.45rem 0.8rem; font-size: var(--letra-xs); }
+.atlas-obra-lida { margin-left: 0.4rem; font-size: var(--letra-sm); font-weight: 700; color: var(--musgo); white-space: nowrap; }
 
 /* A lista de todos os lugares */
 .atlas-todas { margin-top: 0.6rem; }
-.atlas-todas summary { cursor: pointer; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: var(--vinho); }
-.atlas-todas h3 { margin: 0.6rem 0 0.2rem; font-size: 0.85rem; }
+.atlas-todas summary { cursor: pointer; font-family: var(--font-display); font-size: var(--letra-sm); font-weight: 700; color: var(--vinho); }
+.atlas-todas h3 { margin: 0.6rem 0 0.2rem; font-size: var(--letra-sm); }
 .atlas-todas ul { margin: 0 0 0.4rem; padding: 0; list-style: none; columns: 2 220px; }
 .atlas-item {
   padding: 0.2rem 0;
@@ -364,16 +364,16 @@
   background: none;
   color: var(--tinta);
   font: inherit;
-  font-size: 0.86rem;
+  font-size: var(--letra-md);
   text-align: left;
   cursor: pointer;
 }
-.atlas-item span { font-size: 0.78rem; color: var(--tinta-suave); }
+.atlas-item span { font-size: var(--letra-sm); color: var(--tinta-suave); }
 .atlas-item:hover { text-decoration: underline; }
 
 /* Link "Ver no Atlas" dentro das runas */
 .atlas-ver-no-mapa { margin: 0.8rem 0; text-align: center; }
-.atlas-ver-no-mapa .btn-gotico { padding: 0.45rem 0.9rem; font-size: 0.72rem; }
+.atlas-ver-no-mapa .btn-gotico { padding: 0.45rem 0.9rem; font-size: var(--letra-xs); }
 
 
 /* ---------- 4. Impressão ----------

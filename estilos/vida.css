@@ -294,7 +294,7 @@
   background: var(--papel-claro);
   color: var(--tinta);
   box-shadow: 0 8px 20px rgba(43,29,16,0.4);
-  font-size: 0.9rem;
+  font-size: var(--letra-md);
   line-height: 1.4;
 }
 .vida-mago-dica::after {
@@ -317,7 +317,7 @@
   border: 0;
   background: none;
   color: var(--tinta-suave);
-  font-size: 0.85rem;
+  font-size: var(--letra-sm);
   line-height: 1;
   cursor: pointer;
 }
@@ -396,8 +396,8 @@
   text-align: center;
 }
 .vida-nivel-titulo { margin: 0 0 0.3rem; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.08em; color: var(--ouro-tinta); }
-.vida-nivel-nome { margin: 0; font-family: var(--font-titulo); font-size: 1.5rem; line-height: 1.2; color: var(--vinho); }
-.vida-nivel-dica { margin: 0.7rem 0 0; font-size: 0.8rem; font-style: italic; color: var(--tinta-suave); }
+.vida-nivel-nome { margin: 0; font-family: var(--font-titulo); font-size: var(--letra-2xl); line-height: 1.2; color: var(--vinho); }
+.vida-nivel-dica { margin: 0.7rem 0 0; font-size: var(--letra-sm); font-style: italic; color: var(--tinta-suave); }
 .vida-ativa .vida-nivel { animation: veuEsmaecer 0.25s ease-out; }
 .vida-ativa .vida-nivel-pergaminho { animation: vidaDesenrolar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes vidaDesenrolar { from { scale: 1 0.05; opacity: 0; } }

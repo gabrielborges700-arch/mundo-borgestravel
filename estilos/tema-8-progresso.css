@@ -17,11 +17,11 @@
   margin-top: 0.75rem; padding: 0.55rem 0.75rem;
   border: 1px dashed rgba(140,98,57,0.55); border-radius: 10px;
   background: rgba(0,0,0,0.28);
-  color: var(--pergaminho-escuro); font-size: 0.8rem; line-height: 1.35;
+  color: var(--pergaminho-escuro); font-size: var(--letra-sm); line-height: 1.35;
   cursor: default;
 }
 .prova-trancada strong {
-  display: block; color: var(--pergaminho); font-size: 0.85rem; letter-spacing: 0.04em;
+  display: block; color: var(--pergaminho); font-size: var(--letra-sm); letter-spacing: 0.04em;
 }
 .prova-trancada-texto { min-width: 0; flex: 1; }
 .escudo-trancado { position: relative; flex-shrink: 0; line-height: 0; }
@@ -41,7 +41,7 @@
 
 /* Versão compacta no tile do mapa desktop: uma linha, frase completa no title */
 .tile-reino .prova-compacta {
-  font-size: 0.75rem; padding: 0.35rem 0.5rem; margin-top: 0.55rem; gap: 0.4rem;
+  font-size: var(--letra-xs); padding: 0.35rem 0.5rem; margin-top: 0.55rem; gap: 0.4rem;
   justify-content: center;
 }
 .tile-reino .prova-compacta .prova-trancada-texto {
@@ -129,7 +129,7 @@
   border: 1px dashed rgba(140,98,57,0.55); border-radius: 10px;
   background: rgba(255,255,255,0.3); /* clareia o papel: o arco de bronze (o mais fraco) mede 4,1–4,3:1 ao lado dos anéis */
 }
-.painel-do-reino-titulo { font-size: 0.95rem; margin: 0 0 0.6rem; text-align: center; }
+.painel-do-reino-titulo { font-size: var(--letra-md); margin: 0 0 0.6rem; text-align: center; }
 
 /* Os 3 anéis: quebram linha no celular (sem rolagem horizontal). Caixa de 5,6rem:
    em 320px ainda cabem 2 por linha (2 + 1), em vez de um embaixo do outro */
@@ -150,7 +150,7 @@
   font-family: var(--font-display); font-weight: 700; font-size: 14px; fill: #3e3222;
 }
 .anel-rotulo {
-  font-size: 0.7rem; font-weight: 700; line-height: 1.2; text-align: center; color: #3e3222;
+  font-size: var(--letra-xs); font-weight: 700; line-height: 1.2; text-align: center; color: #3e3222;
   overflow-wrap: break-word; max-width: 100%; /* "Simuladores" em Cinzel nunca vaza da caixa */
 }
 
@@ -164,9 +164,9 @@
 .coroa-apagada .coroa-svg { opacity: 0.55; } /* só o desenho: o número embaixo segue legível */
 .coroa-dourada .coroa-svg,
 .coroa-rubi .coroa-svg { filter: drop-shadow(0 0 3px rgba(212,175,55,0.8)); }
-.coroa-numero { font-size: 0.68rem; font-weight: 700; line-height: 1; color: #3e3222; }
+.coroa-numero { font-size: var(--letra-xs); font-weight: 700; line-height: 1; color: #3e3222; }
 .faixa-coroas-legenda {
-  margin: 0.55rem 0 0; font-size: 0.75rem; font-style: italic; line-height: 1.35;
+  margin: 0.55rem 0 0; font-size: var(--letra-xs); font-style: italic; line-height: 1.35;
   text-align: center; color: #3e3222;
 }
 
@@ -230,7 +230,7 @@
    esmaecer curto até o céu, onde o rodapé continua */
 .horizonte-legenda {
   text-align: center;
-  font-family: var(--font-body); font-size: 0.8rem; line-height: 1.4;
+  font-family: var(--font-body); font-size: var(--letra-sm); line-height: 1.4;
 }
 .horizonte-reino::after {
   content: ""; display: block; height: 1.25rem;

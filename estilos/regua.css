@@ -1,0 +1,19 @@
+/* regua.css — A RÉGUA ÚNICA DO VISUAL (etapa 4 da auditoria, 16/12/2026)
+   Todo tamanho de letra, canto, cor e sombra do site deve sair DAQUI.
+   Quer mudar um tamanho no site inteiro? Mude uma linha aqui.
+   Carregar ANTES de todos os outros estilos (é só uma lista de nomes). */
+
+:root {
+  /* ---------- Tamanhos de letra (9 degraus) ----------
+     Antes: 84 tamanhos diferentes. Cada um foi para o degrau mais próximo
+     (diferença de no máximo ~1 pixel). */
+  --letra-2xs: 0.62rem;  /* selos e rótulos minúsculos */
+  --letra-xs:  0.72rem;  /* rótulos, botões pequenos */
+  --letra-sm:  0.8rem;   /* textos de apoio */
+  --letra-md:  0.9rem;   /* texto de botões e listas */
+  --letra-base: 1rem;    /* texto corrido */
+  --letra-lg:  1.15rem;  /* subtítulos */
+  --letra-xl:  1.3rem;   /* títulos de cartão */
+  --letra-2xl: 1.45rem;  /* títulos de seção */
+  --letra-3xl: 1.8rem;   /* títulos grandes */
+}

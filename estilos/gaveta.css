@@ -2,7 +2,7 @@
 
 /* Barra de progresso do reino */
 .gv-progresso { display: flex; align-items: center; gap: 0.7rem; margin: 0.7rem 0 0.2rem; flex-wrap: wrap; }
-.gv-progresso-texto { font-size: 0.82rem; font-weight: 700; color: var(--cor-reino-titulo, #f3e7c9); }
+.gv-progresso-texto { font-size: var(--letra-sm); font-weight: 700; color: var(--cor-reino-titulo, #f3e7c9); }
 .gv-progresso-barra { flex: 1 1 140px; height: 8px; border-radius: 4px; background: rgba(251, 243, 220, 0.18); overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.4); }
 .gv-progresso-barra i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--cor-reino, #b8892c), #f2d27a); }
 
@@ -19,11 +19,11 @@
 .gv-previa > summary::after { content: "▾"; margin-left: auto; transition: transform 0.2s ease; }
 .gv-previa[open] > summary::after { transform: rotate(180deg); }
 .gv-previa > summary:hover, .gv-previa > summary:focus-visible { background: rgba(212, 175, 55, 0.12); }
-.gv-previa-icone { font-size: 1.3rem; }
-.gv-previa summary b { display: block; font-family: var(--font-display, serif); font-size: 0.85rem; letter-spacing: 0.04em; }
-.gv-previa summary small { display: block; font-size: 0.75rem; opacity: 0.85; }
+.gv-previa-icone { font-size: var(--letra-xl); }
+.gv-previa summary b { display: block; font-family: var(--font-display, serif); font-size: var(--letra-sm); letter-spacing: 0.04em; }
+.gv-previa summary small { display: block; font-size: var(--letra-xs); opacity: 0.85; }
 .gv-previa > .painel-pergaminho-velho { margin: 0 0.6rem 0.6rem !important; color: #3b2412; }
-.gv-abrir-runa { margin: 0 0.6rem 0.7rem; font-size: 0.72rem; padding: 0.4rem 0.8rem; }
+.gv-abrir-runa { margin: 0 0.6rem 0.7rem; font-size: var(--letra-xs); padding: 0.4rem 0.8rem; }
 
 /* Celular e tablet: a gaveta sobe */
 @keyframes gvSobe {

@@ -32,7 +32,7 @@
 .runa-numero {
   flex-shrink: 0; min-width: 2.4rem; text-align: center;
   padding: 0.18rem 0.4rem;
-  font-size: 0.88rem;
+  font-size: var(--letra-md);
   border: 1px solid rgba(212,175,55,0.32);
 }
 .espada-card::before {
@@ -302,6 +302,6 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
     background: #fdf6e3;
     width: 100%;
   }
-  .certificado-borda h1 { font-size: 1.8rem; margin: 0.5rem 0; }
-  .certificado-borda h2 { font-size: 1.4rem; color: #8a6d1a; margin: 0.75rem 0; }
+  .certificado-borda h1 { font-size: var(--letra-3xl); margin: 0.5rem 0; }
+  .certificado-borda h2 { font-size: var(--letra-2xl); color: #8a6d1a; margin: 0.75rem 0; }
 }

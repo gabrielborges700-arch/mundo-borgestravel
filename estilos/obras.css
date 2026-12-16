@@ -15,11 +15,11 @@
   box-shadow: 0 3px 8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,235,190,0.18);
   color: #f5dc9a;
 }
-.ob-placa-icone { flex: 0 0 auto; font-size: 1.3rem; line-height: 1; }
+.ob-placa-icone { flex: 0 0 auto; font-size: var(--letra-xl); line-height: 1; }
 .ob-placa-texto { display: flex; flex-direction: column; gap: 0.1rem; flex: 1 1 auto; min-width: 0; }
-.ob-placa-titulo { font-family: var(--font-display); font-size: 0.82rem; letter-spacing: 0.04em; color: #fff1c9; }
-.ob-placa-sub { font-family: var(--font-body); font-size: 0.78rem; line-height: 1.3; color: #e8d3a3; }
-.ob-placa .ob-botao { flex: 0 0 auto; font-size: 0.72rem !important; padding: 0.42rem 0.75rem !important; white-space: nowrap; }
+.ob-placa-titulo { font-family: var(--font-display); font-size: var(--letra-sm); letter-spacing: 0.04em; color: #fff1c9; }
+.ob-placa-sub { font-family: var(--font-body); font-size: var(--letra-sm); line-height: 1.3; color: #e8d3a3; }
+.ob-placa .ob-botao { flex: 0 0 auto; font-size: var(--letra-xs) !important; padding: 0.42rem 0.75rem !important; white-space: nowrap; }
 .ob-placa-ferida { border-color: #c0392b; box-shadow: 0 3px 8px rgba(0,0,0,0.4), 0 0 10px rgba(192,57,43,0.3), inset 0 1px 0 rgba(255,235,190,0.18); }
 .ob-placa-ferida .ob-placa-titulo { color: #ffd3c8; }
 .ob-placa-pe { border-color: #d4af37; }
@@ -67,24 +67,24 @@
   padding: 1.6rem 1.5rem 1.4rem;
 }
 @media (max-width: 480px) { .ob-janela { padding: 1.2rem 0.85rem 1rem; } }
-.ob-fechar { position: absolute; top: 0.7rem; right: 0.7rem; padding: 0.3rem 0.7rem !important; font-size: 0.9rem !important; z-index: 2; }
-.ob-kicker { display: block; font-family: var(--font-unicase, "Cinzel", serif); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ouro-tinta, #5c430c); padding-right: 3rem; }
-.ob-titulo { margin: 0.15rem 0 0.5rem; font-size: 1.45rem; color: var(--vinho, #7a1f1f); padding-right: 3rem; text-wrap: balance; }
+.ob-fechar { position: absolute; top: 0.7rem; right: 0.7rem; padding: 0.3rem 0.7rem !important; font-size: var(--letra-md) !important; z-index: 2; }
+.ob-kicker { display: block; font-family: var(--font-unicase, "Cinzel", serif); font-size: var(--letra-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ouro-tinta, #5c430c); padding-right: 3rem; }
+.ob-titulo { margin: 0.15rem 0 0.5rem; font-size: var(--letra-2xl); color: var(--vinho, #7a1f1f); padding-right: 3rem; text-wrap: balance; }
 
 /* a guardiã (caixa própria: a fala troca a cada escolha) */
 .ob-guardia { display: flex; align-items: flex-start; gap: 0.6rem; margin: 0.4rem 0 0.8rem; }
 .ob-guardia-avatar {
   flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+  display: flex; align-items: center; justify-content: center; font-size: var(--letra-xl);
   background: linear-gradient(145deg, #3a2412, #24160a); border: 2px solid var(--latao, #c9a14a);
   box-shadow: 0 4px 10px rgba(0,0,0,0.4), 0 0 10px rgba(212,175,55,0.15);
 }
 .ob-guardia-balao {
-  flex: 1; min-width: 0; padding: 0.55rem 0.85rem; font-size: 0.88rem; line-height: 1.4;
+  flex: 1; min-width: 0; padding: 0.55rem 0.85rem; font-size: var(--letra-md); line-height: 1.4;
   background: var(--papel-claro, #faf3e0); border: 1px solid rgba(122, 31, 31, 0.5); border-radius: 10px;
   box-shadow: inset 0 0 0 1px rgba(184,137,44,0.25);
 }
-.ob-guardia-nome { display: block; font-size: 0.8rem; margin-bottom: 0.1rem; color: var(--vinho, #6b1a1a); letter-spacing: 0.04em; }
+.ob-guardia-nome { display: block; font-size: var(--letra-sm); margin-bottom: 0.1rem; color: var(--vinho, #6b1a1a); letter-spacing: 0.04em; }
 
 /* ---------- 4. A prancha (planta em escala) ---------- */
 .ob-prancha {
@@ -93,10 +93,10 @@
   box-shadow: inset 0 0 0 3px #f6ecd4, inset 0 0 0 4px rgba(59, 36, 18, 0.35), inset 0 0 28px rgba(59, 36, 18, 0.08);
 }
 .ob-prancha-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.15rem 0.3rem; }
-.ob-prancha-rotulo { font-family: var(--font-unicase, "Cinzel", serif); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta, #2b1d10); }
-.ob-prancha-escala { font-family: var(--font-body); font-size: 0.72rem; font-style: italic; color: var(--tinta-suave, #5a4228); white-space: nowrap; }
+.ob-prancha-rotulo { font-family: var(--font-unicase, "Cinzel", serif); font-size: var(--letra-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta, #2b1d10); }
+.ob-prancha-escala { font-family: var(--font-body); font-size: var(--letra-xs); font-style: italic; color: var(--tinta-suave, #5a4228); white-space: nowrap; }
 .ob-cena-svg { display: block; width: 100%; height: auto; overflow: hidden; }
-.ob-cena-legenda { margin: 0; padding: 0.3rem 0.4rem 0.1rem; min-height: 1.5em; font-size: 0.8rem; font-style: italic; text-align: center; color: var(--tinta-suave, #5a4228); }
+.ob-cena-legenda { margin: 0; padding: 0.3rem 0.4rem 0.1rem; min-height: 1.5em; font-size: var(--letra-sm); font-style: italic; text-align: center; color: var(--tinta-suave, #5a4228); }
 
 .ob-ceu { fill: #f1e6cb; }
 .ob-nuvens path { fill: #fbf3dc; stroke: #3b2412; stroke-width: 1.2; stroke-linejoin: round; transition: fill 0.6s ease; }
@@ -331,7 +331,7 @@
   box-shadow: inset 0 1px 0 rgba(255,235,190,0.18), 0 3px 8px rgba(0,0,0,0.35);
   color: #f5dc9a;
 }
-.ob-med-titulo { font-family: var(--font-unicase, "Cinzel", serif); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: #e8d3a3; }
+.ob-med-titulo { font-family: var(--font-unicase, "Cinzel", serif); font-size: var(--letra-2xs); letter-spacing: 0.1em; text-transform: uppercase; color: #e8d3a3; }
 .ob-medidor-svg { width: 120px; height: auto; display: block; }
 .ob-med-aro { fill: none; stroke: #c9a14a; stroke-width: 3; }
 .ob-med-verde { fill: none; stroke: #6f9a4a; stroke-width: 7; }
@@ -342,17 +342,17 @@
 .ob-med-ponteiro { transform-box: view-box; transform-origin: 60px 64px; transform: rotate(-90deg); transition: transform 0.8s cubic-bezier(0.3, 0.9, 0.4, 1.2); }
 .ob-med-ponteiro path { fill: #fbf3dc; stroke: #3b2412; stroke-width: 0.6; }
 .ob-med-ponteiro circle { fill: #c9a14a; stroke: #3b2412; stroke-width: 0.8; }
-.ob-med-valor { font-family: var(--font-display); font-size: 1.05rem; color: #fff1c9; font-variant-numeric: tabular-nums; }
-.ob-med-sub { font-size: 0.7rem; color: #e8d3a3; }
+.ob-med-valor { font-family: var(--font-display); font-size: var(--letra-base); color: #fff1c9; font-variant-numeric: tabular-nums; }
+.ob-med-sub { font-size: var(--letra-xs); color: #e8d3a3; }
 .ob-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
 .ob-tile {
   display: flex; flex-direction: column; gap: 0.05rem; min-width: 0; padding: 0.45rem 0.6rem;
   background: var(--papel-claro, #faf3e0); border: 1px solid rgba(59, 36, 18, 0.35); border-radius: 8px;
   box-shadow: inset 0 0 0 1px rgba(184,137,44,0.2);
 }
-.ob-tile-rotulo { font-family: var(--font-unicase, "Cinzel", serif); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-suave, #5a4228); }
-.ob-tile-valor { font-family: var(--font-display); font-size: 1.1rem; color: var(--tinta, #2b1d10); font-variant-numeric: tabular-nums; }
-.ob-tile-sub { font-size: 0.68rem; line-height: 1.25; color: var(--tinta-suave, #5a4228); }
+.ob-tile-rotulo { font-family: var(--font-unicase, "Cinzel", serif); font-size: var(--letra-2xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-suave, #5a4228); }
+.ob-tile-valor { font-family: var(--font-display); font-size: var(--letra-lg); color: var(--tinta, #2b1d10); font-variant-numeric: tabular-nums; }
+.ob-tile-sub { font-size: var(--letra-xs); line-height: 1.25; color: var(--tinta-suave, #5a4228); }
 .ob-bom { color: var(--musgo, #3e5a2b) !important; }
 .ob-atencao { color: var(--ouro-tinta, #5c430c) !important; }
 .ob-ruim { color: var(--cera, #8b1a1a) !important; }
@@ -360,10 +360,10 @@
 
 /* ---------- 6. Cartas, ajustes e orçamento ---------- */
 .ob-secao { margin: 0.9rem 0 0; }
-.ob-secao-titulo { margin: 0 0 0.45rem; font-size: 1rem; color: var(--vinho, #7a1f1f); }
+.ob-secao-titulo { margin: 0 0 0.45rem; font-size: var(--letra-base); color: var(--vinho, #7a1f1f); }
 .ob-romano {
   display: inline-block; min-width: 1.7em; margin-right: 0.3rem; padding: 0.05rem 0.3rem;
-  font-family: var(--font-unicase, "Cinzel", serif); font-size: 0.72rem; text-align: center;
+  font-family: var(--font-unicase, "Cinzel", serif); font-size: var(--letra-xs); text-align: center;
   color: #fff6d8; background: var(--madeira, #3a2412); border: 1px solid var(--latao, #c9a14a); border-radius: 4px;
 }
 .ob-cartas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
@@ -382,23 +382,23 @@
 .ob-carta-marcada { border-color: var(--vinho, #7a1f1f); box-shadow: 0 0 0 2px var(--vinho, #7a1f1f), 0 4px 10px rgba(43, 29, 16, 0.25); background: #fffaf0; }
 .ob-carta-icone { display: block; height: 34px; }
 .ob-carta-icone svg { width: 100%; height: 100%; display: block; }
-.ob-carta-nome { font-family: var(--font-display); font-size: 0.82rem; letter-spacing: 0.03em; color: var(--vinho, #7a1f1f); }
+.ob-carta-nome { font-family: var(--font-display); font-size: var(--letra-sm); letter-spacing: 0.03em; color: var(--vinho, #7a1f1f); }
 .ob-carta-marcada .ob-carta-nome::before { content: "✓ "; }
-.ob-carta-resumo { font-size: 0.74rem; line-height: 1.25; color: var(--tinta-suave, #5a4228); }
-.ob-carta-preco { font-family: var(--font-unicase, "Cinzel", serif); font-size: 0.66rem; letter-spacing: 0.1em; color: var(--ouro-tinta, #5c430c); }
+.ob-carta-resumo { font-size: var(--letra-xs); line-height: 1.25; color: var(--tinta-suave, #5a4228); }
+.ob-carta-preco { font-family: var(--font-unicase, "Cinzel", serif); font-size: var(--letra-2xs); letter-spacing: 0.1em; color: var(--ouro-tinta, #5c430c); }
 
 .ob-ajustes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1rem; }
 @media (max-width: 560px) { .ob-ajustes { grid-template-columns: 1fr; } }
 .ob-ajuste { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
-.ob-ajuste-rotulo { font-family: var(--font-display); font-size: 0.8rem; color: var(--tinta, #2b1d10); }
-.ob-ajuste-rotulo output { display: block; font-family: var(--font-body); font-size: 0.8rem; font-weight: 400; color: var(--tinta-suave, #5a4228); font-variant-numeric: tabular-nums; }
+.ob-ajuste-rotulo { font-family: var(--font-display); font-size: var(--letra-sm); color: var(--tinta, #2b1d10); }
+.ob-ajuste-rotulo output { display: block; font-family: var(--font-body); font-size: var(--letra-sm); font-weight: 400; color: var(--tinta-suave, #5a4228); font-variant-numeric: tabular-nums; }
 .ob-ajuste input[type="range"] { width: 100%; margin: 0.15rem 0; accent-color: var(--vinho, #7a1f1f); }
-.ob-ajuste-dica { font-size: 0.72rem; line-height: 1.3; color: var(--tinta-suave, #5a4228); font-style: italic; }
+.ob-ajuste-dica { font-size: var(--letra-xs); line-height: 1.3; color: var(--tinta-suave, #5a4228); font-style: italic; }
 
 .ob-orcamento { margin: 0.9rem 0 0.2rem; padding: 0.55rem 0.7rem; background: var(--papel-claro, #faf3e0); border: 1px solid rgba(59, 36, 18, 0.4); border-radius: 8px; }
 .ob-orc-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
-.ob-orc-rotulo { font-family: var(--font-unicase, "Cinzel", serif); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta-suave, #5a4228); }
-.ob-orc-valor { font-family: var(--font-display); font-size: 0.95rem; color: var(--tinta, #2b1d10); font-variant-numeric: tabular-nums; }
+.ob-orc-rotulo { font-family: var(--font-unicase, "Cinzel", serif); font-size: var(--letra-2xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta-suave, #5a4228); }
+.ob-orc-valor { font-family: var(--font-display); font-size: var(--letra-md); color: var(--tinta, #2b1d10); font-variant-numeric: tabular-nums; }
 .ob-orc-barra { display: flex; height: 10px; margin: 0.35rem 0 0.25rem; background: rgba(59, 36, 18, 0.12); border: 1px solid rgba(59, 36, 18, 0.35); border-radius: 999px; overflow: hidden; }
 .ob-orc-barra i { display: block; height: 100%; transition: width 0.3s ease; }
 /* faixas do orçamento: uma por item de custo, na ordem do catálogo */
@@ -406,26 +406,26 @@
 .ob-orc-seg-1 { background: #b8892c; }
 .ob-orc-seg-2 { background: #5a7f9a; }
 .ob-orc-seg-3 { background: #6b7a3a; }
-.ob-orc-detalhe { font-size: 0.72rem; color: var(--tinta-suave, #5a4228); }
+.ob-orc-detalhe { font-size: var(--letra-xs); color: var(--tinta-suave, #5a4228); }
 .ob-orc-estourado { border-color: var(--cera, #8b1a1a); }
 .ob-orc-estourado .ob-orc-valor, .ob-orc-estourado .ob-orc-detalhe { color: var(--cera, #8b1a1a); }
-.ob-erguer { display: block; width: 100%; margin-top: 0.8rem; padding: 0.75rem !important; font-size: 0.88rem !important; }
+.ob-erguer { display: block; width: 100%; margin-top: 0.8rem; padding: 0.75rem !important; font-size: var(--letra-md) !important; }
 .ob-erguer:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
 /* ---------- 7. O laudo ---------- */
 .ob-laudo {
   position: relative; margin-top: 1rem; padding: 0.9rem 1rem 0.8rem; border-radius: 6px;
-  background: var(--papel-claro, #faf3e0); color: var(--tinta, #2b1d10); font-size: 0.9rem; line-height: 1.45;
+  background: var(--papel-claro, #faf3e0); color: var(--tinta, #2b1d10); font-size: var(--letra-md); line-height: 1.45;
   border: 1px solid rgba(59, 36, 18, 0.55);
   box-shadow: inset 0 0 0 3px var(--papel-claro, #faf3e0), inset 0 0 0 4px rgba(59, 36, 18, 0.35), 0 6px 14px rgba(43, 29, 16, 0.22);
 }
 .ob-laudo-cab { display: grid; grid-template-columns: 1fr auto; column-gap: 0.8rem; align-items: center; margin-bottom: 0.5rem; }
 .ob-laudo-cab .ob-kicker { grid-column: 1; padding-right: 0; }
-.ob-laudo-cab h3 { grid-column: 1; margin: 0; font-size: 1.2rem; color: var(--vinho, #7a1f1f); }
+.ob-laudo-cab h3 { grid-column: 1; margin: 0; font-size: var(--letra-lg); color: var(--vinho, #7a1f1f); }
 .ob-carimbo {
   grid-column: 2; grid-row: 1 / span 2; justify-self: end;
   padding: 0.3rem 0.6rem; transform: rotate(-8deg);
-  font-family: var(--font-unicase, "Cinzel", serif); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+  font-family: var(--font-unicase, "Cinzel", serif); font-weight: 700; font-size: var(--letra-sm); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
   border: 3px double currentColor; border-radius: 6px; opacity: 0.92;
   animation: obCarimba 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
@@ -439,20 +439,20 @@
 }
 @keyframes obCarimba { from { opacity: 0; transform: rotate(-8deg) scale(1.6); } to { opacity: 0.92; transform: rotate(-8deg) scale(1); } }
 .ob-laudo-tabela-caixa { overflow-x: auto; margin: 0.3rem 0 0.5rem; }
-.ob-laudo-tabela { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
-.ob-laudo-tabela th { font-family: var(--font-unicase, "Cinzel", serif); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: left; color: var(--tinta-suave, #5a4228); padding: 0.2rem 0.4rem; border-bottom: 1px solid rgba(59, 36, 18, 0.45); }
+.ob-laudo-tabela { width: 100%; border-collapse: collapse; font-size: var(--letra-sm); font-variant-numeric: tabular-nums; }
+.ob-laudo-tabela th { font-family: var(--font-unicase, "Cinzel", serif); font-size: var(--letra-2xs); letter-spacing: 0.08em; text-transform: uppercase; text-align: left; color: var(--tinta-suave, #5a4228); padding: 0.2rem 0.4rem; border-bottom: 1px solid rgba(59, 36, 18, 0.45); }
 .ob-laudo-tabela td { padding: 0.28rem 0.4rem; border-bottom: 1px dashed rgba(59, 36, 18, 0.25); white-space: nowrap; }
 .ob-laudo-tabela td:first-child { white-space: normal; }
 .ob-laudo-tabela td:last-child { font-weight: 700; text-align: center; }
 .ob-laudo-texto { margin: 0.4rem 0 0; }
-.ob-laudo-itens { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.84rem; }
+.ob-laudo-itens { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: var(--letra-sm); }
 .ob-laudo-itens li { margin: 0.15rem 0; }
 .ob-laudo-medalha { margin: 0.5rem 0 0; font-weight: 700; color: var(--ouro-tinta, #5c430c); }
 .ob-xp { margin: 0.4rem 0 0; font-weight: 700; color: var(--ouro-tinta, #5c430c); }
-.ob-assinatura { margin: 0.6rem 0 0; font-style: italic; font-size: 0.82rem; color: var(--tinta-suave, #5a4228); text-align: right; }
+.ob-assinatura { margin: 0.6rem 0 0; font-style: italic; font-size: var(--letra-sm); color: var(--tinta-suave, #5a4228); text-align: right; }
 .ob-acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
-.ob-acoes .btn-gotico { font-size: 0.75rem !important; padding: 0.45rem 0.7rem !important; }
-.ob-nota { margin: 0.6rem 0 0; font-size: 0.72rem; line-height: 1.3; color: var(--tinta-suave, #5a4228); }
+.ob-acoes .btn-gotico { font-size: var(--letra-xs) !important; padding: 0.45rem 0.7rem !important; }
+.ob-nota { margin: 0.6rem 0 0; font-size: var(--letra-xs); line-height: 1.3; color: var(--tinta-suave, #5a4228); }
 
 /* ---------- 8. Sem movimento e impressão ---------- */
 @media (prefers-reduced-motion: reduce) {

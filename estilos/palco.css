@@ -24,9 +24,9 @@
   body.palco-ativo .hero-principal .hero-subtitulo,
   body.palco-ativo .hero-principal .hero-titulo-linha2 { display: none; }
   body.palco-ativo .hero-titulo { padding: 0; }
-  body.palco-ativo .hero-titulo-linha1 { font-size: 1.45rem; }
+  body.palco-ativo .hero-titulo-linha1 { font-size: var(--letra-2xl); }
   body.palco-ativo .hero-acoes { margin: 0; justify-content: flex-start; flex-wrap: wrap; gap: 0.4rem; }
-  body.palco-ativo .hero-acoes .btn-gotico { font-size: 0.66rem; padding: 0.42rem 0.7rem; letter-spacing: 0.08em; }
+  body.palco-ativo .hero-acoes .btn-gotico { font-size: var(--letra-2xs); padding: 0.42rem 0.7rem; letter-spacing: 0.08em; }
   body.palco-ativo .vitral-hero-fundo { opacity: 0.6; }
 }
 
@@ -60,16 +60,16 @@
     display: flex; align-items: center; justify-content: center;
     border: 2px solid #d4af37; box-shadow: 0 0 0 2px rgba(59, 36, 18, 0.8), 0 0 14px rgba(212, 175, 55, 0.45);
   }
-  .hud-brasao-icone { font-size: 1.35rem; line-height: 1; }
+  .hud-brasao-icone { font-size: var(--letra-xl); line-height: 1; }
   .hud-brasao-nome { display: flex; flex-direction: column; min-width: 0; line-height: 1.05; }
   .hud-brasao-titulo {
-    font-family: var(--font-display, "MedievalSharp", serif); font-size: 1.15rem; white-space: nowrap;
+    font-family: var(--font-display, "MedievalSharp", serif); font-size: var(--letra-lg); white-space: nowrap;
     background: linear-gradient(to bottom, #fff7e0, #e0bc4e 70%, #b07a33);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .hud-brasao-sub { font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 231, 201, 0.75); white-space: nowrap; }
+  .hud-brasao-sub { font-size: var(--letra-2xs); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 231, 201, 0.75); white-space: nowrap; }
   .hud-acoes { display: flex; gap: 0.35rem; margin-left: 0.3rem; }
-  .hud-acoes .btn-gotico { font-size: 0.64rem; padding: 0.42rem 0.7rem; letter-spacing: 0.08em; white-space: nowrap; }
+  .hud-acoes .btn-gotico { font-size: var(--letra-2xs); padding: 0.42rem 0.7rem; letter-spacing: 0.08em; white-space: nowrap; }
 
   /* --- D2: cartão do jogador --- */
   .hud-jogador {
@@ -89,11 +89,11 @@
     max-width: calc(100vw - 9rem);
   }
   .hud-dock-rotulo {
-    font-family: var(--font-display, serif); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-family: var(--font-display, serif); font-size: var(--letra-2xs); letter-spacing: 0.18em; text-transform: uppercase;
     color: rgba(243, 231, 201, 0.8); padding-left: 0.2rem;
   }
   .hud-dock .barra-navegacao-lista { flex: 0 1 auto; padding: 4px 6px; -webkit-mask-image: none; mask-image: none; }
-  .hud-dock .botao-bloco-nav { width: 38px; height: 38px; font-size: 0.95rem; }
+  .hud-dock .botao-bloco-nav { width: 38px; height: 38px; font-size: var(--letra-md); }
 
   /* Espaço no fim da página para a barra dos reinos não cobrir o rodapé */
   body.palco-largo { padding-bottom: calc(var(--altura-dock, 60px) + 1.2rem); }
@@ -108,11 +108,11 @@
 @media (min-width: 768px) and (max-width: 1279.98px) {
   .hud-brasao-sub { display: none; }
   .hud-acoes .btn-gotico { font-size: 0; padding: 0.4rem 0.55rem; letter-spacing: 0; }
-  .hud-acoes .btn-gotico::first-letter { font-size: 1rem; }
+  .hud-acoes .btn-gotico::first-letter { font-size: var(--letra-base); }
   .hud-jogador .widget-xp { min-width: 110px; }
 }
 @media (min-width: 768px) and (max-width: 900px) {
-  .hud-brasao-titulo { font-size: 0.95rem; }
+  .hud-brasao-titulo { font-size: var(--letra-md); }
   .hud-jogador .contador-progresso { display: none; }
 }
 

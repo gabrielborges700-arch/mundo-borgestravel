@@ -52,7 +52,7 @@
   .tile-numero {
     width: 44px; height: 44px; border-radius: 50%;
     color: #fff; display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-display); font-weight: bold; font-size: 1rem;
+    font-family: var(--font-display); font-weight: bold; font-size: var(--letra-base);
     border: 1px solid rgba(255,255,255,0.28);
     background:
       radial-gradient(circle at 32% 26%, rgba(255,255,255,0.5), transparent 45%),
@@ -67,12 +67,12 @@
   }
 
   .tile-titulo {
-    margin: 0; font-size: 1.02rem; line-height: 1.18; font-weight: 700;
+    margin: 0; font-size: var(--letra-base); line-height: 1.18; font-weight: 700;
     color: var(--pergaminho); /* sem color-mix: pergaminho; com, a cor do reino clareada (@supports no pergaminho-1) */
   }
-  .tile-subtitulo { margin: 0; font-size: 0.75rem; color: var(--pergaminho-escuro); opacity: 0.9; }
+  .tile-subtitulo { margin: 0; font-size: var(--letra-xs); color: var(--pergaminho-escuro); opacity: 0.9; }
   .tile-estado {
-    font-size: 0.72rem; color: var(--pergaminho-escuro);
+    font-size: var(--letra-xs); color: var(--pergaminho-escuro);
     padding: 0.18rem 0.55rem; border-radius: 999px;
     border: 1px solid rgba(255,255,255,0.14);
     background: rgba(0,0,0,0.3);
@@ -114,7 +114,7 @@
   }
 
   /* Botões de Julgamento (injetados pelo jogo-5-julgamentos.js na raiz do tile) — versão compacta */
-  .tile-reino .btn-gotico { font-size: 0.62rem !important; padding: 0.4rem 0.5rem; letter-spacing: 0.08em; }
+  .tile-reino .btn-gotico { font-size: var(--letra-2xs) !important; padding: 0.4rem 0.5rem; letter-spacing: 0.08em; }
 
   /* Trilha tracejada "fluindo" ligando os blocos na ordem 0→6.
      Tracejado via repeating-linear-gradient (borda dashed não anima). */
@@ -144,7 +144,7 @@
     display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
   }
   .painel-runas-identidade { display: flex; align-items: center; gap: 0.8rem; }
-  .painel-runas-medalhao { width: 38px; height: 38px; font-size: 0.9rem; flex-shrink: 0; }
+  .painel-runas-medalhao { width: 38px; height: 38px; font-size: var(--letra-md); flex-shrink: 0; }
   .painel-runas-aberto .lista-runas { grid-template-columns: repeat(3, 1fr); }
 
   /* Tile da Ilha Amaldiçoada: célula "ilha" do grid + trilha morta */
@@ -177,7 +177,7 @@
   position: absolute; right: -9px; bottom: -2px;
   width: 18px; height: 18px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-display); font-weight: 700; font-size: 0.66rem; line-height: 1;
+  font-family: var(--font-display); font-weight: 700; font-size: var(--letra-2xs); line-height: 1;
   color: var(--ouro-velho);
   border: 1px solid rgba(212,175,55,0.75);
   box-shadow: 0 2px 4px rgba(0,0,0,0.7);
@@ -206,18 +206,18 @@
   /* 320–360px: escudo um pouco menor pra sobrar linha pro título */
   .cabecalho-identidade { gap: 0.6rem; }
   .cabecalho-identidade .brasao-svg { width: 34px; height: 41px; }
-  .cabecalho-identidade .brasao-numero { width: 16px; height: 16px; font-size: 0.6rem; right: -7px; }
+  .cabecalho-identidade .brasao-numero { width: 16px; height: 16px; font-size: var(--letra-2xs); right: -7px; }
 }
 
 /* Lema do reino: legenda discreta, só no painel aberto */
 .lema-reino {
   margin: 0.35rem 0 0; line-height: 1.35;
-  font-family: var(--font-display); font-size: 0.66rem; font-weight: 700;
+  font-family: var(--font-display); font-size: var(--letra-2xs); font-weight: 700;
   letter-spacing: 0.14em; color: var(--ouro-velho); opacity: 0.9;
 }
 .lema-traducao {
   font-family: var(--font-body); font-style: italic; font-weight: 400;
-  font-size: 0.8rem; letter-spacing: 0; color: var(--pergaminho-escuro);
+  font-size: var(--letra-sm); letter-spacing: 0; color: var(--pergaminho-escuro);
   white-space: nowrap;
 }
 .painel-ilha .lema-latim { color: #e8806e; } /* rubro claro: legível no vidro escuro da Ilha */
@@ -265,12 +265,12 @@
 }
 .guardiao-avatar {
   flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+  display: flex; align-items: center; justify-content: center; font-size: var(--letra-xl);
   border: 2px solid var(--bronze-envelhecido);
 }
-.guardiao-balao { padding: 0.6rem 0.85rem; font-size: 0.85rem; flex: 1; }
+.guardiao-balao { padding: 0.6rem 0.85rem; font-size: var(--letra-sm); flex: 1; }
 .guardiao-balao::after { display: none; } /* sem o rabinho padrão do balão (aponta pro lado errado aqui) */
-.guardiao-nome { display: block; font-size: 0.8rem; margin-bottom: 0.15rem; color: #6b1a1a; letter-spacing: 0.04em; }
+.guardiao-nome { display: block; font-size: var(--letra-sm); margin-bottom: 0.15rem; color: #6b1a1a; letter-spacing: 0.04em; }
 
 /* O Cronista Caído fala em tom mais sombrio */
 .painel-ilha .guardiao-avatar { border-color: #6b1a1a; box-shadow: 0 4px 10px rgba(0,0,0,0.6), 0 0 10px rgba(160,32,32,0.25); }
@@ -279,7 +279,7 @@
 
 .caderno-textarea {
   width: 100%; min-height: 90px; resize: vertical; box-sizing: border-box;
-  font-family: var(--font-body); font-size: 0.9rem; line-height: 1.45;
+  font-family: var(--font-body); font-size: var(--letra-md); line-height: 1.45;
   background: rgba(255, 252, 240, 0.55);
   border: 1px solid var(--bronze-envelhecido); border-radius: 8px;
   padding: 0.6rem 0.75rem;
@@ -307,14 +307,14 @@
 
   /* Reino em progresso: tocha acesa no canto */
   .tile-reino.estado-em-progresso .tile-clima::after {
-    content: '🔥'; position: absolute; bottom: 6px; font-size: 0.95rem;
+    content: '🔥'; position: absolute; bottom: 6px; font-size: var(--letra-md);
     animation: flickerVela 1.7s ease-in-out infinite; transform-origin: bottom;
     filter: drop-shadow(0 0 6px rgba(255,106,0,0.5));
   }
 
   /* Reino completo: bandeira dourada tremulando */
   .tile-reino.estado-completo .tile-clima::after {
-    content: '⚑'; position: absolute; top: 6px; font-size: 1.05rem;
+    content: '⚑'; position: absolute; top: 6px; font-size: var(--letra-base);
     color: var(--ouro-velho); text-shadow: 0 0 8px rgba(212,175,55,0.6);
     animation: flutuar 4s ease-in-out infinite;
   }
