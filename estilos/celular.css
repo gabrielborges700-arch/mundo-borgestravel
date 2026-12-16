@@ -1,0 +1,31 @@
+/* celular.css — ETAPA 2 da auditoria (16/12/2026): acabamento no celular.
+   Só corrige o que se sobrepunha na tela pequena. Tirar esta linha do
+   index.html desfaz a etapa (a música no menu ⚙️ fica no jogo-extra.js). */
+
+@media (max-width: 700px) {
+  /* 1. Os botões de som flutuavam por cima dos cartões dos reinos.
+        No celular, som e música ficam no menu ⚙️ (jogo-extra.js). */
+  .som-controles { display: none !important; }
+
+  /* 2. O contador "0/6" ficava atrás do desenho e com fundo transparente:
+        agora é um selo sólido, sempre por cima e legível */
+  #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) .cabecalho-bloco > .anel-reino { z-index: 5; }
+  #lista-blocos.mm-trilha .anel-reino .trilho { fill: #3a2412; stroke: rgba(212, 175, 55, 0.75); }
+
+  /* 3. A etiqueta "Você está aqui" cobria o título do cartão: fica só o
+        alfinete (o texto continua para o leitor de tela) */
+  #lista-blocos.mm-trilha .mm-pino b {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+    margin: -1px; padding: 0; border: 0; box-shadow: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* 4. A capa compacta: o título e a missão batiam na moldura.
+        Mais respiro por dentro e a moldura um pouco mais para a borda */
+  body.palco-ativo .hero-principal,
+  body.palco-ativo .hero-principal.hero-compacto { padding: 1.35rem 1.35rem 1.25rem; }
+  body.palco-ativo .hero-principal::before,
+  body.palco-ativo .hero-principal.hero-compacto::before { top: 0.4rem; bottom: 0.4rem; left: 0.4rem; right: 0.4rem; }
+}

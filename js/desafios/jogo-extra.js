@@ -381,6 +381,9 @@
     item("📖 Continuar a jornada (próxima runa)", function () { fecharTodas(); continuar(); });
     var mudo = document.getElementById("botao-mudo");
     if (mudo) chave("🔇 Som desligado", mudo.classList.contains("ativo"), function () { mudo.click(); });
+    // Etapa 2 (celular): os botões de som flutuantes saem no celular, então a música também fica aqui
+    var amb = document.getElementById("botao-ambiente");
+    if (amb && !amb.hidden) chave("🎵 Música ambiente", amb.classList.contains("ativo"), function () { amb.click(); });
     chave("🐢 Menos movimento", !!pref.calma, function (v) { pref.calma = v; salvarPref(); });
     chave("🔠 Letra maior", !!pref.letra, function (v) { pref.letra = v; salvarPref(); });
     // F5: o modo mora no leitura-facil.js, que guarda a escolha numa chave própria
