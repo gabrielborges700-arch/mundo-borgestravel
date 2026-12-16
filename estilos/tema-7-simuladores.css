@@ -15,7 +15,7 @@
    Sobre #15171b: verde #34d399 9,3:1 · âmbar #fbbf24 10,8:1 · #f87171 6,5:1 ·
    ciano 11,7:1 · branco 50% 5,3:1 · #e05555 4,8:1 · laranja da forja 6,2:1 */
 .sim-painel .sim-mostrador {
-  background-color: #15171b !important;
+  background-color: #15171b;
   border: 1px solid rgba(212,175,55,0.3);
   color: var(--pergaminho);
 }

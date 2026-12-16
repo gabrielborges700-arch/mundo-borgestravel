@@ -220,11 +220,11 @@
     filter: none; transform: none; overflow: visible;
   }
   .mm-mapa > .tile-reino.painel-reino-premium::before,
-  .mm-mapa > .tile-reino.painel-reino-premium::after { display: none !important; }
+  .mm-mapa > .tile-reino.painel-reino-premium::after { display: none; }
   .mm-mapa > .tile-reino .tile-clima,
   .mm-mapa > .tile-reino .tile-brasao,
   .mm-mapa > .tile-reino .tile-numero,
-  .mm-mapa > .tile-reino .prova-compacta { display: none !important; }
+  .mm-mapa > .tile-reino .prova-compacta { display: none; }
 
   .mm-mapa > .tile-reino .tile-cabecalho {
     position: relative; display: flex; flex-direction: column; align-items: center;
@@ -302,15 +302,15 @@
 
   /* Parada da trilha (reino fechado): sÃ³ o desenho e a etiqueta, sem quadro */
   #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) {
-    width: 100%; max-width: 560px; margin: 0 auto 1.15rem !important; padding: 0 !important;
-    background: none !important; border: 0 !important; box-shadow: none !important;
+    width: 100%; max-width: 560px; margin: 0 auto 1.15rem !important; padding: 0;
+    background: none; border: 0; box-shadow: none;
     border-radius: 0; filter: none;
   }
   #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto)::before,
-  #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto)::after { display: none !important; }
+  #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto)::after { display: none; }
   #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) > .divisor-rune { display: none; }
 
-  .mm-no .cabecalho-bloco { position: relative; gap: 0.7rem; align-items: center !important; }
+  .mm-no .cabecalho-bloco { position: relative; gap: 0.7rem; align-items: center; }
   .mm-no .cabecalho-bloco > .mm-local { width: 116px; flex: 0 0 116px; }
   .mm-no .cabecalho-bloco > .mm-nome { display: none; }
   .mm-no.mm-lado-dir:not(.mm-aberto) .cabecalho-bloco { flex-direction: row-reverse; }
@@ -326,7 +326,7 @@
   }
   #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) .cabecalho-identidade .tile-brasao { display: none; }
   #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) .titulo-reino {
-    color: var(--tinta, var(--cor-tinta)) !important; text-shadow: none !important;
+    color: var(--tinta, var(--cor-tinta)); text-shadow: none;
     font-size: var(--letra-base) !important; line-height: 1.15;
   }
   #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) .cabecalho-identidade p {

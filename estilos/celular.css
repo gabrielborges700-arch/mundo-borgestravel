@@ -5,7 +5,7 @@
 @media (max-width: 700px) {
   /* 1. Os botões de som flutuavam por cima dos cartões dos reinos.
         No celular, som e música ficam no menu ⚙️ (jogo-extra.js). */
-  .som-controles { display: none !important; }
+  .som-controles { display: none; }
 
   /* 2. O contador "0/6" ficava atrás do desenho e com fundo transparente:
         agora é um selo sólido, sempre por cima e legível */

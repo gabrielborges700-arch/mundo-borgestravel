@@ -762,7 +762,7 @@
 #oraculo-container > .avatar-mago {
   background-image:
     radial-gradient(closest-side, transparent 86%, rgba(201,161,74,0.55) 89% 95%, transparent 98%),
-    radial-gradient(circle at 35% 30%, #7a5230, var(--cor-tinta-madeira) 60%, #24160a) !important;
+    radial-gradient(circle at 35% 30%, #7a5230, var(--cor-tinta-madeira) 60%, #24160a);
 }
 .botao-som {
   background:

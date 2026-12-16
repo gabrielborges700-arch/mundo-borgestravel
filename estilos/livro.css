@@ -43,7 +43,7 @@
 }
 #modal-overlay > .painel-leitura.livro:hover { transform: none; }
 /* a folha que vira gira em 3D: sem isto ela abria uma rolagem lateral durante a animação */
-#modal-overlay > .painel-leitura.livro { overflow-x: hidden !important; }
+#modal-overlay > .painel-leitura.livro { overflow-x: hidden; }
 #modal-overlay > .painel-leitura.livro > * { flex-shrink: 0; }
 .painel-leitura.livro > p, .painel-leitura.livro > div:not(.livro-abas):not(.livro-rodape) { margin-top: 0; }
 .painel-leitura.livro > h2 { margin-bottom: 0.15rem; }

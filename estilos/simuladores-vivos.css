@@ -3,7 +3,7 @@
    simuladores-vivos.js). Os desenhos antigos ficam só escondidos.
    ===================================================================== */
 
-.sv-oculto { display: none !important; }
+.sv-oculto { display: none; }
 .sv-vivo .sim-visor { display: none !important; } /* visores pequenos do polimento: a cena faz o papel deles */
 
 .sv-palco {
@@ -157,7 +157,7 @@
    ===================================================================== */
 .sv-palco, .sv-caixa-cena {
   border: 1px solid var(--cor-tinta-madeira) !important;
-  box-shadow: 0 0 0 3px #f4e8cc, 0 0 0 4px rgba(59, 36, 18, 0.55), var(--sombra-elev-3) !important;
+  box-shadow: 0 0 0 3px #f4e8cc, 0 0 0 4px rgba(59, 36, 18, 0.55), var(--sombra-elev-3);
   margin-left: 4px; margin-right: 4px;
 }
 .sv-palco::after, .sv-caixa-cena::after {

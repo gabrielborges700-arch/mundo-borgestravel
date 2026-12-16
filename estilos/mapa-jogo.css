@@ -18,13 +18,13 @@
   0% { opacity: 1; transform: scale(1); filter: blur(0); }
   100% { opacity: 0; transform: scale(1.5) translateY(-12%); filter: blur(6px); }
 }
-.mj-revelando .mm-nevoa { display: block !important; height: 92%; top: -4%; z-index: 3; }
+.mj-revelando .mm-nevoa { display: block; height: 92%; top: -4%; z-index: 3; }
 .mj-revelando .mm-nevoa i {
   background: radial-gradient(closest-side, rgba(247, 239, 219, 0.95), rgba(247, 239, 219, 0));
-  animation: mjDesfaz 2.4s ease-out forwards !important;
+  animation: mjDesfaz 2.4s ease-out forwards;
 }
-.mj-revelando .mm-nevoa i:nth-child(2) { animation-delay: 0.15s !important; }
-.mj-revelando .mm-nevoa i:nth-child(3) { animation-delay: 0.3s !important; }
+.mj-revelando .mm-nevoa i:nth-child(2) { animation-delay: 0.15s; }
+.mj-revelando .mm-nevoa i:nth-child(3) { animation-delay: 0.3s; }
 
 /* ===================== D3 · anel de progresso e placa (só a carta do computador) ===================== */
 @media (min-width: 1024px) {
@@ -39,7 +39,7 @@
   }
 
   /* o subtítulo antigo dá lugar à placa */
-  .mm-mapa > .mj-com-placa .tile-subtitulo { display: none !important; }
+  .mm-mapa > .mj-com-placa .tile-subtitulo { display: none; }
   .mm-mapa > .tile-reino .mj-placa {
     position: absolute; top: calc(100% + 0.4rem); left: 50%; z-index: 7;
     width: 230px; padding: 0.55rem 0.7rem 0.5rem; text-align: left;
