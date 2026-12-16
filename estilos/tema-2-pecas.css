@@ -9,7 +9,7 @@
 /* ---------- 6. Balão de fala do Oráculo ---------- */
 .balao-fala {
   position: relative;
-  border: 2px solid var(--bronze-envelhecido); border-radius: 14px;
+  border: 2px solid var(--bronze-envelhecido); border-radius: var(--canto-lg);
   color: #3e3222;
 }
 .balao-fala::after {
@@ -73,7 +73,7 @@
 }
 .painel-reino-premium::before {
   content: ''; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px;
-  border: 1px solid rgba(212, 175, 55, 0.10); border-radius: 10px; pointer-events: none;
+  border: 1px solid rgba(212, 175, 55, 0.10); border-radius: var(--canto-md); pointer-events: none;
 }
 .painel-reino-premium:hover {
   transform: translateY(-3px);
@@ -85,7 +85,7 @@
    de pergaminho que vai por baixo (seção 25); como a textura é opaca, o painel continua
    100% opaco. O brilho no topo continua dando o ar de pergaminho. */
 .painel-leitura {
-  border-radius: 12px; border: 1px solid var(--bronze-envelhecido);
+  border-radius: var(--canto-lg); border: 1px solid var(--bronze-envelhecido);
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
 }
 .painel-leitura:hover { transform: translateY(-2px); }
@@ -93,7 +93,7 @@
 /* Pergaminho velho — variação mais escura (origem: Base44) */
 .painel-pergaminho-velho {
   color: var(--tinta-carvao);
-  border-radius: 10px; border: 1px solid var(--bronze-envelhecido);
+  border-radius: var(--canto-md); border: 1px solid var(--bronze-envelhecido);
 }
 
 /* ---------- 9. Anéis metalizados (progresso, decoração) ---------- */
@@ -104,18 +104,18 @@
 .anel-runico { animation: girarAnel 24s linear infinite; transform-origin: center; }
 .anel-runico-interno { animation: girarAnelReverso 18s linear infinite; transform-origin: center; }
 .anel-metalico {
-  position: relative; border-radius: 9999px;
-  background: conic-gradient(from 0deg, #6b4a2c 0deg, #d4af37 45deg, #fff2c4 90deg, #d4af37 135deg, #8c6239 180deg, #d4af37 225deg, #fff2c4 270deg, #d4af37 315deg, #6b4a2c 360deg);
+  position: relative; border-radius: var(--canto-pilula);
+  background: conic-gradient(from 0deg, #6b4a2c 0deg, var(--cor-ouro) 45deg, #fff2c4 90deg, var(--cor-ouro) 135deg, var(--cor-bronze) 180deg, var(--cor-ouro) 225deg, #fff2c4 270deg, var(--cor-ouro) 315deg, #6b4a2c 360deg);
   padding: 2px;
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
 }
 .anel-metalico::before {
-  content: ''; position: absolute; inset: 2px; border-radius: 9999px;
+  content: ''; position: absolute; inset: 2px; border-radius: var(--canto-pilula);
   background: radial-gradient(circle at 50% 50%, transparent 62%, rgba(0,0,0,0.75) 100%);
   pointer-events: none;
 }
 .anel-metalico::after {
-  content: ''; position: absolute; top: 50%; left: 50%; width: 140%; height: 140%; border-radius: 9999px;
+  content: ''; position: absolute; top: 50%; left: 50%; width: 140%; height: 140%; border-radius: var(--canto-pilula);
   background: conic-gradient(from 0deg, transparent 0deg, transparent 60deg, rgba(255,255,255,0.55) 85deg, rgba(255,245,204,0.9) 90deg, rgba(255,255,255,0.55) 95deg, transparent 120deg, transparent 360deg);
   filter: blur(6px);
   animation: especularAnel 5s linear infinite;
@@ -144,7 +144,7 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
 .capitular > h2 + p + p::first-letter {
   font-family: var(--font-blackletter); font-size: 3.6em; float: left; line-height: 0.85;
   padding: 0.05em 0.15em 0 0; margin: 0.05em 0.08em 0 0; color: #7a1414;
-  text-shadow: 0 0 1px #d4af37, 2px 2px 0 rgba(255,245,204,0.8), 3px 3px 0 rgba(212,175,55,0.5), 4px 4px 6px rgba(0,0,0,0.35);
+  text-shadow: 0 0 1px var(--cor-ouro), 2px 2px 0 rgba(255,245,204,0.8), 3px 3px 0 rgba(212,175,55,0.5), 4px 4px 6px rgba(0,0,0,0.35);
   font-weight: 700;
 }
 /* Parágrafo curto (2 linhas) não "vaza" a capitular flutuante pro divisor de baixo */
@@ -176,7 +176,7 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
 .btn-gotico {
   font-family: var(--font-display); text-transform: uppercase; font-weight: 700;
   padding: 0.7rem 1.4rem; color: #f5dc9a;
-  border: 1px solid #8c6239; border-radius: 4px;
+  border: 1px solid var(--cor-bronze); border-radius: var(--canto-xs);
   transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
   cursor: pointer;
 }
@@ -192,8 +192,8 @@ header:hover .anel-metalico::after { animation-duration: 2.4s; filter: blur(4px)
 
 /* ---------- 13. Scrollbar customizada ---------- */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { border-radius: 4px; }
-::-webkit-scrollbar-thumb { border-radius: 4px; }
+::-webkit-scrollbar-track { border-radius: var(--canto-xs); }
+::-webkit-scrollbar-thumb { border-radius: var(--canto-xs); }
 
 /* ---------- 14. Responsivo ---------- */
 @media (max-width: 768px) {
@@ -256,7 +256,7 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
    dá 7,2 a 11:1 e, na linha de reino completo (opacidade 0,85), 5,2 a 7,9:1 —
    o pior é o ciano. O marcador redondo leva o hex puro (--cor-reino; o aro
    escuro o mantém visível até no dourado e no ciano). Sem a variável: tinta escura */
-.diario-reino { font-weight: bold; color: var(--cor-reino-texto, #2a1f14); }
+.diario-reino { font-weight: bold; color: var(--cor-reino-texto, var(--cor-tinta)); }
 .diario-reino::before {
   content: ""; display: inline-block;
   width: 0.75em; height: 0.75em; margin-right: 0.35em; vertical-align: -0.05em;
@@ -299,7 +299,7 @@ body:has(#oraculo-container .balao-fala) #pilha-toasts { bottom: calc(1rem + 400
     padding: 3rem 2rem;
     text-align: center;
     color: #1c1e22;
-    background: #fdf6e3;
+    background: var(--cor-papel);
     width: 100%;
   }
   .certificado-borda h1 { font-size: var(--letra-3xl); margin: 0.5rem 0; }

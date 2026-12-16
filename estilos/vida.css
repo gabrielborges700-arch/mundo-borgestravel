@@ -198,7 +198,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: radial-gradient(circle, #f4dc94 0 35%, #b8892c 70%, transparent 72%);
+  background: radial-gradient(circle, #f4dc94 0 35%, var(--cor-latao) 70%, transparent 72%);
   animation: vidaPoeira 0.55s ease-out forwards;
 }
 @keyframes vidaPoeira {
@@ -290,7 +290,7 @@
   max-width: min(260px, calc(100vw - 2rem));
   padding: 0.6rem 2rem 0.65rem 0.8rem;
   border: 1px solid var(--latao);
-  border-radius: 10px;
+  border-radius: var(--canto-md);
   background: var(--papel-claro);
   color: var(--tinta);
   box-shadow: 0 8px 20px rgba(43,29,16,0.4);
@@ -390,8 +390,8 @@
   max-width: 360px;
   padding: 1.4rem 1.6rem;
   border: 2px solid var(--latao);
-  border-radius: 12px;
-  background: var(--ruido-papel), linear-gradient(180deg, #faf3e0, #e6d3a8);
+  border-radius: var(--canto-lg);
+  background: var(--ruido-papel), linear-gradient(180deg, var(--cor-papel), #e6d3a8);
   box-shadow: 0 0 0 4px var(--madeira), 0 16px 40px rgba(28,17,8,0.6);
   text-align: center;
 }
@@ -411,7 +411,7 @@
   width: 10px;
   height: 14px;
   border-radius: 0 100% 0 100%;
-  background: linear-gradient(135deg, #f4dc94, #c9a14a 60%, #8a6a2a);
+  background: linear-gradient(135deg, #f4dc94, var(--cor-ouro-fosco) 60%, #8a6a2a);
   opacity: 0;
   animation: vidaFolha 2.5s ease-in var(--atraso) forwards;
 }

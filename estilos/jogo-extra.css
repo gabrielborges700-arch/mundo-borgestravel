@@ -17,12 +17,12 @@
 
 /* ===================== E4.1 · Álbum ===================== */
 .ex-album-reino { margin: 0.9rem 0 0; }
-.ex-album-reino-titulo { margin: 0 0 0.4rem; font-size: var(--letra-md); border-left: 5px solid var(--cor-reino, #b8892c); padding-left: 0.5rem; }
+.ex-album-reino-titulo { margin: 0 0 0.4rem; font-size: var(--letra-md); border-left: 5px solid var(--cor-reino, var(--cor-latao)); padding-left: 0.5rem; }
 .ex-cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 0.55rem; }
 .ex-carta {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
-  min-height: 140px; padding: 0.5rem 0.4rem; border-radius: 10px; cursor: pointer; font: inherit; color: #3b2412;
-  background: linear-gradient(170deg, #fbf3dc, #ead8ad); border: 2px solid #9a7a4a;
+  min-height: 140px; padding: 0.5rem 0.4rem; border-radius: var(--canto-md); cursor: pointer; font: inherit; color: var(--cor-tinta-madeira);
+  background: linear-gradient(170deg, var(--cor-papel), #ead8ad); border: 2px solid #9a7a4a;
   box-shadow: 0 4px 10px rgba(40, 20, 5, 0.3); transition: transform 0.2s ease, box-shadow 0.2s ease; text-align: center;
 }
 .ex-carta:hover, .ex-carta:focus-visible { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 8px 16px rgba(40, 20, 5, 0.4); }
@@ -32,23 +32,23 @@
 .ex-carta-raridade { margin-top: auto; font-size: var(--letra-2xs); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
 .ex-rara { border-color: #4d7fb0; background: linear-gradient(170deg, #eef4fb, #cfe0f1); }
 .ex-rara .ex-carta-raridade { color: #2b5a8a; }
-.ex-lendaria { border-color: #c9a14a; background: linear-gradient(160deg, #fff6d0, #f2d27a 55%, #d9a93a); box-shadow: 0 0 0 2px rgba(255, 230, 150, 0.6), 0 4px 14px rgba(160, 110, 20, 0.5); }
+.ex-lendaria { border-color: var(--cor-ouro-fosco); background: linear-gradient(160deg, var(--cor-papel-claro), #f2d27a 55%, #d9a93a); box-shadow: 0 0 0 2px rgba(255, 230, 150, 0.6), 0 4px 14px rgba(160, 110, 20, 0.5); }
 .ex-lendaria .ex-carta-raridade { color: #7a4a00; }
 .ex-lendaria::after {
-  content: ""; position: absolute; inset: 0; border-radius: 8px; pointer-events: none;
+  content: ""; position: absolute; inset: 0; border-radius: var(--canto-md); pointer-events: none;
   background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 45%, transparent 60%);
   background-size: 250% 100%; animation: exBrilhoCarta 3.5s ease-in-out infinite;
 }
 @keyframes exBrilhoCarta { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
-.ex-amaldicoada { border-color: #7a1414; background: linear-gradient(170deg, #3a1d1d, #1c0d0d); color: #f1d9d0; }
+.ex-amaldicoada { border-color: #7a1414; background: linear-gradient(170deg, #3a1d1d, var(--cor-noite)); color: #f1d9d0; }
 .ex-silhueta { filter: grayscale(1); opacity: 0.55; border-style: dashed; }
 .ex-silhueta .ex-carta-icone { font-size: 1.6rem; color: #6a5a48; }
 
 /* ===================== E4.2 · Bestiário ===================== */
 .ex-feras { display: grid; gap: 0.7rem; }
 .ex-fera {
-  display: flex; gap: 0.9rem; align-items: center; padding: 0.7rem 0.9rem; border-radius: 10px;
-  border: 1px solid rgba(140, 98, 57, 0.6); border-left: 6px solid var(--cor-reino, #8a1c16); background: rgba(243, 231, 201, 0.55);
+  display: flex; gap: 0.9rem; align-items: center; padding: 0.7rem 0.9rem; border-radius: var(--canto-md);
+  border: 1px solid rgba(140, 98, 57, 0.6); border-left: 6px solid var(--cor-reino, var(--cor-lacre)); background: rgba(243, 231, 201, 0.55);
 }
 .ex-fera-icone { font-size: 2.6rem; line-height: 1; flex: 0 0 auto; }
 .ex-fera h3 { margin: 0; font-size: var(--letra-base); }
@@ -64,22 +64,22 @@
 .ex-chave { display: flex; justify-content: space-between; align-items: center; }
 .ex-chave::after { content: "desligado"; font-size: var(--letra-2xs); opacity: 0.75; letter-spacing: 0.1em; }
 .ex-chave[aria-pressed="true"]::after { content: "ligado ✓"; opacity: 1; color: #ffe08a; }
-.ex-enfeites { margin: 1rem 0 0; padding: 0.6rem 0.8rem 0.8rem; border: 1px solid rgba(140, 98, 57, 0.6); border-radius: 10px; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.ex-enfeites { margin: 1rem 0 0; padding: 0.6rem 0.8rem 0.8rem; border: 1px solid rgba(140, 98, 57, 0.6); border-radius: var(--canto-md); display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .ex-enfeites legend { padding: 0 0.3rem; font-size: var(--letra-sm); }
 .ex-enfeite { font-size: var(--letra-xs); padding: 0.35rem 0.6rem 0.35rem 0.4rem; display: inline-flex; align-items: center; gap: 0.35rem; }
-.ex-enfeite::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--cor, #8a1c16); border: 1px solid #d4af37; }
-.ex-enfeite[aria-pressed="true"] { outline: 3px solid #c9a14a; outline-offset: 2px; }
+.ex-enfeite::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--cor, var(--cor-lacre)); border: 1px solid var(--cor-ouro); }
+.ex-enfeite[aria-pressed="true"] { outline: 3px solid var(--cor-ouro-fosco); outline-offset: 2px; }
 .ex-perigo { margin-top: 1rem; text-align: right; }
-.ex-reiniciar { font-size: var(--letra-xs); padding: 0.4rem 0.8rem; background: linear-gradient(180deg, #7a1f1f, #4a0f0f) !important; }
+.ex-reiniciar { font-size: var(--letra-xs); padding: 0.4rem 0.8rem; background: linear-gradient(180deg, var(--cor-vinho), #4a0f0f) !important; }
 .ex-botao-menu { margin-left: 0.2rem; }
 
 /* ===================== E3.2 · Baú ===================== */
 .ex-bau .ex-corpo { text-align: center; }
 .ex-bau-cena { position: relative; width: 160px; height: 130px; margin: 2.2rem auto 0.8rem; }
-.ex-bau-caixa { position: absolute; left: 20px; right: 20px; bottom: 10px; height: 62px; border-radius: 6px; background: linear-gradient(180deg, #8a5a2b, #5a3615); border: 3px solid #3b2412; box-shadow: inset 0 0 0 4px rgba(212, 175, 55, 0.65); }
+.ex-bau-caixa { position: absolute; left: 20px; right: 20px; bottom: 10px; height: 62px; border-radius: var(--canto-sm); background: linear-gradient(180deg, #8a5a2b, #5a3615); border: 3px solid var(--cor-tinta-madeira); box-shadow: inset 0 0 0 4px rgba(212, 175, 55, 0.65); }
 .ex-bau-tampa {
   position: absolute; left: 16px; right: 16px; bottom: 68px; height: 34px; border-radius: 40px 40px 6px 6px;
-  background: linear-gradient(180deg, #9c6a35, #6b4219); border: 3px solid #3b2412; box-shadow: inset 0 0 0 4px rgba(212, 175, 55, 0.65);
+  background: linear-gradient(180deg, #9c6a35, #6b4219); border: 3px solid var(--cor-tinta-madeira); box-shadow: inset 0 0 0 4px rgba(212, 175, 55, 0.65);
   transform-origin: 15% 100%; animation: exTampa 0.9s 0.3s cubic-bezier(0.3, 1.4, 0.5, 1) both; z-index: 2;
 }
 @keyframes exTampa { to { transform: rotate(-28deg) translate(-4px, -4px); } }
@@ -87,7 +87,7 @@
 @keyframes exLuz { from { opacity: 0; transform: translateX(-50%) scale(0.3); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
 .ex-bau-premio {
   position: absolute; left: 50%; bottom: 72px; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff8, transparent 45%), var(--cor-reino, #8a1c16); border: 3px solid #d4af37;
+  background: radial-gradient(circle at 35% 30%, #fff8, transparent 45%), var(--cor-reino, var(--cor-lacre)); border: 3px solid var(--cor-ouro);
   animation: exPremio 0.9s 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) both; z-index: 3;
 }
 @keyframes exPremio { from { opacity: 0; transform: translateY(30px) scale(0.4); } to { opacity: 1; transform: translateY(-34px) scale(1); } }
@@ -95,12 +95,12 @@
 .ex-bau-usar { margin: 0 0.3rem 0.4rem; }
 
 /* O enfeite escolhido pinta o selo de cera e o peão */
-.hud-brasao-selo { background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--selo-cor, #d2463a) 75%, #fff), var(--selo-cor, #8a1c16) 70%) !important; }
-.mj-peao svg path:nth-of-type(1) { fill: var(--selo-cor, #8a1c16); }
+.hud-brasao-selo { background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--selo-cor, #d2463a) 75%, #fff), var(--selo-cor, var(--cor-lacre)) 70%) !important; }
+.mj-peao svg path:nth-of-type(1) { fill: var(--selo-cor, var(--cor-lacre)); }
 
 /* ===================== E1.3 · bandeiras ===================== */
 .ex-bandeira { position: absolute; right: 6%; top: -6%; width: 26px; height: 36px; z-index: 4; pointer-events: none; transform-origin: 4px 100%; }
-.ex-bandeira-pano { fill: var(--selo-cor, #8a1c16); }
+.ex-bandeira-pano { fill: var(--selo-cor, var(--cor-lacre)); }
 .ex-bandeira b { position: absolute; left: 7px; top: 1px; font-size: var(--letra-2xs); line-height: 1.1; }
 @keyframes exTremula { 0%, 100% { transform: skewY(0); } 50% { transform: skewY(-4deg); } }
 .ex-bandeira svg { animation: exTremula 2.6s ease-in-out infinite; transform-origin: 4px 50%; }
@@ -111,8 +111,8 @@
   background:
     radial-gradient(ellipse at center, rgba(255, 250, 235, 0.35), transparent 60%),
     radial-gradient(ellipse at center, transparent 55%, rgba(92, 56, 22, 0.45)),
-    #efe1bf;
-  color: #3b2412; text-align: center; cursor: pointer;
+    var(--cor-pergaminho);
+  color: var(--cor-tinta-madeira); text-align: center; cursor: pointer;
   clip-path: inset(0 0 0 0);
 }
 .ex-abertura::after { content: ""; position: absolute; inset: 0; background-image: var(--ac-grao); background-size: 180px; mix-blend-mode: multiply; opacity: 0.2; pointer-events: none; }
@@ -120,10 +120,10 @@
 @keyframes exSurge { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .ex-abertura-selo {
   display: inline-flex; width: 96px; height: 96px; border-radius: 50%; align-items: center; justify-content: center; font-size: 2.4rem;
-  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--selo-cor, #d2463a) 75%, #fff), var(--selo-cor, #8a1c16) 70%);
-  border: 3px solid #d4af37; box-shadow: 0 0 0 4px rgba(59, 36, 18, 0.8), 0 0 30px rgba(212, 175, 55, 0.55);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--selo-cor, #d2463a) 75%, #fff), var(--selo-cor, var(--cor-lacre)) 70%);
+  border: 3px solid var(--cor-ouro); box-shadow: 0 0 0 4px rgba(59, 36, 18, 0.8), 0 0 30px rgba(212, 175, 55, 0.55);
 }
-.ex-abertura-kicker { margin: 1rem 0 0.2rem; letter-spacing: 0.3em; text-transform: uppercase; font-size: var(--letra-sm); color: #8a1c16; }
+.ex-abertura-kicker { margin: 1rem 0 0.2rem; letter-spacing: 0.3em; text-transform: uppercase; font-size: var(--letra-sm); color: var(--cor-lacre); }
 .ex-abertura-titulo { margin: 0; font-size: clamp(2rem, 8vw, 3.6rem); line-height: 1; }
 .ex-abertura-sub { margin: 0.4rem 0 1.4rem; letter-spacing: 0.22em; text-transform: uppercase; font-size: var(--letra-sm); }
 .ex-abertura-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
@@ -138,14 +138,14 @@
 /* ===================== E2.2 · visita guiada ===================== */
 .ex-guia { position: fixed; inset: 0; z-index: 95; }
 .ex-guia-luz {
-  position: fixed; border-radius: 14px; pointer-events: none; transition: all 0.35s ease;
+  position: fixed; border-radius: var(--canto-lg); pointer-events: none; transition: all 0.35s ease;
   box-shadow: 0 0 0 9999px rgba(6, 7, 10, 0.72), 0 0 0 3px #e6c34a, 0 0 22px rgba(230, 195, 74, 0.8);
 }
 .ex-guia-balao {
   position: fixed; left: 50%; transform: translateX(-50%); width: min(420px, calc(100vw - 2rem));
   display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.7rem; align-items: start;
-  padding: 0.9rem 1rem; border-radius: 12px; color: #3b2412;
-  background: linear-gradient(180deg, #fbf3dc, #ead8ad); border: 2px solid #9a7a4a; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  padding: 0.9rem 1rem; border-radius: var(--canto-lg); color: var(--cor-tinta-madeira);
+  background: linear-gradient(180deg, var(--cor-papel), #ead8ad); border: 2px solid #9a7a4a; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 .ex-guia-mago { font-size: 2.2rem; grid-row: 1 / span 2; }
 .ex-guia-texto { margin: 0; line-height: 1.45; font-size: var(--letra-md); }

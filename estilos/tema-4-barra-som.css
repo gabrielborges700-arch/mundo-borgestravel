@@ -75,14 +75,14 @@
   .botao-bloco-nav {
     box-shadow:
       0 3px 8px rgba(0,0,0,0.55),
-      0 0 10px color-mix(in srgb, var(--cor-reino, #d4af37) 40%, transparent),
+      0 0 10px color-mix(in srgb, var(--cor-reino, var(--cor-ouro)) 40%, transparent),
       inset 0 1px 2px rgba(255,255,255,0.4),
       inset 0 -3px 6px rgba(0,0,0,0.45);
   }
   .botao-bloco-nav:hover {
     box-shadow:
       0 6px 14px rgba(0,0,0,0.6),
-      0 0 18px color-mix(in srgb, var(--cor-reino, #d4af37) 65%, transparent),
+      0 0 18px color-mix(in srgb, var(--cor-reino, var(--cor-ouro)) 65%, transparent),
       inset 0 1px 2px rgba(255,255,255,0.45),
       inset 0 -3px 6px rgba(0,0,0,0.45);
   }
@@ -90,7 +90,7 @@
     box-shadow:
       0 0 0 2px var(--ouro-velho),
       0 4px 12px rgba(0,0,0,0.6),
-      0 0 18px color-mix(in srgb, var(--cor-reino, #d4af37) 70%, transparent),
+      0 0 18px color-mix(in srgb, var(--cor-reino, var(--cor-ouro)) 70%, transparent),
       inset 0 1px 2px rgba(255,255,255,0.45),
       inset 0 -3px 6px rgba(0,0,0,0.45);
   }
@@ -99,7 +99,7 @@
 .contador-progresso {
   font-size: var(--letra-xs); color: var(--ouro-velho);
   white-space: nowrap; font-weight: bold; letter-spacing: 0.03em;
-  padding: 0.28rem 0.65rem; border-radius: 999px;
+  padding: 0.28rem 0.65rem; border-radius: var(--canto-pilula);
   border: 1px solid rgba(212,175,55,0.35);
   box-shadow: inset 0 1px 3px rgba(0,0,0,0.4);
 }
@@ -115,14 +115,14 @@
   font-weight: bold; letter-spacing: 0.04em;
 }
 .widget-xp-trilho {
-  height: 6px; width: 100%; border-radius: 4px; overflow: hidden;
+  height: 6px; width: 100%; border-radius: var(--canto-xs); overflow: hidden;
   background: rgba(255,255,255,0.07);
   border: 1px solid rgba(212,175,55,0.28);
   box-shadow: inset 0 1px 3px rgba(0,0,0,0.6);
 }
 .widget-xp-preenchida {
-  height: 100%; width: 0%; border-radius: 3px;
-  background: linear-gradient(90deg, #8c6239, #d4af37 55%, #f7e08a);
+  height: 100%; width: 0%; border-radius: var(--canto-xs);
+  background: linear-gradient(90deg, var(--cor-bronze), var(--cor-ouro) 55%, #f7e08a);
   box-shadow: 0 0 8px rgba(212,175,55,0.55);
   transition: width 0.4s ease;
 }

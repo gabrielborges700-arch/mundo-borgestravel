@@ -10,7 +10,7 @@
   /* 2. O contador "0/6" ficava atrás do desenho e com fundo transparente:
         agora é um selo sólido, sempre por cima e legível */
   #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) .cabecalho-bloco > .anel-reino { z-index: 5; }
-  #lista-blocos.mm-trilha .anel-reino .trilho { fill: #3a2412; stroke: rgba(212, 175, 55, 0.75); }
+  #lista-blocos.mm-trilha .anel-reino .trilho { fill: var(--cor-tinta-madeira); stroke: rgba(212, 175, 55, 0.75); }
 
   /* 3. A etiqueta "Você está aqui" cobria o título do cartão: fica só o
         alfinete (o texto continua para o leitor de tela) */

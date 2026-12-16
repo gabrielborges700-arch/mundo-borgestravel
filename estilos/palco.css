@@ -5,7 +5,7 @@
 :root {
   --hud-bronze: linear-gradient(180deg, rgba(74, 47, 22, 0.94), rgba(38, 24, 11, 0.94));
   --hud-filete: rgba(212, 175, 55, 0.7);
-  --hud-texto: #f3e7c9;
+  --hud-texto: var(--cor-pergaminho);
   --hud-sombra: 0 6px 18px rgba(20, 10, 2, 0.45), inset 0 1px 0 rgba(255, 236, 180, 0.18);
 }
 
@@ -51,20 +51,20 @@
   /* --- D1: brasão do canto --- */
   .hud-brasao {
     flex: 0 0 auto; display: flex; align-items: center; gap: 0.65rem;
-    padding: 0.35rem 0.6rem 0.35rem 0.35rem; border-radius: 999px 18px 18px 999px;
+    padding: 0.35rem 0.6rem 0.35rem 0.35rem; border-radius: var(--canto-pilula) 18px 18px 999px;
     background: var(--hud-bronze); border: 1px solid var(--hud-filete); box-shadow: var(--hud-sombra);
     color: var(--hud-texto);
   }
   .hud-brasao-selo {
     flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    border: 2px solid #d4af37; box-shadow: 0 0 0 2px rgba(59, 36, 18, 0.8), 0 0 14px rgba(212, 175, 55, 0.45);
+    border: 2px solid var(--cor-ouro); box-shadow: 0 0 0 2px rgba(59, 36, 18, 0.8), 0 0 14px rgba(212, 175, 55, 0.45);
   }
   .hud-brasao-icone { font-size: var(--letra-xl); line-height: 1; }
   .hud-brasao-nome { display: flex; flex-direction: column; min-width: 0; line-height: 1.05; }
   .hud-brasao-titulo {
     font-family: var(--font-display, "MedievalSharp", serif); font-size: var(--letra-lg); white-space: nowrap;
-    background: linear-gradient(to bottom, #fff7e0, #e0bc4e 70%, #b07a33);
+    background: linear-gradient(to bottom, var(--cor-papel), #e0bc4e 70%, #b07a33);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
   .hud-brasao-sub { font-size: var(--letra-2xs); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 231, 201, 0.75); white-space: nowrap; }
@@ -84,7 +84,7 @@
   .hud-dock {
     position: fixed; left: 50%; bottom: 0.7rem; z-index: 44; transform: translateX(-50%);
     display: flex; align-items: center; gap: 0.5rem;
-    padding: 0.35rem 0.7rem; border-radius: 999px;
+    padding: 0.35rem 0.7rem; border-radius: var(--canto-pilula);
     background: var(--hud-bronze); border: 1px solid var(--hud-filete); box-shadow: var(--hud-sombra);
     max-width: calc(100vw - 9rem);
   }

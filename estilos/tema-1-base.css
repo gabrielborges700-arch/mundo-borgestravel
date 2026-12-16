@@ -34,26 +34,26 @@
   --purpura-arcana: #1a0b26;
   --pedra-clara: #2d3238;
   --pedra-gradiente: linear-gradient(145deg, #2d3238, #1c1e22);
-  --pergaminho: #f1e4c3;
+  --pergaminho: var(--cor-pergaminho);
   --pergaminho-escuro: #d4c49d;
-  --bronze-envelhecido: #8c6239;
-  --ouro-velho: #d4af37;
+  --bronze-envelhecido: var(--cor-bronze);
+  --ouro-velho: var(--cor-ouro);
   --laranja-forja: #ff6a00;
   --vermelho-incandescente: #cc0000;
   --ciano-mistico: #00e5ff;
   --roxo-acento: #ab47bc;
 
   --background: #06070a;
-  --foreground: #f1e4c3;
+  --foreground: var(--cor-pergaminho);
   --border: #2d3238;
-  --primary: #d4af37;
+  --primary: var(--cor-ouro);
   --primary-foreground: #1c1e22;
   --muted: #1c1e22;
   --muted-foreground: #d4c49d;
   --accent: #00e5ff;
   --accent-foreground: #06070a;
   --card: #1c1e22;
-  --card-foreground: #f1e4c3;
+  --card-foreground: var(--cor-pergaminho);
 
   /* Design System v2 — "Forja Real": elevação, vidro e metal */
   --transicao-suave: 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -63,12 +63,12 @@
   --oxblood-escuro: #4a1010;
   --verdigris: #3a6b5a;
   --lapis: #1c3b8c;
-  --ouro-folha: #d4af37;
+  --ouro-folha: var(--cor-ouro);
   --ouro-folha-brilho: #f7e08a;
   --tinta-carvao: #1a1612;
   --cera-vermelha: #a02020;
   --pergaminho-claro: #f5e9c8;
-  --pergaminho-vinho: #efe2bd;
+  --pergaminho-vinho: var(--cor-pergaminho);
 }
 
 /* ---------- 2. Reset básico ---------- */
@@ -87,7 +87,7 @@ body {
 /* ---------- 3. Acessibilidade ---------- */
 *:focus { outline: none; }
 *:focus-visible {
-  border-radius: 6px;
+  border-radius: var(--canto-sm);
 }
 input[type="range"]:focus-visible {
   outline: 2px solid var(--ouro-velho);
@@ -99,7 +99,7 @@ input[type="range"]:focus-visible {
 }
 .skip-link {
   position: absolute; top: -100px; left: 1rem;
-  padding: 0.75rem 1.25rem; border-radius: 8px;
+  padding: 0.75rem 1.25rem; border-radius: var(--canto-md);
   font-family: var(--font-display); z-index: 100;
   transition: top 0.2s ease;
 }

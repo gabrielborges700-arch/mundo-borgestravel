@@ -59,38 +59,38 @@
    escura — continua sendo "fundo escuro com letra clara" onde é usado). */
 :root {
   /* Papel e tinta */
-  --papel: #f2e6c9;            /* pergaminho do mapa (fundo da página) */
-  --papel-claro: #faf3e0;      /* carta de missão (runas) e halo do foco */
+  --papel: var(--cor-pergaminho);            /* pergaminho do mapa (fundo da página) */
+  --papel-claro: var(--cor-papel);      /* carta de missão (runas) e halo do foco */
   --papel-borda: #e6d3a8;      /* borda queimada do mapa */
   --papel-queimado: #e2cfa6;   /* carta da runa negra (Ilha) */
-  --tinta: #2b1d10;            /* texto principal: 13:1 no papel */
-  --tinta-suave: #5a4228;      /* texto secundário: 7,5:1 no papel */
-  --vinho: #7a1f1f;            /* títulos de modal, kicker, foco: 8,3:1 */
-  --cera: #8b1a1a;             /* lacre de cera */
+  --tinta: var(--cor-tinta);            /* texto principal: 13:1 no papel */
+  --tinta-suave: var(--cor-tinta-suave);      /* texto secundário: 7,5:1 no papel */
+  --vinho: var(--cor-vinho);            /* títulos de modal, kicker, foco: 8,3:1 */
+  --cera: var(--cor-lacre);             /* lacre de cera */
   --musgo: #3e5a2b;            /* ✓ de lida, placar do Sprint */
   --ouro-tinta: #5c430c;       /* "dourado" que pode ser TEXTO no papel */
-  --ouro-envelhecido: #b8892c; /* só enfeite (filetes, poeira) — nunca texto no papel */
-  --latao: #c9a14a;            /* aros, pregos, molduras sobre madeira */
-  --madeira: #3a2412;          /* quadros, barra, botões */
+  --ouro-envelhecido: var(--cor-latao); /* só enfeite (filetes, poeira) — nunca texto no papel */
+  --latao: var(--cor-ouro-fosco);            /* aros, pregos, molduras sobre madeira */
+  --madeira: var(--cor-tinta-madeira);          /* quadros, barra, botões */
   --madeira-noite: #24160a;    /* madeira mais escura (fundos de selo, toasts) */
   --madeira-clara: #5a3a1c;    /* veio claro da madeira */
   --couro: #4a2e16;            /* couro/madeira média dos botões */
   --veu-sepia: rgba(28, 17, 8, 0.86);   /* véu marrom atrás dos modais */
   --sprint-relogio: #7a2e0e;            /* relógio do Sprint (7,6:1) */
-  --sprint-relogio-fim: #8b1a1a;        /* relógio nos 10 s finais (5,4:1) */
+  --sprint-relogio-fim: var(--cor-lacre);        /* relógio nos 10 s finais (5,4:1) */
 
   /* Letras */
   --font-titulo: "MedievalSharp", "Cinzel", Georgia, serif;
 
   /* Valores ANTIGOS com tom novo (mesmo papel de antes) */
-  --bg-ceu-noturno: linear-gradient(90deg, #e6d3a8, #f2e6c9 18%, #f2e6c9 82%, #e6d3a8);
+  --bg-ceu-noturno: linear-gradient(90deg, #e6d3a8, var(--cor-pergaminho) 18%, var(--cor-pergaminho) 82%, #e6d3a8);
   --pedra-ardosia: #24160a;
   --font-body: "Alegreya", Georgia, "Times New Roman", serif;
   --font-blackletter: "MedievalSharp", "Cinzel", Georgia, serif;
   --font-unicase: "Cinzel", Georgia, serif;
   --font-gotico: "MedievalSharp", "Cinzel", Georgia, serif;
-  --vidro-fundo: linear-gradient(180deg, #3a2412, #24160a);
-  --borda-metal: linear-gradient(135deg, #e8c977, #8a6a2a 30%, #c9a14a 50%, #6b4f16 72%, #e0bd6a);
+  --vidro-fundo: linear-gradient(180deg, var(--cor-tinta-madeira), #24160a);
+  --borda-metal: linear-gradient(135deg, #e8c977, #8a6a2a 30%, var(--cor-ouro-fosco) 50%, #6b4f16 72%, #e0bd6a);
   /* Sombras marrons (as pretas viravam manchas cinzentas no papel) */
   --sombra-1: 0 2px 8px rgba(43,29,16,0.30), inset 0 1px 0 rgba(255,235,200,0.06);
   --sombra-2: 0 10px 24px rgba(43,29,16,0.38), 0 2px 6px rgba(43,29,16,0.30), inset 0 1px 0 rgba(255,235,200,0.07);
@@ -347,7 +347,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 /* Número branco das gemas: ganha um contorno escuro (sombra justa), para
    ser lido também nas gemas claras (âmbar, ciano, cinza, coral). A cor
    da gema NÃO muda — só a sombra do número. */
-.botao-bloco-nav { text-shadow: 0 0 2px #1c1108, 0 1px 2px #1c1108, 0 0 1px #1c1108; }
+.botao-bloco-nav { text-shadow: 0 0 2px var(--cor-noite), 0 1px 2px var(--cor-noite), 0 0 1px var(--cor-noite); }
 .contador-progresso { border-color: rgba(201,161,74,0.55); background: rgba(201,161,74,0.10); }
 .widget-xp-trilho { border-color: rgba(201,161,74,0.4); }
 /* Botão 📖 (Diário): medalhão de madeira com aro de latão */
@@ -375,15 +375,15 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 .painel-reino-premium {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  box-shadow: 0 0 0 1px #1c1108, var(--sombra-2);
+  box-shadow: 0 0 0 1px var(--cor-noite), var(--sombra-2);
   color: var(--pergaminho);
 }
 /* Filete interno (moldura dupla) em latão */
 .painel-reino-premium::before { border-color: rgba(201,161,74,0.26); }
-.painel-reino-premium:hover { box-shadow: 0 0 0 1px #1c1108, var(--sombra-3), 0 0 26px rgba(201,161,74,0.28); }
+.painel-reino-premium:hover { box-shadow: 0 0 0 1px var(--cor-noite), var(--sombra-3), 0 0 26px rgba(201,161,74,0.28); }
 @supports (color: color-mix(in srgb, red 50%, blue)) {
   .painel-reino-premium:hover {
-    box-shadow: 0 0 0 1px #1c1108, var(--sombra-3), 0 0 26px color-mix(in srgb, var(--cor-reino, #c9a14a) 30%, transparent);
+    box-shadow: 0 0 0 1px var(--cor-noite), var(--sombra-3), 0 0 26px color-mix(in srgb, var(--cor-reino, var(--cor-ouro-fosco)) 30%, transparent);
   }
 }
 /* Título do reino sobre a madeira: o tema clareava a cor do reino com
@@ -394,9 +394,9 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    entre 6:1 e 10:1. A Ilha mantém o #df8383 (regra mais forte do tema).
    Sem color-mix, vale a versão do tema. */
 @supports (color: color-mix(in srgb, red 50%, blue)) {
-  .titulo-reino { color: color-mix(in srgb, var(--cor-reino, var(--pergaminho)) 60%, #f1e4c3); }
+  .titulo-reino { color: color-mix(in srgb, var(--cor-reino, var(--pergaminho)) 60%, var(--cor-pergaminho)); }
   @media (min-width: 1024px) {
-    .tile-titulo { color: color-mix(in srgb, var(--cor-reino, var(--pergaminho)) 40%, #f1e4c3); }
+    .tile-titulo { color: color-mix(in srgb, var(--cor-reino, var(--pergaminho)) 40%, var(--cor-pergaminho)); }
   }
 }
 
@@ -408,7 +408,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    translúcido antigo clareava sobre o papel e o título rosado caía para
    4,4:1; opaco, ele fica em 6:1. */
 .painel-ilha::before { border-color: rgba(160,32,32,0.22); }
-.painel-ilha:hover { box-shadow: 0 0 0 1px #1c1108, var(--sombra-3), 0 0 30px rgba(160,32,32,0.3); }
+.painel-ilha:hover { box-shadow: 0 0 0 1px var(--cor-noite), var(--sombra-3), 0 0 30px rgba(160,32,32,0.3); }
 
 /* Brasõezinhos e número pequeno do escudo: de grafite para madeira/latão */
 .brasao-numero {
@@ -466,7 +466,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
      são repetidos para continuarem valendo:
      - painel largo das runas abertas: mantém a sombra mais funda;
      - tile ABERTO com o mouse em cima: mantém o anel dourado de "aberto". */
-  .painel-runas-aberto { box-shadow: 0 0 0 1px #1c1108, var(--sombra-3); }
+  .painel-runas-aberto { box-shadow: 0 0 0 1px var(--cor-noite), var(--sombra-3); }
   .tile-reino.tile-aberto:hover {
     box-shadow:
       var(--sombra-3),
@@ -478,7 +478,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
       box-shadow:
         var(--sombra-3),
         0 0 0 1px rgba(212,175,55,0.55),
-        0 0 26px color-mix(in srgb, var(--cor-reino, #d4af37) 45%, transparent);
+        0 0 26px color-mix(in srgb, var(--cor-reino, var(--cor-ouro)) 45%, transparent);
     }
   }
 }
@@ -524,10 +524,10 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    "calços" do ✕ dos modais e dos botões pequenos dos reinos. */
 .btn-gotico {
   letter-spacing: 0.12em;
-  border-color: #1c1108;
+  border-color: var(--cor-noite);
 }
 .btn-gotico:hover {
-  box-shadow: 0 4px 0 #1c1108, 0 6px 14px rgba(43,29,16,0.4), inset 0 1px 0 rgba(255,220,160,0.28), 0 0 18px rgba(232,180,80,0.45);
+  box-shadow: 0 4px 0 var(--cor-noite), 0 6px 14px rgba(43,29,16,0.4), inset 0 1px 0 rgba(255,220,160,0.28), 0 0 18px rgba(232,180,80,0.45);
 }
 /* Botões que no tema têm espaçamento próprio: as regras acima (que
    vêm depois) passariam por cima. O ✕ da Crônica fica sem espaço extra
@@ -584,7 +584,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
 #modal-sprint-overlay { --ciano-mistico: var(--musgo); }
 #modal-torre-overlay { --ouro-velho: var(--ouro-tinta); }
 /* Portal (efeito ao entrar num reino): o véu escuro fica sépia */
-.portal-magico { --magia-profunda: #1c1108; }
+.portal-magico { --magia-profunda: var(--cor-noite); }
 
 
 /* ---------- 10. Galeria de conquistas (quadro de madeira) ----------
@@ -595,9 +595,9 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
   --bronze-envelhecido: var(--latao);
   position: relative;
   padding: 1.25rem 1rem 1.5rem;
-  border-radius: 14px;
+  border-radius: var(--canto-lg);
   border: 1px solid transparent;
-  box-shadow: 0 0 0 1px #1c1108, var(--sombra-2);
+  box-shadow: 0 0 0 1px var(--cor-noite), var(--sombra-2);
   color: var(--pergaminho);
 }
 #galeria-conquistas .divisor-rune { background: linear-gradient(90deg, transparent, rgba(201,161,74,0.6), transparent); }
@@ -675,7 +675,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
   background: radial-gradient(circle at 35% 30%, #6b4423, var(--madeira-noite) 75%);
 }
 .cronica-medalhao { box-shadow: 0 2px 6px rgba(43,29,16,0.4), inset 0 1px 0 rgba(255,235,190,0.15); }
-.cronica-medalhao.atual { box-shadow: 0 0 0 2px #f3e7c8, 0 0 0 4px var(--ouro-envelhecido), 0 4px 12px rgba(43,29,16,0.45); }
+.cronica-medalhao.atual { box-shadow: 0 0 0 2px var(--cor-pergaminho), 0 0 0 4px var(--ouro-envelhecido), 0 4px 12px rgba(43,29,16,0.45); }
 .cronica-emblema { box-shadow: 0 0 0 2px rgba(184,137,44,0.7), 0 4px 10px rgba(43,29,16,0.4); }
 /* O emblema com brasão desenhado não tem fundo redondo (regra do tema) */
 .cronica-emblema-brasao { background: none; box-shadow: none; }
@@ -738,8 +738,8 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
   line-height: 1.3;
 }
 .sim-painel .sim-mostrador,
-.sim-painel .sim-veredito { background-color: #1f150c !important; }
-.sim-painel .sim-visor { background: #1f150c; }
+.sim-painel .sim-veredito { background-color: var(--cor-noite) !important; }
+.sim-painel .sim-visor { background: var(--cor-noite); }
 /* Mostradores numéricos ("Força de Tração no Cabo: 40 kN"): saem da letra
    de máquina de escrever do sistema e vão para a letra de livro, em
    negrito, com algarismos de largura igual (o número não "dança" ao mexer
@@ -766,12 +766,12 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    ficam dentro de <g>. O vitral ACESO continua com a cor do reino (o
    ":not(.vitral-aceso)" só pinta o vidro apagado). */
 .horizonte-reino::after { background: none; }
-.horizonte-castelo > path { fill: #2b1d10; stroke: rgba(184,137,44,0.6); }
-.horizonte-vitral:not(.vitral-aceso) .vitral-vidro { fill: #170e06; }
-.horizonte-vitral > path:last-child { stroke: #170e06; }   /* chumbo do vitral */
-.horizonte-montanhas path:nth-child(1) { fill: #8c6239; opacity: 0.42; }
-.horizonte-montanhas path:nth-child(2) { fill: #5a4228; opacity: 0.62; }
-.horizonte-chao path { fill: #2b1d10; }
+.horizonte-castelo > path { fill: var(--cor-tinta); stroke: rgba(184,137,44,0.6); }
+.horizonte-vitral:not(.vitral-aceso) .vitral-vidro { fill: var(--cor-noite); }
+.horizonte-vitral > path:last-child { stroke: var(--cor-noite); }   /* chumbo do vitral */
+.horizonte-montanhas path:nth-child(1) { fill: var(--cor-bronze); opacity: 0.42; }
+.horizonte-montanhas path:nth-child(2) { fill: var(--cor-tinta-suave); opacity: 0.62; }
+.horizonte-chao path { fill: var(--cor-tinta); }
 .horizonte-chao {
   -webkit-mask-image: linear-gradient(#000 35%, transparent);
   mask-image: linear-gradient(#000 35%, transparent);
@@ -792,7 +792,7 @@ header:hover .anel-metalico { box-shadow: 0 0 22px rgba(184,137,44,0.5), inset 0
    botão (ele parecia "afundar" ao receber o Tab). Aqui o halo é SOMADO à
    sombra de madeira, e o botão continua em pé. */
 .btn-gotico:not(.opcao-marcada):focus-visible {
-  box-shadow: 0 0 0 2px var(--papel-claro), 0 3px 0 #1c1108, 0 5px 12px rgba(43,29,16,0.35);
+  box-shadow: 0 0 0 2px var(--papel-claro), 0 3px 0 var(--cor-noite), 0 5px 12px rgba(43,29,16,0.35);
 }
 .barra-navegacao :focus-visible,
 .painel-reino-premium :focus-visible,

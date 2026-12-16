@@ -16,4 +16,27 @@
   --letra-xl:  1.3rem;   /* títulos de cartão */
   --letra-2xl: 1.45rem;  /* títulos de seção */
   --letra-3xl: 1.8rem;   /* títulos grandes */
+
+  /* ---------- Cantos arredondados (5 degraus) ---------- */
+  --canto-xs: 3px;        /* etiquetas, selos retos */
+  --canto-sm: 6px;        /* botões e campos */
+  --canto-md: 9px;        /* cartões */
+  --canto-lg: 13px;       /* janelas e painéis */
+  --canto-pilula: 999px;  /* botões em forma de pílula */
+
+  /* ---------- Cores principais ----------
+     Tons quase iguais (diferença invisível) viraram uma cor só. */
+  --cor-tinta-madeira: #3b2412;  /* madeira escura, texto forte */
+  --cor-tinta:         #2b1d10;  /* tinta quase preta */
+  --cor-tinta-suave:   #5a4228;  /* texto de apoio */
+  --cor-noite:         #1c1108;  /* fundos noturnos */
+  --cor-vinho:         #7a1f1f;  /* molduras e destaques */
+  --cor-lacre:         #8b1a1a;  /* lacre de cera, alertas */
+  --cor-ouro:          #d4af37;  /* ouro vivo */
+  --cor-ouro-fosco:    #c9a14a;  /* ouro velho dos aros */
+  --cor-latao:         #b8892c;  /* filetes de latão */
+  --cor-bronze:        #8c6239;  /* bronze envelhecido */
+  --cor-pergaminho:    #f1e4c3;  /* pergaminho */
+  --cor-papel:         #fbf3dc;  /* papel claro */
+  --cor-papel-claro:   #fff6d8;  /* papel iluminado */
 }

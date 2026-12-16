@@ -73,7 +73,7 @@
   .tile-subtitulo { margin: 0; font-size: var(--letra-xs); color: var(--pergaminho-escuro); opacity: 0.9; }
   .tile-estado {
     font-size: var(--letra-xs); color: var(--pergaminho-escuro);
-    padding: 0.18rem 0.55rem; border-radius: 999px;
+    padding: 0.18rem 0.55rem; border-radius: var(--canto-pilula);
     border: 1px solid rgba(255,255,255,0.14);
     background: rgba(0,0,0,0.3);
   }
@@ -101,7 +101,7 @@
     .tile-numero {
       box-shadow:
         0 4px 10px rgba(0,0,0,0.55),
-        0 0 14px color-mix(in srgb, var(--cor-reino, #d4af37) 40%, transparent),
+        0 0 14px color-mix(in srgb, var(--cor-reino, var(--cor-ouro)) 40%, transparent),
         inset 0 1px 2px rgba(255,255,255,0.4),
         inset 0 -4px 8px rgba(0,0,0,0.45);
     }
@@ -109,7 +109,7 @@
       box-shadow:
         var(--sombra-3),
         0 0 0 1px rgba(212,175,55,0.55),
-        0 0 26px color-mix(in srgb, var(--cor-reino, #d4af37) 45%, transparent);
+        0 0 26px color-mix(in srgb, var(--cor-reino, var(--cor-ouro)) 45%, transparent);
     }
   }
 
@@ -121,7 +121,7 @@
   .tile-pos-1::after, .tile-pos-2::after, .tile-pos-3::after,
   .tile-pos-5::after, .tile-pos-6::after {
     content: ''; position: absolute; top: 50%; height: 3px; margin-top: -1px;
-    width: var(--gap-mapa-x); pointer-events: none; border-radius: 2px;
+    width: var(--gap-mapa-x); pointer-events: none; border-radius: var(--canto-xs);
     animation: trilhaFluindoX 1.4s linear infinite;
   }
   /* linha de cima: o bloco anterior está à esquerda */
@@ -134,7 +134,7 @@
   /* descida 3→4: trilha vertical */
   .tile-pos-4::after {
     content: ''; position: absolute; left: 50%; width: 3px; margin-left: -1px;
-    height: var(--gap-mapa-y); top: calc(-1 * var(--gap-mapa-y)); pointer-events: none; border-radius: 2px;
+    height: var(--gap-mapa-y); top: calc(-1 * var(--gap-mapa-y)); pointer-events: none; border-radius: var(--canto-xs);
     animation: trilhaFluindoY 1.4s linear infinite;
   }
 
@@ -153,7 +153,7 @@
      é uma trilha morta, ninguém deveria tê-la percorrido */
   .tile-pos-ilha::after {
     content: ''; position: absolute; top: 50%; height: 3px; margin-top: -1px;
-    right: calc(-1 * var(--gap-mapa-x)); width: var(--gap-mapa-x); pointer-events: none; border-radius: 2px;
+    right: calc(-1 * var(--gap-mapa-x)); width: var(--gap-mapa-x); pointer-events: none; border-radius: var(--canto-xs);
   }
 }
 
@@ -191,7 +191,7 @@
 @supports (color: color-mix(in srgb, red 50%, blue)) {
   .tile-reino.tile-aberto .tile-brasao .brasao-svg {
     filter:
-      drop-shadow(0 0 7px color-mix(in srgb, var(--cor-reino, #d4af37) 75%, transparent))
+      drop-shadow(0 0 7px color-mix(in srgb, var(--cor-reino, var(--cor-ouro)) 75%, transparent))
       drop-shadow(0 3px 5px rgba(0,0,0,0.6));
   }
 }
@@ -281,7 +281,7 @@
   width: 100%; min-height: 90px; resize: vertical; box-sizing: border-box;
   font-family: var(--font-body); font-size: var(--letra-md); line-height: 1.45;
   background: rgba(255, 252, 240, 0.55);
-  border: 1px solid var(--bronze-envelhecido); border-radius: 8px;
+  border: 1px solid var(--bronze-envelhecido); border-radius: var(--canto-md);
   padding: 0.6rem 0.75rem;
   box-shadow: inset 0 2px 6px rgba(0,0,0,0.12);
 }

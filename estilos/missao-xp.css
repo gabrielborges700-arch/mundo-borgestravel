@@ -4,16 +4,16 @@
 .mx-missao {
   display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; text-align: left;
   padding: 0.4rem 0.8rem 0.45rem; border-radius: 4px 14px 14px 4px; cursor: pointer;
-  color: #3b2412; font: inherit; line-height: 1.25;
-  background: linear-gradient(180deg, #f8efd6, #ead8ad);
-  border: 1px solid rgba(140, 98, 57, 0.75); border-left: 5px solid #8a1c16;
+  color: var(--cor-tinta-madeira); font: inherit; line-height: 1.25;
+  background: linear-gradient(180deg, var(--cor-papel), #ead8ad);
+  border: 1px solid rgba(140, 98, 57, 0.75); border-left: 5px solid var(--cor-lacre);
   box-shadow: 0 4px 12px rgba(40, 20, 5, 0.35);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .mx-missao:hover, .mx-missao:focus-visible { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(40, 20, 5, 0.45); }
-.mx-missao-rotulo { font-family: var(--font-display, serif); font-size: var(--letra-2xs); letter-spacing: 0.14em; text-transform: uppercase; color: #8a1c16; }
+.mx-missao-rotulo { font-family: var(--font-display, serif); font-size: var(--letra-2xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cor-lacre); }
 .mx-missao-texto { font-size: var(--letra-sm); font-weight: 700; }
-.mx-missao.mx-concluido { border-left-color: #b8892c; }
+.mx-missao.mx-concluido { border-left-color: var(--cor-latao); }
 
 @media (min-width: 768px) {
   /* no meio da barra de cima (o palco.js deixa a barra transparente) */
@@ -35,5 +35,5 @@
   35% { box-shadow: 0 0 0 4px rgba(255, 224, 130, 0.55), 0 0 22px rgba(255, 210, 90, 0.9); }
   100% { box-shadow: 0 0 0 0 rgba(255, 224, 130, 0); }
 }
-.mx-recebeu { border-radius: 8px; animation: mxRecebeu 0.9s ease-out; }
+.mx-recebeu { border-radius: var(--canto-md); animation: mxRecebeu 0.9s ease-out; }
 @media (prefers-reduced-motion: reduce) { .mx-missao { transition: none; } }

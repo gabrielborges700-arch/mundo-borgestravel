@@ -23,7 +23,7 @@
 /* Botões redondos só com ícone (Diário e Pausa): ícone centralizado e maior */
 #botao-diario .icone-gravura,
 .ex-botao-menu .icone-gravura { width: 1.3em; height: 1.3em; margin: 0; vertical-align: middle; }
-#botao-diario.ig-com-icone, .ex-botao-menu.ig-com-icone { color: var(--ouro-velho, #c9a14a); }
+#botao-diario.ig-com-icone, .ex-botao-menu.ig-com-icone { color: var(--ouro-velho, var(--cor-ouro-fosco)); }
 
 /* Chama da sequência: a cor do fogo, não a do texto */
 #chama-forjador .icone-gravura { color: #e0782a; margin-right: 0.2em; }

@@ -89,8 +89,8 @@
   --orn-losango: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16'%3E%3Cpath d='M16 1.5l5.5 6.5-5.5 6.5-5.5-6.5z' fill='%237a1f1f' stroke='%234a1010' stroke-width='.6'/%3E%3Cpath d='M16 5l2.4 3-2.4 3-2.4-3z' fill='%23e3c37a'/%3E%3Cpath d='M9 8q-3.5-4-7 0M23 8q3.5-4 7 0' fill='none' stroke='%238c6239' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='6.5' cy='10' r='1.2' fill='%23b8892c'/%3E%3Ccircle cx='25.5' cy='10' r='1.2' fill='%23b8892c'/%3E%3C/svg%3E");
   --orn-friso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 6'%3E%3Crect width='14' height='6' fill='%231c1108'/%3E%3Cpath d='M0 .8h14M0 5.2h14' stroke='%23c9a14a' stroke-width='1.1'/%3E%3Cpath d='M7 1.6l2.2 1.4L7 4.4 4.8 3z' fill='%23f0d48a'/%3E%3C/svg%3E");
   /* Prego de latão (cabeça redonda com brilho) — grande e pequeno */
-  --orn-prego: radial-gradient(circle at 42% 38%, #fbeab0 0 0.9px, #c9a14a 1.5px 2.3px, #5c430c 2.9px, rgba(28,17,8,0.6) 3.3px, transparent 3.7px);
-  --orn-prego-p: radial-gradient(circle at 42% 38%, #fbeab0 0 0.6px, #c9a14a 1px 1.6px, #5c430c 2.1px, transparent 2.6px);
+  --orn-prego: radial-gradient(circle at 42% 38%, #fbeab0 0 0.9px, var(--cor-ouro-fosco) 1.5px 2.3px, #5c430c 2.9px, rgba(28,17,8,0.6) 3.3px, transparent 3.7px);
+  --orn-prego-p: radial-gradient(circle at 42% 38%, #fbeab0 0 0.6px, var(--cor-ouro-fosco) 1px 1.6px, #5c430c 2.1px, transparent 2.6px);
   /* Tamanho e recuo das cantoneiras dos quadros (menores no celular estreito) */
   --cant-tam: 22px;
   --cant-dx: 4px;
@@ -252,7 +252,7 @@
   left: max(0.5rem, calc(50% - 380px));
   right: max(0.5rem, calc(50% - 380px));
   border: 3px double rgba(122,31,31,0.72);
-  border-radius: 4px;
+  border-radius: var(--canto-xs);
   outline: 1px solid rgba(184,137,44,0.6);
   outline-offset: -9px;
   background:
@@ -335,7 +335,7 @@
     var(--orn-prego) left 5px bottom 8px / 8px 8px no-repeat,
     var(--orn-prego) right 5px bottom 8px / 8px 8px no-repeat,
     var(--veios-madeira),
-    linear-gradient(180deg, var(--couro), var(--madeira) 55%, #2a190b);
+    linear-gradient(180deg, var(--couro), var(--madeira) 55%, var(--cor-tinta));
 }
 .barra-navegacao::after {
   height: 5px;
@@ -346,7 +346,7 @@
   border-color: rgba(28,17,8,0.8);
   background:
     radial-gradient(circle at 32% 26%, rgba(255,255,255,0.55), transparent 42%),
-    radial-gradient(closest-side, transparent 83%, #f0d48a 86%, #c9a14a 91%, #6b4f16 97%, rgba(28,17,8,0.9) 100%),
+    radial-gradient(closest-side, transparent 83%, #f0d48a 86%, var(--cor-ouro-fosco) 91%, #6b4f16 97%, rgba(28,17,8,0.9) 100%),
     radial-gradient(circle at 50% 125%, rgba(0,0,0,0.6), transparent 62%),
     var(--cor-reino, #5c6bc0);
 }
@@ -441,7 +441,7 @@
     right: 22%;
     height: 6px;
     border-radius: 0 0 3px 3px;
-    background: linear-gradient(180deg, #f0d48a, #c9a14a 55%, #7a5a18);
+    background: linear-gradient(180deg, #f0d48a, var(--cor-ouro-fosco) 55%, #7a5a18);
     box-shadow: 0 1px 2px rgba(28,17,8,0.6), 0 0 8px rgba(212,175,55,0.4);
   }
   .tile-pos-ilha::after {
@@ -539,10 +539,10 @@
 .btn-gotico {
   background:
     var(--veios-madeira),
-    linear-gradient(180deg, #5a3a1c, var(--madeira) 60%, #2a190b);
+    linear-gradient(180deg, #5a3a1c, var(--madeira) 60%, var(--cor-tinta));
   text-shadow: 0 -1px 0 rgba(0,0,0,0.6), 0 1px 0 rgba(255,220,160,0.12);
   box-shadow:
-    0 3px 0 #1c1108,
+    0 3px 0 var(--cor-noite),
     0 5px 12px rgba(43,29,16,0.35),
     inset 0 1px 0 rgba(255,220,160,0.25),
     inset 1px 0 0 rgba(255,220,160,0.08),
@@ -551,7 +551,7 @@
 }
 .btn-gotico:active:not(:disabled) {
   transform: translateY(1px);
-  box-shadow: 0 1px 0 #1c1108, 0 2px 5px rgba(43,29,16,0.3), inset 0 2px 4px rgba(0,0,0,0.45);
+  box-shadow: 0 1px 0 var(--cor-noite), 0 2px 5px rgba(43,29,16,0.3), inset 0 2px 4px rgba(0,0,0,0.45);
 }
 .btn-gotico.opcao-marcada { text-shadow: none; }
 /* Placas PRINCIPAIS com os 4 pregos de latão: o botão "Crônica do Reino"
@@ -569,7 +569,7 @@
     var(--orn-prego-p) left 3px bottom 3px / 6px 6px no-repeat,
     var(--orn-prego-p) right 3px bottom 3px / 6px 6px no-repeat,
     var(--veios-madeira),
-    linear-gradient(180deg, #5a3a1c, var(--madeira) 60%, #2a190b);
+    linear-gradient(180deg, #5a3a1c, var(--madeira) 60%, var(--cor-tinta));
 }
 
 /* Botões de Julgamento (dentro dos quadros dos reinos): placa de LACRE.
@@ -590,7 +590,7 @@
 .botao-julgamento-reino[style*="opacity"] {
   background:
     var(--veios-madeira),
-    linear-gradient(180deg, #5a3a1c, var(--madeira) 60%, #2a190b);
+    linear-gradient(180deg, #5a3a1c, var(--madeira) 60%, var(--cor-tinta));
 }
 
 
@@ -671,11 +671,11 @@
    capítulos viram lacres de cera (o aro na cor do reino continua; a
    marquinha ✓ dos lidos continua a do tema). */
 .cronica-pergaminho {
-  border-color: #2a1a0c;
+  border-color: var(--cor-tinta);
   box-shadow:
     0 0 0 3px var(--couro),
     0 0 0 4px rgba(201,161,74,0.8),
-    0 0 0 7px #2e1c0d,
+    0 0 0 7px var(--cor-tinta),
     inset 0 0 0 1px rgba(212,175,55,0.45),
     inset 0 0 0 5px rgba(140,98,57,0.12),
     inset 0 0 50px rgba(140,98,57,0.2),
@@ -714,13 +714,13 @@
   /* margens descontam o espaço da placa: os selos não descem */
   margin-top: calc(0.83em - 0.3rem - 1px);
   border: 1px solid rgba(201,161,74,0.7);
-  border-radius: 4px;
+  border-radius: var(--canto-xs);
   background:
     var(--orn-prego) left 5px center / 8px 8px no-repeat,
     var(--orn-prego) right 5px center / 8px 8px no-repeat,
     var(--veios-madeira),
     linear-gradient(180deg, #4a2e16, var(--madeira-noite));
-  box-shadow: 0 2px 0 #1c1108, 0 4px 10px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,220,160,0.15);
+  box-shadow: 0 2px 0 var(--cor-noite), 0 4px 10px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,220,160,0.15);
 }
 @media (max-width: 374px) {
   #galeria-conquistas > h2 {
@@ -762,7 +762,7 @@
 #oraculo-container > .avatar-mago {
   background-image:
     radial-gradient(closest-side, transparent 86%, rgba(201,161,74,0.55) 89% 95%, transparent 98%),
-    radial-gradient(circle at 35% 30%, #7a5230, #3a2412 60%, #24160a) !important;
+    radial-gradient(circle at 35% 30%, #7a5230, var(--cor-tinta-madeira) 60%, #24160a) !important;
 }
 .botao-som {
   background:
@@ -772,7 +772,7 @@
 .botao-som-ambiente {
   background:
     radial-gradient(closest-side, transparent 84%, rgba(201,161,74,0.6) 88% 95%, transparent 99%),
-    radial-gradient(circle at 35% 30%, #7a5230, #3a2412 78%);
+    radial-gradient(circle at 35% 30%, #7a5230, var(--cor-tinta-madeira) 78%);
 }
 #botao-topo {
   background-image:
@@ -806,7 +806,7 @@
   box-shadow:
     0 0 0 3px var(--madeira),
     0 0 0 4px var(--latao),
-    0 0 0 5px #1c1108,
+    0 0 0 5px var(--cor-noite),
     inset 0 0 0 1px rgba(184,137,44,0.28),
     inset 0 6px 14px rgba(74,16,16,0.12),
     0 6px 14px rgba(43,29,16,0.3);
@@ -825,7 +825,7 @@
   max-width: calc(100% - 2rem);
   margin: 0.3rem auto 0;
   padding: 0.35rem 2rem 0.45rem;
-  background: var(--ruido-papel), linear-gradient(180deg, #faf3e0, #e6d3a8);
+  background: var(--ruido-papel), linear-gradient(180deg, var(--cor-papel), #e6d3a8);
   color: var(--tinta);
   box-shadow: inset 0 2px 0 rgba(140,98,57,0.75), inset 0 -2px 0 rgba(140,98,57,0.75);
   clip-path: polygon(0 0, 100% 0, calc(100% - 0.8rem) 50%, 100% 100%, 0 100%, 0.8rem 50%);

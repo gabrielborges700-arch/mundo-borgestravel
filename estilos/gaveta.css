@@ -2,18 +2,18 @@
 
 /* Barra de progresso do reino */
 .gv-progresso { display: flex; align-items: center; gap: 0.7rem; margin: 0.7rem 0 0.2rem; flex-wrap: wrap; }
-.gv-progresso-texto { font-size: var(--letra-sm); font-weight: 700; color: var(--cor-reino-titulo, #f3e7c9); }
-.gv-progresso-barra { flex: 1 1 140px; height: 8px; border-radius: 4px; background: rgba(251, 243, 220, 0.18); overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.4); }
-.gv-progresso-barra i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--cor-reino, #b8892c), #f2d27a); }
+.gv-progresso-texto { font-size: var(--letra-sm); font-weight: 700; color: var(--cor-reino-titulo, var(--cor-pergaminho)); }
+.gv-progresso-barra { flex: 1 1 140px; height: 8px; border-radius: var(--canto-xs); background: rgba(251, 243, 220, 0.18); overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.4); }
+.gv-progresso-barra i { display: block; height: 100%; border-radius: var(--canto-xs); background: linear-gradient(90deg, var(--cor-reino, var(--cor-latao)), #f2d27a); }
 
 /* Prévia do simulador */
 .gv-previa {
-  margin: 0.8rem 0 0.4rem; border-radius: 10px;
+  margin: 0.8rem 0 0.4rem; border-radius: var(--canto-md);
   border: 1px solid rgba(212, 175, 55, 0.55); background: rgba(20, 12, 4, 0.25);
 }
 .gv-previa > summary {
   display: flex; align-items: center; gap: 0.6rem; cursor: pointer; list-style: none;
-  padding: 0.55rem 0.8rem; color: #f3e7c9; border-radius: 10px;
+  padding: 0.55rem 0.8rem; color: var(--cor-pergaminho); border-radius: var(--canto-md);
 }
 .gv-previa > summary::-webkit-details-marker { display: none; }
 .gv-previa > summary::after { content: "▾"; margin-left: auto; transition: transform 0.2s ease; }
@@ -22,7 +22,7 @@
 .gv-previa-icone { font-size: var(--letra-xl); }
 .gv-previa summary b { display: block; font-family: var(--font-display, serif); font-size: var(--letra-sm); letter-spacing: 0.04em; }
 .gv-previa summary small { display: block; font-size: var(--letra-xs); opacity: 0.85; }
-.gv-previa > .painel-pergaminho-velho { margin: 0 0.6rem 0.6rem !important; color: #3b2412; }
+.gv-previa > .painel-pergaminho-velho { margin: 0 0.6rem 0.6rem !important; color: var(--cor-tinta-madeira); }
 .gv-abrir-runa { margin: 0 0.6rem 0.7rem; font-size: var(--letra-xs); padding: 0.4rem 0.8rem; }
 
 /* Celular e tablet: a gaveta sobe */

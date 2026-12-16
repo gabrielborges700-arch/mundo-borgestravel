@@ -13,17 +13,17 @@ body.pf-aberto { overflow: hidden; }
 .pf-mini { font-size: var(--letra-xs); padding: 0.4rem 0.75rem; }
 .pf-intro { margin: 0.6rem 0; }
 .pf-reinos { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 1rem; }
-.pf-reino { font-size: var(--letra-xs); padding: 0.4rem 0.7rem; border-left: 5px solid var(--pf-cor, #8c6239); }
-.pf-reino[aria-pressed="true"] { outline: 3px solid var(--pf-cor, #c9a14a); outline-offset: 2px; }
+.pf-reino { font-size: var(--letra-xs); padding: 0.4rem 0.7rem; border-left: 5px solid var(--pf-cor, var(--cor-bronze)); }
+.pf-reino[aria-pressed="true"] { outline: 3px solid var(--pf-cor, var(--cor-ouro-fosco)); outline-offset: 2px; }
 
 .pf-roteiro-titulo { margin: 0.4rem 0 0.2rem; font-size: var(--letra-lg); }
 .pf-roteiro-sub { margin: 0 0 0.8rem; font-style: italic; }
 .pf-passos { padding-left: 1.3rem; margin: 0; }
 .pf-passo { margin: 0 0 1.1rem; line-height: 1.5; }
 .pf-passo-titulo { margin: 0 0 0.3rem; font-size: var(--letra-base); }
-.pf-citacao { margin: 0.4rem 0; padding: 0.5rem 0.8rem; border-left: 4px solid #c9a14a; background: rgba(243, 231, 201, 0.5); font-style: italic; }
+.pf-citacao { margin: 0.4rem 0; padding: 0.5rem 0.8rem; border-left: 4px solid var(--cor-ouro-fosco); background: rgba(243, 231, 201, 0.5); font-style: italic; }
 .pf-runas { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.5rem; }
-.pf-runa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.5rem 0.7rem; border-radius: 8px; border: 1px solid rgba(140, 98, 57, 0.45); }
+.pf-runa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.5rem 0.7rem; border-radius: var(--canto-md); border: 1px solid rgba(140, 98, 57, 0.45); }
 .pf-runa-texto { display: flex; flex-direction: column; min-width: 0; flex: 1 1 14rem; }
 .pf-runa-sub { font-size: var(--letra-sm); opacity: 0.85; }
 .pf-runa-acoes { display: flex; gap: 0.4rem; flex-wrap: wrap; }
@@ -38,7 +38,7 @@ body.pf-aberto { overflow: hidden; }
 /* Projeção: simulador grande para o projetor */
 .pf-projecao {
   position: fixed; inset: 0; z-index: 80; overflow: auto; padding: 1rem 2rem 2rem;
-  background: #f3e7c9; color: #3b2412; font-size: var(--letra-xl);
+  background: var(--cor-pergaminho); color: var(--cor-tinta-madeira); font-size: var(--letra-xl);
 }
 .pf-projecao-topo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
 .pf-projecao-titulo { margin: 0; font-size: 1.6rem; }

@@ -32,7 +32,7 @@
 /* 0.9: "Compressão" clara sobre o ciano forte da viga carregada dava 1,4:1.
    Etiqueta escura atrás de cada palavra (a viga continua com as cores dela) */
 .sim-painel #viga > div {
-  align-self: center; padding: 0 0.35rem; border-radius: 3px;
+  align-self: center; padding: 0 0.35rem; border-radius: var(--canto-xs);
   background-color: rgba(6,7,10,0.78);
 }
 /* 0.9: seta ▼ vermelho-escuro sobre a ardósia dava 2,8:1 → vermelho vivo 5,5:1 */
@@ -55,7 +55,7 @@
 .sim-painel .sim-mostrador-empilhavel > :first-child { white-space: nowrap; }
 .sim-painel .sim-mostrador-empilhavel > :last-child { flex: 1 1 auto; }
 /* 0.4: o creme do botão sobre o laranja puro do degradê dava 2,2:1 → forja escura (≥ 4,8:1) */
-.sim-painel #botao-forjar { background: linear-gradient(90deg, #7f1d1d, #a33f00) !important; }
+.sim-painel #botao-forjar { background: linear-gradient(90deg, var(--cor-vinho), #a33f00) !important; }
 /* E.7: "Escolha as 3 peças pra testar" é instrução, mas a opacidade 0,5 inline deixava
    o texto em 3,2:1. Desabilitado continua parecendo desabilitado (tracejado, sem brilho) */
 .sim-painel #ponte-testar:disabled {
@@ -83,30 +83,30 @@
   accent-color: var(--bronze-envelhecido);
 }
 .sim-painel input[type="range"]::-webkit-slider-runnable-track {
-  box-sizing: content-box; height: 8px; border-radius: 5px;
+  box-sizing: content-box; height: 8px; border-radius: var(--canto-sm);
   border: 1px solid var(--bronze-envelhecido);
   background: linear-gradient(90deg, var(--ouro-velho) 0 var(--sim-preenchimento, 0%), #3a2a1a var(--sim-preenchimento, 0%));
 }
 .sim-painel input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
   box-sizing: border-box; width: 22px; height: 22px; margin-top: -7px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff2c4, #d4af37 48%, #8c6239);
-  border: 2px solid #1c130a;
+  background: radial-gradient(circle at 35% 30%, #fff2c4, var(--cor-ouro) 48%, var(--cor-bronze));
+  border: 2px solid var(--cor-noite);
   box-shadow: 0 2px 5px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,245,204,0.6);
   transition: transform 0.15s ease;
 }
 .sim-painel input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.1); }
 /* Firefox: trilho + progresso nativo */
 .sim-painel input[type="range"]::-moz-range-track {
-  height: 8px; border-radius: 5px; border: 1px solid var(--bronze-envelhecido); background: #3a2a1a;
+  height: 8px; border-radius: var(--canto-sm); border: 1px solid var(--bronze-envelhecido); background: #3a2a1a;
 }
 .sim-painel input[type="range"]::-moz-range-progress {
-  height: 8px; border-radius: 5px; background: var(--ouro-velho);
+  height: 8px; border-radius: var(--canto-sm); background: var(--ouro-velho);
 }
 .sim-painel input[type="range"]::-moz-range-thumb {
   box-sizing: border-box; width: 22px; height: 22px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff2c4, #d4af37 48%, #8c6239);
-  border: 2px solid #1c130a; box-shadow: 0 2px 5px rgba(0,0,0,0.45);
+  background: radial-gradient(circle at 35% 30%, #fff2c4, var(--cor-ouro) 48%, var(--cor-bronze));
+  border: 2px solid var(--cor-noite); box-shadow: 0 2px 5px rgba(0,0,0,0.45);
 }
 
 /* Bloco 2: marca fina do alvo, sem texto. --sim-alvo é a fração 0–1 lida do
@@ -122,7 +122,7 @@
   background:
     linear-gradient(90deg, transparent calc(var(--sim-alvo-pos) - 2px),
       #fff2c4 calc(var(--sim-alvo-pos) - 2px) calc(var(--sim-alvo-pos) - 1px),
-      #1c130a calc(var(--sim-alvo-pos) - 1px) calc(var(--sim-alvo-pos) + 1px),
+      var(--cor-noite) calc(var(--sim-alvo-pos) - 1px) calc(var(--sim-alvo-pos) + 1px),
       #fff2c4 calc(var(--sim-alvo-pos) + 1px) calc(var(--sim-alvo-pos) + 2px),
       transparent calc(var(--sim-alvo-pos) + 2px)),
     linear-gradient(90deg, var(--ouro-velho) 0 var(--sim-preenchimento, 0%), #3a2a1a var(--sim-preenchimento, 0%));
@@ -140,7 +140,7 @@
    com prefers-reduced-motion) */
 .sim-painel .sim-visor {
   display: block; width: 100%; height: 68px; margin-top: 0.6rem;
-  border: 1px solid rgba(212,175,55,0.3); border-radius: 6px;
+  border: 1px solid rgba(212,175,55,0.3); border-radius: var(--canto-sm);
 }
 .sim-visor .sim-visor-anima { transition: transform 0.3s ease, opacity 0.3s ease; }
 /* Fadiga: brilho verde só com "∞"; trinca cresce do topo; partida separa as metades */

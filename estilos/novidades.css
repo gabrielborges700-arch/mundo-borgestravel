@@ -42,7 +42,7 @@
   padding: 0.6rem 2rem 0.65rem 0.85rem;
   border: 1px solid var(--latao);
   border-left: 4px solid var(--vinho);
-  border-radius: 8px;
+  border-radius: var(--canto-md);
   background: var(--papel-claro);
   color: var(--tinta);
   box-shadow: 0 8px 20px rgba(43,29,16,0.35);
@@ -83,7 +83,7 @@
 .termo-glossario.termo-colecao {
   padding: 0.15rem 0.6rem;
   border: 1px solid rgba(122,31,31,0.35);
-  border-radius: 999px;
+  border-radius: var(--canto-pilula);
   background: rgba(250,243,224,0.65);
   font-size: var(--letra-sm);
   cursor: pointer;
@@ -99,8 +99,8 @@
   gap: 0.9rem;
   margin: 0.4rem 0 1rem;
   padding: 0.75rem 0.9rem;
-  border: 1px solid #1c1108;
-  border-radius: 12px;
+  border: 1px solid var(--cor-noite);
+  border-radius: var(--canto-lg);
   background: var(--veios-madeira), linear-gradient(180deg, #4a2e16, var(--madeira-noite));
   box-shadow: inset 0 0 0 1px rgba(201,161,74,0.35), 0 4px 10px rgba(43,29,16,0.35);
   color: var(--papel-claro);
@@ -114,7 +114,7 @@
   height: 64px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #6b2020, #2a0a0a 75%);
-  box-shadow: 0 0 0 2px var(--latao), 0 0 0 4px #1c1108;
+  box-shadow: 0 0 0 2px var(--latao), 0 0 0 4px var(--cor-noite);
 }
 .chefe-icone { display: block; font-size: 2rem; line-height: 1; }
 .chefe-info { min-width: 0; }
@@ -136,7 +136,7 @@
 }
 /* Derrotado: o vilão tomba, perde a cor e ganha o carimbo de cera */
 .chefe-arena.chefe-derrotado .chefe-icone { rotate: 90deg; translate: 0 6px; opacity: 0.45; filter: grayscale(1); }
-.chefe-arena.chefe-derrotado .chefe-retrato { box-shadow: 0 0 0 2px #8a7560, 0 0 0 4px #1c1108; }
+.chefe-arena.chefe-derrotado .chefe-retrato { box-shadow: 0 0 0 2px #8a7560, 0 0 0 4px var(--cor-noite); }
 .chefe-arena.chefe-derrotado .chefe-retrato::after {
   content: "DERROTADO";
   position: absolute;
@@ -145,7 +145,7 @@
   translate: -50% 0;
   rotate: -12deg;
   padding: 0.1rem 0.3rem;
-  border-radius: 3px;
+  border-radius: var(--canto-xs);
   background: var(--cera);
   color: #fff3d0;
   font-family: var(--font-display);
@@ -183,7 +183,7 @@
     var(--orn-prego-p) left 3px bottom 3px / 6px 6px no-repeat,
     var(--orn-prego-p) right 3px bottom 3px / 6px 6px no-repeat,
     var(--veios-madeira),
-    linear-gradient(180deg, #5a3a1c, var(--madeira) 60%, #2a190b);
+    linear-gradient(180deg, #5a3a1c, var(--madeira) 60%, var(--cor-tinta));
 }
 
 /* A janela se desenrola como as outras (animação da etapa 3) */
@@ -206,7 +206,7 @@
 .atlas-aba {
   padding: 0.35rem 0.75rem;
   border: 1px solid rgba(122,31,31,0.45);
-  border-radius: 999px;
+  border-radius: var(--canto-pilula);
   background: rgba(250,243,224,0.7);
   color: var(--tinta);
   font-family: var(--font-display);
@@ -222,7 +222,7 @@
 .atlas-mapa-moldura {
   padding: 4px;
   border: 1px solid rgba(90,66,40,0.55);
-  border-radius: 6px;
+  border-radius: var(--canto-sm);
   background: #ead9b3;
   box-shadow: inset 0 0 18px rgba(92,52,18,0.25), 0 2px 6px rgba(43,29,16,0.2);
 }
@@ -231,7 +231,7 @@
   width: 100%;
   height: 0;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: var(--canto-xs);
   background: rgba(140,98,57,0.08);
 }
 .atlas-mapa .atlas-mapa-img {
@@ -249,7 +249,7 @@
   justify-content: center;
   padding: 0;
   border: 2px dashed rgba(122,31,31,0.75);
-  border-radius: 6px;
+  border-radius: var(--canto-sm);
   background: rgba(122,31,31,0.06);
   color: var(--vinho);
   font: inherit;
@@ -259,7 +259,7 @@
 .atlas-regiao span {
   margin-top: 4px;
   padding: 0.1rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--canto-xs);
   background: var(--papel-claro);
   font-family: var(--font-display);
   font-size: clamp(0.55rem, 1.6vw, 0.75rem);
@@ -280,8 +280,8 @@
   translate: -50% -50%;
   border: 2px solid #5c430c;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #f4dc94, #c9a14a 60%, #8a6a2a);
-  color: #3a2412;
+  background: radial-gradient(circle at 35% 30%, #f4dc94, var(--cor-ouro-fosco) 60%, #8a6a2a);
+  color: var(--cor-tinta-madeira);
   font-size: var(--letra-sm);
   line-height: 1;
   box-shadow: 0 2px 4px rgba(43,29,16,0.45);
@@ -289,7 +289,7 @@
 }
 .atlas-ponto-erro {
   border-color: #3a0c0c;
-  background: radial-gradient(circle at 35% 30%, #b83434, #8b1a1a 60%, #4a0c0c);
+  background: radial-gradient(circle at 35% 30%, #b83434, var(--cor-lacre) 60%, #4a0c0c);
   color: #fff3d0;
 }
 .atlas-ponto.lido { box-shadow: 0 0 0 2px var(--musgo), 0 2px 4px rgba(43,29,16,0.45); }
@@ -301,7 +301,7 @@
   min-width: 15px;
   height: 15px;
   padding: 0 3px;
-  border-radius: 8px;
+  border-radius: var(--canto-md);
   font-family: var(--font-body);
   font-size: var(--letra-2xs);
   font-weight: 700;
@@ -310,7 +310,7 @@
 }
 .atlas-ponto-num { top: -7px; background: var(--vinho); color: var(--papel-claro); }
 /* o selinho ☠ (ponto com maravilha E erro, como Londres) fica embaixo à esquerda */
-.atlas-ponto-caveira { right: auto; left: -8px; bottom: -7px; background: #8b1a1a; color: #fff3d0; }
+.atlas-ponto-caveira { right: auto; left: -8px; bottom: -7px; background: var(--cor-lacre); color: #fff3d0; }
 .atlas-ponto-nome {
   position: absolute;
   top: 100%;
@@ -321,7 +321,7 @@
   font-weight: 700;
   color: var(--tinta);
   white-space: nowrap;
-  text-shadow: 0 0 3px #f2e6c9, 0 0 2px #f2e6c9, 0 0 1px #f2e6c9;
+  text-shadow: 0 0 3px var(--cor-pergaminho), 0 0 2px var(--cor-pergaminho), 0 0 1px var(--cor-pergaminho);
   pointer-events: none;
 }
 /* No celular: os nomes encostariam uns nos outros (o nome aparece na ficha),
@@ -343,7 +343,7 @@
   padding: 0.75rem 0.9rem;
   border: 1px solid rgba(184,137,44,0.45);
   border-left: 5px solid var(--ouro-envelhecido);
-  border-radius: 10px;
+  border-radius: var(--canto-md);
   background: rgba(250,243,224,0.65);
 }
 .atlas-obra-erro { border-left-color: var(--cera); }

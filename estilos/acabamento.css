@@ -11,7 +11,7 @@
   background-image: var(--ac-grao); background-size: 180px 180px;
   mix-blend-mode: multiply; opacity: 0.16;
 }
-#lista-blocos.mm-trilha::after { z-index: 0; border-radius: 12px; }
+#lista-blocos.mm-trilha::after { z-index: 0; border-radius: var(--canto-lg); }
 /* vinheta: bordas da carta escurecidas como papel antigo exposto à luz */
 .mm-palco::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 9;

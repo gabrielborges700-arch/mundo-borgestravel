@@ -15,7 +15,7 @@
 .prova-trancada {
   display: flex; align-items: center; gap: 0.7rem;
   margin-top: 0.75rem; padding: 0.55rem 0.75rem;
-  border: 1px dashed rgba(140,98,57,0.55); border-radius: 10px;
+  border: 1px dashed rgba(140,98,57,0.55); border-radius: var(--canto-md);
   background: rgba(0,0,0,0.28);
   color: var(--pergaminho-escuro); font-size: var(--letra-sm); line-height: 1.35;
   cursor: default;
@@ -32,7 +32,7 @@
 
 /* Trilho lidas/total na cor do reino (--cor-reino vem do painel) */
 .prova-trancada-trilho {
-  display: block; height: 5px; margin-top: 0.3rem; border-radius: 3px;
+  display: block; height: 5px; margin-top: 0.3rem; border-radius: var(--canto-xs);
   overflow: hidden; background: rgba(255,255,255,0.08);
 }
 .prova-trancada-trilho > span {
@@ -108,11 +108,11 @@
 .anel-reino-svg { display: block; width: 100%; height: 100%; overflow: visible; }
 /* Miolo escurecido: o "3/6" claro fica legível mesmo sobre os veios da pedra */
 .anel-reino .trilho { fill: rgba(0,0,0,0.35); stroke: rgba(0,0,0,0.45); }
-.anel-reino .preenchimento { fill: none; stroke: var(--cor-reino, #d4af37); stroke-linecap: round; }
+.anel-reino .preenchimento { fill: none; stroke: var(--cor-reino, var(--cor-ouro)); stroke-linecap: round; }
 .painel-ilha .anel-reino .preenchimento { stroke: #c93030; } /* a Ilha não tem --cor-reino */
 .anel-reino .anel-texto {
   font-family: var(--font-display); font-weight: 700; font-size: 10px;
-  fill: #f1e4c3; pointer-events: none;
+  fill: var(--cor-pergaminho); pointer-events: none;
 }
 /* Reino completo: arco de ouro velho, "✓" e brilho dourado ESTÁTICO */
 .anel-reino.anel-reino-completo .preenchimento { stroke: var(--ouro-velho); }
@@ -126,7 +126,7 @@
 /* Painel do Reino (Diário): moldura tracejada discreta, no tom do bronze */
 .painel-do-reino {
   margin: 0.75rem 0 0.5rem; padding: 0.75rem 0.5rem 0.6rem;
-  border: 1px dashed rgba(140,98,57,0.55); border-radius: 10px;
+  border: 1px dashed rgba(140,98,57,0.55); border-radius: var(--canto-md);
   background: rgba(255,255,255,0.3); /* clareia o papel: o arco de bronze (o mais fraco) mede 4,1–4,3:1 ao lado dos anéis */
 }
 .painel-do-reino-titulo { font-size: var(--letra-md); margin: 0 0 0.6rem; text-align: center; }

@@ -19,7 +19,7 @@
 .capitular > h2 + p + .livro-abas + p::first-letter {
   font-family: var(--font-blackletter); font-size: 3.6em; float: left; line-height: 0.85;
   padding: 0.05em 0.15em 0 0; margin: 0.05em 0.08em 0 0; color: #7a1414;
-  text-shadow: 0 0 1px #d4af37, 2px 2px 0 rgba(255,245,204,0.8), 3px 3px 0 rgba(212,175,55,0.5), 4px 4px 6px rgba(0,0,0,0.35);
+  text-shadow: 0 0 1px var(--cor-ouro), 2px 2px 0 rgba(255,245,204,0.8), 3px 3px 0 rgba(212,175,55,0.5), 4px 4px 6px rgba(0,0,0,0.35);
   font-weight: 700;
 }
 .capitular > h2 + p + .livro-abas + p { display: flow-root; }
@@ -62,23 +62,23 @@
   display: flex; align-items: center; justify-content: center; gap: 0.4rem;
   margin-bottom: -2px; padding: 0.55rem 0.75rem 0.5rem;
   font-family: var(--font-unicase, "Cinzel", Georgia, serif); font-weight: 700;
-  font-size: var(--letra-sm); letter-spacing: 0.05em; color: var(--tinta-suave, #5a4228);
+  font-size: var(--letra-sm); letter-spacing: 0.05em; color: var(--tinta-suave, var(--cor-tinta-suave));
   background: rgba(234, 220, 184, 0.75);
   border: 1px solid rgba(122, 31, 31, 0.35); border-bottom: 0; border-radius: 9px 9px 0 0;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
-.livro-aba:hover { background: rgba(246, 236, 210, 0.95); color: var(--tinta, #2b1d10); transform: translateY(-2px); }
+.livro-aba:hover { background: rgba(246, 236, 210, 0.95); color: var(--tinta, var(--cor-tinta)); transform: translateY(-2px); }
 .livro-aba[aria-selected="true"] {
-  color: #fbf3dc;
+  color: var(--cor-papel);
   border-color: #3a1010; transform: translateY(-3px);
 }
-.livro-aba:focus-visible { outline: 3px solid var(--vinho, #7a1f1f); outline-offset: 2px; }
+.livro-aba:focus-visible { outline: 3px solid var(--vinho, var(--cor-vinho)); outline-offset: 2px; }
 .livro-aba-icone { font-size: var(--letra-base); line-height: 1; }
 .livro-aba-num {
   display: none; position: absolute; top: -7px; right: -5px;
   width: 17px; height: 17px; border-radius: 50%;
-  font-size: var(--letra-2xs); line-height: 17px; text-align: center; color: #fbf3dc; background: #8b1a1a;
+  font-size: var(--letra-2xs); line-height: 17px; text-align: center; color: var(--cor-papel); background: var(--cor-lacre);
 }
 
 /* Rodapé: ‹ anterior · pontos · próxima › */
@@ -89,22 +89,22 @@
 }
 .livro-virar {
   justify-self: start; display: inline-flex; align-items: center; gap: 0.35rem;
-  padding: 0.45rem 0.8rem; border-radius: 8px;
+  padding: 0.45rem 0.8rem; border-radius: var(--canto-md);
   font-family: var(--font-unicase, "Cinzel", Georgia, serif); font-weight: 700; font-size: var(--letra-xs);
-  color: var(--vinho, #7a1f1f); background: transparent; border: 1px solid rgba(122, 31, 31, 0.45);
+  color: var(--vinho, var(--cor-vinho)); background: transparent; border: 1px solid rgba(122, 31, 31, 0.45);
   cursor: pointer; transition: background 0.2s ease, color 0.2s ease;
 }
-.livro-proxima { justify-self: end; color: #fbf3dc; background: #5a1a1a; border-color: #3a1010; }
+.livro-proxima { justify-self: end; color: var(--cor-papel); background: #5a1a1a; border-color: #3a1010; }
 .livro-virar:hover:not(:disabled) { background: rgba(122, 31, 31, 0.12); }
-.livro-proxima:hover:not(:disabled) { background: #7a1f1f; }
+.livro-proxima:hover:not(:disabled) { background: var(--cor-vinho); }
 .livro-virar:disabled { opacity: 0.35; cursor: default; }
-.livro-virar:focus-visible { outline: 3px solid var(--vinho, #7a1f1f); outline-offset: 2px; }
+.livro-virar:focus-visible { outline: 3px solid var(--vinho, var(--cor-vinho)); outline-offset: 2px; }
 .livro-pontos { display: flex; gap: 0.4rem; }
 .livro-pontos i {
   width: 8px; height: 8px; border-radius: 50%;
   background: rgba(122, 31, 31, 0.25); transition: transform 0.2s ease, background 0.2s ease;
 }
-.livro-pontos i.ativo { background: #8b1a1a; transform: scale(1.35); }
+.livro-pontos i.ativo { background: var(--cor-lacre); transform: scale(1.35); }
 .livro-contagem {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
@@ -207,7 +207,7 @@
   margin: 0.06em 0.22em 0 0; padding: 0.1em 0.17em 0.05em;
   color: #f6d77a;
   background: var(--livro-filigrana) center / cover no-repeat, radial-gradient(circle at 30% 25%, #3d5fae, #1b2c63 72%);
-  border: 4px double #c9a14a;
+  border: 4px double var(--cor-ouro-fosco);
   text-shadow: 0 1px 0 #6b4f16, 0 0 8px rgba(246, 215, 122, 0.55);
 }
 .painel-leitura.livro.modal-runa-negra.capitular > h2 + p + .livro-abas + p::first-letter {
@@ -220,7 +220,7 @@
 .painel-leitura.livro > [data-livro-pg] > strong:first-child,
 .painel-leitura.livro > [data-livro-pg] > div > strong:first-child,
 .painel-leitura.livro > .painel-pergaminho-velho > strong:first-child {
-  color: #8b1a1a; font-variant: small-caps; letter-spacing: 0.04em;
+  color: var(--cor-lacre); font-variant: small-caps; letter-spacing: 0.04em;
 }
 
 /* Fita marcadora de seda, saindo do alto do livro */
@@ -236,17 +236,17 @@
 /* Abas como marcadores de couro com costura */
 .livro-aba { box-shadow: inset 0 0 0 3px rgba(250, 243, 224, 0.55), inset 0 0 0 4px rgba(122, 31, 31, 0.18); }
 .livro-aba[aria-selected="true"] {
-  background: radial-gradient(ellipse at 50% 0%, #7a2222, #3a1010 75%);
-  box-shadow: inset 0 0 0 3px #4a1414, inset 0 0 0 4px rgba(243, 210, 122, 0.75), 0 -3px 0 #b8892c inset, 0 4px 10px rgba(58, 16, 16, 0.25);
+  background: radial-gradient(ellipse at 50% 0%, var(--cor-vinho), #3a1010 75%);
+  box-shadow: inset 0 0 0 3px #4a1414, inset 0 0 0 4px rgba(243, 210, 122, 0.75), 0 -3px 0 var(--cor-latao) inset, 0 4px 10px rgba(58, 16, 16, 0.25);
 }
 
 /* Fólio em algarismos romanos sob os pontinhos */
 .livro-meio { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
 .livro-folio {
   font-family: var(--font-body, Georgia, serif); font-style: italic; font-size: var(--letra-sm);
-  color: var(--tinta-suave, #5a4228); letter-spacing: 0.04em; white-space: nowrap;
+  color: var(--tinta-suave, var(--cor-tinta-suave)); letter-spacing: 0.04em; white-space: nowrap;
 }
-.livro-folio::before, .livro-folio::after { content: "❦"; margin: 0 0.4em; color: #8b1a1a; font-style: normal; }
+.livro-folio::before, .livro-folio::after { content: "❦"; margin: 0 0.4em; color: var(--cor-lacre); font-style: normal; }
 
 @media (max-width: 600px) {
   .painel-leitura.livro.capitular > h2 + p + .livro-abas + p::first-letter { font-size: 2.7em; }

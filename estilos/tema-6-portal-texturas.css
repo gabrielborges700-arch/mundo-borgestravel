@@ -56,7 +56,7 @@
    aparece em "tijolos" com emendas quando cresce) */
 .portal-estouro {
   width: 24rem; height: 24rem; border-radius: 50%; opacity: 0;
-  background: radial-gradient(circle, #fff7d6 0 15%, var(--portal-cor-forte) 24%,
+  background: radial-gradient(circle, var(--cor-papel-claro) 0 15%, var(--portal-cor-forte) 24%,
     var(--portal-cor-brilho) 42%, transparent 68%);
   animation: portal-estouro calc(var(--portal-duracao, 850ms) * 0.92) ease-out forwards;
 }
@@ -153,7 +153,7 @@
     radial-gradient(ellipse at top, rgba(255,255,255,0.28), transparent 55%),
     radial-gradient(circle at 12% 88%, rgba(140,98,57,0.14), transparent 40%),
     radial-gradient(circle at 90% 70%, rgba(107,26,26,0.07), transparent 45%),
-    linear-gradient(to bottom, rgba(243,231,200,0.86), rgba(226,208,166,0.90)), /* #f3e7c8 → #e2d0a6 */
+    linear-gradient(to bottom, rgba(243,231,200,0.86), rgba(226,208,166,0.90)), /* var(--cor-pergaminho) → #e2d0a6 */
     url("../imagens/textura-pergaminho.jpg") center / cover no-repeat;
 }
 /* Runa negra: mantém o tom envelhecido. Vem depois do .painel-leitura (o modal tem as 2 classes) */

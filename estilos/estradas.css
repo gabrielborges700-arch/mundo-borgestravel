@@ -11,7 +11,7 @@
 .ed-sombra-chao { fill: rgba(59, 36, 18, 0.22); }
 .ed-passo { transition: filter 1.5s ease; }
 /* vidro da lanterna: apagado de dia, aceso à noite */
-.ed-lanterna { fill: #f3e7c9; transition: fill 1.5s ease; }
+.ed-lanterna { fill: var(--cor-pergaminho); transition: fill 1.5s ease; }
 [data-hora-reino="noite"] .ed-lanterna { fill: #ffd56e; filter: drop-shadow(0 0 1.6px #ffc04a) drop-shadow(0 0 3px rgba(255, 184, 64, 0.8)); }
 /* viajantes no tom da hora, como as ilustrações dos reinos */
 [data-hora-reino="entardecer"] .ed-passo { filter: sepia(0.25) saturate(1.1); }
@@ -28,22 +28,22 @@
 .ed-baforada { fill: rgba(247, 240, 224, 0.92); stroke: rgba(59, 36, 18, 0.4); stroke-width: 0.6; stroke-linejoin: round; }
 .ed-fumaca-escura .ed-baforada { fill: rgba(128, 114, 100, 0.78); stroke: rgba(43, 26, 12, 0.45); }
 /* janela das casinhas novas: escura de dia, acesa à noite (como as do relogio.css) */
-.ed-janela { fill: #3b2412; transition: fill 1.5s ease; }
+.ed-janela { fill: var(--cor-tinta-madeira); transition: fill 1.5s ease; }
 [data-hora-reino="noite"] .ed-janela { fill: #ffcf66; filter: drop-shadow(0 0 2px rgba(255, 196, 80, 0.95)); }
 
 /* ---------- 3. Festa: bandeirolas e fogos ---------- */
-.ed-varal { fill: none; stroke: #3b2412; stroke-width: 0.7; stroke-linecap: round; }
-.ed-no circle { fill: #3b2412; }
-.ed-flamula { stroke: #3b2412; stroke-width: 0.55; stroke-linejoin: round; }
-.ed-flamula-a { fill: var(--cor-reino, #b8892c); }
+.ed-varal { fill: none; stroke: var(--cor-tinta-madeira); stroke-width: 0.7; stroke-linecap: round; }
+.ed-no circle { fill: var(--cor-tinta-madeira); }
+.ed-flamula { stroke: var(--cor-tinta-madeira); stroke-width: 0.55; stroke-linejoin: round; }
+.ed-flamula-a { fill: var(--cor-reino, var(--cor-latao)); }
 .ed-flamula-b { fill: #e3b84a; }
 .ed-flamula-c { fill: #b3261e; }
-.ed-flamula-d { fill: #fbf3dc; }
+.ed-flamula-d { fill: var(--cor-papel); }
 
 .ed-fogos { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 160 / 120; z-index: 3; pointer-events: none; display: none; }
 .ed-fogos svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .ed-rastro { fill: none; stroke: #f5dc9a; stroke-width: 0.9; stroke-linecap: round; stroke-dasharray: 1.2 2.4; }
-.ed-cabeca { fill: #fff6d8; }
+.ed-cabeca { fill: var(--cor-papel); }
 .ed-clarao { fill: #fffbe8; }
 .ed-faiscas { fill: none; stroke-width: 1.15; stroke-linecap: round; }
 .ed-fogo-cor-a .ed-faiscas { stroke: #f6c453; }

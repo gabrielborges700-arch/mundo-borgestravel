@@ -8,7 +8,7 @@
 
 .sv-palco {
   position: relative; width: 100%; margin: 0.25rem 0 0.85rem;
-  border-radius: 10px; overflow: hidden;
+  border-radius: var(--canto-md); overflow: hidden;
   background: linear-gradient(180deg, #f6ecd2, #ecdcb4);
   border: 1px solid rgba(59, 36, 18, 0.45);
   box-shadow: inset 0 0 0 3px rgba(250, 243, 224, 0.5), inset 0 -18px 30px rgba(120, 84, 44, 0.12);
@@ -25,40 +25,40 @@
 .sv-caixa-cena > #leitura-desvio { z-index: 2; top: auto !important; bottom: 6px; right: 6px !important; }
 
 /* Peças comuns */
-.sv-texto { font-family: var(--font-body, Georgia, serif); font-size: 13px; fill: #2b1d10; }
-.sv-nota { font-size: 11.5px; font-style: italic; fill: #5a4228; }
-.sv-rotulo { font-family: var(--font-unicase, "Cinzel", Georgia, serif); font-weight: 700; font-size: 12.5px; fill: #3b2412; }
-.sv-numero { font-size: 11px; fill: #3b2412; }
-.sv-aviso { font-family: var(--font-unicase, "Cinzel", Georgia, serif); font-weight: 700; font-size: 13px; fill: #7a1f1f; }
+.sv-texto { font-family: var(--font-body, Georgia, serif); font-size: 13px; fill: var(--cor-tinta); }
+.sv-nota { font-size: 11.5px; font-style: italic; fill: var(--cor-tinta-suave); }
+.sv-rotulo { font-family: var(--font-unicase, "Cinzel", Georgia, serif); font-weight: 700; font-size: 12.5px; fill: var(--cor-tinta-madeira); }
+.sv-numero { font-size: 11px; fill: var(--cor-tinta-madeira); }
+.sv-aviso { font-family: var(--font-unicase, "Cinzel", Georgia, serif); font-weight: 700; font-size: 13px; fill: var(--cor-vinho); }
 .sv-claro { fill: #f6ecd2; }
 .sv-claro.sv-nota { fill: #e9dcbc; }
 .sv-ciano { fill: #7ff3ff; font-weight: 700; }
 .sv-vermelho { fill: #ff8a80; font-weight: 700; }
-.sv-vermelho-escuro { fill: #8b1a1a; }
+.sv-vermelho-escuro { fill: var(--cor-lacre); }
 .sv-laranja { fill: #8a3d00; }
 .sv-cinza { fill: #7d858c; }
 .sv-chao { fill: #c2ad7f; }
-.sv-linha-chao { stroke: #3b2412; stroke-width: 2; }
+.sv-linha-chao { stroke: var(--cor-tinta-madeira); stroke-width: 2; }
 .sv-morro { fill: #b9c39a; opacity: 0.55; }
-.sv-pedra { fill: #d9c49a; stroke: #3b2412; stroke-width: 1.6; stroke-linejoin: round; }
-.sv-juntas { stroke: #3b2412; stroke-width: 1; opacity: 0.5; fill: none; }
-.sv-madeira { fill: #a8733d; stroke: #3b2412; stroke-width: 1.6; }
+.sv-pedra { fill: #d9c49a; stroke: var(--cor-tinta-madeira); stroke-width: 1.6; stroke-linejoin: round; }
+.sv-juntas { stroke: var(--cor-tinta-madeira); stroke-width: 1; opacity: 0.5; fill: none; }
+.sv-madeira { fill: #a8733d; stroke: var(--cor-tinta-madeira); stroke-width: 1.6; }
 .sv-veio { stroke: #6e4520; stroke-width: 1.2; fill: none; opacity: 0.7; }
-.sv-caixa-peso { fill: #6d6d6d; stroke: #3b2412; stroke-width: 1.4; }
-.sv-fantasma { fill: none; stroke: #3b2412; stroke-width: 1.4; stroke-dasharray: 5 5; opacity: 0; transition: opacity 0.3s ease; }
-.sv-tracejado { stroke: #3b2412; stroke-width: 1.2; stroke-dasharray: 4 4; opacity: 0.55; fill: none; }
+.sv-caixa-peso { fill: #6d6d6d; stroke: var(--cor-tinta-madeira); stroke-width: 1.4; }
+.sv-fantasma { fill: none; stroke: var(--cor-tinta-madeira); stroke-width: 1.4; stroke-dasharray: 5 5; opacity: 0; transition: opacity 0.3s ease; }
+.sv-tracejado { stroke: var(--cor-tinta-madeira); stroke-width: 1.2; stroke-dasharray: 4 4; opacity: 0.55; fill: none; }
 .sv-tracejado-forte { stroke: #c75b12; opacity: 0.9; stroke-width: 1.6; }
-.sv-cota { stroke: #3b2412; stroke-width: 1.3; fill: none; }
+.sv-cota { stroke: var(--cor-tinta-madeira); stroke-width: 1.3; fill: none; }
 .sv-apoio { fill: #e9dcbc; stroke: #f6ecd2; stroke-width: 1.2; }
-.sv-apoio-claro { fill: #e3d3ad; stroke: #3b2412; stroke-width: 1.5; }
+.sv-apoio-claro { fill: #e3d3ad; stroke: var(--cor-tinta-madeira); stroke-width: 1.5; }
 .sv-trinca { fill: none; stroke: #2b1208; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.3s ease; }
 .sv-trinca-forte { stroke-width: 3.2; }
-.sv-fundo-ardosia { fill: #2b1a0c; }
+.sv-fundo-ardosia { fill: var(--cor-tinta); }
 
 /* 0.3 torre no vento */
-.sv-torre { fill: #d9c9a3; stroke: #3b2412; stroke-width: 1.8; stroke-linejoin: round; }
-.sv-torre-andares { stroke: #3b2412; stroke-width: 1.1; opacity: 0.55; fill: none; }
-.sv-torre-topo { fill: #7a1f1f; stroke: #3b2412; stroke-width: 1.5; }
+.sv-torre { fill: #d9c9a3; stroke: var(--cor-tinta-madeira); stroke-width: 1.8; stroke-linejoin: round; }
+.sv-torre-andares { stroke: var(--cor-tinta-madeira); stroke-width: 1.1; opacity: 0.55; fill: none; }
+.sv-torre-topo { fill: var(--cor-vinho); stroke: var(--cor-tinta-madeira); stroke-width: 1.5; }
 .sv-particula { stroke: rgba(255, 255, 255, 0.85); stroke-width: 2; stroke-linecap: round; }
 .sv-seta-vento { transition: opacity 0.3s ease; }
 
@@ -71,9 +71,9 @@
 /* 0.8 arco */
 .sv-peca .sv-peca-pedra { opacity: 0; transform: translateY(-40px); transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1); }
 .sv-peca.sv-colocada .sv-peca-pedra { opacity: 1; transform: none; }
-.sv-peca-fantasma { fill: rgba(255, 255, 255, 0.25); stroke: #3b2412; stroke-width: 1.2; stroke-dasharray: 4 4; opacity: 0.55; }
+.sv-peca-fantasma { fill: rgba(255, 255, 255, 0.25); stroke: var(--cor-tinta-madeira); stroke-width: 1.2; stroke-dasharray: 4 4; opacity: 0.55; }
 .sv-peca.sv-colocada .sv-peca-fantasma { opacity: 0; }
-.sv-peca.sv-proxima .sv-peca-fantasma { stroke: #b8892c; stroke-width: 2.4; opacity: 1; fill: rgba(232, 190, 92, 0.25); }
+.sv-peca.sv-proxima .sv-peca-fantasma { stroke: var(--cor-latao); stroke-width: 2.4; opacity: 1; fill: rgba(232, 190, 92, 0.25); }
 .sv-cimbre { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.8s ease; }
 .sv-com-cimbre .sv-cimbre { opacity: 1; transform: none; }
 .sv-cimbre-arco { fill: none; stroke: #8a5a2b; stroke-width: 6; }
@@ -89,14 +89,14 @@
 .sv-linha-neutra { fill: none; stroke: #fff; stroke-width: 1.4; stroke-dasharray: 6 5; opacity: 0.85; }
 
 /* Bloco 1 pilar */
-.sv-pilar-corpo { stroke: #3b2412; stroke-width: 2; transition: y 0.25s ease, height 0.25s ease; }
-.sv-caco { fill: #9b8b74; stroke: #3b2412; stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.sv-pilar-corpo { stroke: var(--cor-tinta-madeira); stroke-width: 2; transition: y 0.25s ease, height 0.25s ease; }
+.sv-caco { fill: #9b8b74; stroke: var(--cor-tinta-madeira); stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .sv-colapso .sv-caco { opacity: 1; }
 
 /* Bloco 2 régua */
 .sv-tolerancia { fill: rgba(46, 125, 50, 0.28); }
 .sv-no-alvo .sv-tolerancia { fill: rgba(46, 125, 50, 0.6); }
-.sv-lupa-aro { fill: none; stroke: #3b2412; stroke-width: 4; }
+.sv-lupa-aro { fill: none; stroke: var(--cor-tinta-madeira); stroke-width: 4; }
 .sv-no-alvo .sv-lupa-aro { stroke: #2e7d32; }
 .sv-lupa-cabo { stroke: #6e4520; stroke-width: 7; stroke-linecap: round; }
 .sv-cursor { transition: transform 0.15s ease; }
@@ -105,7 +105,7 @@
 .sv-mola { fill: none; stroke: #5a6b7a; stroke-linejoin: round; stroke-linecap: round; }
 
 /* Bloco 4 fadiga */
-.sv-aco { fill: #9aa7b1; stroke: #3b2412; stroke-width: 1.5; }
+.sv-aco { fill: #9aa7b1; stroke: var(--cor-tinta-madeira); stroke-width: 1.5; }
 .sv-barra { transform-box: view-box; }
 .sv-barra-ponta { transform-box: view-box; transition: transform 0.9s cubic-bezier(0.5, 0, 0.7, 0.4); }
 .sv-partida .sv-barra-ponta { transform: translate(8px, 70px) rotate(24deg); opacity: 0.9; }
@@ -114,17 +114,17 @@
 
 /* Bloco 5 momento fletor */
 .sv-viga-simples { fill: none; stroke: #6e4520; stroke-width: 9; stroke-linecap: butt; stroke-linejoin: round; }
-.sv-eixo-dmf { stroke: #3b2412; stroke-width: 1.4; }
+.sv-eixo-dmf { stroke: var(--cor-tinta-madeira); stroke-width: 1.4; }
 .sv-dmf { fill: rgba(230, 120, 30, 0.35); stroke: #c75b12; stroke-width: 2; stroke-linejoin: round; }
 .sv-mostrador-compacto { height: auto !important; padding: 0.55rem !important; }
 .sv-mostrador-compacto > svg { display: none; }
 .sv-mostrador-compacto > #valor-momento { position: static !important; }
 
 /* Bloco 6 cidade */
-.sv-sol { fill: #f3c64a; stroke: #3b2412; stroke-width: 1.2; transition: opacity 0.4s ease; }
-.sv-janelas { fill: #fff2c4; stroke: #3b2412; stroke-width: 0.8; transition: opacity 0.4s ease; }
-.sv-travas { stroke: #3b2412; stroke-width: 1.6; fill: none; transition: opacity 0.4s ease; }
-.sv-bandeira-cidade { fill: #ab47bc; stroke: #3b2412; stroke-width: 0.8; transition: opacity 0.4s ease; }
+.sv-sol { fill: #f3c64a; stroke: var(--cor-tinta-madeira); stroke-width: 1.2; transition: opacity 0.4s ease; }
+.sv-janelas { fill: #fff2c4; stroke: var(--cor-tinta-madeira); stroke-width: 0.8; transition: opacity 0.4s ease; }
+.sv-travas { stroke: var(--cor-tinta-madeira); stroke-width: 1.6; fill: none; transition: opacity 0.4s ease; }
+.sv-bandeira-cidade { fill: #ab47bc; stroke: var(--cor-tinta-madeira); stroke-width: 0.8; transition: opacity 0.4s ease; }
 .sv-flores { transition: opacity 0.4s ease; }
 .sv-predio { transform-box: view-box; }
 
@@ -148,7 +148,7 @@
 @keyframes svPisca { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 
 @media print { .sv-palco { display: none !important; } }
-.sv-valor { font-family: var(--font-body, Georgia, serif); font-weight: 700; font-size: 14px; fill: #2b1d10; }
+.sv-valor { font-family: var(--font-body, Georgia, serif); font-weight: 700; font-size: 14px; fill: var(--cor-tinta); }
 
 /* =====================================================================
    Pranchas gravadas (07/11/2026): cada cena vira uma "prancha" de
@@ -156,7 +156,7 @@
    sombras hachuradas (desenhadas no SVG) e a legenda numerada.
    ===================================================================== */
 .sv-palco, .sv-caixa-cena {
-  border: 1px solid #3b2412 !important;
+  border: 1px solid var(--cor-tinta-madeira) !important;
   box-shadow: 0 0 0 3px #f4e8cc, 0 0 0 4px rgba(59, 36, 18, 0.55), 0 6px 14px rgba(43, 22, 8, 0.2) !important;
   margin-left: 4px; margin-right: 4px;
 }
@@ -172,11 +172,11 @@
 .sv-legenda {
   margin: 0.45rem 0 0.9rem; text-align: center;
   font-family: var(--font-body, Georgia, serif); font-style: italic; font-size: var(--letra-md); line-height: 1.3;
-  color: var(--tinta-suave, #5a4228);
+  color: var(--tinta-suave, var(--cor-tinta-suave));
 }
 .sv-legenda b {
   margin-right: 0.35em; font-family: var(--font-unicase, "Cinzel", Georgia, serif); font-style: normal; font-weight: 700;
-  font-size: var(--letra-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--vinho, #7a1f1f);
+  font-size: var(--letra-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--vinho, var(--cor-vinho));
 }
-.sv-legenda::before { content: "❧"; margin-right: 0.45em; color: #8b1a1a; font-style: normal; display: inline-block; transform: scaleX(-1); }
-.sv-legenda::after { content: "❧"; margin-left: 0.45em; color: #8b1a1a; font-style: normal; }
+.sv-legenda::before { content: "❧"; margin-right: 0.45em; color: var(--cor-lacre); font-style: normal; display: inline-block; transform: scaleX(-1); }
+.sv-legenda::after { content: "❧"; margin-left: 0.45em; color: var(--cor-lacre); font-style: normal; }
