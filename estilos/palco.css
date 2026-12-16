@@ -119,6 +119,8 @@
 /* ===================== Computador (≥ 1024 px): o mapa ocupa o palco ===================== */
 @media (min-width: 1024px) {
   body.palco-largo #conteudo-principal { max-width: none; padding-left: 0; padding-right: 0; }
+  /* Etapa 1: reserva a altura do mapa antes de ele ser desenhado (nada embaixo "pula") */
+  body.palco-largo #lista-blocos { min-height: max(520px, calc(100vh - var(--altura-barra-nav, 64px) - var(--altura-dock, 60px) - 1.4rem)); }
   body.palco-largo #conteudo-principal > :not(#lista-blocos),
   body.palco-largo #lista-blocos > :not(.mm-palco) { max-width: 1088px; margin-left: auto; margin-right: auto; }
 

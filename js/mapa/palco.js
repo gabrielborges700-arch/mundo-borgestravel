@@ -99,7 +99,7 @@
 
   function modoLargo() {
     var p = pecas;
-    if (document.body.classList.contains("palco-largo")) return;
+    if (p.casas && document.body.classList.contains("palco-largo")) return;
     // lembra a casa de cada peça (só da primeira vez que sai de lá)
     p.casas = {
       lista: lembrar(p.lista),
