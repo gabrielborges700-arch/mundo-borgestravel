@@ -97,7 +97,7 @@ linha que você quer mudar.
 | a hora do reino (amanhecer, dia, noite) | `ambiente/relogio.js` |
 | o clima do dia | `ambiente/clima.js` |
 | o pergaminho do Arauto (o recado do dia) | `ambiente/arauto.js` |
-| o kit comum: salvar, "menos movimento", avisos | `nucleo/base.js` |
+| o kit comum: salvar, "menos movimento", avisos, montar HTML/SVG, números e datas | `nucleo/base.js` |
 
 ### Visual (CSS) — pasta `estilos/`
 
@@ -121,6 +121,23 @@ As 8 partes do tema:
 | transição de portal e texturas | `tema-6-portal-texturas.css` (24–25) |
 | simuladores | `tema-7-simuladores.css` (26) |
 | cadeados, anéis e coroas, horizonte, espaço do Mago | `tema-8-progresso.css` (27–30) |
+
+## O kit comum (`js/nucleo/base.js`)
+
+Ferramentas pequenas que o site inteiro usa. **Antes de escrever uma função
+de ajuda nova, veja se ela já está aqui.** Dentro de um arquivo, dá para
+dar um apelido curto, como já se faz: `var el = criarSVG;`.
+
+| Função | Para que serve |
+|---|---|
+| `armazenamentoLer(chave)` / `armazenamentoGravar(chave, valor)` | ler e guardar no aparelho (funciona até com o localStorage bloqueado) |
+| `menosMovimento()` / `combinaMidia(consulta)` | "reduzir movimento" ligado? a tela combina com a consulta CSS? |
+| `criarElemento(tag, classe, texto)` | peça de HTML pronta |
+| `criarSVG(tag, atributos, pai)` | peça de SVG pronta, já dentro do pai |
+| `escaparHTML(texto)` | texto seguro para pôr dentro do HTML |
+| `limitarEntre(valor, min, max)` / `arredondar1(valor)` | prende um número entre dois limites / 1 casa decimal |
+| `numeroBR(valor, casas)` / `dataISO(data)` | `"1.234,50"` / `"2026-12-17"` |
+| `anunciarFuncao` / `antesDeRodar` / `depoisDeRodar` | os avisos entre arquivos (regra de ouro 3) |
 
 ## O que fica salvo no navegador
 
