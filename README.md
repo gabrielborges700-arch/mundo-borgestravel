@@ -133,6 +133,7 @@ dar um apelido curto, como já se faz: `var el = criarSVG;`.
 | `armazenamentoLer(chave)` / `armazenamentoGravar(chave, valor)` | ler e guardar no aparelho (funciona até com o localStorage bloqueado) |
 | `menosMovimento()` / `combinaMidia(consulta)` | "reduzir movimento" ligado? a tela combina com a consulta CSS? |
 | `criarElemento(tag, classe, texto)` | peça de HTML pronta |
+| `criarBotao(rotulo, acao, classe)` | botão no estilo do site, que roda a ação no clique |
 | `criarSVG(tag, atributos, pai)` | peça de SVG pronta, já dentro do pai |
 | `escaparHTML(texto)` | texto seguro para pôr dentro do HTML |
 | `limitarEntre(valor, min, max)` / `arredondar1(valor)` | prende um número entre dois limites / 1 casa decimal |

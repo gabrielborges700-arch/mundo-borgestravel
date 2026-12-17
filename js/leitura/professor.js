@@ -25,12 +25,7 @@
   var focoAntes = null;
 
   var el = criarElemento; // kit comum (base.js)
-  function botao(rotulo, acao, classe) {
-    var b = el("button", "btn-gotico " + (classe || ""), rotulo);
-    b.type = "button";
-    b.addEventListener("click", acao);
-    return b;
-  }
+  var botao = criarBotao; // kit comum (base.js)
   function nomeReino(bloco) { return (bloco.title.split("—")[1] || bloco.title).trim(); }
   function limpo(t) { return String(t || "").replace(/^💡\s*/, ""); }
 

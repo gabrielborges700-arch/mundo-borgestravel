@@ -114,12 +114,7 @@
 
   // ---------- a seção dentro do Diário ----------
   var el = criarElemento; // kit comum (base.js)
-  function botao(rotulo, acao, classe) {
-    var b = el("button", "btn-gotico ca-botao" + (classe ? " " + classe : ""), rotulo);
-    b.type = "button";
-    b.addEventListener("click", acao);
-    return b;
-  }
+  function botao(rotulo, acao, classe) { return criarBotao(rotulo, acao, "ca-botao" + (classe ? " " + classe : "")); }
 
   function montarSecao(painel) {
     var sec = el("section", "painel-pergaminho-velho ca-secao");

@@ -12,6 +12,7 @@
  *   menosMovimento()                 true se a pessoa pediu "reduzir movimento"
  *   SVG_NS                           o endereço oficial do SVG (para desenhar pelo código)
  *   criarElemento(tag, classe, texto) peça de HTML pronta, com classe e texto
+ *   criarBotao(rotulo, acao, classe)  botão btn-gotico que roda a ação no clique
  *   criarSVG(tag, atributos, pai)    peça de SVG pronta, já dentro do pai
  *   escaparHTML(texto)               texto seguro para pôr dentro do HTML
  *   limitarEntre(valor, min, max)    prende o número entre min e max
@@ -88,6 +89,15 @@ function criarElemento(tag, classe, texto) {
   if (classe) elemento.className = classe;
   if (texto !== undefined) elemento.textContent = texto;
   return elemento;
+}
+
+// Cria um botão no estilo do site (btn-gotico) que roda a ação ao ser clicado.
+// Ex.: criarBotao("Fechar", fechar, "ex-secundario")
+function criarBotao(rotulo, acao, classe) {
+  const botao = criarElemento("button", "btn-gotico " + (classe || ""), rotulo);
+  botao.type = "button";
+  botao.addEventListener("click", acao);
+  return botao;
 }
 
 // Cria uma peça de SVG com os atributos (os vazios ficam de fora) e já põe dentro do pai.

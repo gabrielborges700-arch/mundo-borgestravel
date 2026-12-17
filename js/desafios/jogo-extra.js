@@ -37,12 +37,7 @@
   function tocar(t) { if (typeof somTocar === "function") somTocar(t); }
   function vibrar(p) { try { if (navigator.vibrate && movimento()) navigator.vibrate(p); } catch (e) {} }
   var el = criarElemento; // kit comum (base.js)
-  function botao(rotulo, acao, classe) {
-    var b = el("button", "btn-gotico " + (classe || ""), rotulo);
-    b.type = "button";
-    b.addEventListener("click", acao);
-    return b;
-  }
+  var botao = criarBotao; // kit comum (base.js)
   function nomeReino(b) { return (b.title.split("—")[1] || b.title).trim(); }
   function lidas() { return typeof obterRunasLidas === "function" ? obterRunasLidas() : []; }
   function estadoJogo() { try { return obterEstadoJogo(); } catch (e) { return {}; } }
