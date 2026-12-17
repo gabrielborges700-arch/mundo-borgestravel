@@ -21,9 +21,28 @@ const CHAVE_PROGRESSO = "borgestravel_runas_lidas";
 
 // ---------- Progresso (localStorage) ----------
 
+// Memória da última leitura. Desenhar o mapa pergunta "essa runa já foi
+// lida?" centenas de vezes seguidas; sem esta memória, cada pergunta
+// relia e decodificava o JSON inteiro. Agora só decodifica de novo quando o
+// texto guardado muda (gravar uma runa nova muda o texto, então nunca fica
+// desatualizada).
+let runasLidasTexto;       // o texto guardado da última vez (undefined = nunca leu)
+let runasLidasLista = [];  // a lista que saiu daquele texto
+
+function listaRunasLidasAtual() {
+  const texto = armazenamentoLer(CHAVE_PROGRESSO);
+  if (texto !== runasLidasTexto) {
+    runasLidasTexto = texto;
+    // Padrão [] cobre os três casos: nada guardado, JSON estragado e JSON que não é lista
+    runasLidasLista = armazenamentoLerJSON(CHAVE_PROGRESSO, []);
+  }
+  return runasLidasLista;
+}
+
+// Devolve uma CÓPIA: quem recebe pode mexer na lista (o marcarRunaComoLida
+// faz push) sem estragar a memória acima.
 function obterRunasLidas() {
-  // Padrão [] cobre os três casos: nada guardado, JSON estragado e JSON que não é lista
-  return armazenamentoLerJSON(CHAVE_PROGRESSO, []);
+  return listaRunasLidasAtual().slice();
 }
 
 function marcarRunaComoLida(runaId) {
@@ -43,7 +62,7 @@ function marcarRunaComoLida(runaId) {
 }
 
 function runaFoiLida(runaId) {
-  return obterRunasLidas().includes(runaId);
+  return listaRunasLidasAtual().includes(runaId); // só consulta: dispensa a cópia
 }
 
 function atualizarContadorProgresso() {
