@@ -339,6 +339,15 @@
 
   var ROMANOS = ["I", "II", "III", "IV", "V", "VI"];
 
+  // Abre a Mesa de Projeto de uma obra. É uma função longa de propósito: as
+  // funções de dentro compartilham o estado da mesa (cfg, testando, painel).
+  // Roteiro, na ordem em que aparece:
+  //   1. monta o HTML da janela (cartas, réguas, medidores, planta);
+  //   2. dizer / desenharCartas / atualizarPlanta / atualizarAjustes /
+  //      atualizarBotao: redesenham a mesa a cada escolha;
+  //   3. limparMedidores / mostrarMedidores / deformar / pxDaQueda: o teste;
+  //   4. erguerETestar -> estagio (3 cargas) -> concluir -> laudoHTML;
+  //   5. "eventos" (cliques e réguas) e "estado inicial" no fim.
   function abrirModalObra(id) {
     var obra = OBRAS[id], bloco = blocoDe(id);
     if (!obra || !bloco) return;
