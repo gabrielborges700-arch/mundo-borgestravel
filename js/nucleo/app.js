@@ -8,6 +8,16 @@
  *
  * Usa reinosDados e dadosEspecificosCards, que vêm de js/dados
  * (carregado antes deste arquivo no index.html).
+ *
+ * MAPA DO ARQUIVO (procure pelos títulos "// ---------- ... ----------"):
+ *   Renderização dos blocos       renderizarListaBlocos decide lista ou mapa
+ *   Modo lista (celular/tablet)   o acordeão: um reino aberto por vez
+ *   Ilha Amaldiçoada              o painel das runas negras (erros famosos)
+ *   Guardiões dos Reinos          faixa do guardião, cards e janela das runas negras
+ *   Mapa do Reino (telas largas)  vários reinos abertos lado a lado
+ *   Card de cada runa             o cartãozinho clicável de cada runa
+ *   Modal de leitura de uma runa  a janela que abre ao clicar (abrirModalRuna)
+ *   Inicialização                 o que roda quando a página carrega
  */
 
 // Funções que avisam quando rodam (base.js): outros arquivos se inscrevem com
