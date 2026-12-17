@@ -14,8 +14,8 @@ linha que você quer mudar.
    CSS e os `<script>` do JS). **A ordem importa** (veja as regras de ouro).
 3. O progresso fica salvo **só no navegador** de quem joga (localStorage,
    chaves `borgestravel_...`). Não há servidor nem dado pessoal.
-4. O `?fr=33` no fim dos endereços obriga o navegador a baixar a versão
-   nova: a cada publicação grande ele sobe (`?fr=34`, `?fr=35`...).
+4. O `?fr=34` no fim dos endereços obriga o navegador a baixar a versão
+   nova: a cada publicação grande ele sobe (`?fr=35`, `?fr=36`...).
 
 ## Quer mudar...? É aqui.
 
@@ -133,6 +133,7 @@ dar um apelido curto, como já se faz: `var el = criarSVG;`.
 | Função | Para que serve |
 |---|---|
 | `armazenamentoLer(chave)` / `armazenamentoGravar(chave, valor)` | ler e guardar no aparelho (funciona até com o localStorage bloqueado) |
+| `armazenamentoLerJSON(chave, padrao)` | ler uma lista ou objeto guardado; volta o `padrao` se não houver nada, se estiver estragado ou se o tipo não bater |
 | `menosMovimento()` / `combinaMidia(consulta)` | "reduzir movimento" ligado? a tela combina com a consulta CSS? |
 | `criarElemento(tag, classe, texto)` | peça de HTML pronta |
 | `criarBotao(rotulo, acao, classe)` | botão no estilo do site, que roda a ação no clique |
@@ -155,6 +156,11 @@ dar um apelido curto, como já se faz: `var el = criarSVG;`.
 
 O Código do Aprendiz (`desafios/codigo-aprendiz.js`) junta todas elas num
 código só, para levar o progresso a outro aparelho.
+
+Para ler as runas lidas, use `obterRunasLidas()` ou `runaFoiLida(id)`
+(`nucleo/navegacao.js`): elas guardam a última lista na memória e só
+decodificam o save de novo quando ele muda, porque o mapa faz essa
+pergunta centenas de vezes a cada desenho.
 
 ## Regras de ouro (para não quebrar nada)
 
