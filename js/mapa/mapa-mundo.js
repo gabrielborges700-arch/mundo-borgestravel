@@ -65,9 +65,7 @@
     // tira o emoji e os espaços do começo ("🗺️ Ilha..." → "Ilha...")
     return String(texto).replace(/^[^0-9A-Za-zÀ-ÿ]+/, "").trim();
   }
-  function escapar(texto) {
-    return String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
+  var escapar = escaparHTML; // kit comum (base.js)
 
   // ---------------------------------------------------------------------
   // Progresso (lê as funções do app.js; nada é gravado aqui)
@@ -300,7 +298,7 @@
       u * u * u * b[0][1] + 3 * u * u * t * b[1][1] + 3 * u * t * t * b[2][1] + t * t * t * b[3][1],
     ];
   }
-  function n1(v) { return Math.round(v * 10) / 10; }
+  var n1 = arredondar1; // kit comum (base.js)
   function dBezier(b) {
     return "M" + n1(b[0][0]) + " " + n1(b[0][1]) + "C" + n1(b[1][0]) + " " + n1(b[1][1]) + " " +
       n1(b[2][0]) + " " + n1(b[2][1]) + " " + n1(b[3][0]) + " " + n1(b[3][1]);

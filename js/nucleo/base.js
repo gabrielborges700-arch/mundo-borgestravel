@@ -10,6 +10,11 @@
  *   combinaMidia("(min-width: 768px)") true se a tela combina com a consulta
  *   menosMovimento()                 true se a pessoa pediu "reduzir movimento"
  *   SVG_NS                           o endereço oficial do SVG (para desenhar pelo código)
+ *   escaparHTML(texto)               texto seguro para pôr dentro do HTML
+ *   limitarEntre(valor, min, max)    prende o número entre min e max
+ *   arredondar1(valor)               arredonda para 1 casa decimal
+ *   numeroBR(valor, casas)           "1.234,50" (número no jeito brasileiro)
+ *   dataISO(data)                    "2026-12-17" (pelo relógio do aparelho)
  *   anunciarFuncao("nome")           a função global passa a avisar quando roda (O3)
  *   depoisDeRodar("nome", fn)        fn roda logo depois dela (antesDeRodar: logo antes)
  */
@@ -61,6 +66,39 @@ function menosMovimento() {
 
 // ---------- Desenho ----------
 const SVG_NS = "http://www.w3.org/2000/svg";
+
+// ---------- Textos e números (etapa 5: antes havia uma cópia em cada arquivo) ----------
+
+// Deixa um texto seguro para entrar no HTML: & < > " viram códigos que só aparecem
+// como letra (assim um texto nunca vira tag sem querer).
+function escaparHTML(texto) {
+  return String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+// Prende um número entre um mínimo e um máximo. Ex.: limitarEntre(15, 0, 10) dá 10.
+function limitarEntre(valor, minimo, maximo) {
+  return Math.max(minimo, Math.min(maximo, valor));
+}
+
+// Arredonda para 1 casa decimal (deixa os desenhos SVG com números curtos).
+function arredondar1(valor) {
+  return Math.round(valor * 10) / 10;
+}
+
+// Número no jeito brasileiro, com casas fixas. Ex.: numeroBR(1234.5, 2) dá "1.234,50".
+// Navegador sem toLocaleString: arredonda e troca o ponto pela vírgula.
+function numeroBR(valor, casas) {
+  casas = casas || 0;
+  try { return Number(valor).toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }); }
+  catch (e) { return String(Math.round(valor * Math.pow(10, casas)) / Math.pow(10, casas)).replace(".", ","); }
+}
+
+// A data no formato "2026-12-17" (pelo relógio do aparelho, não pelo de Londres).
+function dataISO(data) {
+  const mes = String(data.getMonth() + 1).padStart(2, "0");
+  const dia = String(data.getDate()).padStart(2, "0");
+  return data.getFullYear() + "-" + mes + "-" + dia;
+}
 
 // ---------- Avisos: "depois que tal função rodar, faça isto" (etapa O3) ----------
 // Antes, cada arquivo que queria agir depois de uma função do jogo a

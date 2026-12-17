@@ -64,14 +64,7 @@
   // ---------------------------------------------------------------------
   // Números em português e utilidades
   // ---------------------------------------------------------------------
-  function fmt(n, casas) {
-    casas = casas || 0;
-    try { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }); }
-    catch (e) { return String(Math.round(n * Math.pow(10, casas)) / Math.pow(10, casas)).replace(".", ","); }
-  }
-  function escapar(texto) {
-    return String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
+  var fmt = numeroBR, escapar = escaparHTML; // kit comum (base.js)
   var ILHA = typeof ilhaAmaldicoada !== "undefined" ? ilhaAmaldicoada : null;
   function blocoDe(id) {
     if (ILHA && id === ILHA.id) return ILHA;
@@ -90,7 +83,7 @@
     var p = String(iso || "").split("-");
     return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : "";
   }
-  function limitar(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  var limitar = limitarEntre; // kit comum (base.js)
   // texto vindo do catálogo: valor fixo ou função; se a função não puder
   // responder ainda (ex.: precisa do estágio), devolve o reserva
   function texto(valor, args, reserva) {

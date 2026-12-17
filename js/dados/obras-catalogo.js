@@ -24,14 +24,9 @@
   var TINTA = "#3b2412";
   var T = ' stroke="' + TINTA + '" stroke-linejoin="round" stroke-linecap="round"';
 
-  function fmt(n, casas) {
-    casas = casas || 0;
-    try { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }); }
-    catch (e) { return String(Math.round(n * Math.pow(10, casas)) / Math.pow(10, casas)).replace(".", ","); }
-  }
+  var fmt = numeroBR; // kit comum (base.js)
   function r1(v) { return Math.round(v * 10) / 10; }
-  function limitar(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function esc(texto) { return String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  var limitar = limitarEntre, esc = escaparHTML; // kit comum (base.js)
 
   // Figuras de carga que atravessam (base dos pés em yBase)
   function figuras(n, yBase, x0) {

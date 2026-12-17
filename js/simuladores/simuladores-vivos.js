@@ -46,8 +46,7 @@
 
   var movimento = !menosMovimento();
 
-  function n1(v) { return Math.round(v * 10) / 10; }
-  function limitar(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  var n1 = arredondar1, limitar = limitarEntre; // kit comum (base.js)
   function el(tag, atributos, pai) {
     var e = document.createElementNS(NS, tag);
     if (atributos) for (var k in atributos) if (atributos[k] !== undefined && atributos[k] !== null) e.setAttribute(k, atributos[k]);

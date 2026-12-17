@@ -36,8 +36,7 @@
   // ---------------------------------------------------------------------
   // Peças comuns
   // ---------------------------------------------------------------------
-  function n1(v) { return Math.round(v * 10) / 10; }
-  function limitar(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  var n1 = arredondar1, limitar = limitarEntre; // kit comum (base.js)
   function fmt(v, casas) { return Number(v).toFixed(casas || 0).replace(".", ","); }
   function el(tag, at, pai) {
     var e = document.createElementNS(NS, tag);
