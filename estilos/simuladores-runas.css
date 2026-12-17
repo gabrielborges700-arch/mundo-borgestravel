@@ -1,8 +1,8 @@
 /* =====================================================================
    simuladores-runas.css — Um simulador para cada assunto (par do
-   simuladores-runas.js). Usa as peças de desenho do simuladores-vivos.css
+   simuladores-runas.js e de js/simuladores/runas/). Usa as peças de desenho do simuladores-vivos.css
    (.sv-palco, .sv-texto, .sv-chao...) e acrescenta controles, veredito e
-   a Missão do painel. Tirar este <link> e o script desfaz tudo.
+   a Missão do painel. Tirar este <link> e os scripts desfaz tudo.
    ===================================================================== */
 
 .sr-sim { display: flex; flex-direction: column; gap: 0.55rem; }

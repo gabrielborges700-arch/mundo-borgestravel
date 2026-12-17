@@ -70,7 +70,8 @@ linha que você quer mudar.
 | os simuladores de física (sliders, botões, cálculos) | `simuladores.js` |
 | acabamento dos 16 painéis (leitor de tela, contraste, visores desenhados) | `simuladores-polimento.js` |
 | as cenas animadas dos simuladores | `simuladores-vivos.js` |
-| um simulador para cada assunto (reinos 1 a 6) | `simuladores-runas.js` |
+| um simulador para cada assunto (reinos 1 a 6) | `runas/reino-1-vilarejo.js` ... `runas/reino-6-grande-alianca.js` (um por reino) |
+| as peças de montar desses simuladores (moldura, slider, veredito...) | `simuladores-runas.js` |
 
 ### Mapa — pasta `js/mapa/`
 
