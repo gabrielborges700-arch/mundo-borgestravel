@@ -138,7 +138,7 @@ function abrirModalDiario() {
 
   const painel = document.createElement("div");
   painel.className = "painel-leitura";
-  painel.style.cssText = "max-width:520px; width:100%; max-height:85vh; overflow-y:auto; padding:1.5rem 2rem; position:relative;";
+  painel.classList.add("js-janela-media");
 
   // Progresso por bloco (linha a linha)
   const linhasBlocos = reinosDados.map((bloco) => {
@@ -181,7 +181,7 @@ function abrirModalDiario() {
   painel.innerHTML = `
     <button id="fechar-modal-diario" aria-label="Fechar" class="btn-gotico js-botao-fechar">✕</button>
 
-    <h2 class="font-display" style="margin-top:0;">📖 Diário do Aprendiz</h2>
+    <h2 class="font-display js-sem-margem-topo">📖 Diário do Aprendiz</h2>
     <p style="font-style:italic; opacity:0.85; margin-top:-0.25rem;">O registro da sua jornada pelo Reino.</p>
     <div class="divisor-rune"></div>
 

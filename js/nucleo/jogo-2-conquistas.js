@@ -251,7 +251,7 @@ function atualizarGaleriaConquistas() {
   // Botão do Sprint Rúnico (item 9) — sempre visível; se nenhum reino
   // estiver completo ainda, o clique mostra um aviso explicando
   const botaoSprint = criarElemento("button", "btn-gotico");
-  botaoSprint.style.cssText = "display:block; margin:0.6rem auto 0; padding:0.5rem 1rem; font-size:0.75rem;";
+  botaoSprint.classList.add("js-botao-extra");
   botaoSprint.textContent = "⚡ Sprint Rúnico (desafio cronometrado)";
   botaoSprint.addEventListener("click", abrirModalSprint);
   secao.appendChild(botaoSprint);
@@ -259,7 +259,7 @@ function atualizarGaleriaConquistas() {
   // Botão da Torre do Desafio Infinito — mesma regra do Sprint: sempre
   // visível, e sem reino completo o clique explica como liberar
   const botaoTorre = criarElemento("button", "btn-gotico");
-  botaoTorre.style.cssText = "display:block; margin:0.6rem auto 0; padding:0.5rem 1rem; font-size:0.75rem;";
+  botaoTorre.classList.add("js-botao-extra");
   botaoTorre.textContent = "🗼 Torre do Desafio Infinito";
   botaoTorre.addEventListener("click", abrirModalTorre);
   secao.appendChild(botaoTorre);
@@ -294,7 +294,7 @@ function abrirModalCertificado() {
   painel.innerHTML = `
     <div id="area-nao-imprimir">
       <button id="fechar-modal-certificado" aria-label="Fechar" class="btn-gotico js-botao-fechar">✕</button>
-      <h2 class="font-display" style="margin-top:0;">🎓 Gerar Certificado</h2>
+      <h2 class="font-display js-sem-margem-topo">🎓 Gerar Certificado</h2>
       <p>Parabéns por completar o Reino inteiro! Digite seu nome pra aparecer no certificado:</p>
       <input id="input-nome-certificado" type="text" placeholder="Seu nome" class="chat-input" style="width:100%; padding:0.5rem; margin:0.5rem 0; box-sizing:border-box;">
       <button id="botao-gerar-certificado" class="btn-gotico" style="width:100%; margin-top:0.5rem;">🖨️ Gerar e Imprimir / Salvar como PDF</button>
@@ -369,7 +369,7 @@ function abrirModalCardConquista() {
   painel.style.cssText = "max-width:420px; width:100%; padding:1.5rem; text-align:center; position:relative;";
   painel.innerHTML = `
     <button id="fechar-modal-card" aria-label="Fechar" class="btn-gotico js-botao-fechar">✕</button>
-    <h2 class="font-display" style="margin-top:0;">📤 Card de Conquistas</h2>
+    <h2 class="font-display js-sem-margem-topo">📤 Card de Conquistas</h2>
     <canvas id="canvas-card-conquista" width="600" height="750" style="width:100%; max-width:280px; border-radius:10px; margin:1rem auto; display:block; box-shadow:0 4px 14px rgba(0,0,0,0.5);"></canvas>
     <a id="link-baixar-card" class="btn-gotico" style="display:inline-block; text-decoration:none; padding:0.6rem 1.2rem;" download="mundo-borgestravel-conquistas.png">⬇️ Baixar imagem</a>
   `;

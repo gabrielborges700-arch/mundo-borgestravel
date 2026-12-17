@@ -91,7 +91,7 @@ function simuladorVento(painel) {
 
   const wrapper = document.createElement("div");
   wrapper.innerHTML = `
-    <p style="font-size:0.85rem; margin:0 0 0.75rem;">
+    <p class="js-texto-intro">
       Aumente a velocidade do vento e observe como o topo da torre se desloca.
       Desafio: se o vento dobrar, o empurrão dobra ou fica QUATRO vezes maior? Teste no slider!
       Depois ligue os amortecedores rúnicos: um pêndulo gigante lá no alto que balança ao contrário da torre e engole a energia do balanço.
@@ -112,7 +112,7 @@ function simuladorVento(painel) {
       <span id="label-vento">Velocidade do Vento: 30 km/h</span>
       <span id="alerta-tempestade"></span>
     </label>
-    <input id="slider-vento" type="range" min="0" max="150" value="30" style="width:100%;">
+    <input class="js-largura-toda" id="slider-vento" type="range" min="0" max="150" value="30">
     <button id="botao-reforco" class="btn-gotico" style="width:100%; margin-top:0.75rem; font-size:0.75rem;">
       ⚡ Ligar Amortecedores Rúnicos
     </button>
@@ -163,7 +163,7 @@ function simuladorEquilibrio(painel) {
 
   const wrapper = document.createElement("div");
   wrapper.innerHTML = `
-    <p style="font-size:0.85rem; margin:0 0 0.75rem;">
+    <p class="js-texto-intro">
       Pra viga ficar parada (em repouso), não basta a soma das forças dar zero: ela também não pode girar.
       Por isso a soma dos momentos (força × distância até o apoio) também precisa dar zero.
       E aí: dá pra ter forças que somam zero e a viga mesmo assim tombar? Ajuste pesos e colunas dos dois lados e descubra!
@@ -184,19 +184,19 @@ function simuladorEquilibrio(painel) {
       <div style="background:rgba(255,106,0,0.1); border:1px solid rgba(140,98,57,0.4); border-radius:6px; padding:0.5rem;">
         <div style="font-size:0.65rem; font-weight:bold; text-transform:uppercase; color:var(--laranja-forja);">Gravidade (peso)</div>
         <div style="display:flex; gap:0.5rem; margin-top:0.4rem;">
-          <button id="peso-menos" class="btn-gotico" style="flex:1; padding:0.3rem; font-size:0.8rem;">L −</button>
-          <button id="peso-mais" class="btn-gotico" style="flex:1; padding:0.3rem; font-size:0.8rem;">L +</button>
-          <button id="peso-dir-menos" class="btn-gotico" style="flex:1; padding:0.3rem; font-size:0.8rem;">R −</button>
-          <button id="peso-dir-mais" class="btn-gotico" style="flex:1; padding:0.3rem; font-size:0.8rem;">R +</button>
+          <button id="peso-menos" class="btn-gotico js-botao-metade">L −</button>
+          <button id="peso-mais" class="btn-gotico js-botao-metade">L +</button>
+          <button id="peso-dir-menos" class="btn-gotico js-botao-metade">R −</button>
+          <button id="peso-dir-mais" class="btn-gotico js-botao-metade">R +</button>
         </div>
       </div>
       <div style="background:rgba(0,229,255,0.08); border:1px solid rgba(0,229,255,0.3); border-radius:6px; padding:0.5rem;">
         <div style="font-size:0.65rem; font-weight:bold; text-transform:uppercase; color:var(--ciano-mistico);">Colunas (reação)</div>
         <div style="display:flex; gap:0.5rem; margin-top:0.4rem;">
-          <button id="col-menos" class="btn-gotico" style="flex:1; padding:0.3rem; font-size:0.8rem;">L −</button>
-          <button id="col-mais" class="btn-gotico" style="flex:1; padding:0.3rem; font-size:0.8rem;">L +</button>
-          <button id="col-dir-menos" class="btn-gotico" style="flex:1; padding:0.3rem; font-size:0.8rem;">R −</button>
-          <button id="col-dir-mais" class="btn-gotico" style="flex:1; padding:0.3rem; font-size:0.8rem;">R +</button>
+          <button id="col-menos" class="btn-gotico js-botao-metade">L −</button>
+          <button id="col-mais" class="btn-gotico js-botao-metade">L +</button>
+          <button id="col-dir-menos" class="btn-gotico js-botao-metade">R −</button>
+          <button id="col-dir-mais" class="btn-gotico js-botao-metade">R +</button>
         </div>
       </div>
     </div>
@@ -255,7 +255,7 @@ function simuladorArco(painel) {
 
   const wrapper = document.createElement("div");
   wrapper.innerHTML = `
-    <p style="font-size:0.85rem; margin:0 0 0.75rem;">
+    <p class="js-texto-intro">
       Clique nas pedras na ordem certa de encaixe: pilares da base primeiro, depois os ombros, e por fim a pedra-chave no topo!
     </p>
     <div id="visual-arco" style="height:120px; background:var(--pedra-ardosia); border:1px solid var(--bronze-envelhecido); border-radius:8px;
@@ -313,7 +313,7 @@ function simuladorViga(painel) {
 
   const wrapper = document.createElement("div");
   wrapper.innerHTML = `
-    <p style="font-size:0.85rem; margin:0 0 0.75rem;">
+    <p class="js-texto-intro">
       Aumente a força aplicada na viga apoiada nas pontas. Repare: a parte de cima (ciano) sofre compressão e é esmagada (encurta);
       a parte de baixo (vermelha) sofre tração e é esticada (alonga). E no meio? Existe uma linha que nem encurta nem estica: a linha neutra!
       Pense: e se a viga estivesse presa só numa ponta, como um trampolim? Quem seria esmagado e quem seria esticado?
@@ -330,7 +330,7 @@ function simuladorViga(painel) {
     <label style="display:block; font-size:0.75rem; font-weight:bold; margin:0.75rem 0 0.25rem;">
       Força aplicada: <span id="valor-forca">20</span> kN
     </label>
-    <input id="slider-forca" type="range" min="5" max="100" value="20" style="width:100%;">
+    <input class="js-largura-toda" id="slider-forca" type="range" min="5" max="100" value="20">
   `;
   painel.appendChild(wrapper);
 
@@ -608,7 +608,7 @@ function simuladorBloco1Materiais(painel) {
 
   const wrapper = document.createElement("div");
   wrapper.innerHTML = `
-    <p style="font-size:0.85rem; margin:0 0 0.75rem;">
+    <p class="js-texto-intro">
       Teste a estabilidade vertical dos principais sistemas construtivos! Neste teste do vilarejo, o concreto aguenta 120, a madeira 80 e a alvenaria 40.
       Mas desconfie da tabela: espremida no sentido das fibras, uma madeira dura de boa qualidade aguenta tanto quanto um concreto comum, e pesando bem menos!
       Agora aperte a mesma madeira de lado, atravessando as fibras, e ela amassa fácil. Quem decide é o material, a direção da força e a grossura da peça.
@@ -688,10 +688,10 @@ function simuladorBloco2Precisao(painel) {
 
   const wrapper = document.createElement("div");
   wrapper.innerHTML = `
-    <p style="font-size:0.85rem; margin:0 0 0.75rem;">
+    <p class="js-texto-intro">
       Alinhe o cursor com o alvo mecânico (${alvo} mm):
     </p>
-    <input id="slider-medicao" type="range" min="0" max="100" value="40" style="width:100%;">
+    <input class="js-largura-toda" id="slider-medicao" type="range" min="0" max="100" value="40">
     <div style="display:flex; justify-content:space-between; background:rgba(0,0,0,0.4); border-radius:6px; padding:0.5rem; margin-top:0.5rem; font-family:monospace; font-size:0.75rem;">
       <span style="color:#fbbf24;">Medido: <span id="valor-medicao">40</span> mm</span>
       <span style="color:#34d399;">Exatidão Rúnica: <span id="valor-precisao">0</span>%</span>
@@ -731,17 +731,17 @@ function simuladorBloco3LeiDeHooke(painel) {
 
   const wrapper = document.createElement("div");
   wrapper.innerHTML = `
-    <p style="font-size:0.85rem; margin:0 0 0.75rem;">
+    <p class="js-texto-intro">
       Lei de Hooke (F = k × x): altere a rigidez e a extensão do cabo tendão:
     </p>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
       <div>
-        <label style="font-size:0.75rem; font-weight:bold;">Rigidez (k): <span id="valor-rigidez">5</span></label>
-        <input id="slider-rigidez" type="range" min="1" max="10" value="5" style="width:100%;">
+        <label class="js-rotulo-forte">Rigidez (k): <span id="valor-rigidez">5</span></label>
+        <input class="js-largura-toda" id="slider-rigidez" type="range" min="1" max="10" value="5">
       </div>
       <div>
-        <label style="font-size:0.75rem; font-weight:bold;">Extensão (x): <span id="valor-extensao">8</span></label>
-        <input id="slider-extensao" type="range" min="1" max="15" value="8" style="width:100%;">
+        <label class="js-rotulo-forte">Extensão (x): <span id="valor-extensao">8</span></label>
+        <input class="js-largura-toda" id="slider-extensao" type="range" min="1" max="15" value="8">
       </div>
     </div>
     <div style="background:rgba(0,0,0,0.4); border-radius:6px; padding:0.6rem; text-align:center; margin-top:0.75rem; font-family:monospace;">
@@ -771,7 +771,7 @@ function simuladorBloco4Fadiga(painel) {
 
   const wrapper = document.createElement("div");
   wrapper.innerHTML = `
-    <p style="font-size:0.85rem; margin:0 0 0.75rem;">
+    <p class="js-texto-intro">
       Teste de Fadiga: aplique ciclos repetidos de tensão. Acima do limite de fadiga (aqui, 25 MPa), cada ciclo faz uma trinca invisível crescer até a peça romper.
       Abaixo dele, o aço comum aguenta dezenas de milhões de ciclos e nos testes parece que nunca vai quebrar (∞). Mas atenção: o alumínio não tem esse limite. Com ciclos suficientes, ele sempre acaba cedendo!
       Aqui a magia acelera tudo: acima do limite, uma barra de aço de verdade levaria milhares ou milhões de vaivéns para romper. Teste abaixo de 25 MPa e veja o ∞! Então por que pontes e trens ainda quebram por fadiga?
@@ -781,7 +781,7 @@ function simuladorBloco4Fadiga(painel) {
       <span style="color:#f87171;">Vida à Fadiga (ciclos até romper, no ritmo mágico do teste): <span id="valor-limite">24</span></span>
     </div>
     <label style="display:block; font-size:0.7rem; font-weight:bold; margin-top:0.6rem;">Estresse por Ciclo: <span id="valor-estresse">40</span> MPa</label>
-    <input id="slider-estresse" type="range" min="10" max="100" value="40" style="width:100%;">
+    <input class="js-largura-toda" id="slider-estresse" type="range" min="10" max="100" value="40">
     <div style="display:flex; gap:0.5rem; margin-top:0.6rem;">
       <button id="botao-ciclo" class="btn-gotico" style="flex:1; font-size:0.75rem; background:linear-gradient(90deg,#7f1d1d,#991b1b);">🔄 Aplicar Ciclo de Força</button>
       <button id="botao-reset" class="btn-gotico" style="font-size:0.75rem;">Reiniciar</button>
@@ -830,17 +830,17 @@ function simuladorBloco5MomentoFletor(painel) {
 
   const wrapper = document.createElement("div");
   wrapper.innerHTML = `
-    <p style="font-size:0.85rem; margin:0 0 0.75rem;">
+    <p class="js-texto-intro">
       Diagrama de Momento Fletor (M = P × L ÷ 4):
     </p>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
       <div>
-        <label style="font-size:0.75rem; font-weight:bold;">Vão da Viga (L): <span id="valor-vao">4</span>m</label>
-        <input id="slider-vao" type="range" min="2" max="10" value="4" style="width:100%;">
+        <label class="js-rotulo-forte">Vão da Viga (L): <span id="valor-vao">4</span>m</label>
+        <input class="js-largura-toda" id="slider-vao" type="range" min="2" max="10" value="4">
       </div>
       <div>
-        <label style="font-size:0.75rem; font-weight:bold;">Carga Central (P): <span id="valor-carga-p">20</span>kN</label>
-        <input id="slider-carga-p" type="range" min="5" max="50" value="20" style="width:100%;">
+        <label class="js-rotulo-forte">Carga Central (P): <span id="valor-carga-p">20</span>kN</label>
+        <input class="js-largura-toda" id="slider-carga-p" type="range" min="5" max="50" value="20">
       </div>
     </div>
     <div style="height:70px; background:rgba(0,0,0,0.5); border-radius:6px; border:1px solid rgba(255,255,255,0.1); position:relative; margin-top:0.75rem; overflow:hidden;">
@@ -875,17 +875,17 @@ function simuladorBloco6OrcamentoConstrutor(painel) {
 
   const wrapper = document.createElement("div");
   wrapper.innerHTML = `
-    <p style="font-size:0.85rem; margin:0 0 0.75rem;">
+    <p class="js-texto-intro">
       Orçamento do Construtor: distribua 100 pontos entre Estética e Segurança. Mas cuidado: na engenharia de verdade existe uma segurança mínima exigida por norma (no Brasil, a ABNT NBR 8681), e ela NÃO entra na troca. Abaixo dela, nenhuma beleza salva a obra!
     </p>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
       <div>
-        <label style="font-size:0.75rem; font-weight:bold;">Segurança 🛡️: <span id="valor-seguranca">50</span></label>
-        <input id="slider-seguranca" type="range" min="10" max="90" value="50" style="width:100%;">
+        <label class="js-rotulo-forte">Segurança 🛡️: <span id="valor-seguranca">50</span></label>
+        <input class="js-largura-toda" id="slider-seguranca" type="range" min="10" max="90" value="50">
       </div>
       <div>
-        <label style="font-size:0.75rem; font-weight:bold;">Estética 🎨: <span id="valor-estetica">50</span></label>
-        <input id="slider-estetica" type="range" min="10" max="90" value="50" style="width:100%;">
+        <label class="js-rotulo-forte">Estética 🎨: <span id="valor-estetica">50</span></label>
+        <input class="js-largura-toda" id="slider-estetica" type="range" min="10" max="90" value="50">
       </div>
     </div>
     <div id="mensagem-orcamento" style="margin-top:0.75rem; padding:0.5rem; text-align:center; font-size:0.75rem; font-weight:bold; border-radius:6px;"></div>

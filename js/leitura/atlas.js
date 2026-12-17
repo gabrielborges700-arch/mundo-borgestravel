@@ -156,7 +156,7 @@
 
     painel.innerHTML =
       '<button id="fechar-modal-atlas" aria-label="Fechar o Atlas" class="btn-gotico js-botao-fechar">✕</button>' +
-      '<h2 id="atlas-titulo" class="font-display" tabindex="-1" style="margin-top:0;">🗺️ Atlas das Maravilhas</h2>' +
+      '<h2 id="atlas-titulo" class="font-display js-sem-margem-topo" tabindex="-1">🗺️ Atlas das Maravilhas</h2>' +
       '<p class="atlas-intro">As obras de verdade que aparecem nas runas. <span class="atlas-legenda"><span class="atlas-leg-maravilha">★ maravilha</span> <span class="atlas-leg-erro">☠ erro famoso (Ilha)</span></span></p>' +
       '<p class="atlas-contagem">Você já leu as runas de ' + totalLidas + ' de ' + Object.keys(OBRAS).length + ' obras.</p>' +
       '<div class="atlas-abas" role="group" aria-label="Escolha a região do mapa">' + abas + '</div>' +

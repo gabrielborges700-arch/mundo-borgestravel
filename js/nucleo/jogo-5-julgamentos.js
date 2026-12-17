@@ -162,7 +162,7 @@ function montarModalJulgamento(bloco, perguntas, cfg) {
     <button id="fechar-modal-${s}" aria-label="Fechar" class="btn-gotico js-botao-fechar">
       ✕
     </button>
-    <h2 class="font-display" style="margin-top:0;">${cfg.titulo}: ${(bloco.title.split("—")[1] || bloco.title).trim()}</h2>
+    <h2 class="font-display js-sem-margem-topo">${cfg.titulo}: ${(bloco.title.split("—")[1] || bloco.title).trim()}</h2>
     <p style="font-style: italic; opacity: 0.85;">${cfg.intro}</p>
     <div class="divisor-rune"></div>
     <div id="lista-perguntas-${s}"></div>
@@ -177,14 +177,14 @@ function montarModalJulgamento(bloco, perguntas, cfg) {
     blocoPergunta.innerHTML = `<p style="font-weight:bold; margin-bottom:0.5rem;">${indicePergunta + 1}. ${p.pergunta}</p>`;
 
     const opcoesContainer = document.createElement("div");
-    opcoesContainer.style.cssText = "display:flex; flex-direction:column; gap:0.4rem;";
+    opcoesContainer.classList.add("js-coluna-opcoes");
 
     // ordem embaralhada na tela; indiceOpcao é o índice ORIGINAL (o de p.correta)
     opcoesEmbaralhadas(p).forEach(({ texto: textoOpcao, indiceOriginal: indiceOpcao }) => {
       const botaoOpcao = document.createElement("button");
       botaoOpcao.type = "button";
       botaoOpcao.className = "btn-gotico";
-      botaoOpcao.style.cssText = "text-align:left; font-size:0.78rem; padding:0.5rem 0.75rem;";
+      botaoOpcao.classList.add("js-escolha-pergunta");
       botaoOpcao.textContent = textoOpcao;
       botaoOpcao.setAttribute("aria-pressed", "false");
       botaoOpcao.addEventListener("click", () => {

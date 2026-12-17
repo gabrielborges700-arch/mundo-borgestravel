@@ -283,7 +283,7 @@ function abrirModalRunaNegra(runaId) {
       ✕
     </button>
 
-    <h2 class="font-display" style="margin-top:0;">${runa.title}</h2>
+    <h2 class="font-display js-sem-margem-topo">${runa.title}</h2>
     <p style="font-style: italic; opacity: 0.85;">${runa.subtitle}</p>
 
     <p>${runa.desc}</p>
@@ -650,7 +650,7 @@ function abrirModalRuna(runaId) {
       </button>
     ` : ""}
 
-    <h2 class="font-display" style="margin-top:0;">${dadosRuna.title}</h2>
+    <h2 class="font-display js-sem-margem-topo">${dadosRuna.title}</h2>
     <p style="font-style: italic; opacity: 0.85;">${dadosRuna.subtitle}</p>
 
     <p>${dadosRuna.desc}</p>
