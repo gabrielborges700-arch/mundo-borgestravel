@@ -76,10 +76,8 @@
   function hoje() { return fixo ? CLIMAS[fixo] : climaDoDia(new Date()); }
 
   // ---------- armazenamento ----------
-  var ler = armazenamentoLer, gravar = armazenamentoGravar; // kit comum (base.js)
-  function lerJSON(chave) {
-    try { var o = JSON.parse(ler(chave) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; }
-  }
+  var gravar = armazenamentoGravar; // kit comum (base.js)
+  function lerJSON(chave) { return armazenamentoLerJSON(chave, {}); } // kit comum (base.js)
   function nomeObra(id) {
     try { return window.obrasReino.OBRAS[id].nome; } catch (e) { return id; }
   }

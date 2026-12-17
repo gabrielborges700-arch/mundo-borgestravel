@@ -7,6 +7,7 @@
  *
  *   armazenamentoLer(chave)          lê o que ficou guardado no aparelho
  *   armazenamentoGravar(chave, valor) guarda no aparelho
+ *   armazenamentoLerJSON(chave, padrao) lê uma lista/objeto guardado (ou o padrão)
  *   combinaMidia("(min-width: 768px)") true se a tela combina com a consulta
  *   menosMovimento()                 true se a pessoa pediu "reduzir movimento"
  *   SVG_NS                           o endereço oficial do SVG (para desenhar pelo código)
@@ -52,6 +53,18 @@ function armazenamentoGravar(chave, valor) {
     // bloqueado (ou sem espaço): guarda só na memória desta visita
     armazenamentoMemoria[chave] = texto;
   }
+}
+
+// Lê um valor guardado como JSON (lista ou objeto). Volta o padrão quando não
+// há nada guardado, quando o texto está estragado ou quando o tipo não bate
+// (esperava objeto e veio lista, por exemplo). Ex.: armazenamentoLerJSON("borgestravel_bau", null)
+function armazenamentoLerJSON(chave, padrao) {
+  let valor;
+  try { valor = JSON.parse(armazenamentoLer(chave)); } catch (erro) { return padrao; }
+  if (valor === null) return padrao; // nada guardado
+  const esperaObjeto = padrao !== null && typeof padrao === "object";
+  if (esperaObjeto && (typeof valor !== "object" || Array.isArray(valor) !== Array.isArray(padrao))) return padrao;
+  return valor;
 }
 
 // ---------- Tela e acessibilidade ----------

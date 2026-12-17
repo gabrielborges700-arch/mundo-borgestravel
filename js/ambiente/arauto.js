@@ -29,8 +29,8 @@
   var CHAVE = "borgestravel_arauto";
   var C = function () { return window.climaReino || null; };
 
-  var ler = armazenamentoLer, gravar = armazenamentoGravar; // kit comum (base.js)
-  function lerEstado() { try { var o = JSON.parse(ler(CHAVE) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
+  var gravar = armazenamentoGravar; // kit comum (base.js)
+  function lerEstado() { return armazenamentoLerJSON(CHAVE, {}); } // kit comum (base.js)
   var iso = dataISO; // kit comum (base.js)
   function deIso(t) { var p = String(t).split("-"); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
   function diasEntre(a, b) { return Math.round((deIso(b) - deIso(a)) / 86400000); }

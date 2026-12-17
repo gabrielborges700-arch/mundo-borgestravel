@@ -31,7 +31,7 @@
   if (typeof reinosDados === "undefined") return;
 
   var ler = armazenamentoLer, gravar = armazenamentoGravar; // kit comum (base.js)
-  function lerJSON(k, padrao) { try { var v = JSON.parse(ler(k) || "null"); return v === null ? padrao : v; } catch (e) { return padrao; } }
+  var lerJSON = armazenamentoLerJSON; // kit comum (base.js)
   var reduzido = menosMovimento();
   function movimento() { return !reduzido && !document.documentElement.classList.contains("ex-menos-movimento"); }
   function tocar(t) { if (typeof somTocar === "function") somTocar(t); }
