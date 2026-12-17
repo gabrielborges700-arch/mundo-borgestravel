@@ -79,8 +79,8 @@ function criarPainelSimulacao(runaId) {
 // 0.3 — Vento e deflexão da torre
 // =====================================================================
 function simuladorVento(painel) {
-  let windSpeed = 30;
-  let reinforced = false;
+  let velocidadeVento = 30;
+  let amortecedorLigado = false;
 
   const wrapper = document.createElement("div");
   wrapper.innerHTML = `
@@ -122,25 +122,25 @@ function simuladorVento(painel) {
   function atualizar() {
     // Desvio médio (empurrão constante, cresce com v²): o amortecedor NÃO muda.
     // Balanço (vai e vem): o amortecedor engole a maior parte dele.
-    const deflexao = 0.00387 * windSpeed * windSpeed;
-    const balanco = deflexao * (reinforced ? 0.08 : 0.4);
+    const deflexao = 0.00387 * velocidadeVento * velocidadeVento;
+    const balanco = deflexao * (amortecedorLigado ? 0.08 : 0.4);
     torre.style.transform = `skewX(${deflexao}deg)`;
-    torre.style.boxShadow = reinforced ? "0 0 15px rgba(0,229,255,0.4)" : "none";
+    torre.style.boxShadow = amortecedorLigado ? "0 0 15px rgba(0,229,255,0.4)" : "none";
     leituraDesvio.textContent = `Desvio: ${deflexao.toFixed(1)} cm · Balanço: ±${balanco.toFixed(1)} cm`;
-    labelVento.textContent = `Velocidade do Vento: ${windSpeed} km/h`;
-    alertaTempestade.textContent = windSpeed < 1 ? "Calmaria" : windSpeed < 39 ? "Brisa" : windSpeed < 62 ? "Vento forte" : windSpeed < 89 ? "Ventania" : windSpeed < 118 ? "TEMPESTADE!" : "FURACÃO!";
-    alertaTempestade.style.color = windSpeed >= 89 ? "#cc0000" : "inherit";
-    botaoReforco.textContent = reinforced ? "🛡️ Amortecedores Rúnicos Ligados" : "⚡ Ligar Amortecedores Rúnicos";
-    botaoReforco.style.background = reinforced ? "var(--ciano-mistico)" : "";
-    botaoReforco.style.color = reinforced ? "#06070a" : "";
+    labelVento.textContent = `Velocidade do Vento: ${velocidadeVento} km/h`;
+    alertaTempestade.textContent = velocidadeVento < 1 ? "Calmaria" : velocidadeVento < 39 ? "Brisa" : velocidadeVento < 62 ? "Vento forte" : velocidadeVento < 89 ? "Ventania" : velocidadeVento < 118 ? "TEMPESTADE!" : "FURACÃO!";
+    alertaTempestade.style.color = velocidadeVento >= 89 ? "#cc0000" : "inherit";
+    botaoReforco.textContent = amortecedorLigado ? "🛡️ Amortecedores Rúnicos Ligados" : "⚡ Ligar Amortecedores Rúnicos";
+    botaoReforco.style.background = amortecedorLigado ? "var(--ciano-mistico)" : "";
+    botaoReforco.style.color = amortecedorLigado ? "#06070a" : "";
   }
 
   slider.addEventListener("input", (e) => {
-    windSpeed = Number(e.target.value);
+    velocidadeVento = Number(e.target.value);
     atualizar();
   });
   botaoReforco.addEventListener("click", () => {
-    reinforced = !reinforced;
+    amortecedorLigado = !amortecedorLigado;
     atualizar();
   });
 
