@@ -205,6 +205,8 @@ async function abrir(navegador, url, viewport) {
     await missao("6.7", [["#rc67-w", 400]]);
     await missao("1.7", [["#rc17-h", 35], ["#rc17-b", 25]]);
     await missao("1.8", [["#rc18-tubo", 8], ["#rc18-mat-madeira", "clique"], ["#rc18-lado", 17], ["#rc18-mat-alvenaria", "clique"], ["#rc18-fpk", 5.5]]);
+    await missao("2.7", [["#rc27-uso-hospital", "clique"], ["#rc27-h", 40], ["#rc27-cat", 4]]);
+    await missao("2.8", [["#rc28-pilar", "clique"]]);
 
     let grimorio = 0;
     if (window.grimorioMago) {
