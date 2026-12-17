@@ -270,12 +270,7 @@ function abrirModalRunaNegra(runaId) {
 
   const overlay = document.createElement("div");
   overlay.id = "modal-overlay";
-  overlay.style.cssText = `
-    position: fixed; inset: 0; z-index: 50;
-    background: rgba(6,7,10,0.85);
-    display: flex; align-items: center; justify-content: center;
-    padding: 1rem;
-  `;
+  overlay.classList.add("js-modal-fundo"); // visual em estilos/pecas-do-js.css
 
   const painel = criarElemento("div", "painel-leitura capitular modal-runa-negra");
   painel.style.cssText = `
@@ -284,8 +279,7 @@ function abrirModalRunaNegra(runaId) {
   `;
 
   painel.innerHTML = `
-    <button id="fechar-modal" aria-label="Fechar" class="btn-gotico"
-      style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">
+    <button id="fechar-modal" aria-label="Fechar" class="btn-gotico js-botao-fechar">
       ✕
     </button>
 
@@ -635,12 +629,7 @@ function abrirModalRuna(runaId) {
 
   const overlay = document.createElement("div");
   overlay.id = "modal-overlay";
-  overlay.style.cssText = `
-    position: fixed; inset: 0; z-index: 50;
-    background: rgba(6,7,10,0.85);
-    display: flex; align-items: center; justify-content: center;
-    padding: 1rem;
-  `;
+  overlay.classList.add("js-modal-fundo"); // visual em estilos/pecas-do-js.css
 
   const painel = criarElemento("div", "painel-leitura capitular");
   painel.style.cssText = `
@@ -649,8 +638,7 @@ function abrirModalRuna(runaId) {
   `;
 
   painel.innerHTML = `
-    <button id="fechar-modal" aria-label="Fechar" class="btn-gotico"
-      style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">
+    <button id="fechar-modal" aria-label="Fechar" class="btn-gotico js-botao-fechar">
       ✕
     </button>
 

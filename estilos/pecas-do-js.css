@@ -1,0 +1,37 @@
+/* ==========================================================================
+   PEÇAS DO JS — estilos que antes vinham escritos dentro do JavaScript
+   (style="..." e elemento.style.cssText = "...").
+
+   Como funciona: o JS só põe a classe (por exemplo "js-modal-fundo") e o
+   visual mora aqui. Toda classe deste arquivo começa com "js-", para ficar
+   fácil achar no JS quem usa cada uma (procure pelo nome da classe).
+
+   Este arquivo é carregado por ÚLTIMO no index.html de propósito: assim ele
+   vence as outras folhas no empate, como o estilo escrito no JS vencia.
+   Para mudar um visual, mude aqui; o JS não precisa ser tocado.
+   ========================================================================== */
+
+/* Fundo escuro atrás das janelas (runas, diário, Ilha Amaldiçoada).
+   Usado em: nucleo/app.js (2x), nucleo/jogo-3-diario.js */
+.js-modal-fundo {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(6,7,10,0.85);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+
+/* Fundo mais escuro e mais alto (fica por cima das janelas comuns).
+   Usado em: nucleo/jogo-4-sprint-torre.js (Sprint e Torre), nucleo/jogo-2-conquistas.js (Certificado e Card) */
+.js-modal-fundo-escuro {
+  position: fixed; inset: 0; z-index: 70;
+  background: rgba(6,7,10,0.92);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+
+/* Botão ✕ de fechar, no canto de cima à direita das janelas.
+   Usado em: app.js, jogo-2, jogo-3, jogo-4, jogo-5 e leitura/atlas.js */
+.js-botao-fechar {
+  position: absolute; top: 0.75rem; right: 0.75rem;
+  padding: 0.3rem 0.7rem; font-size: 0.9rem;
+}

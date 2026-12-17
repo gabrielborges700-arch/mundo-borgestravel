@@ -63,7 +63,7 @@ function abrirModalSprint() {
 
   const overlay = document.createElement("div");
   overlay.id = "modal-sprint-overlay";
-  overlay.style.cssText = "position:fixed; inset:0; z-index:70; background:rgba(6,7,10,0.92); display:flex; align-items:center; justify-content:center; padding:1rem;";
+  overlay.classList.add("js-modal-fundo-escuro"); // visual em estilos/pecas-do-js.css
 
   const painel = criarElemento("div", "painel-leitura");
   painel.style.cssText = "max-width:520px; width:100%; max-height:85vh; overflow-y:auto; padding:1.5rem 2rem; position:relative;";
@@ -72,8 +72,7 @@ function abrirModalSprint() {
   const premiaHoje = estado.sprintUltimoDia !== dataDeHoje();
 
   painel.innerHTML = `
-    <button id="fechar-modal-sprint" aria-label="Fechar" class="btn-gotico"
-      style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">✕</button>
+    <button id="fechar-modal-sprint" aria-label="Fechar" class="btn-gotico js-botao-fechar">✕</button>
     <h2 class="font-display" style="margin-top:0;">⚡ Sprint Rúnico</h2>
     <p style="font-style:italic; opacity:0.85;">Responda o máximo de perguntas em ${SPRINT_DURACAO_SEGUNDOS} segundos! São as perguntas dos Julgamentos que você já liberou (${pool.length} no banco), embaralhadas.</p>
     <p style="font-size:0.78rem;">Cada acerto vale <strong>+2 Poder Rúnico</strong> — mas o prêmio só é pago <strong>uma vez por dia</strong> (o recorde conta sempre).${premiaHoje ? "" : " <strong>Hoje já foi premiado — esse sprint vale só pelo recorde e pela prática!</strong>"}</p>
@@ -225,7 +224,7 @@ function abrirModalTorre() {
 
   const overlay = document.createElement("div");
   overlay.id = "modal-torre-overlay";
-  overlay.style.cssText = "position:fixed; inset:0; z-index:70; background:rgba(6,7,10,0.92); display:flex; align-items:center; justify-content:center; padding:1rem;";
+  overlay.classList.add("js-modal-fundo-escuro"); // visual em estilos/pecas-do-js.css
 
   const painel = criarElemento("div", "painel-leitura");
   painel.style.cssText = "max-width:520px; width:100%; max-height:85vh; overflow-y:auto; padding:1.5rem 2rem; position:relative;";
@@ -234,8 +233,7 @@ function abrirModalTorre() {
   const premiaHoje = estado.torreUltimoDia !== dataDeHoje();
 
   painel.innerHTML = `
-    <button id="fechar-modal-torre" aria-label="Fechar" class="btn-gotico"
-      style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">✕</button>
+    <button id="fechar-modal-torre" aria-label="Fechar" class="btn-gotico js-botao-fechar">✕</button>
     <h2 class="font-display" style="margin-top:0;">🗼 Torre do Desafio Infinito</h2>
     <p style="font-style:italic; opacity:0.85;">Suba um andar a cada acerto — sem tempo, mas com apenas ${TORRE_VIDAS} vidas. Erre ${TORRE_VIDAS} vezes e a escalada acaba! (${pool.length} pergunta(s) no banco${estado.torreRecorde ? ` · recorde: andar ${estado.torreRecorde}` : ""})</p>
     <p style="font-size:0.78rem;">Cada andar vale <strong>+1 Poder Rúnico</strong> (máx. ${TORRE_TETO_XP_DIA} por dia, prêmio pago <strong>uma vez por dia</strong> — o recorde conta sempre).${premiaHoje ? "" : " <strong>Hoje já foi premiado — essa escalada vale pelo recorde e pela prática!</strong>"}</p>

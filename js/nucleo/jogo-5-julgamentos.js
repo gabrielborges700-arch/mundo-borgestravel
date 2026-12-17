@@ -159,8 +159,7 @@ function montarModalJulgamento(bloco, perguntas, cfg) {
   const respostas = new Array(perguntas.length).fill(null);
 
   painel.innerHTML = `
-    <button id="fechar-modal-${s}" aria-label="Fechar" class="btn-gotico"
-      style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">
+    <button id="fechar-modal-${s}" aria-label="Fechar" class="btn-gotico js-botao-fechar">
       ✕
     </button>
     <h2 class="font-display" style="margin-top:0;">${cfg.titulo}: ${(bloco.title.split("—")[1] || bloco.title).trim()}</h2>
