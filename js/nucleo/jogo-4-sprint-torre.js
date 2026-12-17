@@ -65,8 +65,7 @@ function abrirModalSprint() {
   overlay.id = "modal-sprint-overlay";
   overlay.style.cssText = "position:fixed; inset:0; z-index:70; background:rgba(6,7,10,0.92); display:flex; align-items:center; justify-content:center; padding:1rem;";
 
-  const painel = document.createElement("div");
-  painel.className = "painel-leitura";
+  const painel = criarElemento("div", "painel-leitura");
   painel.style.cssText = "max-width:520px; width:100%; max-height:85vh; overflow-y:auto; padding:1.5rem 2rem; position:relative;";
 
   const estado = obterEstadoJogo();
@@ -228,8 +227,7 @@ function abrirModalTorre() {
   overlay.id = "modal-torre-overlay";
   overlay.style.cssText = "position:fixed; inset:0; z-index:70; background:rgba(6,7,10,0.92); display:flex; align-items:center; justify-content:center; padding:1rem;";
 
-  const painel = document.createElement("div");
-  painel.className = "painel-leitura";
+  const painel = criarElemento("div", "painel-leitura");
   painel.style.cssText = "max-width:520px; width:100%; max-height:85vh; overflow-y:auto; padding:1.5rem 2rem; position:relative;";
 
   const estado = obterEstadoJogo();

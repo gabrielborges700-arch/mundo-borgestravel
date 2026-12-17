@@ -70,42 +70,33 @@
 
   // Monta a moldura de um simulador e devolve as peças
   function moldura(painel, cfg) {
-    var raiz = document.createElement("div");
-    raiz.className = "sr-sim sr-" + cfg.id.replace(".", "-");
-    var intro = document.createElement("p");
-    intro.className = "sr-intro";
+    var raiz = criarElemento("div", "sr-sim sr-" + cfg.id.replace(".", "-"));
+    var intro = criarElemento("p", "sr-intro");
     intro.innerHTML = cfg.intro;
     raiz.appendChild(intro);
-    var palco = document.createElement("div");
-    palco.className = "sv-palco sr-palco";
+    var palco = criarElemento("div", "sv-palco sr-palco");
     palco.setAttribute("aria-hidden", "true");
     palco.style.aspectRatio = (cfg.larg || 600) + " / " + (cfg.alt || 260);
     var svg = el("svg", { class: "sv-cena", viewBox: "0 0 " + (cfg.larg || 600) + " " + (cfg.alt || 260), focusable: "false" }, palco);
     el("defs", null, svg);
     raiz.appendChild(palco);
-    var legenda = document.createElement("p");
-    legenda.className = "sv-legenda";
+    var legenda = criarElemento("p", "sv-legenda");
     legenda.setAttribute("aria-hidden", "true");
     legenda.innerHTML = "<b>Prancha " + cfg.prancha[0] + "</b> " + cfg.prancha[1];
     raiz.appendChild(legenda);
-    var mostrador = document.createElement("div");
-    mostrador.className = "sr-mostrador";
+    var mostrador = criarElemento("div", "sr-mostrador");
     mostrador.hidden = true;
     raiz.appendChild(mostrador);
-    var controles = document.createElement("div");
-    controles.className = "sr-controles";
+    var controles = criarElemento("div", "sr-controles");
     raiz.appendChild(controles);
-    var veredito = document.createElement("p");
-    veredito.className = "sr-veredito";
+    var veredito = criarElemento("p", "sr-veredito");
     veredito.setAttribute("role", "status");
     raiz.appendChild(veredito);
-    var missao = document.createElement("p");
-    missao.className = "sr-missao";
+    var missao = criarElemento("p", "sr-missao");
     missao.innerHTML = '<span class="sr-missao-icone" aria-hidden="true">🎯</span> <b>Missão do painel:</b> ' + cfg.missao;
     raiz.appendChild(missao);
     if (cfg.nota) {
-      var nota = document.createElement("p");
-      nota.className = "sr-nota";
+      var nota = criarElemento("p", "sr-nota");
       nota.innerHTML = cfg.nota;
       raiz.appendChild(nota);
     }
@@ -115,10 +106,8 @@
 
   // Slider com rótulo, número visível e valor falado
   function slider(m, cfg) {
-    var caixa = document.createElement("label");
-    caixa.className = "sr-slider";
-    var linha = document.createElement("span");
-    linha.className = "sr-slider-rotulo";
+    var caixa = criarElemento("label", "sr-slider");
+    var linha = criarElemento("span", "sr-slider-rotulo");
     linha.innerHTML = cfg.rotulo + ': <b class="sr-valor"></b>';
     caixa.appendChild(linha);
     var input = document.createElement("input");
@@ -163,13 +152,10 @@
   }
   // Grupo de botões em que só um fica escolhido (vidro/aço, puxar/esmagar)
   function escolha(m, cfg) {
-    var grupo = document.createElement("div");
-    grupo.className = "sr-escolha";
+    var grupo = criarElemento("div", "sr-escolha");
     grupo.setAttribute("role", "group");
     grupo.setAttribute("aria-label", cfg.nome);
-    var rot = document.createElement("span");
-    rot.className = "sr-escolha-rotulo";
-    rot.textContent = cfg.nome + ":";
+    var rot = criarElemento("span", "sr-escolha-rotulo", cfg.nome + ":");
     grupo.appendChild(rot);
     var atual = cfg.valor;
     var botoes = cfg.opcoes.map(function (op) {
@@ -196,9 +182,7 @@
   function cumprir(m, mensagem) {
     if (m.missao.classList.contains("sr-cumprida")) return;
     m.missao.classList.add("sr-cumprida");
-    var ok = document.createElement("span");
-    ok.className = "sr-missao-ok";
-    ok.textContent = " ✓ " + mensagem;
+    var ok = criarElemento("span", "sr-missao-ok", " ✓ " + mensagem);
     m.missao.appendChild(ok);
     m.missao.querySelector(".sr-missao-icone").textContent = "🏅";
   }

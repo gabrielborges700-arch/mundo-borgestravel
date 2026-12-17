@@ -63,24 +63,20 @@
     var painel = document.querySelector("#modal-overlay .painel-leitura");
     if (!painel || painel.querySelector(".tm-caixa")) return;
 
-    var caixa = document.createElement("div");
-    caixa.className = "tm-caixa";
+    var caixa = criarElemento("div", "tm-caixa");
     // Vai junto com a ÚLTIMA página do livro (o desafio / a lição)
     var paginas = painel.querySelectorAll(":scope > [data-livro-pg]");
     if (paginas.length) caixa.setAttribute("data-livro-pg", paginas[paginas.length - 1].getAttribute("data-livro-pg"));
 
-    var pergunta = document.createElement("p");
-    pergunta.className = "tm-pergunta font-display";
+    var pergunta = criarElemento("p", "tm-pergunta font-display");
     pergunta.id = "tm-pergunta-" + runa.replace(".", "-");
     pergunta.textContent = "Entendeu esta runa?";
     caixa.appendChild(pergunta);
 
-    var grupo = document.createElement("div");
-    grupo.className = "tm-botoes";
+    var grupo = criarElemento("div", "tm-botoes");
     grupo.setAttribute("role", "group");
     grupo.setAttribute("aria-labelledby", pergunta.id);
-    var retorno = document.createElement("p");
-    retorno.className = "tm-retorno";
+    var retorno = criarElemento("p", "tm-retorno");
     retorno.setAttribute("role", "status");
 
     var anterior = respostas()[runa];

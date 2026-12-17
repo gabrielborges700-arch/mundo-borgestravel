@@ -59,12 +59,10 @@ function criarPainelSimulacao(runaId) {
   const construtor = SIMULADORES_POR_RUNA[runaId] || SIMULADORES_POR_BLOCO[numeroBloco];
   if (!construtor) return null;
 
-  const painel = document.createElement("div");
-  painel.className = "painel-pergaminho-velho";
+  const painel = criarElemento("div", "painel-pergaminho-velho");
   painel.style.cssText = "padding: 1rem; border-radius: 10px; margin: 1rem 0;";
 
-  const titulo = document.createElement("h4");
-  titulo.className = "font-display";
+  const titulo = criarElemento("h4", "font-display");
   titulo.style.cssText = "margin: 0 0 0.75rem; font-size: 0.9rem; display:flex; justify-content:space-between; border-bottom: 1px solid rgba(140,98,57,0.4); padding-bottom: 0.5rem;";
   titulo.innerHTML = `🛠️ Painel de Simulação Mecânica`;
   painel.appendChild(titulo);
@@ -383,8 +381,7 @@ function painelMapaInicial(painel) {
   const explorados = new Set();
 
   reinosDados.forEach((bloco, i) => {
-    const btn = document.createElement("button");
-    btn.className = "btn-gotico";
+    const btn = criarElemento("button", "btn-gotico");
     btn.style.cssText = "font-size:1.3rem; padding:0.5rem 0; cursor:pointer;";
     btn.textContent = bloco.title.split(" ")[0]; // usa o emoji do título
     btn.title = bloco.title;
@@ -447,8 +444,7 @@ function painelDiarioDeBordo(painel) {
     if (registros === 0) lista.innerHTML = "";
     registros++;
     const evento = eventosPossiveis[(registros - 1) % eventosPossiveis.length];
-    const linha = document.createElement("div");
-    linha.textContent = `Dia ${registros}: ${evento}`;
+    const linha = criarElemento("div", null, `Dia ${registros}: ${evento}`);
     lista.appendChild(linha);
     lista.scrollTop = lista.scrollHeight;
 
@@ -507,8 +503,7 @@ function simuladorForjaDoSelo(painel) {
   function desenharIcones() {
     iconesContainer.innerHTML = "";
     icones.forEach((icone) => {
-      const botao = document.createElement("button");
-      botao.textContent = icone;
+      const botao = criarElemento("button", null, icone);
       botao.style.cssText = `width:26px; height:26px; border-radius:4px; font-size:0.8rem; cursor:pointer;
         background:${icone === sealIcon ? "#1c1e22" : "var(--pergaminho-escuro)"};
         color:${icone === sealIcon ? "#fff" : "#3e3222"};
@@ -592,8 +587,7 @@ function simuladorFatosDePortais(painel) {
   const fatoExibido = wrapper.querySelector("#fato-exibido");
 
   Object.keys(fatos).forEach((nome) => {
-    const botao = document.createElement("button");
-    botao.textContent = nome;
+    const botao = criarElemento("button", null, nome);
     botao.style.cssText = `padding:0.4rem; border-radius:6px; font-size:0.7rem; font-weight:bold; cursor:pointer;
       background:var(--pergaminho); color:#3e3222; border:1px solid rgba(140,98,57,0.4);`;
     botao.addEventListener("click", () => {
@@ -645,8 +639,7 @@ function simuladorBloco1Materiais(painel) {
   function desenharBotoes() {
     botoesContainer.innerHTML = "";
     materiais.forEach((mat) => {
-      const botao = document.createElement("button");
-      botao.textContent = mat;
+      const botao = criarElemento("button", null, mat);
       const ativo = mat === material;
       botao.style.cssText = `padding:0.3rem 0.6rem; border-radius:6px; font-size:0.7rem; font-weight:bold; cursor:pointer;
         background:${ativo ? "#1c1e22" : "var(--pergaminho)"}; color:${ativo ? "#fff" : "#3e3222"};

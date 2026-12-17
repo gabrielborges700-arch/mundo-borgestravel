@@ -134,8 +134,7 @@ function obterPilhaToasts() {
 }
 
 function mostrarToast(texto, icone) {
-  const toast = document.createElement("div");
-  toast.textContent = `${icone} ${texto}`;
+  const toast = criarElemento("div", null, `${icone} ${texto}`);
   toast.style.cssText = `
     background: var(--pedra-ardosia); color: var(--ouro-velho);
     border: 1px solid var(--bronze-envelhecido); border-radius: 8px;
@@ -243,8 +242,7 @@ function atualizarGaleriaConquistas() {
   });
 
   // Botão do card compartilhável — sempre disponível
-  const botaoCard = document.createElement("button");
-  botaoCard.className = "btn-gotico";
+  const botaoCard = criarElemento("button", "btn-gotico");
   botaoCard.style.cssText = "display:block; margin:1rem auto 0; padding:0.5rem 1rem; font-size:0.75rem;";
   botaoCard.textContent = "📤 Gerar Card de Conquistas";
   botaoCard.addEventListener("click", abrirModalCardConquista);
@@ -252,8 +250,7 @@ function atualizarGaleriaConquistas() {
 
   // Botão do Sprint Rúnico (item 9) — sempre visível; se nenhum reino
   // estiver completo ainda, o clique mostra um aviso explicando
-  const botaoSprint = document.createElement("button");
-  botaoSprint.className = "btn-gotico";
+  const botaoSprint = criarElemento("button", "btn-gotico");
   botaoSprint.style.cssText = "display:block; margin:0.6rem auto 0; padding:0.5rem 1rem; font-size:0.75rem;";
   botaoSprint.textContent = "⚡ Sprint Rúnico (desafio cronometrado)";
   botaoSprint.addEventListener("click", abrirModalSprint);
@@ -261,8 +258,7 @@ function atualizarGaleriaConquistas() {
 
   // Botão da Torre do Desafio Infinito — mesma regra do Sprint: sempre
   // visível, e sem reino completo o clique explica como liberar
-  const botaoTorre = document.createElement("button");
-  botaoTorre.className = "btn-gotico";
+  const botaoTorre = criarElemento("button", "btn-gotico");
   botaoTorre.style.cssText = "display:block; margin:0.6rem auto 0; padding:0.5rem 1rem; font-size:0.75rem;";
   botaoTorre.textContent = "🗼 Torre do Desafio Infinito";
   botaoTorre.addEventListener("click", abrirModalTorre);
@@ -270,8 +266,7 @@ function atualizarGaleriaConquistas() {
 
   // Botão do certificado — só aparece quando o jogador termina 100% (45 runas + 7 missões)
   if (concluiuTudo(estado)) {
-    const botaoCert = document.createElement("button");
-    botaoCert.className = "btn-gotico";
+    const botaoCert = criarElemento("button", "btn-gotico");
     botaoCert.style.cssText = "display:block; margin:0.6rem auto 0; padding:0.6rem 1.2rem; font-size:0.8rem; border-color:var(--ouro-velho);";
     botaoCert.textContent = "🎓 Baixar Certificado de Mestre Rúnico";
     botaoCert.addEventListener("click", abrirModalCertificado);
@@ -294,8 +289,7 @@ function abrirModalCertificado() {
   overlay.id = "modal-certificado-overlay";
   overlay.style.cssText = "position: fixed; inset:0; z-index:70; background:rgba(6,7,10,0.92); display:flex; align-items:center; justify-content:center; padding:1rem;";
 
-  const painel = document.createElement("div");
-  painel.className = "painel-leitura";
+  const painel = criarElemento("div", "painel-leitura");
   painel.style.cssText = "max-width:520px; width:100%; max-height:90vh; overflow-y:auto; padding:1.5rem; position:relative;";
   painel.innerHTML = `
     <div id="area-nao-imprimir">
@@ -371,8 +365,7 @@ function abrirModalCardConquista() {
   overlay.id = "modal-card-overlay";
   overlay.style.cssText = "position:fixed; inset:0; z-index:70; background:rgba(6,7,10,0.92); display:flex; align-items:center; justify-content:center; padding:1rem;";
 
-  const painel = document.createElement("div");
-  painel.className = "painel-leitura";
+  const painel = criarElemento("div", "painel-leitura");
   painel.style.cssText = "max-width:420px; width:100%; padding:1.5rem; text-align:center; position:relative;";
   painel.innerHTML = `
     <button id="fechar-modal-card" aria-label="Fechar" class="btn-gotico" style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">✕</button>

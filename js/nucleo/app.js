@@ -74,8 +74,7 @@ function renderizarListaBlocos() {
 
 function renderizarAcordeaoBlocos(container) {
   reinosDados.forEach((bloco) => {
-    const painel = document.createElement("div");
-    painel.className = "painel-reino-premium";
+    const painel = criarElemento("div", "painel-reino-premium");
     painel.style.marginBottom = "1.5rem";
     painel.style.cursor = "pointer";
     painel.style.setProperty("--cor-reino", bloco.hex); // tinte e brilho do reino via CSS
@@ -145,8 +144,7 @@ function renderizarAcordeaoBlocos(container) {
 function criarPainelIlhaAcordeao() {
   const aberto = blocoAbertoId === ilhaAmaldicoada.id;
 
-  const painel = document.createElement("div");
-  painel.className = "painel-reino-premium painel-ilha";
+  const painel = criarElemento("div", "painel-reino-premium painel-ilha");
   painel.style.marginBottom = "1.5rem";
   painel.style.cursor = "pointer";
   painel.dataset.blocoId = ilhaAmaldicoada.id;
@@ -224,8 +222,7 @@ function criarFaixaGuardiao(blocoId, progresso) {
     fala = guardiao.falas.saudacao;
   }
 
-  const faixa = document.createElement("div");
-  faixa.className = "guardiao-faixa";
+  const faixa = criarElemento("div", "guardiao-faixa");
   faixa.innerHTML = `
     <span class="guardiao-avatar" aria-hidden="true">${guardiao.emoji}</span>
     <div class="balao-fala guardiao-balao">
@@ -242,8 +239,7 @@ function criarCardRunaNegra(runa) {
   const construiu = runa.simulador && typeof obterEstadoJogo === "function" &&
     (obterEstadoJogo().simuladoresComXP || []).includes(runa.id);
 
-  const card = document.createElement("div");
-  card.className = "espada-card theme-oxblood runa-negra";
+  const card = criarElemento("div", "espada-card theme-oxblood runa-negra");
   if (lida || construiu) card.style.opacity = "0.7";
 
   card.innerHTML = `
@@ -281,8 +277,7 @@ function abrirModalRunaNegra(runaId) {
     padding: 1rem;
   `;
 
-  const painel = document.createElement("div");
-  painel.className = "painel-leitura capitular modal-runa-negra";
+  const painel = criarElemento("div", "painel-leitura capitular modal-runa-negra");
   painel.style.cssText = `
     max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto;
     padding: 2rem; position: relative;
@@ -374,8 +369,7 @@ function renderizarMapaReino(container) {
     blocosAbertosDesktop.push(blocoAbertoId);
   }
 
-  const grid = document.createElement("div");
-  grid.className = "mapa-reino-grid";
+  const grid = criarElemento("div", "mapa-reino-grid");
 
   reinosDados.forEach((bloco) => {
     const progresso = calcularProgressoBloco(bloco);
@@ -505,8 +499,7 @@ function criarTileIlha() {
 }
 
 function criarPainelRunasIlha() {
-  const painel = document.createElement("div");
-  painel.className = "painel-reino-premium painel-runas-aberto painel-ilha animate-fadeIn";
+  const painel = criarElemento("div", "painel-reino-premium painel-runas-aberto painel-ilha animate-fadeIn");
   painel.style.setProperty("--cor-reino", ilhaAmaldicoada.hex);
 
   painel.innerHTML = `
@@ -543,8 +536,7 @@ function criarPainelRunasIlha() {
 }
 
 function criarPainelRunasAberto(bloco) {
-  const painel = document.createElement("div");
-  painel.className = "painel-reino-premium painel-runas-aberto animate-fadeIn";
+  const painel = criarElemento("div", "painel-reino-premium painel-runas-aberto animate-fadeIn");
   painel.style.setProperty("--cor-reino", bloco.hex);
   painel.style.setProperty("--cor-reino-titulo", misturarCorReino(bloco.hex, "#ffffff", 0.6));
 
@@ -595,8 +587,7 @@ function criarCardRuna(subtema, bloco) {
   const lida = runaFoiLida(subtema.id);
   const desafioResolvido = !!(dadosRuna && dadosRuna.desafio && typeof desafioFoiResolvido === "function" && desafioFoiResolvido(subtema.id));
 
-  const card = document.createElement("div");
-  card.className = `espada-card theme-${temaCorPorBloco(bloco.num)}${desafioResolvido ? " runa-desafio-resolvido" : ""}`;
+  const card = criarElemento("div", `espada-card theme-${temaCorPorBloco(bloco.num)}${desafioResolvido ? " runa-desafio-resolvido" : ""}`);
   if (lida) card.style.opacity = "0.7";
 
   card.innerHTML = `
@@ -651,8 +642,7 @@ function abrirModalRuna(runaId) {
     padding: 1rem;
   `;
 
-  const painel = document.createElement("div");
-  painel.className = "painel-leitura capitular";
+  const painel = criarElemento("div", "painel-leitura capitular");
   painel.style.cssText = `
     max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto;
     padding: 2rem; position: relative;

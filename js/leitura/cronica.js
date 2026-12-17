@@ -266,8 +266,7 @@ function abrirCronica(blocoIdOpcional) {
   overlay.id = "cronica-overlay";
   overlay.className = "cronica-overlay";
 
-  const painel = document.createElement("div");
-  painel.className = "cronica-pergaminho";
+  const painel = criarElemento("div", "cronica-pergaminho");
   painel.setAttribute("role", "dialog");
   painel.setAttribute("aria-modal", "true");
   painel.setAttribute("aria-labelledby", "cronica-titulo-capitulo");
@@ -386,17 +385,11 @@ function mostrarCapituloCronica(indice, anunciar) {
   capitulo.trechos.forEach((trecho, i) => {
     let elemento;
     if (typeof trecho === "string") {
-      elemento = document.createElement("p");
-      elemento.className = i === 0 ? "cronica-paragrafo cronica-capitular" : "cronica-paragrafo";
-      elemento.textContent = aspasCurvasCronica(trecho);
+      elemento = criarElemento("p", i === 0 ? "cronica-paragrafo cronica-capitular" : "cronica-paragrafo", aspasCurvasCronica(trecho));
     } else if (trecho.citacao) {
-      elemento = document.createElement("blockquote");
-      elemento.className = "cronica-citacao";
-      elemento.textContent = aspasCurvasCronica(trecho.citacao);
+      elemento = criarElemento("blockquote", "cronica-citacao", aspasCurvasCronica(trecho.citacao));
     } else if (trecho.fecho) {
-      elemento = document.createElement("p");
-      elemento.className = "font-display cronica-fecho";
-      elemento.textContent = trecho.fecho;
+      elemento = criarElemento("p", "font-display cronica-fecho", trecho.fecho);
     }
     if (elemento) texto.appendChild(elemento);
   });

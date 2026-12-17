@@ -80,12 +80,10 @@ function montarBarraNavegacao() {
   barra.className = "barra-navegacao";
   barra.setAttribute("aria-label", "Navegação entre blocos");
 
-  const listaBotoes = document.createElement("div");
-  listaBotoes.className = "barra-navegacao-lista";
+  const listaBotoes = criarElemento("div", "barra-navegacao-lista");
 
   reinosDados.forEach((bloco) => {
-    const botao = document.createElement("button");
-    botao.textContent = bloco.num;
+    const botao = criarElemento("button", null, bloco.num);
     botao.title = bloco.title;
     botao.className = "botao-bloco-nav";
     // "data-nav-bloco" (e NÃO "data-bloco-id") de propósito: o atributo
@@ -100,8 +98,7 @@ function montarBarraNavegacao() {
 
   // Ilha Amaldiçoada (conteúdo bônus) — botão 💀 no fim da fileira
   if (typeof ilhaAmaldicoada !== "undefined") {
-    const botaoIlha = document.createElement("button");
-    botaoIlha.textContent = "💀";
+    const botaoIlha = criarElemento("button", null, "💀");
     botaoIlha.title = ilhaAmaldicoada.title;
     botaoIlha.className = "botao-bloco-nav";
     botaoIlha.dataset.navBloco = ilhaAmaldicoada.id;

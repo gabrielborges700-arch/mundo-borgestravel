@@ -135,8 +135,7 @@ function anelReinoDesenharNoPainel(painel) {
 
   let anel = cabecalho.querySelector(".anel-reino");
   if (!anel) {
-    anel = document.createElement("span");
-    anel.className = "anel-reino";
+    anel = criarElemento("span", "anel-reino");
     anel.setAttribute("role", "img");
     anel.appendChild(anelReinoCriarSVG(36, ANEL_REINO_RAIO, ANEL_REINO_TRACO, "anel-reino-svg").svg);
     // Antes do último filho (o ▾), pra seta continuar colada na borda direita
@@ -200,8 +199,7 @@ function painelDoReinoContar() {
 // Um anel grande (72px) com o rótulo embaixo. Começa vazio; quem enche é o
 // painelDoReinoAnimar, no quadro seguinte.
 function painelDoReinoCriarAnel(dado) {
-  const caixa = document.createElement("div");
-  caixa.className = `anel-progresso-grande anel-${dado.chave}`;
+  const caixa = criarElemento("div", `anel-progresso-grande anel-${dado.chave}`);
   caixa.setAttribute("role", "img");
   const rotulo = `${dado.rotulo}: ${dado.feito} de ${dado.total}`;
   caixa.setAttribute("aria-label", rotulo);
@@ -214,9 +212,7 @@ function painelDoReinoCriarAnel(dado) {
   pecas.preenchimento.dataset.fracao = String(dado.total > 0 ? dado.feito / dado.total : 0);
   if (!(dado.feito > 0)) pecas.preenchimento.style.strokeOpacity = "0";
 
-  const legenda = document.createElement("span");
-  legenda.className = "anel-rotulo font-display";
-  legenda.textContent = dado.rotulo;
+  const legenda = criarElemento("span", "anel-rotulo font-display", dado.rotulo);
 
   caixa.appendChild(pecas.svg);
   caixa.appendChild(legenda);
@@ -241,8 +237,7 @@ function painelDoReinoCriarCoroa(bloco, julgamento, supremo) {
       ? "Julgamento vencido, Supremo ainda não"
       : "Julgamento ainda não vencido";
 
-  const coroa = document.createElement("div");
-  coroa.className = `coroa-julgamento ${estadoCoroa}`;
+  const coroa = criarElemento("div", `coroa-julgamento ${estadoCoroa}`);
   coroa.setAttribute("role", "img");
   coroa.setAttribute("aria-label", `${nome}: ${situacao}`);
   coroa.setAttribute("title", `${nome}: ${situacao}`);
@@ -281,8 +276,7 @@ function painelDoReinoCriarCoroa(bloco, julgamento, supremo) {
   // Reflexo no rubi
   if (supremo) forma("circle", { cx: "28.8", cy: "15.8", r: "1.1", fill: "#ffd9d9" });
 
-  const numero = document.createElement("span");
-  numero.className = "coroa-numero font-display";
+  const numero = criarElemento("span", "coroa-numero font-display");
   numero.setAttribute("aria-hidden", "true");
   numero.textContent = String(bloco.num);
 
@@ -297,30 +291,23 @@ function painelDoReinoCriar() {
   const missoes = estado.missoesCompletas || [];
   const supremos = estado.missoesBossCompletas || [];
 
-  const secao = document.createElement("section");
-  secao.className = "painel-do-reino";
+  const secao = criarElemento("section", "painel-do-reino");
   secao.setAttribute("aria-label", "Painel do Reino");
 
-  const titulo = document.createElement("h3");
-  titulo.className = "font-display painel-do-reino-titulo";
-  titulo.textContent = "🏰 Painel do Reino";
+  const titulo = criarElemento("h3", "font-display painel-do-reino-titulo", "🏰 Painel do Reino");
   secao.appendChild(titulo);
 
-  const linhaAneis = document.createElement("div");
-  linhaAneis.className = "painel-do-reino-aneis";
+  const linhaAneis = criarElemento("div", "painel-do-reino-aneis");
   aneis.forEach((dado) => linhaAneis.appendChild(painelDoReinoCriarAnel(dado)));
   secao.appendChild(linhaAneis);
 
-  const faixa = document.createElement("div");
-  faixa.className = "faixa-coroas";
+  const faixa = criarElemento("div", "faixa-coroas");
   reinosDados.forEach((bloco) => {
     faixa.appendChild(painelDoReinoCriarCoroa(bloco, missoes.includes(bloco.id), supremos.includes(bloco.id)));
   });
   secao.appendChild(faixa);
 
-  const legenda = document.createElement("p");
-  legenda.className = "faixa-coroas-legenda";
-  legenda.textContent = "Cada Julgamento vencido acende uma coroa; o Supremo crava o rubi.";
+  const legenda = criarElemento("p", "faixa-coroas-legenda", "Cada Julgamento vencido acende uma coroa; o Supremo crava o rubi.");
   secao.appendChild(legenda);
 
   return secao;

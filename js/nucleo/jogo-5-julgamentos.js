@@ -51,8 +51,7 @@ function aposRenderizarBlocos() {
     // Julgamento Supremo (mini-boss): só aparece depois que a missão normal já foi vencida
     if (missaoFeita) {
       const bossFeito = estado.missoesBossCompletas.includes(blocoId);
-      const botaoBoss = document.createElement("button");
-      botaoBoss.className = "btn-gotico botao-julgamento-reino";
+      const botaoBoss = criarElemento("button", "btn-gotico botao-julgamento-reino");
       botaoBoss.style.cssText = "margin-top:0.5rem; width:100%; font-size:0.75rem; border-color:#c0392b;";
       botaoBoss.textContent = bossFeito ? "👑 Julgamento Supremo superado" : "🔥 Julgamento Supremo (desafio extra)";
       if (bossFeito) botaoBoss.style.opacity = "0.6";
@@ -154,8 +153,7 @@ function montarModalJulgamento(bloco, perguntas, cfg) {
     padding: 1rem;
   `;
 
-  const painel = document.createElement("div");
-  painel.className = "painel-leitura";
+  const painel = criarElemento("div", "painel-leitura");
   painel.style.cssText = "max-width: 560px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2rem; position: relative;" + cfg.bordaPainel;
 
   const respostas = new Array(perguntas.length).fill(null);
