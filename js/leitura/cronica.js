@@ -354,7 +354,7 @@ function mostrarCapituloCronica(indice, anunciar) {
   const painel = document.querySelector("#cronica-overlay .cronica-pergaminho");
   if (!painel) return;
 
-  capituloCronicaAtual = Math.max(0, Math.min(cronicaCapitulos.length - 1, indice));
+  capituloCronicaAtual = limitarEntre(indice, 0, cronicaCapitulos.length - 1);
   const capitulo = cronicaCapitulos[capituloCronicaAtual];
   const reino = reinoDoCapitulo(capitulo);
   const total = cronicaCapitulos.length;

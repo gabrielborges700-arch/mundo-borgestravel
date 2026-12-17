@@ -34,7 +34,7 @@
     var dist = Math.max(1, Math.sqrt(dx * dx + dy * dy));
     // a luz fica do lado de onde o mouse está, mais forte quanto mais perto
     var x = 50 + 32 * dx / dist, y = 50 + 32 * dy / dist;
-    var forca = Math.max(0.25, Math.min(1, 260 / dist));
+    var forca = limitarEntre(260 / dist, 0.25, 1);
     selo.style.setProperty("--luz-x", x.toFixed(1) + "%");
     selo.style.setProperty("--luz-y", y.toFixed(1) + "%");
     selo.style.setProperty("--luz-forca", forca.toFixed(2));

@@ -260,10 +260,10 @@
     var pai = balao.offsetParent || termo.closest(".painel-leitura") || document.body;
     var rp = pai.getBoundingClientRect();
     var rt = termo.getBoundingClientRect();
-    var largura = Math.max(160, Math.min(300, pai.clientWidth - 16));
+    var largura = limitarEntre(pai.clientWidth - 16, 160, 300);
     balao.style.width = largura + "px";
     var esquerda = rt.left - rp.left - pai.clientLeft + pai.scrollLeft + rt.width / 2 - largura / 2;
-    esquerda = Math.max(8, Math.min(esquerda, pai.clientWidth - largura - 8));
+    esquerda = limitarEntre(esquerda, 8, pai.clientWidth - largura - 8);
     balao.style.left = Math.round(esquerda) + "px";
     balao.style.top = Math.round(rt.bottom - rp.top - pai.clientTop + pai.scrollTop + 6) + "px";
   }

@@ -443,7 +443,7 @@
       var orc = r.custo, sobra = orc.orcamento;
       painel.querySelector("#ob-orc-valor").textContent = fmt(orc.total) + " de " + fmt(orc.orcamento) + " moedas";
       painel.querySelector("#ob-orc-barra").innerHTML = orc.itens.map(function (it, i) {
-        var largura = Math.max(0, Math.min(it.valor, sobra));
+        var largura = limitar(it.valor, 0, sobra);
         sobra -= largura;
         return '<i class="ob-orc-seg ob-orc-seg-' + i + '" style="width:' + (100 * largura / orc.orcamento) + '%"></i>';
       }).join("");

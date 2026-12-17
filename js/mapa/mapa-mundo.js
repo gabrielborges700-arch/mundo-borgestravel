@@ -658,7 +658,7 @@
     function limitar(desejado, foco) {
       var maximo = foco - foco / ESCALA_ZOOM;
       var minimo = foco + (100 - foco) / ESCALA_ZOOM - 100;
-      return Math.max(minimo, Math.min(maximo, desejado));
+      return limitarEntre(desejado, minimo, maximo); // kit comum (base.js)
     }
     return {
       focoX: focoX, focoY: focoY,

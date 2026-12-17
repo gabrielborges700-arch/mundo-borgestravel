@@ -84,7 +84,7 @@ function anelReinoCriarSVG(tamanhoViewBox, raio, traco, classe) {
 // Quanto do traço fica escondido pra mostrar a fração (0 = cheio).
 // Com 0 o arco some de vez: o cabo redondo deixaria um pontinho às 12h.
 function anelReinoAplicarFracao(preenchimento, circunferencia, fracao) {
-  const f = Math.max(0, Math.min(1, fracao || 0));
+  const f = limitarEntre(fracao || 0, 0, 1);
   preenchimento.style.strokeDashoffset = `${circunferencia * (1 - f)}`;
   preenchimento.style.strokeOpacity = f > 0 ? "" : "0";
 }

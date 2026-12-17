@@ -192,7 +192,7 @@ function atualizarBarraXP() {
     barraEl.style.width = "100%";
   } else {
     const progresso = ((estado.xp - limiteAtual) / (limiteProximo - limiteAtual)) * 100;
-    barraEl.style.width = `${Math.max(0, Math.min(100, progresso))}%`;
+    barraEl.style.width = `${limitarEntre(progresso, 0, 100)}%`;
   }
 
   // Item 10: o brasão do cabeçalho evolui junto com o nível
