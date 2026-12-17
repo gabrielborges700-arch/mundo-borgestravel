@@ -14,8 +14,8 @@ linha que você quer mudar.
    CSS e os `<script>` do JS). **A ordem importa** (veja as regras de ouro).
 3. O progresso fica salvo **só no navegador** de quem joga (localStorage,
    chaves `borgestravel_...`). Não há servidor nem dado pessoal.
-4. O `?fr=34` no fim dos endereços obriga o navegador a baixar a versão
-   nova: a cada publicação grande ele sobe (`?fr=35`, `?fr=36`...).
+4. O `?fr=35` no fim dos endereços obriga o navegador a baixar a versão
+   nova: a cada publicação grande ele sobe (`?fr=36`, `?fr=37`...).
 
 ## Quer mudar...? É aqui.
 
@@ -110,6 +110,14 @@ O visual vem em 3 camadas, nesta ordem (a de baixo ganha da de cima):
 | 1. o tema base (era o antigo `style.css`) | `tema-1-base.css` ... `tema-8-progresso.css` |
 | 2. o redesign "pergaminho", vestido por cima | `pergaminho-1-cores-fontes.css`, `pergaminho-2-molduras.css`, `pergaminho-3-animacoes.css` |
 | 3. um arquivo por recurso | mesmo nome do JS: `obras.css`, `relogio.css`, `gaveta.css`... |
+| 4. por último, `pecas-do-js.css` | os estilos que antes vinham escritos dentro do JavaScript (classes `js-...`) |
+
+**Estilo no JavaScript:** em vez de escrever `style="..."` ou
+`elemento.style.cssText = "..."` no JS, crie uma classe `js-nome` em
+`estilos/pecas-do-js.css` e só ponha a classe no JS
+(`elemento.classList.add("js-nome")`). Procure o nome da classe para achar
+quem usa. Fica no JS só o que é calculado na hora (posição, cor do reino,
+largura de uma barra que muda).
 
 As 8 partes do tema:
 
