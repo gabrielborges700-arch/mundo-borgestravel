@@ -10,6 +10,8 @@
  *   combinaMidia("(min-width: 768px)") true se a tela combina com a consulta
  *   menosMovimento()                 true se a pessoa pediu "reduzir movimento"
  *   SVG_NS                           o endereço oficial do SVG (para desenhar pelo código)
+ *   criarElemento(tag, classe, texto) peça de HTML pronta, com classe e texto
+ *   criarSVG(tag, atributos, pai)    peça de SVG pronta, já dentro do pai
  *   escaparHTML(texto)               texto seguro para pôr dentro do HTML
  *   limitarEntre(valor, min, max)    prende o número entre min e max
  *   arredondar1(valor)               arredonda para 1 casa decimal
@@ -66,6 +68,27 @@ function menosMovimento() {
 
 // ---------- Desenho ----------
 const SVG_NS = "http://www.w3.org/2000/svg";
+
+// Cria uma peça de HTML já com a classe e o texto. Ex.: criarElemento("p", "aviso", "Oi")
+function criarElemento(tag, classe, texto) {
+  const elemento = document.createElement(tag);
+  if (classe) elemento.className = classe;
+  if (texto !== undefined) elemento.textContent = texto;
+  return elemento;
+}
+
+// Cria uma peça de SVG com os atributos (os vazios ficam de fora) e já põe dentro do pai.
+// Ex.: criarSVG("circle", { cx: 10, cy: 10, r: 4 }, desenho)
+function criarSVG(tag, atributos, pai) {
+  const elemento = document.createElementNS(SVG_NS, tag);
+  if (atributos) {
+    for (const nome in atributos) {
+      if (atributos[nome] !== undefined && atributos[nome] !== null) elemento.setAttribute(nome, atributos[nome]);
+    }
+  }
+  if (pai) pai.appendChild(elemento);
+  return elemento;
+}
 
 // ---------- Textos e números (etapa 5: antes havia uma cópia em cada arquivo) ----------
 

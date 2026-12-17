@@ -29,11 +29,7 @@
   var largo = window.matchMedia ? window.matchMedia("(min-width: 768px)") : { matches: true };
   var pecas = null;
 
-  function el(tag, classe) {
-    var e = document.createElement(tag);
-    if (classe) e.className = classe;
-    return e;
-  }
+  var el = criarElemento; // kit comum (base.js)
 
   // Guarda onde cada peça morava, para devolver no celular
   function lembrar(no) {

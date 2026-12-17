@@ -28,7 +28,6 @@
   "use strict";
   if (typeof SIMULADORES_POR_RUNA === "undefined") return;
 
-  var NS = SVG_NS;
   var TINTA = "#3b2412";
   var CIANO = "#0097a7", VERMELHO = "#c62828";
   var contador = 0;
@@ -38,12 +37,7 @@
   // ---------------------------------------------------------------------
   var n1 = arredondar1, limitar = limitarEntre; // kit comum (base.js)
   function fmt(v, casas) { return Number(v).toFixed(casas || 0).replace(".", ","); }
-  function el(tag, at, pai) {
-    var e = document.createElementNS(NS, tag);
-    if (at) for (var k in at) if (at[k] !== undefined && at[k] !== null) e.setAttribute(k, at[k]);
-    if (pai) pai.appendChild(e);
-    return e;
-  }
+  var el = criarSVG; // kit comum (base.js)
   function attr(e, at) { for (var k in at) e.setAttribute(k, at[k]); return e; }
   function texto(pai, x, y, t, at) {
     var e = el("text", Object.assign({ x: x, y: y, class: "sv-texto" }, at || {}), pai);

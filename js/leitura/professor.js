@@ -24,12 +24,7 @@
 
   var focoAntes = null;
 
-  function el(tag, classe, texto) {
-    var e = document.createElement(tag);
-    if (classe) e.className = classe;
-    if (texto !== undefined) e.textContent = texto;
-    return e;
-  }
+  var el = criarElemento; // kit comum (base.js)
   function botao(rotulo, acao, classe) {
     var b = el("button", "btn-gotico " + (classe || ""), rotulo);
     b.type = "button";

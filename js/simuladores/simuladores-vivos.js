@@ -39,7 +39,6 @@
   "use strict";
   if (typeof criarPainelSimulacao !== "function") return;
 
-  var NS = SVG_NS;
   var TINTA = "#3b2412";
   var CIANO = "#0097a7", CIANO_CLARO = "#00e5ff", VERMELHO = "#c62828";
   var contador = 0;
@@ -47,12 +46,7 @@
   var movimento = !menosMovimento();
 
   var n1 = arredondar1, limitar = limitarEntre; // kit comum (base.js)
-  function el(tag, atributos, pai) {
-    var e = document.createElementNS(NS, tag);
-    if (atributos) for (var k in atributos) if (atributos[k] !== undefined && atributos[k] !== null) e.setAttribute(k, atributos[k]);
-    if (pai) pai.appendChild(e);
-    return e;
-  }
+  var el = criarSVG; // kit comum (base.js)
   function attr(e, atributos) { for (var k in atributos) e.setAttribute(k, atributos[k]); }
   function valorSlider(painel, id) {
     var s = painel.querySelector("#" + id);
