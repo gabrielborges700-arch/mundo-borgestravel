@@ -604,7 +604,7 @@
       }
       if (M === "vidro" && P && f > 10) quebrouPuxando = true;
       if (M === "vidro" && !P) maxEsmagadoVidro = Math.max(maxEsmagadoVidro, Math.min(f, 100));
-      var CY = 100, L = 300, X0 = 150;
+      var CY = 100, L = 300;
       var meio = L + (P ? alongPx : -alongPx);
       var x0 = 300 - meio / 2, x1 = 300 + meio / 2;
       var grossura = M === "aco" && !P && estado === "escoou" ? 34 + (f - 50) * 0.25 : 30;
@@ -1541,7 +1541,7 @@
     var flecha = slider(m, { id: "sr66-flecha", rotulo: "Flecha do cabo (quanto ele desce no meio)", nome: "Flecha do cabo, em metros", min: 10, max: 60, passo: 5, valor: 40, texto: function (v) { return v + " m"; } });
     var L = 486, viu20 = false, viu40 = false;
     var gCena = el("g", null, svg);
-    var agua = el("rect", { x: 0, y: 210, width: 600, height: 40, fill: "rgba(74,127,168,0.4)" }, svg);
+    el("rect", { x: 0, y: 210, width: 600, height: 40, fill: "rgba(74,127,168,0.4)" }, svg); // a água
 
     aoMudar(m, function () {
       var f = Number(flecha.value);

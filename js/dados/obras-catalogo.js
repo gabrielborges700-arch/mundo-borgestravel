@@ -1021,7 +1021,7 @@
       { id: "cerco", emoji: "⚔️", nome: "o cerco: o aríete bate na muralha", q: 1, fator: 1.0, ariete: 240, nota: "aríete de 240 kN a meia altura" },
       { id: "tempestade", emoji: "⛈️", nome: "a tempestade de inverno", q: 1, fator: 1.0, vento: 2.08, nota: "vento 1,6 kPa ×1,3, chuva" },
     ];
-    var ORC = 170, PER = 120, GAMA = 24, PRECO_M3 = 0.015, S = 12, RISE = 3, W_ARC = 20, NORMA = 30, BELEZA_OURO = 35, H_MIN = 8, XC = 180, YC = 146;
+    var ORC = 170, PER = 120, GAMA = 24, PRECO_M3 = 0.015, S = 12, RISE = 3, W_ARC = 20, NORMA = 30, BELEZA_OURO = 35, H_MIN = 8, YC = 146;
     function espessura(beleza, h, fun, sal) {
       var estrutural = (100 - beleza) / 100 * ORC - (fun ? fun.preco : 0) - (sal ? sal.preco : 0);
       return limitar(estrutural / (PER * h * PRECO_M3), 0.3, 3.0);

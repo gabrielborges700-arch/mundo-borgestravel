@@ -260,9 +260,6 @@ function simuladorArco(painel) {
   const visual = wrapper.querySelector("#visual-arco");
   const botoesContainer = wrapper.querySelector("#botoes-pedras");
 
-  // 5 blocos visuais simples representando as pedras do arco
-  const posicoes = ["margin: 0 60px 0 0;", "margin: 0 0 0 60px;", "margin: 0 20px;", "margin: 0 20px;", "margin: 0 -4px;"];
-
   function desenharVisual() {
     visual.innerHTML = "";
     nomesPedras.forEach((_, i) => {
@@ -461,7 +458,6 @@ function painelDiarioDeBordo(painel) {
 // =====================================================================
 function simuladorForjaDoSelo(painel) {
   let sealIcon = "⚡";
-  let forjado = false;
   const icones = ["⚡", "🏹", "🛡️", "⚙️", "🏰"];
 
   const wrapper = document.createElement("div");
@@ -522,7 +518,6 @@ function simuladorForjaDoSelo(painel) {
   });
 
   wrapper.querySelector("#botao-forjar").addEventListener("click", () => {
-    forjado = true;
     wrapper.querySelector("#mensagem-forjado").style.display = "block";
   });
 

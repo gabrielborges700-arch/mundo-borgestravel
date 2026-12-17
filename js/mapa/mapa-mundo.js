@@ -92,7 +92,7 @@
   // ---------------------------------------------------------------------
   var T = ' stroke="' + TINTA + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
   var TF = ' stroke="' + TINTA + '" stroke-width="1" stroke-linecap="round" fill="none"';
-  var PEDRA = "#ecdfc2", PEDRA2 = "#d6c39b", PEDRA3 = "#b39c72";
+  var PEDRA = "#ecdfc2", PEDRA2 = "#d6c39b";
 
   function chao(rx) {
     return '<ellipse class="mm-chao" cx="80" cy="105" rx="' + (rx || 60) + '" ry="9"/>' +
