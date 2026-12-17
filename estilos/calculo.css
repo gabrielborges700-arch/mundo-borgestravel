@@ -1,0 +1,63 @@
+/* =====================================================================
+   calculo.css — As runas de cálculo (par do js/calculo/motor.js)
+   A ficha "Na faculdade / Leia antes" no topo da runa, o PASSO A PASSO
+   dentro da calculadora e o selo "cálculo" no cartão da lista.
+   As calculadoras usam as peças do simuladores-runas.css (.sr-*) e do
+   simuladores-vivos.css (.sv-*). Tamanhos, cantos, cores principais e
+   sombras saem da regua.css.
+   ===================================================================== */
+
+/* ---------- ficha no topo da runa ---------- */
+.rc-ficha {
+  margin: 0.5rem 0 0.9rem; padding: 0.55rem 0.8rem;
+  border-radius: var(--canto-md); border: 1px solid var(--cor-latao);
+  box-shadow: inset 4px 0 0 var(--cor-latao);
+  background: var(--cor-papel); color: var(--cor-tinta-madeira);
+  font-size: var(--letra-sm); line-height: 1.45;
+}
+.rc-ficha p { margin: 0.2rem 0; }
+.rc-ficha-selo { font-weight: 700; }
+.rc-leia {
+  font: inherit; font-size: var(--letra-sm); font-weight: 700; cursor: pointer;
+  min-height: 34px; margin: 0.2rem 0.35rem 0.1rem 0; padding: 0.2rem 0.7rem;
+  border-radius: var(--canto-pilula); border: 1px solid var(--cor-bronze);
+  background: var(--cor-pergaminho); color: var(--cor-tinta-madeira); text-align: left;
+}
+.rc-leia:hover { background: var(--cor-papel-claro); }
+.rc-leia:focus-visible { outline: 2px solid var(--cor-vinho); outline-offset: 2px; }
+
+/* ---------- o passo a passo (dentro da calculadora) ---------- */
+.rc-passos {
+  padding: 0.55rem 0.75rem; border-radius: var(--canto-md);
+  border: 1px solid var(--cor-bronze); background: var(--cor-papel);
+  color: var(--cor-tinta-madeira); font-size: var(--letra-sm); line-height: 1.5;
+}
+.rc-passos-titulo { margin: 0 0 0.35rem; }
+.rc-passos-lista { margin: 0; padding-left: 1.35rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.rc-passos-lista li { overflow-wrap: anywhere; }
+.rc-passos-lista li::marker { font-weight: 700; color: var(--cor-vinho); }
+.rc-passo-texto { display: block; }
+.rc-conta {
+  display: inline-block; max-width: 100%; margin-top: 0.15rem; padding: 0.12rem 0.5rem;
+  border-radius: var(--canto-sm); background: var(--cor-tinta); color: var(--cor-pergaminho);
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.rc-conta b { color: #7ff3ff; } /* o mesmo ciano dos números do mostrador */
+
+/* grade de números (matriz de rigidez, tabelas pequenas) */
+.rc-grade {
+  display: grid; gap: 2px; margin-top: 0.25rem; padding: 0.3rem; max-width: 100%;
+  border-radius: var(--canto-sm); background: var(--cor-tinta); color: var(--cor-pergaminho);
+  font-size: var(--letra-xs); font-variant-numeric: tabular-nums;
+}
+.rc-grade span { min-width: 0; padding: 0.15rem 0.2rem; text-align: right; overflow-wrap: anywhere; }
+.rc-grade .rc-zero { opacity: 0.45; }
+.rc-grade .rc-diag { color: #7ff3ff; font-weight: 700; }
+
+/* ---------- selo "cálculo" no cartão da runa ---------- */
+.rc-selo {
+  align-self: center; flex: 0 0 auto; padding: 0.1rem 0.45rem;
+  border-radius: var(--canto-pilula); background: var(--cor-latao); color: var(--cor-tinta);
+  font-size: var(--letra-2xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  box-shadow: var(--sombra-elev-1);
+}

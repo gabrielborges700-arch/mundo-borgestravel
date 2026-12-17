@@ -1592,5 +1592,16 @@
     "6.1": simPendulo, "6.3": simDiploma, "6.6": simCabos,
   };
   Object.keys(NOVOS).forEach(function (id) { SIMULADORES_POR_RUNA[id] = NOVOS[id]; });
-  window.simuladoresRunas = { NOVOS: Object.keys(NOVOS) };
+  // As peças ficam à mostra para as runas de cálculo (js/calculo/motor.js)
+  // montarem as calculadoras com a mesma cara destes simuladores.
+  window.simuladoresRunas = {
+    NOVOS: Object.keys(NOVOS),
+    pecas: {
+      el: el, attr: attr, texto: texto, seta: seta, hachura: hachura, chao: chao,
+      moldura: moldura, slider: slider, chave: chave, escolha: escolha, mostrar: mostrar,
+      veredito: veredito, cumprir: cumprir, aoMudar: aoMudar,
+      fmt: fmt, n1: n1, limitar: limitar,
+      cores: { TINTA: TINTA, CIANO: CIANO, VERMELHO: VERMELHO },
+    },
+  };
 })();

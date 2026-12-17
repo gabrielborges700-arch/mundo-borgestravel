@@ -29,9 +29,10 @@ function aposRenderizarBlocos() {
     if (!bloco) return;
 
     const blocoCompleto = bloco.subtemas.every((st) => lidas.includes(st.id));
-    if (!blocoCompleto) return; // ainda não liberou nada pra esse bloco
-
     const missaoFeita = estado.missoesCompletas.includes(blocoId);
+    // Ainda não liberou nada pra esse bloco. Quem JÁ venceu o Julgamento não
+    // perde o botão quando o reino ganha runas novas (as runas de cálculo).
+    if (!blocoCompleto && !missaoFeita) return;
     const cabecalho = painelDom.querySelector(".cabecalho-bloco");
     if (!cabecalho) return;
 

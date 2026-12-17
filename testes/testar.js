@@ -3,7 +3,8 @@
  *
  * Roda o site num navegador de verdade (sem você clicar em nada) e confere:
  *   1. a página abre sem erro no computador, no tablet e no celular;
- *   2. todas as 45 runas e as 7 runas negras abrem sem erro;
+ *   2. todas as runas (as 45 de leitura + as runas de cálculo) e as 7 runas
+ *      negras abrem sem erro;
  *   2b. a leitura fácil: o botão "Aa" liga e desliga, e ligada nenhuma runa
  *       passa da largura nem fica com itálico;
  *   3. todos os simuladores: cada controle no mínimo, no meio e no máximo,

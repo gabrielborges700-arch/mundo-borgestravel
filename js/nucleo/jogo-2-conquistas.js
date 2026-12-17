@@ -31,9 +31,10 @@ const CONQUISTAS_DEFINICOES = [
   {
     id: "mestre-runico",
     nome: "Mestre Rúnico",
-    desc: "Leu as 45 runas do reino inteiro",
+    desc: "Leu todas as runas do reino inteiro",
     icone: "📜",
-    condicao: (estado, lidas) => lidas.length >= 45,
+    // todas as runas que existem hoje (eram 45; as runas de cálculo somam mais)
+    condicao: (estado, lidas) => Object.keys(dadosEspecificosCards).every((id) => lidas.includes(id)),
   },
   {
     id: "curioso-nato",
@@ -268,7 +269,7 @@ function atualizarGaleriaConquistas() {
   botaoTorre.addEventListener("click", abrirModalTorre);
   secao.appendChild(botaoTorre);
 
-  // Botão do certificado — só aparece quando o jogador termina 100% (45 runas + 7 missões)
+  // Botão do certificado — só aparece quando o jogador termina 100% (todas as runas + 7 missões)
   if (concluiuTudo(estado)) {
     const botaoCert = document.createElement("button");
     botaoCert.className = "btn-gotico";
@@ -280,8 +281,9 @@ function atualizarGaleriaConquistas() {
 }
 
 function concluiuTudo(estado) {
-  const totalRunas = Object.keys(dadosEspecificosCards).length;
-  return obterRunasLidas().length >= totalRunas && estado.missoesCompletas.length >= reinosDados.length;
+  const lidas = obterRunasLidas();
+  return Object.keys(dadosEspecificosCards).every((id) => lidas.includes(id)) &&
+    estado.missoesCompletas.length >= reinosDados.length;
 }
 
 // ---------- Certificado final (imprimível / salvar como PDF) ----------
@@ -333,7 +335,7 @@ function abrirModalCertificado() {
           <h1 class="font-display">Certificado de Mestre Rúnico</h1>
           <p>O Mundo Borgestrável reconhece que</p>
           <h2 class="font-display"></h2>
-          <p>concluiu todas as 45 runas e os 7 Julgamentos do Reino, alcançando o título de<br><strong>Mestre Rúnico</strong></p>
+          <p>concluiu todas as ${Object.keys(dadosEspecificosCards).length} runas e os ${reinosDados.length} Julgamentos do Reino, alcançando o título de<br><strong>Mestre Rúnico</strong></p>
           <p style="margin-top:2rem; font-style:italic;">Data: ${dataStr}</p>
           <p style="margin-top:1rem;">— Mago Aurelius, Guardião do Reino das Super Estruturas</p>
         </div>

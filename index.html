@@ -64,6 +64,8 @@
   <link rel="stylesheet" href="estilos/livro.css?fr=32" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="estilos/simuladores-vivos.css?fr=32" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="estilos/simuladores-runas.css?fr=32" media="print" onload="this.media='all'">
+  <!-- Runas de cálculo: ficha da runa, conta passo a passo e selo "cálculo". Par do js/calculo/motor.js -->
+  <link rel="stylesheet" href="estilos/calculo.css?fr=32" media="print" onload="this.media='all'">
   <!-- Obras do Reino: a placa no quadro, o marco no mapa e a janela da obra. Tirar esta linha e o obras.js desfaz -->
   <link rel="stylesheet" href="estilos/obras.css?fr=32">
   <!-- Relógio do Reino: a carta segue a hora real (véus, janelas acesas e medalhão). Tirar esta linha e o relogio.js desfaz -->
@@ -203,6 +205,9 @@
   <script src="js/leitura/oraculo.js?fr=32"></script>
   <!-- Grimório do Mago: ~130 perguntas e respostas (sem IA), curiosidade construtiva e perguntas prontas. Tirar estas 2 linhas e o link do grimorio.css volta ao Mago antigo -->
   <script src="js/dados/grimorio-dados.js?fr=32"></script>
+  <!-- Runas de cálculo (12 runas em 6 etapas): o motor e uma linha por etapa. Ficam ANTES do grimorio.js
+       (as perguntas novas entram no índice do Mago). Tirar a linha de uma etapa desfaz só aquela etapa -->
+  <script src="js/calculo/motor.js?fr=32"></script>
   <script src="js/leitura/grimorio.js?fr=32"></script>
   <script src="js/nucleo/navegacao.js?fr=32"></script>
   <script src="js/leitura/cronica.js?fr=32"></script>

@@ -24,7 +24,8 @@ function montarPoolSprint() {
 
   reinosDados.forEach((bloco) => {
     const blocoCompleto = bloco.subtemas.every((st) => lidas.includes(st.id));
-    if (!blocoCompleto) return;
+    // reino com Julgamento já vencido continua valendo (mesmo com runas novas)
+    if (!blocoCompleto && !estado.missoesCompletas.includes(bloco.id)) return;
     (missoesPorBloco[bloco.id] || []).forEach((p) => pool.push(p));
     if (estado.missoesCompletas.includes(bloco.id)) {
       (missoesBossPorBloco[bloco.id] || []).forEach((p) => pool.push(p));

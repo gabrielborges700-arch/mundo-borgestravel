@@ -210,8 +210,10 @@ function desenharCadeadosReinos() {
     const missaoFeita = missoes.includes(bloco.id);
 
     let tipo = null;
-    if (!completo) tipo = "julgamento";
-    else if (!missaoFeita) tipo = "supremo";
+    // Julgamento já vencido nunca volta a ter cadeado, mesmo se o reino
+    // ganhar runas novas (as runas de cálculo) ainda não lidas.
+    if (!completo && !missaoFeita) tipo = "julgamento";
+    else if (completo && !missaoFeita) tipo = "supremo";
     if (!tipo) return;
     trancadosAgora[tipo].add(bloco.id); // o estado vale pra todos os reinos, mesmo os que não mostram nada
 
