@@ -202,6 +202,7 @@ async function abrir(navegador, url, viewport) {
     await missao("4.8", [["#rc48-sx", 0], ["#rc48-sy", 0], ["#rc48-txy", 40]]);
     await missao("5.7", [["#rc57-qual-momento", "clique"], ["#rc57-secao", 50], ["#rc57-pos", 10]]);
     await missao("5.8", [["#rc58-q", 50]]);
+    await missao("6.7", [["#rc67-w", 400]]);
 
     let grimorio = 0;
     if (window.grimorioMago) {
