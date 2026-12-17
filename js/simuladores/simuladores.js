@@ -734,7 +734,7 @@ function simuladorBloco3LeiDeHooke(painel) {
     <p class="js-texto-intro">
       Lei de Hooke (F = k × x): altere a rigidez e a extensão do cabo tendão:
     </p>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+    <div class="js-grade-duas">
       <div>
         <label class="js-rotulo-forte">Rigidez (k): <span id="valor-rigidez">5</span></label>
         <input class="js-largura-toda" id="slider-rigidez" type="range" min="1" max="10" value="5">
@@ -833,7 +833,7 @@ function simuladorBloco5MomentoFletor(painel) {
     <p class="js-texto-intro">
       Diagrama de Momento Fletor (M = P × L ÷ 4):
     </p>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+    <div class="js-grade-duas">
       <div>
         <label class="js-rotulo-forte">Vão da Viga (L): <span id="valor-vao">4</span>m</label>
         <input class="js-largura-toda" id="slider-vao" type="range" min="2" max="10" value="4">
@@ -878,7 +878,7 @@ function simuladorBloco6OrcamentoConstrutor(painel) {
     <p class="js-texto-intro">
       Orçamento do Construtor: distribua 100 pontos entre Estética e Segurança. Mas cuidado: na engenharia de verdade existe uma segurança mínima exigida por norma (no Brasil, a ABNT NBR 8681), e ela NÃO entra na troca. Abaixo dela, nenhuma beleza salva a obra!
     </p>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+    <div class="js-grade-duas">
       <div>
         <label class="js-rotulo-forte">Segurança 🛡️: <span id="valor-seguranca">50</span></label>
         <input class="js-largura-toda" id="slider-seguranca" type="range" min="10" max="90" value="50">

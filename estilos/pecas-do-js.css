@@ -60,3 +60,24 @@
 .js-botao-metade { flex: 1; padding: 0.3rem; font-size: 0.8rem; } /* botões lado a lado nos simuladores */
 .js-margem-meia { margin: 0.5rem 0; }                       /* linhas do resultado do Sprint e da Torre */
 .js-rotulo-forte { font-size: 0.75rem; font-weight: bold; }  /* rótulos dos simuladores */
+
+/* Janela larga das runas (texto da runa e Runa Negra).
+   Usado em: nucleo/app.js (2x) */
+.js-janela-larga {
+  max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto;
+  padding: 2rem; position: relative;
+}
+
+/* Caixas de pergaminho dentro das janelas (resultado, progresso) */
+.js-caixa { padding: 1rem; border-radius: 10px; }                           /* diário e julgamentos */
+.js-caixa-centro { padding: 1rem; border-radius: 10px; text-align: center; } /* fim do Sprint e da Torre */
+
+/* Textos e botões das janelas de jogo */
+.js-texto-nota { font-style: italic; opacity: 0.85; }                    /* frase de apresentação, em itálico */
+.js-enunciado { font-weight: bold; margin-bottom: 0.5rem; font-size: 0.85rem; } /* a pergunta do Sprint e da Torre */
+.js-margem-meia-pequena { margin: 0.5rem 0; font-size: 0.8rem; }         /* recorde e aviso de XP */
+.js-botao-repetir { margin-top: 0.5rem; font-size: 0.75rem; }            /* "Correr de novo" / "Subir de novo" */
+.js-botao-abaixo { display: block; margin-top: 0.75rem; font-size: 0.75rem; } /* botão logo abaixo de um texto */
+
+/* Duas colunas lado a lado nos simuladores */
+.js-grade-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }

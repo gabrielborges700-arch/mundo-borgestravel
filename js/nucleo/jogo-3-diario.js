@@ -203,10 +203,10 @@ function abrirModalDiario() {
 
     <div class="divisor-rune"></div>
 
-    <div class="painel-pergaminho-velho" style="padding:1rem; border-radius:10px;">
+    <div class="painel-pergaminho-velho js-caixa">
       <strong>👉 Próximo passo sugerido:</strong>
       <p style="margin:0.5rem 0 0;">${passo.texto}</p>
-      ${passo.acao ? '<button id="botao-proximo-passo" class="btn-gotico" style="display:block; margin-top:0.75rem; font-size:0.75rem;">Ir agora ➜</button>' : ""}
+      ${passo.acao ? '<button id="botao-proximo-passo" class="btn-gotico js-botao-abaixo">Ir agora ➜</button>' : ""}
     </div>
   `;
 

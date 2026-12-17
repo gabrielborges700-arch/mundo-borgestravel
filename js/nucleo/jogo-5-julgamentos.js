@@ -163,7 +163,7 @@ function montarModalJulgamento(bloco, perguntas, cfg) {
       ✕
     </button>
     <h2 class="font-display js-sem-margem-topo">${cfg.titulo}: ${(bloco.title.split("—")[1] || bloco.title).trim()}</h2>
-    <p style="font-style: italic; opacity: 0.85;">${cfg.intro}</p>
+    <p class="js-texto-nota">${cfg.intro}</p>
     <div class="divisor-rune"></div>
     <div id="lista-perguntas-${s}"></div>
     <button id="confirmar-${s}" class="btn-gotico" style="width:100%; margin-top:1rem;">Confirmar respostas</button>
@@ -234,7 +234,7 @@ function montarModalJulgamento(bloco, perguntas, cfg) {
         if (typeof somTocar === "function") somTocar("conquista");
       }
       resultadoEl.innerHTML = `
-        <div class="painel-pergaminho-velho" style="padding:1rem; border-radius:10px;">
+        <div class="painel-pergaminho-velho js-caixa">
           <strong>${acertos}/${perguntas.length} corretas — ${cfg.vitoria}</strong>
           <p style="margin-top:0.5rem; font-style:italic;">${cfg.falaVitoria}</p>
         </div>
@@ -243,7 +243,7 @@ function montarModalJulgamento(bloco, perguntas, cfg) {
     } else {
       const consolo = concederXPConsolo(cfg.chaveConsolo);
       resultadoEl.innerHTML = `
-        <div class="painel-pergaminho-velho" style="padding:1rem; border-radius:10px;">
+        <div class="painel-pergaminho-velho js-caixa">
           <strong>${acertos}/${perguntas.length} corretas — ${cfg.derrota}</strong>
           <p style="margin-top:0.5rem;">${cfg.falaDerrota}</p>
           ${consolo ? '<p style="margin-top:0.5rem;"><strong>✨ Seu esforço não foi em vão: +5 Poder Rúnico!</strong></p>' : ""}

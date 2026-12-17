@@ -273,10 +273,7 @@ function abrirModalRunaNegra(runaId) {
   overlay.classList.add("js-modal-fundo"); // visual em estilos/pecas-do-js.css
 
   const painel = criarElemento("div", "painel-leitura capitular modal-runa-negra");
-  painel.style.cssText = `
-    max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto;
-    padding: 2rem; position: relative;
-  `;
+  painel.classList.add("js-janela-larga");
 
   painel.innerHTML = `
     <button id="fechar-modal" aria-label="Fechar" class="btn-gotico js-botao-fechar">
@@ -284,7 +281,7 @@ function abrirModalRunaNegra(runaId) {
     </button>
 
     <h2 class="font-display js-sem-margem-topo">${runa.title}</h2>
-    <p style="font-style: italic; opacity: 0.85;">${runa.subtitle}</p>
+    <p class="js-texto-nota">${runa.subtitle}</p>
 
     <p>${runa.desc}</p>
 
@@ -301,7 +298,7 @@ function abrirModalRunaNegra(runaId) {
       <div class="painel-pergaminho-velho" style="padding: 1rem; border-radius: 10px; margin: 1rem 0;">
         <strong>🕯️ A lição:</strong> ${runa.licao.texto}
         ${runa.licao.runaId ? `
-          <button id="botao-runa-salvadora" class="btn-gotico" style="display:block; margin-top:0.75rem; font-size:0.75rem;">
+          <button id="botao-runa-salvadora" class="btn-gotico js-botao-abaixo">
             🔮 Estudar a runa salvadora (${runa.licao.runaId})
           </button>
         ` : ""}
@@ -632,10 +629,7 @@ function abrirModalRuna(runaId) {
   overlay.classList.add("js-modal-fundo"); // visual em estilos/pecas-do-js.css
 
   const painel = criarElemento("div", "painel-leitura capitular");
-  painel.style.cssText = `
-    max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto;
-    padding: 2rem; position: relative;
-  `;
+  painel.classList.add("js-janela-larga");
 
   painel.innerHTML = `
     <button id="fechar-modal" aria-label="Fechar" class="btn-gotico js-botao-fechar">
@@ -651,7 +645,7 @@ function abrirModalRuna(runaId) {
     ` : ""}
 
     <h2 class="font-display js-sem-margem-topo">${dadosRuna.title}</h2>
-    <p style="font-style: italic; opacity: 0.85;">${dadosRuna.subtitle}</p>
+    <p class="js-texto-nota">${dadosRuna.subtitle}</p>
 
     <p>${dadosRuna.desc}</p>
 
@@ -665,7 +659,7 @@ function abrirModalRuna(runaId) {
     ${dadosRuna.desafio ? `
       <div class="painel-pergaminho-velho" style="padding: 1rem; border-radius: 10px; margin: 1rem 0;">
         <strong>⚔️ Desafio:</strong> ${dadosRuna.desafio}
-        <button id="botao-desafio-resolvido" class="btn-gotico" style="display:block; margin-top:0.75rem; font-size:0.75rem;"
+        <button id="botao-desafio-resolvido" class="btn-gotico js-botao-abaixo"
           ${typeof desafioFoiResolvido === "function" && desafioFoiResolvido(runaId) ? "disabled" : ""}>
           ${typeof desafioFoiResolvido === "function" && desafioFoiResolvido(runaId) ? "✅ Desafio resolvido!" : "✅ Marcar como resolvido"}
         </button>
