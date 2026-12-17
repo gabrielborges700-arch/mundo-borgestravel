@@ -147,7 +147,13 @@
     aplicar();
     if (largo.addEventListener) largo.addEventListener("change", aplicar);
     else if (largo.addListener) largo.addListener(aplicar);
-    window.addEventListener("resize", medirBarra);
+    // resize dispara muitas vezes seguidas: mede uma vez por quadro
+    var medidaPendente = false;
+    window.addEventListener("resize", function () {
+      if (medidaPendente) return;
+      medidaPendente = true;
+      (window.requestAnimationFrame || setTimeout)(function () { medidaPendente = false; medirBarra(); });
+    });
     if (typeof ResizeObserver === "function") {
       var barra = document.getElementById("barra-navegacao");
       if (barra) new ResizeObserver(medirBarra).observe(barra);

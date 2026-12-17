@@ -77,7 +77,7 @@
       requestAnimationFrame(function () {
         pendente = false;
         var y = window.pageYOffset;
-        var giro = Math.max(-18, Math.min(18, (y - ultimoY) * 0.5));
+        var giro = limitarEntre((y - ultimoY) * 0.5, -18, 18); // kit comum (base.js)
         ultimoY = y;
         rosaFora.style.setProperty("--vida-giro", giro.toFixed(1) + "deg");
         clearTimeout(volta);

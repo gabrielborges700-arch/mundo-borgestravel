@@ -512,8 +512,9 @@
   function iniciar() { decorar(); vigiar(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
-  // a festa acaba à meia-noite: confere a cada minuto e ao voltar para a aba
-  setInterval(decorar, 60000);
+  // a festa acaba à meia-noite: confere a cada minuto (só com a aba à vista)
+  // e ao voltar para a aba
+  setInterval(function () { if (!document.hidden) decorar(); }, 60000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) decorar(); });
 
   window.estradasReino = {

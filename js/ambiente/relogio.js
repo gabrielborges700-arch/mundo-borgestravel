@@ -153,7 +153,8 @@
   depoisDeRodar("aposRenderizarBlocos", function () { decorar(); });
   decorar();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorar);
-  setInterval(decorar, 60000);
+  // a cada minuto, só com a aba à vista (ao voltar para ela, o visibilitychange redecora)
+  setInterval(function () { if (!document.hidden) decorar(); }, 60000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) decorar(); });
 
   window.relogioReino = {

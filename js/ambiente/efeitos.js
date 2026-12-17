@@ -68,6 +68,9 @@ function ativarParallax() {
   const estrelas = document.querySelectorAll(".estrela");
   if (!lua) return;
 
+  // pequenas variações entre estrelas pra não moverem todas iguais
+  // (calculadas uma vez só, não a cada quadro da rolagem)
+  const fatores = Array.from(estrelas, (estrela, i) => 0.03 + (i % 5) * 0.005);
   let ticking = false;
 
   window.addEventListener("scroll", () => {
@@ -78,9 +81,7 @@ function ativarParallax() {
       const scrollY = window.scrollY;
       lua.style.transform = `translateY(${scrollY * 0.08}px)`;
       estrelas.forEach((estrela, i) => {
-        // pequenas variações entre estrelas pra não moverem todas iguais
-        const fator = 0.03 + (i % 5) * 0.005;
-        estrela.style.transform = `translateY(${scrollY * fator}px)`;
+        estrela.style.transform = `translateY(${scrollY * fatores[i]}px)`;
       });
       ticking = false;
     });
