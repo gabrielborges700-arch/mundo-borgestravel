@@ -5,8 +5,16 @@
  *   5.8  Domando o Osso Extra    (Reino dos Esqueletos)  método das forças, Cross e a rótula plástica
  *
  * Quem põe as runas no jogo é o motor (js/calculo/motor.js), que carrega
- * antes deste arquivo. Tirar a linha deste arquivo no index.html desfaz só
- * esta etapa.
+ * antes deste arquivo. Cada calculadora é feita do mesmo jeito da etapa 1:
+ * calcNN só liga as partes (montar, conta, desenhar, mostrador, passos,
+ * julgar), na ordem do roteiro escrito acima dela.
+ *
+ * MAPA DO ARQUIVO (procure pelos títulos "// ---------- ... ----------"):
+ *   5.7 — A Carga Que Anda       a ponte, o caminhão TB-450 e a linha de influência
+ *   5.8 — Domando o Osso Extra   a viga de 2 vãos: forças, Cross e a rótula plástica
+ *   Os textos, as fichas e as perguntas do Grimório
+ *
+ * Tirar a linha deste arquivo no index.html desfaz só esta etapa.
  */
 (function () {
   "use strict";
@@ -15,9 +23,7 @@
   var F = runasCalculo.formato, n = F.n, s3 = F.s3, curto = F.curto, d1 = F.d1;
   var LARANJA = "#c75b12";
 
-  // =====================================================================
-  // 5.7 — A CARGA QUE ANDA (linhas de influência)
-  // =====================================================================
+  // ---------- 5.7 — A Carga Que Anda ----------
   // O veículo-tipo TB-450 da NBR 7188: 3 eixos de 150 kN, a 1,5 m um do outro
   var EIXO = 150, ESPACO = 1.5;
 
@@ -38,8 +44,22 @@
     reacao: { nome: "Reação no apoio A", leg: "reação no apoio A", un: "kN", casas: 3 },
   };
 
+  // Roteiro: montar57 → a cada mudança: ler57 (o fim do trilho acompanha o
+  // vão) → conta57 → desenhar57 (ponte57, caminhao57, linha57) →
+  // mostrador57 e passos57 → julgar57.
   function calc57(painel, K) {
-    var TINTA = K.cores.TINTA;
+    var tela = montar57(painel, K);
+    K.aoMudar(tela.m, function () {
+      var v = ler57(tela);
+      var r = conta57(v);
+      desenhar57(K, tela, v, r);
+      K.mostrar(tela.m, mostrador57(v, r));
+      tela.conta.mostrar(passos57(v, r));
+      julgar57(K, tela, v, r);
+    });
+  }
+
+  function montar57(painel, K) {
     var m = K.moldura(painel, {
       id: "5.7", larg: 600, alt: 280,
       prancha: ["XXXVI", "Da ponte, do caminhão que passa e do mapa que diz onde ele pesa mais"],
@@ -48,139 +68,196 @@
       missao: "com o momento na seção do meio do vão (50%), ache a posição do caminhão que faz o MAIOR momento.",
       nota: "O caminhão é o da NBR 7188, sem a 'multidão' de 5 kN/m² em volta dele e sem o coeficiente de impacto, para a conta ficar curta. A ponte é uma viga simples, apoiada nas duas pontas.",
     });
-    var svg = m.svg;
-    var qual = K.escolha(m, { id: "rc57-qual", nome: "Esforço", valor: "momento",
+    var tela = { m: m };
+    tela.qual = K.escolha(m, { id: "rc57-qual", nome: "Esforço", valor: "momento",
       opcoes: [["momento", "Momento na seção"], ["cortante", "Cortante na seção"], ["reacao", "Reação no apoio A"]] });
-    var vao = K.slider(m, { id: "rc57-vao", rotulo: "Vão da ponte (L)", nome: "Vão da ponte, em metros",
+    tela.vao = K.slider(m, { id: "rc57-vao", rotulo: "Vão da ponte (L)", nome: "Vão da ponte, em metros",
       min: 10, max: 40, passo: 2, valor: 20, texto: function (v) { return n(v) + " m"; } });
-    var secao = K.slider(m, { id: "rc57-secao", rotulo: "Seção estudada (a)", nome: "Posição da seção estudada, em porcentagem do vão",
+    tela.secao = K.slider(m, { id: "rc57-secao", rotulo: "Seção estudada (a)", nome: "Posição da seção estudada, em porcentagem do vão",
       min: 0, max: 100, passo: 5, valor: 50, texto: function (v) { return v + "% do vão"; } });
-    var pos = K.slider(m, { id: "rc57-pos", rotulo: "Posição do caminhão (eixo do meio)", nome: "Posição do eixo do meio do caminhão, em metros a partir do apoio A",
+    tela.pos = K.slider(m, { id: "rc57-pos", rotulo: "Posição do caminhão (eixo do meio)", nome: "Posição do eixo do meio do caminhão, em metros a partir do apoio A",
       min: -3, max: 23, passo: 0.5, valor: 4, texto: function (v) { return curto(v) + " m"; } });
-    var conta = K.passos(m);
-    var g = K.el("g", null, svg);
+    tela.conta = K.passos(m);
+    tela.g = K.el("g", null, m.svg);
+    return tela;
+  }
 
-    K.aoMudar(m, function () {
-      var tipo = qual.valor(), E = ESFORCOS[tipo];
-      var L = Number(vao.value), pct = Number(secao.value), a = L * pct / 100;
-      // o caminhão pode entrar e sair da ponte: o fim do trilho acompanha o vão
-      if (Number(pos.max) !== L + 3) {
-        pos.max = L + 3;
-        pos.dispatchEvent(new Event("input", { bubbles: true }));
-      }
-      var p = Number(pos.value);
-      var xs = [p - ESPACO, p, p + ESPACO];
-      var etas = xs.map(function (x) { return eta(tipo, x, L, a); });
-      var V = EIXO * (etas[0] + etas[1] + etas[2]);
-      // o pior caso (o maior em tamanho, com o seu sinal), procurado de meio em meio metro, o passo do controle
-      var pior = 0;
-      for (var t = -3; t <= L + 3 + 1e-9; t += 0.5) {
-        var v = efeito(tipo, t, L, a);
-        if (Math.abs(v) > Math.abs(pior) + 1e-9) pior = v;
-      }
-      var noPior = pior !== 0 && Math.abs(Math.abs(V) - Math.abs(pior)) < 1e-6;
-      var naPonte = xs.some(function (x) { return x >= 0 && x <= L; });
+  // Lê os controles. O caminhão pode entrar e sair da ponte: o fim do
+  // trilho (o máximo do slider) acompanha o vão.
+  function ler57(tela) {
+    var tipo = tela.qual.valor();
+    var L = Number(tela.vao.value), pct = Number(tela.secao.value);
+    if (Number(tela.pos.max) !== L + 3) {
+      tela.pos.max = L + 3;
+      tela.pos.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    return { tipo: tipo, E: ESFORCOS[tipo], L: L, pct: pct, a: L * pct / 100, p: Number(tela.pos.value) };
+  }
 
-      // ---- desenho ----
-      g.innerHTML = "";
-      var XA = 70, XB = 530, YD = 118, esc = (XB - XA) / L;
-      var px = function (x) { return XA + x * esc; };
-      // cabeceiras (aterros) e a ponte
-      K.el("rect", { x: 0, y: YD, width: XA - 6, height: 34, class: "sv-pedra" }, g);
-      K.el("rect", { x: XB + 6, y: YD, width: 600 - XB - 6, height: 34, class: "sv-pedra" }, g);
-      K.el("rect", { x: XA, y: YD, width: XB - XA, height: 10, fill: "#b9b2a4", stroke: TINTA, "stroke-width": 1.6 }, g);
-      K.apoio(g, XA, YD + 10, false);
-      K.apoio(g, XB, YD + 10, true);
-      K.texto(g, XA - 12, YD + 50, "A", { class: "sv-rotulo", "text-anchor": "end" });
-      K.texto(g, XB + 12, YD + 50, "B", { class: "sv-rotulo" });
-      // a escala da linha de influência: o pico fica 46 abaixo da linha de base
-      var YL = 206, pico = tipo === "reacao" ? 1 : tipo === "momento" ? a * (L - a) / L : Math.max(a / L, (L - a) / L);
-      var k = pico > 1e-9 ? 46 / pico : 0;
-      // a seção estudada (a linha para no pico do momento, ou no degrau da cortante; na reação, só aponta o apoio)
-      var xs0 = tipo === "reacao" ? XA : px(a);
-      K.el("line", { x1: d1(xs0), y1: 52, x2: d1(xs0), y2: tipo === "reacao" ? YD - 2 : tipo === "momento" ? d1(YL + pico * k) : YL, stroke: "#5a4228", "stroke-width": 1.2, "stroke-dasharray": "5 4", opacity: 0.8 }, g);
-      K.texto(g, d1(xs0), 46, tipo === "reacao" ? "apoio A" : "seção a", { "text-anchor": xs0 < 120 ? "start" : xs0 > 480 ? "end" : "middle" });
-      // o caminhão (anda para a direita): carroceria, cabine e 3 eixos
-      var r1 = px(xs[0]), r3 = px(xs[2]);
-      K.el("rect", { x: d1(r1 - 12), y: 80, width: d1(Math.max(20, r3 - r1 + 4)), height: 26, rx: 2, fill: "#d9c49a", stroke: TINTA, "stroke-width": 1.6 }, g);
-      K.el("path", { d: "M" + d1(r3 - 6) + " 106V88h14l8 10v8z", fill: "#c75b12", stroke: TINTA, "stroke-width": 1.6, "stroke-linejoin": "round" }, g);
-      xs.forEach(function (x) {
-        K.el("circle", { cx: d1(px(x)), cy: YD - 7, r: 7, fill: "#3b3b3b", stroke: TINTA, "stroke-width": 1.4 }, g);
-      });
-      K.texto(g, d1((r1 + r3) / 2), 72, "3 × 150 kN", { class: "sv-valor rc-halo", "text-anchor": "middle" });
-      // a linha de influência (positivo para baixo)
-      var desenhoLI = { fill: "rgba(199, 91, 18, 0.18)", stroke: LARANJA, "stroke-width": 1.8, "stroke-linejoin": "round" };
-      K.el("line", { x1: XA, y1: YL, x2: XB, y2: YL, stroke: TINTA, "stroke-width": 1.4 }, g);
-      if (tipo === "reacao") {
-        K.el("path", Object.assign({ d: "M" + XA + " " + YL + "V" + d1(YL + k) + "L" + XB + " " + YL + "Z" }, desenhoLI), g);
-      } else if (tipo === "momento") {
-        K.el("path", Object.assign({ d: "M" + XA + " " + YL + "L" + d1(px(a)) + " " + d1(YL + pico * k) + "L" + XB + " " + YL + "Z" }, desenhoLI), g);
-      } else {
-        K.el("path", Object.assign({ d: "M" + XA + " " + YL + "L" + d1(px(a)) + " " + d1(YL - (a / L) * k) + "V" + YL + "Z" }, desenhoLI), g);
-        K.el("path", Object.assign({ d: "M" + d1(px(a)) + " " + YL + "V" + d1(YL + ((L - a) / L) * k) + "L" + XB + " " + YL + "Z" }, desenhoLI), g);
-      }
-      // os valores da linha (com contorno de papel: as linhas dos eixos podem passar por eles)
-      var rotulo = function (x, y, t, ancora) { K.texto(g, d1(x), d1(y), t, { class: "sv-texto sv-numero rc-halo", "text-anchor": ancora || "middle" }); };
-      var xRot = Math.min(Math.max(xs0, XA + 30), XB - 30);
-      if (tipo === "momento" && pico > 1e-9) rotulo(xRot, YL + pico * k + 16, "pico " + n(pico, 2) + " m");
-      if (tipo === "reacao") rotulo(xRot, YL + k + 16, "pico " + n(1, 3));
-      if (tipo === "cortante") {
-        if (L - a > 1e-9) rotulo(xRot, YL + ((L - a) / L) * k + 16, "+" + n((L - a) / L, 3));
-        if (a > 1e-9) rotulo(px(a) - 4, YL - (a / L) * k - 6, n(-a / L, 3), "end");
-      }
-      // a leitura embaixo de cada eixo
-      xs.forEach(function (x, i) {
-        if (x < 0 || x > L) return;
-        K.el("line", { x1: d1(px(x)), y1: YD + 12, x2: d1(px(x)), y2: d1(YL + etas[i] * k), stroke: "#3b3b3b", "stroke-width": 1, "stroke-dasharray": "2 3" }, g);
-        K.el("circle", { cx: d1(px(x)), cy: d1(YL + etas[i] * k), r: 4, fill: "#3b3b3b" }, g);
-      });
-      K.texto(g, 300, 18, "embaixo, a linha de influência: " + E.leg, { class: "sv-texto sv-numero", "text-anchor": "middle" });
+  // Onde está cada eixo, a leitura da linha embaixo dele, o esforço de agora
+  // e o pior caso (o maior em tamanho, com o seu sinal), procurado de meio em
+  // meio metro, o passo do controle
+  function conta57(v) {
+    var tipo = v.tipo, L = v.L, a = v.a, r = {};
+    r.xs = [v.p - ESPACO, v.p, v.p + ESPACO];
+    r.etas = r.xs.map(function (x) { return eta(tipo, x, L, a); });
+    r.V = EIXO * (r.etas[0] + r.etas[1] + r.etas[2]);
+    r.pior = 0;
+    for (var t = -3; t <= L + 3 + 1e-9; t += 0.5) {
+      var e = efeito(tipo, t, L, a);
+      if (Math.abs(e) > Math.abs(r.pior) + 1e-9) r.pior = e;
+    }
+    r.noPior = r.pior !== 0 && Math.abs(Math.abs(r.V) - Math.abs(r.pior)) < 1e-6;
+    r.naPonte = r.xs.some(function (x) { return x >= 0 && x <= L; });
+    // o pico da linha de influência (o ponto mais fundo do desenho)
+    r.pico = tipo === "reacao" ? 1 : tipo === "momento" ? a * (L - a) / L : Math.max(a / L, (L - a) / L);
+    return r;
+  }
 
-      // ---- números e conta ----
-      K.mostrar(m, [
-        [E.nome, n(V, tipo === "momento" ? 0 : 1) + " " + E.un],
-        ["O pior caso", n(pior, tipo === "momento" ? 0 : 1) + " " + E.un],
-        ["Eixos na ponte", xs.filter(function (x) { return x >= 0 && x <= L; }).length + " de 3"],
-      ]);
-      var lin;
-      if (tipo === "momento") lin = { t: "A linha de influência do momento na seção a = " + curto(a) + " m: quanto vale o momento ali quando 1 kN passa no ponto x.",
-        c: "η = x·(L − a) ÷ L antes da seção · η = a·(L − x) ÷ L depois · pico: " + curto(a) + " × " + curto(L - a) + " ÷ " + curto(L) + " = <b>" + n(pico, 2) + " m</b>" };
-      else if (tipo === "cortante") lin = { t: "A linha de influência da cortante na seção a = " + curto(a) + " m: um degrau de 1 bem na seção.",
-        c: "η = −x ÷ L antes da seção · η = (L − x) ÷ L depois" };
-      else lin = { t: "A linha de influência da reação no apoio A: vale 1 em cima do apoio A e 0 em cima do B.",
-        c: "η = (L − x) ÷ L" };
-      var nomes = ["x₁", "x₂", "x₃"], nEta = ["η₁", "η₂", "η₃"];
-      conta.mostrar([
-        lin,
-        { t: "Onde está cada eixo (a 1,5 m um do outro; fora da ponte, não conta):",
-          c: xs.map(function (x, i) { return nomes[i] + " = " + curto(x) + " m" + (x < 0 || x > L ? " (fora)" : ""); }).join(" · ") },
-        { t: "A leitura da linha embaixo de cada eixo:",
-          c: etas.map(function (e, i) { return nEta[i] + " = " + n(e, E.casas); }).join(" · ") + (tipo === "momento" ? " (em m)" : "") },
-        { t: "Cada eixo pesa 150 kN: some peso × leitura.",
-          c: "150 × (" + etas.map(function (e, i) { return i === 0 ? n(e, E.casas) : (e < 0 ? " − " : " + ") + n(Math.abs(e), E.casas); }).join("") + ") = <b>" + n(V, tipo === "momento" ? 0 : 1) + " " + E.un + "</b>" },
-        { t: "O pior caso deste esforço: o maior valor, para cima ou para baixo (procurado de meio em meio metro). Ache a posição que dá esse valor!",
-          c: "<b>" + n(pior, tipo === "momento" ? 0 : 1) + " " + E.un + "</b>" + (noPior ? " · achou: eixo do meio em x = " + curto(p) + " m" : "") },
-      ]);
+  // A ponte, a seção estudada, o caminhão e a linha de influência. Medidas
+  // do desenho: a ponte vai de XA a XB na altura YD; a linha de influência
+  // tem a base em YL e o pico 46 abaixo dela (escala k).
+  function desenhar57(K, tela, v, r) {
+    var g = tela.g, tipo = v.tipo, L = v.L, a = v.a;
+    g.innerHTML = "";
+    var geo = { XA: 70, XB: 530, YD: 118, YL: 206 };
+    var esc = (geo.XB - geo.XA) / L;
+    geo.px = function (x) { return geo.XA + x * esc; };
+    geo.k = r.pico > 1e-9 ? 46 / r.pico : 0;
+    ponte57(K, g, geo);
+    // a seção estudada (a linha para no pico do momento, ou no degrau da cortante; na reação, só aponta o apoio)
+    geo.xs0 = tipo === "reacao" ? geo.XA : geo.px(a);
+    K.el("line", { x1: d1(geo.xs0), y1: 52, x2: d1(geo.xs0), y2: tipo === "reacao" ? geo.YD - 2 : tipo === "momento" ? d1(geo.YL + r.pico * geo.k) : geo.YL, stroke: "#5a4228", "stroke-width": 1.2, "stroke-dasharray": "5 4", opacity: 0.8 }, g);
+    K.texto(g, d1(geo.xs0), 46, tipo === "reacao" ? "apoio A" : "seção a", { "text-anchor": geo.xs0 < 120 ? "start" : geo.xs0 > 480 ? "end" : "middle" });
+    caminhao57(K, g, geo, r);
+    linha57(K, g, geo, v, r);
+    K.texto(g, 300, 18, "embaixo, a linha de influência: " + v.E.leg, { class: "sv-texto sv-numero", "text-anchor": "middle" });
+  }
 
-      if (tipo === "momento" && (pct === 0 || pct === 100)) K.veredito(m, "neutro", "Com a seção em cima de um apoio, o momento da viga simples é sempre zero, passe o caminhão por onde passar. Escolha uma seção dentro do vão.");
-      else if (!naPonte) K.veredito(m, "neutro", "O caminhão está fora da ponte: nenhum esforço. Traga-o para cima do vão.");
-      else if (noPior) K.veredito(m, "perigo", "Esta é a posição mais perigosa para este esforço: " + n(V, tipo === "momento" ? 0 : 1) + " " + E.un + ". É com ela que a ponte é calculada.");
-      else K.veredito(m, "alerta", "Agora: " + n(V, tipo === "momento" ? 0 : 1) + " " + E.un + ". O pior caso chega a " + n(pior, tipo === "momento" ? 0 : 1) + " " + E.un + ": continue procurando.");
+  // As cabeceiras (aterros), o tabuleiro e os apoios A e B
+  function ponte57(K, g, geo) {
+    var TINTA = K.cores.TINTA, XA = geo.XA, XB = geo.XB, YD = geo.YD;
+    K.el("rect", { x: 0, y: YD, width: XA - 6, height: 34, class: "sv-pedra" }, g);
+    K.el("rect", { x: XB + 6, y: YD, width: 600 - XB - 6, height: 34, class: "sv-pedra" }, g);
+    K.el("rect", { x: XA, y: YD, width: XB - XA, height: 10, fill: "#b9b2a4", stroke: TINTA, "stroke-width": 1.6 }, g);
+    K.apoio(g, XA, YD + 10, false);
+    K.apoio(g, XB, YD + 10, true);
+    K.texto(g, XA - 12, YD + 50, "A", { class: "sv-rotulo", "text-anchor": "end" });
+    K.texto(g, XB + 12, YD + 50, "B", { class: "sv-rotulo" });
+  }
 
-      if (tipo === "momento" && pct === 50 && noPior) {
-        K.cumprir(m, "O eixo do meio bem em cima do pico da linha, no meio do vão: é o pior lugar para o momento.");
-      }
+  // O caminhão (anda para a direita): carroceria, cabine e 3 eixos
+  function caminhao57(K, g, geo, r) {
+    var TINTA = K.cores.TINTA, xs = r.xs, YD = geo.YD;
+    var r1 = geo.px(xs[0]), r3 = geo.px(xs[2]);
+    K.el("rect", { x: d1(r1 - 12), y: 80, width: d1(Math.max(20, r3 - r1 + 4)), height: 26, rx: 2, fill: "#d9c49a", stroke: TINTA, "stroke-width": 1.6 }, g);
+    K.el("path", { d: "M" + d1(r3 - 6) + " 106V88h14l8 10v8z", fill: "#c75b12", stroke: TINTA, "stroke-width": 1.6, "stroke-linejoin": "round" }, g);
+    xs.forEach(function (x) {
+      K.el("circle", { cx: d1(geo.px(x)), cy: YD - 7, r: 7, fill: "#3b3b3b", stroke: TINTA, "stroke-width": 1.4 }, g);
+    });
+    K.texto(g, d1((r1 + r3) / 2), 72, "3 × 150 kN", { class: "sv-valor rc-halo", "text-anchor": "middle" });
+  }
+
+  // A linha de influência (positivo para baixo), os valores dela e a
+  // leitura embaixo de cada eixo que está na ponte
+  function linha57(K, g, geo, v, r) {
+    var TINTA = K.cores.TINTA, tipo = v.tipo, L = v.L, a = v.a, pico = r.pico;
+    var XA = geo.XA, XB = geo.XB, YD = geo.YD, YL = geo.YL, k = geo.k, px = geo.px, xs0 = geo.xs0;
+    var desenhoLI = { fill: "rgba(199, 91, 18, 0.18)", stroke: LARANJA, "stroke-width": 1.8, "stroke-linejoin": "round" };
+    K.el("line", { x1: XA, y1: YL, x2: XB, y2: YL, stroke: TINTA, "stroke-width": 1.4 }, g);
+    if (tipo === "reacao") {
+      K.el("path", Object.assign({ d: "M" + XA + " " + YL + "V" + d1(YL + k) + "L" + XB + " " + YL + "Z" }, desenhoLI), g);
+    } else if (tipo === "momento") {
+      K.el("path", Object.assign({ d: "M" + XA + " " + YL + "L" + d1(px(a)) + " " + d1(YL + pico * k) + "L" + XB + " " + YL + "Z" }, desenhoLI), g);
+    } else {
+      K.el("path", Object.assign({ d: "M" + XA + " " + YL + "L" + d1(px(a)) + " " + d1(YL - (a / L) * k) + "V" + YL + "Z" }, desenhoLI), g);
+      K.el("path", Object.assign({ d: "M" + d1(px(a)) + " " + YL + "V" + d1(YL + ((L - a) / L) * k) + "L" + XB + " " + YL + "Z" }, desenhoLI), g);
+    }
+    // os valores da linha (com contorno de papel: as linhas dos eixos podem passar por eles)
+    var rotulo = function (x, y, t, ancora) { K.texto(g, d1(x), d1(y), t, { class: "sv-texto sv-numero rc-halo", "text-anchor": ancora || "middle" }); };
+    var xRot = Math.min(Math.max(xs0, XA + 30), XB - 30);
+    if (tipo === "momento" && pico > 1e-9) rotulo(xRot, YL + pico * k + 16, "pico " + n(pico, 2) + " m");
+    if (tipo === "reacao") rotulo(xRot, YL + k + 16, "pico " + n(1, 3));
+    if (tipo === "cortante") {
+      if (L - a > 1e-9) rotulo(xRot, YL + ((L - a) / L) * k + 16, "+" + n((L - a) / L, 3));
+      if (a > 1e-9) rotulo(px(a) - 4, YL - (a / L) * k - 6, n(-a / L, 3), "end");
+    }
+    // a leitura embaixo de cada eixo
+    r.xs.forEach(function (x, i) {
+      if (x < 0 || x > L) return;
+      K.el("line", { x1: d1(px(x)), y1: YD + 12, x2: d1(px(x)), y2: d1(YL + r.etas[i] * k), stroke: "#3b3b3b", "stroke-width": 1, "stroke-dasharray": "2 3" }, g);
+      K.el("circle", { cx: d1(px(x)), cy: d1(YL + r.etas[i] * k), r: 4, fill: "#3b3b3b" }, g);
     });
   }
 
-  // =====================================================================
-  // 5.8 — DOMANDO O OSSO EXTRA (viga contínua de 2 vãos)
-  // =====================================================================
+  // Um esforço com as casas do seu tipo (momento sem casas, os outros com 1) e a unidade
+  function valor57(v, x) { return n(x, v.tipo === "momento" ? 0 : 1) + " " + v.E.un; }
+
+  function mostrador57(v, r) {
+    return [
+      [v.E.nome, valor57(v, r.V)],
+      ["O pior caso", valor57(v, r.pior)],
+      ["Eixos na ponte", r.xs.filter(function (x) { return x >= 0 && x <= v.L; }).length + " de 3"],
+    ];
+  }
+
+  function passos57(v, r) {
+    var tipo = v.tipo, E = v.E, L = v.L, a = v.a, xs = r.xs, etas = r.etas;
+    var lin;
+    if (tipo === "momento") lin = { t: "A linha de influência do momento na seção a = " + curto(a) + " m: quanto vale o momento ali quando 1 kN passa no ponto x.",
+      c: "η = x·(L − a) ÷ L antes da seção · η = a·(L − x) ÷ L depois · pico: " + curto(a) + " × " + curto(L - a) + " ÷ " + curto(L) + " = <b>" + n(r.pico, 2) + " m</b>" };
+    else if (tipo === "cortante") lin = { t: "A linha de influência da cortante na seção a = " + curto(a) + " m: um degrau de 1 bem na seção.",
+      c: "η = −x ÷ L antes da seção · η = (L − x) ÷ L depois" };
+    else lin = { t: "A linha de influência da reação no apoio A: vale 1 em cima do apoio A e 0 em cima do B.",
+      c: "η = (L − x) ÷ L" };
+    var nomes = ["x₁", "x₂", "x₃"], nEta = ["η₁", "η₂", "η₃"];
+    return [
+      lin,
+      { t: "Onde está cada eixo (a 1,5 m um do outro; fora da ponte, não conta):",
+        c: xs.map(function (x, i) { return nomes[i] + " = " + curto(x) + " m" + (x < 0 || x > L ? " (fora)" : ""); }).join(" · ") },
+      { t: "A leitura da linha embaixo de cada eixo:",
+        c: etas.map(function (e, i) { return nEta[i] + " = " + n(e, E.casas); }).join(" · ") + (tipo === "momento" ? " (em m)" : "") },
+      { t: "Cada eixo pesa 150 kN: some peso × leitura.",
+        c: "150 × (" + etas.map(function (e, i) { return i === 0 ? n(e, E.casas) : (e < 0 ? " − " : " + ") + n(Math.abs(e), E.casas); }).join("") + ") = <b>" + valor57(v, r.V) + "</b>" },
+      { t: "O pior caso deste esforço: o maior valor, para cima ou para baixo (procurado de meio em meio metro). Ache a posição que dá esse valor!",
+        c: "<b>" + valor57(v, r.pior) + "</b>" + (r.noPior ? " · achou: eixo do meio em x = " + curto(v.p) + " m" : "") },
+    ];
+  }
+
+  // O veredito (fora da ponte, pior caso ou continue procurando) e a missão do meio do vão
+  function julgar57(K, tela, v, r) {
+    var m = tela.m, tipo = v.tipo, pct = v.pct;
+    if (tipo === "momento" && (pct === 0 || pct === 100)) K.veredito(m, "neutro", "Com a seção em cima de um apoio, o momento da viga simples é sempre zero, passe o caminhão por onde passar. Escolha uma seção dentro do vão.");
+    else if (!r.naPonte) K.veredito(m, "neutro", "O caminhão está fora da ponte: nenhum esforço. Traga-o para cima do vão.");
+    else if (r.noPior) K.veredito(m, "perigo", "Esta é a posição mais perigosa para este esforço: " + valor57(v, r.V) + ". É com ela que a ponte é calculada.");
+    else K.veredito(m, "alerta", "Agora: " + valor57(v, r.V) + ". O pior caso chega a " + valor57(v, r.pior) + ": continue procurando.");
+
+    if (tipo === "momento" && pct === 50 && r.noPior) {
+      K.cumprir(m, "O eixo do meio bem em cima do pico da linha, no meio do vão: é o pior lugar para o momento.");
+    }
+  }
+
+  // ---------- 5.8 — Domando o Osso Extra ----------
   var MP = 150;                   // kN·m: a viga deste modelo vira rótula com esse momento
   var QC = 6 + Math.sqrt(32);     // 11,66: um vão desaba com q = QC·Mp ÷ L²
 
+  // Roteiro: montar58 → a cada mudança: lê L1, L2 e q → conta58 (a fase:
+  // elástica, rótula ou colapso) → desenhar58 (carga58, viga58, momentos58)
+  // → mostrador58 → passos58 (forças ou Cross, + a parte plástica) → julgar58.
   function calc58(painel, K) {
-    var TINTA = K.cores.TINTA, CIANO = K.cores.CIANO, VERMELHO = K.cores.VERMELHO;
+    var tela = montar58(painel, K);
+    K.aoMudar(tela.m, function () {
+      var L1 = Number(tela.l1.value), L2 = Number(tela.l2.value);
+      var v = { L1: L1, L2: L2, q: Number(tela.carga.value), L: L1 + L2 };
+      var r = conta58(v);
+      desenhar58(K, tela, v, r);
+      K.mostrar(tela.m, mostrador58(v, r));
+      tela.conta.mostrar(passos58(tela.metodo.valor(), v, r));
+      julgar58(K, tela, v, r);
+    });
+  }
+
+  function montar58(painel, K) {
     var m = K.moldura(painel, {
       id: "5.8", larg: 600, alt: 280,
       prancha: ["XXXVII", "Da viga de dois vãos, do apoio que sobra e da rótula que avisa"],
@@ -189,163 +266,213 @@
       missao: "com os dois vãos de 5 m, ache a carga em que nasce a 1ª rótula plástica, e repare que a viga ainda não cai.",
       nota: "As contas são as de verdade, para uma viga com a mesma rigidez E·I nos dois vãos. O momento de plastificação Mp = 150 kN·m é <b>deste modelo</b>, perto de um perfil de aço médio.",
     });
-    var svg = m.svg;
-    var metodo = K.escolha(m, { id: "rc58-metodo", nome: "Como resolver", valor: "forcas", opcoes: [["forcas", "Método das forças"], ["cross", "Processo de Cross"]] });
-    var l1 = K.slider(m, { id: "rc58-l1", rotulo: "Vão 1 (L1)", nome: "Vão 1, em metros", min: 2, max: 10, passo: 0.5, valor: 5, texto: function (v) { return n(v, 1) + " m"; } });
-    var l2 = K.slider(m, { id: "rc58-l2", rotulo: "Vão 2 (L2)", nome: "Vão 2, em metros", min: 2, max: 10, passo: 0.5, valor: 5, texto: function (v) { return n(v, 1) + " m"; } });
-    var carga = K.slider(m, { id: "rc58-q", rotulo: "Carga distribuída (q)", nome: "Carga distribuída, em quilonewtons por metro", min: 0, max: 100, passo: 1, valor: 20, texto: function (v) { return n(v) + " kN/m"; } });
-    var conta = K.passos(m);
-    var g = K.el("g", null, svg);
-
-    K.aoMudar(m, function () {
-      var L1 = Number(l1.value), L2 = Number(l2.value), q = Number(carga.value), L = L1 + L2;
-      var fator = (L1 * L1 - L1 * L2 + L2 * L2) / 8;     // M_B = fator · q
-      var MBel = fator * q;
-      var qy = MP / fator, Lmaior = Math.max(L1, L2), qc = QC * MP / (Lmaior * Lmaior);
-      var fase = q === 0 || q < qy - 1e-9 ? "elastica" : q < qc - 1e-9 ? "rotula" : "colapso";
-      var qD = fase === "colapso" ? qc : q;                 // no colapso, desenha o mecanismo
-      var MB = fase === "elastica" ? MBel : MP;
-      var RA = q > 0 ? qD * L1 / 2 - MB / L1 : 0, RC = q > 0 ? qD * L2 / 2 - MB / L2 : 0, RB = qD * L - RA - RC;
-      if (q === 0) RB = 0;
-      var momento = function (x) { // momento (positivo = traciona embaixo) no ponto x
-        if (q === 0) return 0;
-        if (x <= L1) return RA * x - qD * x * x / 2;
-        var xr = L - x;
-        return RC * xr - qD * xr * xr / 2;
-      };
-
-      // ---- desenho ----
-      g.innerHTML = "";
-      var XA = 40, XC = 560, YV = 100, esc = (XC - XA) / L;
-      var px = function (x) { return XA + x * esc; };
-      var XB = px(L1);
-      // a carga distribuída
-      if (q > 0) {
-        var nSetas = Math.max(6, Math.round((XC - XA) / 26));
-        K.el("line", { x1: XA, y1: 56, x2: XC, y2: 56, stroke: LARANJA, "stroke-width": 1.6 }, g);
-        for (var i = 0; i <= nSetas; i++) {
-          var xx = XA + i * (XC - XA) / nSetas;
-          K.seta(g, xx, 56, xx, YV - 2, LARANJA, 1.6);
-        }
-        K.texto(g, 300, 46, "q = " + n(q) + " kN/m", { class: "sv-valor", "text-anchor": "middle" });
-      }
-      // a viga (no colapso, o vão maior dobra na rótula do vão)
-      var critico = L1 >= L2 ? 1 : 2, qualVao = L1 === L2 ? "num dos vãos" : "no vão maior";
-      var xRot = critico === 1 ? (Math.SQRT2 - 1) * L1 : L - (Math.SQRT2 - 1) * L2;
-      if (fase === "colapso") {
-        var xOut = critico === 1 ? XA : XC;
-        K.el("path", { d: "M" + d1(xOut) + " " + YV + "L" + d1(px(xRot)) + " " + (YV + 22) + "L" + d1(XB) + " " + YV, fill: "none", stroke: VERMELHO, "stroke-width": 10, "stroke-linejoin": "round" }, g);
-        var xOut2 = critico === 1 ? XC : XA;
-        K.el("rect", { x: d1(Math.min(XB, xOut2)), y: YV - 5, width: d1(Math.abs(xOut2 - XB)), height: 10, fill: "#9aa7b1", stroke: TINTA, "stroke-width": 1.4 }, g);
-      } else {
-        K.el("rect", { x: XA, y: YV - 5, width: XC - XA, height: 10, fill: "#9aa7b1", stroke: TINTA, "stroke-width": 1.4 }, g);
-      }
-      K.apoio(g, XA, YV + 5, false);
-      K.apoio(g, d1(XB), YV + 5, true);
-      K.apoio(g, XC, YV + 5, true);
-      [["A", XA], ["B", XB], ["C", XC]].forEach(function (s) { K.texto(g, d1(s[1] - 15), YV + 22, s[0], { class: "sv-rotulo", "text-anchor": "end" }); });
-      if (fase !== "elastica") {
-        K.el("circle", { cx: d1(XB), cy: YV, r: 6, fill: TINTA, stroke: "#fff", "stroke-width": 1.5 }, g);
-        K.texto(g, d1(XB + 15), YV + 22, "rótula", { class: "sv-texto sv-numero" });
-      }
-      if (fase === "colapso") K.el("circle", { cx: d1(px(xRot)), cy: YV + 22, r: 6, fill: TINTA, stroke: "#fff", "stroke-width": 1.5 }, g);
-      // o diagrama de momentos (do lado tracionado) e as linhas de Mp
-      var Y0 = 204, kM = 48 / MP, YMp = Y0 - MP * kM, YMn = Y0 + MP * kM;
-      K.el("line", { x1: XA, y1: Y0, x2: XC, y2: Y0, stroke: TINTA, "stroke-width": 1.4 }, g);
-      [YMp, YMn].forEach(function (y) {
-        K.el("line", { x1: XA, y1: y, x2: XC, y2: y, stroke: VERMELHO, "stroke-width": 1, "stroke-dasharray": "4 4", opacity: 0.7 }, g);
-      });
-      K.texto(g, XC + 4, YMp + 4, "Mp", { class: "sv-texto sv-numero" });
-      K.texto(g, XC - 10, YMn + 13, "Mp", { class: "sv-texto sv-numero", "text-anchor": "end" });
-      if (q > 0) {
-        // vão por vão, para o bico do apoio B cair exatamente em B
-        var pts = [], ponto = function (x) { pts.push(d1(px(x)) + " " + d1(Y0 + momento(x) * kM)); };
-        for (var j = 0; j <= 40; j++) ponto(L1 * j / 40);
-        for (j = 1; j <= 40; j++) ponto(L1 + L2 * j / 40);
-        K.el("path", { d: "M" + XA + " " + Y0 + "L" + pts.join("L") + "L" + XC + " " + Y0 + "Z", fill: "rgba(199, 91, 18, 0.18)", stroke: LARANJA, "stroke-width": 1.8, "stroke-linejoin": "round" }, g);
-        // o valor de B fica à direita do bico, longe do apoio
-        K.texto(g, d1(XB + 14), d1(Y0 - MB * kM - 6), n(-MB, 1), { class: "sv-texto sv-numero rc-halo" });
-      }
-      K.texto(g, 300, 272, "momentos em kN·m, desenhados do lado puxado", { class: "sv-texto sv-numero", "text-anchor": "middle" });
-
-      // ---- números e conta ----
-      // o maior momento dentro dos vãos (onde a cortante zera, a R ÷ q da ponta)
-      var Mvao = q > 0 ? Math.max(RA > 0 ? RA * RA / (2 * qD) : 0, RC > 0 ? RC * RC / (2 * qD) : 0) : 0;
-      var linhaFase = "1ª rótula com q = " + n(qy, 1) + " kN/m · desaba com q = " + n(qc, 1) + " kN/m";
-      var linhas = fase === "colapso" ? [
-        ["A viga", "desabou (virou um mecanismo)"],
-        ["Cargas-limite", linhaFase],
-      ] : [
-        ["Momento no apoio B", n(-MB, 1) + " kN·m (Mp = " + MP + ")"],
-        ["Maior momento nos vãos", n(Mvao, 1) + " kN·m"],
-        ["Reações", "R_A = " + n(RA, 1) + " · R_B = " + n(RB, 1) + " · R_C = " + n(RC, 1) + " kN"],
-        ["Cargas-limite", linhaFase],
-      ];
-      if (fase !== "colapso" && Math.min(RA, RC) < -1e-9) linhas.push("Reação negativa: a ponta do vão curto quer levantar, e o apoio precisa segurá-la para baixo.");
-      K.mostrar(m, linhas);
-
-      var itens;
-      var RAel = q * L1 / 2 - MBel / L1, RCel = q * L2 / 2 - MBel / L2, RBel = q * L - RAel - RCel;
-      if (metodo.valor() === "forcas") {
-        var a = L1, b = L2;
-        var d0 = q * a * (L * L * L - 2 * L * a * a + a * a * a) / 24, d11 = a * a * b * b / (3 * L);
-        var RBf = d11 > 0 ? d0 / d11 : 0, RAf = q * L / 2 - RBf * L2 / L;
-        itens = [
-          { t: "Tire o osso extra (o apoio B): sobra uma viga simples, de vão L = L1 + L2.", c: "L = " + curto(L1) + " + " + curto(L2) + " = <b>" + curto(L) + " m</b>" },
-          { t: "Sem o apoio B, quanto a viga desceria ali (a = L1 é a distância de A até B):",
-            c: "δ₀ = q·a·(L³ − 2·L·a² + a³) ÷ 24EI = " + n(q) + " × " + curto(a) + " × (" + s3(L * L * L) + " − " + s3(2 * L * a * a) + " + " + s3(a * a * a) + ") ÷ 24EI = <b>" + s3(d0) + " ÷ EI</b>" },
-          { t: "Quanto uma força de 1 kN para cima em B levantaria a viga (b = L2):",
-            c: "δ₁₁ = a²·b² ÷ (3EI·L) = " + s3(a * a) + " × " + s3(b * b) + " ÷ (3 × " + curto(L) + ") = <b>" + s3(d11) + " ÷ EI</b>" },
-          { t: "O apoio B empurra até a viga voltar a encostar nele. Repare: o EI se cancela!",
-            c: "R_B × δ₁₁ = δ₀ → R_B = " + s3(d0) + " ÷ " + s3(d11) + " = <b>" + s3(RBf) + " kN</b>" },
-          { t: "Com R_B conhecido, a viga vira isostática: o equilíbrio dá R_A e o momento em B.",
-            c: "R_A = q·L ÷ 2 − R_B·L2 ÷ L = " + s3(RAf) + " kN → M_B = R_A·L1 − q·L1² ÷ 2 = <b>" + n(RAf * L1 - q * L1 * L1 / 2, 1) + " kN·m</b> (traciona em cima)" },
-        ];
-      } else {
-        var p1 = function (v) { return v < 0 ? "(" + n(v, 1) + ")" : n(v, 1); };
-        var M1 = q * L1 * L1 / 8, M2 = q * L2 * L2 / 8, k1 = 3 / L1, k2 = 3 / L2, dd1 = k1 / (k1 + k2), dd2 = k2 / (k1 + k2), des = M2 - M1;
-        itens = [
-          { t: "Prenda o nó B. Cada vão, com a outra ponta apoiada, quer em B o momento q·L² ÷ 8:",
-            c: "vão 1: " + n(q) + " × " + curto(L1) + "² ÷ 8 = " + n(M1, 1) + " · vão 2: " + n(q) + " × " + curto(L2) + "² ÷ 8 = " + n(M2, 1) + " kN·m" },
-          { t: "A rigidez de cada vão (ponta de lá apoiada: 3EI ÷ L) diz quanto do desequilíbrio cada um pega:",
-            c: "k₁ = 3 ÷ " + curto(L1) + " = " + n(k1, 3) + " · k₂ = 3 ÷ " + curto(L2) + " = " + n(k2, 3) + " (× EI) → d₁ = <b>" + n(dd1, 2) + "</b> · d₂ = <b>" + n(dd2, 2) + "</b>" },
-          { t: "Solte o nó: os dois lados não concordam. O desequilíbrio é a diferença:",
-            c: n(M2, 1) + " − " + n(M1, 1) + " = <b>" + n(des, 1) + " kN·m</b>" },
-          { t: "Distribua o desequilíbrio. As pontas de lá são apoiadas, então nada é transmitido: acaba numa rodada só.",
-            c: "vão 1: " + n(M1, 1) + " + " + n(dd1, 2) + " × " + p1(des) + " = " + n(M1 + dd1 * des, 1) + " · vão 2: " + n(M2, 1) + " − " + n(dd2, 2) + " × " + p1(des) + " = " + n(M2 - dd2 * des, 1) +
-              " → M_B = <b>" + n(-MBel, 1) + " kN·m</b> (traciona em cima)" },
-          { t: "Com M_B, as reações saem do equilíbrio de cada vão:",
-            c: "R_A = q·L1 ÷ 2 − M_B ÷ L1 = " + s3(RAel) + " · R_C = " + s3(RCel) + " · R_B = " + s3(RBel) + " kN" },
-        ];
-      }
-      if (q > 0) {
-        var cargas = "1ª rótula: q = 8·Mp ÷ (L1² − L1·L2 + L2²) = <b>" + n(qy, 1) + " kN/m</b> · colapso: q = 11,66·Mp ÷ " + curto(Lmaior) + "² = <b>" + n(qc, 1) + " kN/m</b>";
-        if (fase === "elastica") {
-          itens.push({ t: "A viga aguenta Mp = 150 kN·m. Com |M_B| = " + n(MBel, 1) + " kN·m, ela ainda é elástica. Quando nascem as rótulas:", c: cargas });
-        } else if (fase === "rotula") {
-          itens.push({ t: "A conta elástica pede |M_B| = " + n(MBel, 1) + " kN·m, mais do que Mp = 150: nasceu uma rótula plástica em B. O momento ali fica preso em 150, e as reações se refazem com ele:",
-            c: "R_A = q·L1 ÷ 2 − Mp ÷ L1 = " + s3(RA) + " · R_C = " + s3(RC) + " · R_B = " + s3(RB) + " kN" });
-          itens.push({ t: "O resto da carga vai para os vãos. Até onde a viga aguenta:", c: cargas });
-        } else {
-          itens.push({ t: "A carga passou do colapso: além da rótula em B, nasceu outra " + qualVao + ". Com duas rótulas, aquele vão vira um mecanismo e desaba.", c: cargas });
-        }
-      }
-      conta.mostrar(itens);
-
-      if (q === 0) K.veredito(m, "neutro", "Sem carga, a viga descansa sobre os três apoios. Ponha carga.");
-      else if (fase === "elastica") K.veredito(m, "ok", "Elástica: o momento no apoio do meio (" + n(MBel, 1) + " kN·m) ainda está abaixo de Mp = 150 kN·m.");
-      else if (fase === "rotula") K.veredito(m, "alerta", "Nasceu uma rótula plástica no apoio do meio, e a viga continua de pé! O momento em B ficou preso em 150 kN·m e o resto foi para os vãos. Ela só desaba com q = " + n(qc, 1) + " kN/m.");
-      else K.veredito(m, "perigo", "Desabou: com a rótula do apoio e mais uma " + qualVao + ", a viga virou um mecanismo.");
-
-      if (L1 === 5 && L2 === 5 && fase === "rotula") {
-        K.cumprir(m, "Com q = 48 kN/m nasce a rótula, mas a viga só desaba perto de 70 kN/m: uns 46% de reserva, graças ao osso extra.");
-      }
-    });
+    var tela = { m: m };
+    tela.metodo = K.escolha(m, { id: "rc58-metodo", nome: "Como resolver", valor: "forcas", opcoes: [["forcas", "Método das forças"], ["cross", "Processo de Cross"]] });
+    tela.l1 = K.slider(m, { id: "rc58-l1", rotulo: "Vão 1 (L1)", nome: "Vão 1, em metros", min: 2, max: 10, passo: 0.5, valor: 5, texto: function (v) { return n(v, 1) + " m"; } });
+    tela.l2 = K.slider(m, { id: "rc58-l2", rotulo: "Vão 2 (L2)", nome: "Vão 2, em metros", min: 2, max: 10, passo: 0.5, valor: 5, texto: function (v) { return n(v, 1) + " m"; } });
+    tela.carga = K.slider(m, { id: "rc58-q", rotulo: "Carga distribuída (q)", nome: "Carga distribuída, em quilonewtons por metro", min: 0, max: 100, passo: 1, valor: 20, texto: function (v) { return n(v) + " kN/m"; } });
+    tela.conta = K.passos(m);
+    tela.g = K.el("g", null, m.svg);
+    return tela;
   }
 
-  // =====================================================================
-  // OS TEXTOS, AS FICHAS E AS PERGUNTAS DO GRIMÓRIO
-  // =====================================================================
+  // A viga contínua de 2 vãos: o momento em B pela conta elástica, as cargas
+  // da 1ª rótula (qy) e do colapso (qc), a fase, as reações e o momento em
+  // cada ponto. No colapso, as contas usam qc: é o mecanismo que se desenha.
+  function conta58(v) {
+    var L1 = v.L1, L2 = v.L2, q = v.q, L = v.L, r = {};
+    r.fator = (L1 * L1 - L1 * L2 + L2 * L2) / 8;     // M_B = fator · q
+    r.MBel = r.fator * q;
+    r.qy = MP / r.fator; r.Lmaior = Math.max(L1, L2); r.qc = QC * MP / (r.Lmaior * r.Lmaior);
+    r.fase = q === 0 || q < r.qy - 1e-9 ? "elastica" : q < r.qc - 1e-9 ? "rotula" : "colapso";
+    var qD = r.qD = r.fase === "colapso" ? r.qc : q;
+    r.MB = r.fase === "elastica" ? r.MBel : MP;
+    var RA = r.RA = q > 0 ? qD * L1 / 2 - r.MB / L1 : 0, RC = r.RC = q > 0 ? qD * L2 / 2 - r.MB / L2 : 0;
+    r.RB = qD * L - RA - RC;
+    if (q === 0) r.RB = 0;
+    r.momento = function (x) { // momento (positivo = traciona embaixo) no ponto x
+      if (q === 0) return 0;
+      if (x <= L1) return RA * x - qD * x * x / 2;
+      var xr = L - x;
+      return RC * xr - qD * xr * xr / 2;
+    };
+    // no colapso, o vão maior dobra numa segunda rótula, dentro dele
+    r.critico = L1 >= L2 ? 1 : 2;
+    r.qualVao = L1 === L2 ? "num dos vãos" : "no vão maior";
+    r.xRot = r.critico === 1 ? (Math.SQRT2 - 1) * L1 : L - (Math.SQRT2 - 1) * L2;
+    // o maior momento dentro dos vãos (onde a cortante zera, a R ÷ q da ponta)
+    r.Mvao = q > 0 ? Math.max(RA > 0 ? RA * RA / (2 * qD) : 0, RC > 0 ? RC * RC / (2 * qD) : 0) : 0;
+    // as reações da conta elástica (o passo a passo do Cross mostra estas)
+    r.RAel = q * L1 / 2 - r.MBel / L1; r.RCel = q * L2 / 2 - r.MBel / L2; r.RBel = q * L - r.RAel - r.RCel;
+    return r;
+  }
+
+  // A carga, a viga com os apoios e as rótulas, e o diagrama de momentos.
+  // Medidas do desenho: a viga vai de XA a XC na altura YV.
+  function desenhar58(K, tela, v, r) {
+    var g = tela.g;
+    g.innerHTML = "";
+    var geo = { XA: 40, XC: 560, YV: 100 };
+    var esc = (geo.XC - geo.XA) / v.L;
+    geo.px = function (x) { return geo.XA + x * esc; };
+    geo.XB = geo.px(v.L1);
+    carga58(K, g, geo, v);
+    viga58(K, g, geo, r);
+    momentos58(K, g, geo, v, r);
+    K.texto(g, 300, 272, "momentos em kN·m, desenhados do lado puxado", { class: "sv-texto sv-numero", "text-anchor": "middle" });
+  }
+
+  // A carga distribuída: uma fileira de setas sobre a viga
+  function carga58(K, g, geo, v) {
+    if (!(v.q > 0)) return;
+    var XA = geo.XA, XC = geo.XC;
+    var nSetas = Math.max(6, Math.round((XC - XA) / 26));
+    K.el("line", { x1: XA, y1: 56, x2: XC, y2: 56, stroke: LARANJA, "stroke-width": 1.6 }, g);
+    for (var i = 0; i <= nSetas; i++) {
+      var xx = XA + i * (XC - XA) / nSetas;
+      K.seta(g, xx, 56, xx, geo.YV - 2, LARANJA, 1.6);
+    }
+    K.texto(g, 300, 46, "q = " + n(v.q) + " kN/m", { class: "sv-valor", "text-anchor": "middle" });
+  }
+
+  // A viga (no colapso, o vão maior dobra na rótula do vão), os 3 apoios,
+  // as letras e as rótulas plásticas
+  function viga58(K, g, geo, r) {
+    var TINTA = K.cores.TINTA, VERMELHO = K.cores.VERMELHO;
+    var XA = geo.XA, XB = geo.XB, XC = geo.XC, YV = geo.YV;
+    if (r.fase === "colapso") {
+      var xOut = r.critico === 1 ? XA : XC;
+      K.el("path", { d: "M" + d1(xOut) + " " + YV + "L" + d1(geo.px(r.xRot)) + " " + (YV + 22) + "L" + d1(XB) + " " + YV, fill: "none", stroke: VERMELHO, "stroke-width": 10, "stroke-linejoin": "round" }, g);
+      var xOut2 = r.critico === 1 ? XC : XA;
+      K.el("rect", { x: d1(Math.min(XB, xOut2)), y: YV - 5, width: d1(Math.abs(xOut2 - XB)), height: 10, fill: "#9aa7b1", stroke: TINTA, "stroke-width": 1.4 }, g);
+    } else {
+      K.el("rect", { x: XA, y: YV - 5, width: XC - XA, height: 10, fill: "#9aa7b1", stroke: TINTA, "stroke-width": 1.4 }, g);
+    }
+    K.apoio(g, XA, YV + 5, false);
+    K.apoio(g, d1(XB), YV + 5, true);
+    K.apoio(g, XC, YV + 5, true);
+    [["A", XA], ["B", XB], ["C", XC]].forEach(function (s) { K.texto(g, d1(s[1] - 15), YV + 22, s[0], { class: "sv-rotulo", "text-anchor": "end" }); });
+    if (r.fase !== "elastica") {
+      K.el("circle", { cx: d1(XB), cy: YV, r: 6, fill: TINTA, stroke: "#fff", "stroke-width": 1.5 }, g);
+      K.texto(g, d1(XB + 15), YV + 22, "rótula", { class: "sv-texto sv-numero" });
+    }
+    if (r.fase === "colapso") K.el("circle", { cx: d1(geo.px(r.xRot)), cy: YV + 22, r: 6, fill: TINTA, stroke: "#fff", "stroke-width": 1.5 }, g);
+  }
+
+  // O diagrama de momentos (do lado tracionado), as linhas de ±Mp e o valor em B
+  function momentos58(K, g, geo, v, r) {
+    var TINTA = K.cores.TINTA, VERMELHO = K.cores.VERMELHO;
+    var XA = geo.XA, XB = geo.XB, XC = geo.XC, px = geo.px, L1 = v.L1, L2 = v.L2;
+    var Y0 = 204, kM = 48 / MP, YMp = Y0 - MP * kM, YMn = Y0 + MP * kM;
+    K.el("line", { x1: XA, y1: Y0, x2: XC, y2: Y0, stroke: TINTA, "stroke-width": 1.4 }, g);
+    [YMp, YMn].forEach(function (y) {
+      K.el("line", { x1: XA, y1: y, x2: XC, y2: y, stroke: VERMELHO, "stroke-width": 1, "stroke-dasharray": "4 4", opacity: 0.7 }, g);
+    });
+    K.texto(g, XC + 4, YMp + 4, "Mp", { class: "sv-texto sv-numero" });
+    K.texto(g, XC - 10, YMn + 13, "Mp", { class: "sv-texto sv-numero", "text-anchor": "end" });
+    if (v.q > 0) {
+      // vão por vão, para o bico do apoio B cair exatamente em B
+      var pts = [], ponto = function (x) { pts.push(d1(px(x)) + " " + d1(Y0 + r.momento(x) * kM)); };
+      for (var j = 0; j <= 40; j++) ponto(L1 * j / 40);
+      for (j = 1; j <= 40; j++) ponto(L1 + L2 * j / 40);
+      K.el("path", { d: "M" + XA + " " + Y0 + "L" + pts.join("L") + "L" + XC + " " + Y0 + "Z", fill: "rgba(199, 91, 18, 0.18)", stroke: LARANJA, "stroke-width": 1.8, "stroke-linejoin": "round" }, g);
+      // o valor de B fica à direita do bico, longe do apoio
+      K.texto(g, d1(XB + 14), d1(Y0 - r.MB * kM - 6), n(-r.MB, 1), { class: "sv-texto sv-numero rc-halo" });
+    }
+  }
+
+  function mostrador58(v, r) {
+    var linhaFase = "1ª rótula com q = " + n(r.qy, 1) + " kN/m · desaba com q = " + n(r.qc, 1) + " kN/m";
+    var linhas = r.fase === "colapso" ? [
+      ["A viga", "desabou (virou um mecanismo)"],
+      ["Cargas-limite", linhaFase],
+    ] : [
+      ["Momento no apoio B", n(-r.MB, 1) + " kN·m (Mp = " + MP + ")"],
+      ["Maior momento nos vãos", n(r.Mvao, 1) + " kN·m"],
+      ["Reações", "R_A = " + n(r.RA, 1) + " · R_B = " + n(r.RB, 1) + " · R_C = " + n(r.RC, 1) + " kN"],
+      ["Cargas-limite", linhaFase],
+    ];
+    if (r.fase !== "colapso" && Math.min(r.RA, r.RC) < -1e-9) linhas.push("Reação negativa: a ponta do vão curto quer levantar, e o apoio precisa segurá-la para baixo.");
+    return linhas;
+  }
+
+  // O osso extra pelo método escolhido, e depois a parte plástica (se houver carga)
+  function passos58(metodo, v, r) {
+    var itens = metodo === "forcas" ? passosForcas58(v) : passosCross58(v, r);
+    var plastico = passosPlastico58(v, r);
+    return plastico ? itens.concat(plastico) : itens;
+  }
+
+  // Método das forças: tira o apoio B, mede a descida e a força que a desfaz
+  function passosForcas58(v) {
+    var L1 = v.L1, L2 = v.L2, q = v.q, L = v.L;
+    var a = L1, b = L2;
+    var d0 = q * a * (L * L * L - 2 * L * a * a + a * a * a) / 24, d11 = a * a * b * b / (3 * L);
+    var RBf = d11 > 0 ? d0 / d11 : 0, RAf = q * L / 2 - RBf * L2 / L;
+    return [
+      { t: "Tire o osso extra (o apoio B): sobra uma viga simples, de vão L = L1 + L2.", c: "L = " + curto(L1) + " + " + curto(L2) + " = <b>" + curto(L) + " m</b>" },
+      { t: "Sem o apoio B, quanto a viga desceria ali (a = L1 é a distância de A até B):",
+        c: "δ₀ = q·a·(L³ − 2·L·a² + a³) ÷ 24EI = " + n(q) + " × " + curto(a) + " × (" + s3(L * L * L) + " − " + s3(2 * L * a * a) + " + " + s3(a * a * a) + ") ÷ 24EI = <b>" + s3(d0) + " ÷ EI</b>" },
+      { t: "Quanto uma força de 1 kN para cima em B levantaria a viga (b = L2):",
+        c: "δ₁₁ = a²·b² ÷ (3EI·L) = " + s3(a * a) + " × " + s3(b * b) + " ÷ (3 × " + curto(L) + ") = <b>" + s3(d11) + " ÷ EI</b>" },
+      { t: "O apoio B empurra até a viga voltar a encostar nele. Repare: o EI se cancela!",
+        c: "R_B × δ₁₁ = δ₀ → R_B = " + s3(d0) + " ÷ " + s3(d11) + " = <b>" + s3(RBf) + " kN</b>" },
+      { t: "Com R_B conhecido, a viga vira isostática: o equilíbrio dá R_A e o momento em B.",
+        c: "R_A = q·L ÷ 2 − R_B·L2 ÷ L = " + s3(RAf) + " kN → M_B = R_A·L1 − q·L1² ÷ 2 = <b>" + n(RAf * L1 - q * L1 * L1 / 2, 1) + " kN·m</b> (traciona em cima)" },
+    ];
+  }
+
+  // Processo de Cross: prende o nó B, solta e distribui o desequilíbrio
+  function passosCross58(v, r) {
+    var L1 = v.L1, L2 = v.L2, q = v.q;
+    var p1 = function (x) { return x < 0 ? "(" + n(x, 1) + ")" : n(x, 1); };
+    var M1 = q * L1 * L1 / 8, M2 = q * L2 * L2 / 8, k1 = 3 / L1, k2 = 3 / L2, dd1 = k1 / (k1 + k2), dd2 = k2 / (k1 + k2), des = M2 - M1;
+    return [
+      { t: "Prenda o nó B. Cada vão, com a outra ponta apoiada, quer em B o momento q·L² ÷ 8:",
+        c: "vão 1: " + n(q) + " × " + curto(L1) + "² ÷ 8 = " + n(M1, 1) + " · vão 2: " + n(q) + " × " + curto(L2) + "² ÷ 8 = " + n(M2, 1) + " kN·m" },
+      { t: "A rigidez de cada vão (ponta de lá apoiada: 3EI ÷ L) diz quanto do desequilíbrio cada um pega:",
+        c: "k₁ = 3 ÷ " + curto(L1) + " = " + n(k1, 3) + " · k₂ = 3 ÷ " + curto(L2) + " = " + n(k2, 3) + " (× EI) → d₁ = <b>" + n(dd1, 2) + "</b> · d₂ = <b>" + n(dd2, 2) + "</b>" },
+      { t: "Solte o nó: os dois lados não concordam. O desequilíbrio é a diferença:",
+        c: n(M2, 1) + " − " + n(M1, 1) + " = <b>" + n(des, 1) + " kN·m</b>" },
+      { t: "Distribua o desequilíbrio. As pontas de lá são apoiadas, então nada é transmitido: acaba numa rodada só.",
+        c: "vão 1: " + n(M1, 1) + " + " + n(dd1, 2) + " × " + p1(des) + " = " + n(M1 + dd1 * des, 1) + " · vão 2: " + n(M2, 1) + " − " + n(dd2, 2) + " × " + p1(des) + " = " + n(M2 - dd2 * des, 1) +
+          " → M_B = <b>" + n(-r.MBel, 1) + " kN·m</b> (traciona em cima)" },
+      { t: "Com M_B, as reações saem do equilíbrio de cada vão:",
+        c: "R_A = q·L1 ÷ 2 − M_B ÷ L1 = " + s3(r.RAel) + " · R_C = " + s3(r.RCel) + " · R_B = " + s3(r.RBel) + " kN" },
+    ];
+  }
+
+  // A parte plástica: até onde a viga aguenta e o que muda depois da rótula
+  function passosPlastico58(v, r) {
+    if (!(v.q > 0)) return null;
+    var cargas = "1ª rótula: q = 8·Mp ÷ (L1² − L1·L2 + L2²) = <b>" + n(r.qy, 1) + " kN/m</b> · colapso: q = 11,66·Mp ÷ " + curto(r.Lmaior) + "² = <b>" + n(r.qc, 1) + " kN/m</b>";
+    if (r.fase === "elastica") {
+      return [{ t: "A viga aguenta Mp = 150 kN·m. Com |M_B| = " + n(r.MBel, 1) + " kN·m, ela ainda é elástica. Quando nascem as rótulas:", c: cargas }];
+    }
+    if (r.fase === "rotula") {
+      return [
+        { t: "A conta elástica pede |M_B| = " + n(r.MBel, 1) + " kN·m, mais do que Mp = 150: nasceu uma rótula plástica em B. O momento ali fica preso em 150, e as reações se refazem com ele:",
+          c: "R_A = q·L1 ÷ 2 − Mp ÷ L1 = " + s3(r.RA) + " · R_C = " + s3(r.RC) + " · R_B = " + s3(r.RB) + " kN" },
+        { t: "O resto da carga vai para os vãos. Até onde a viga aguenta:", c: cargas },
+      ];
+    }
+    return [{ t: "A carga passou do colapso: além da rótula em B, nasceu outra " + r.qualVao + ". Com duas rótulas, aquele vão vira um mecanismo e desaba.", c: cargas }];
+  }
+
+  // O veredito de cada fase e a missão da 1ª rótula com os dois vãos de 5 m
+  function julgar58(K, tela, v, r) {
+    var m = tela.m;
+    if (v.q === 0) K.veredito(m, "neutro", "Sem carga, a viga descansa sobre os três apoios. Ponha carga.");
+    else if (r.fase === "elastica") K.veredito(m, "ok", "Elástica: o momento no apoio do meio (" + n(r.MBel, 1) + " kN·m) ainda está abaixo de Mp = 150 kN·m.");
+    else if (r.fase === "rotula") K.veredito(m, "alerta", "Nasceu uma rótula plástica no apoio do meio, e a viga continua de pé! O momento em B ficou preso em 150 kN·m e o resto foi para os vãos. Ela só desaba com q = " + n(r.qc, 1) + " kN/m.");
+    else K.veredito(m, "perigo", "Desabou: com a rótula do apoio e mais uma " + r.qualVao + ", a viga virou um mecanismo.");
+
+    if (v.L1 === 5 && v.L2 === 5 && r.fase === "rotula") {
+      K.cumprir(m, "Com q = 48 kN/m nasce a rótula, mas a viga só desaba perto de 70 kN/m: uns 46% de reserva, graças ao osso extra.");
+    }
+  }
+
+  // ---------- Os textos, as fichas e as perguntas do Grimório ----------
   runasCalculo.registrar({
     etapa: 2,
     runas: [

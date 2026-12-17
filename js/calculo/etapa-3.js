@@ -4,8 +4,15 @@
  *   6.7  O Livro das Regras   (Cidadela da Aliança)  estados-limites e combinação de ações
  *
  * Quem põe a runa no jogo é o motor (js/calculo/motor.js), que carrega
- * antes deste arquivo. Tirar a linha deste arquivo no index.html desfaz só
- * esta etapa.
+ * antes deste arquivo. A calculadora é feita do mesmo jeito da etapa 1:
+ * calc67 só liga as partes (montar, conta, desenhar, mostrador, passos,
+ * julgar), na ordem do roteiro escrito acima dela.
+ *
+ * MAPA DO ARQUIVO (procure pelos títulos "// ---------- ... ----------"):
+ *   6.7 — O Livro das Regras   o prédio com vento e as barras das combinações
+ *   O texto, a ficha e as perguntas do Grimório
+ *
+ * Tirar a linha deste arquivo no index.html desfaz só esta etapa.
  */
 (function () {
   "use strict";
@@ -14,9 +21,7 @@
   var F = runasCalculo.formato, n = F.n, curto = F.curto, d1 = F.d1;
   var LARANJA = "#c75b12";
 
-  // =====================================================================
-  // 6.7 — O LIVRO DAS REGRAS (ações, combinações e estados-limites)
-  // =====================================================================
+  // ---------- 6.7 — O Livro das Regras ----------
   // NBR 6118, Tabela 11.2: o ψ0 entra na combinação última; o ψ2, na quase permanente
   var USOS = {
     casa: { nome: "casa", em: "na casa", psi0: 0.5, psi2: 0.3 },
@@ -27,8 +32,23 @@
   var GAMA = 1.4;         // NBR 6118, Tabela 11.1: o que pesa contra (o que ajuda entra com 1,0)
   var NRD = 3000;         // kN: o que o pilar deste modelo aguenta
 
+  // Roteiro: montar67 → a cada mudança: lê o uso, o pilar e G, Q, W →
+  // conta67 (as combinações) → desenhar67 (predio67 e barras67) →
+  // mostrador67 e passos67 → julgar67.
   function calc67(painel, K) {
-    var TINTA = K.cores.TINTA, CIANO = K.cores.CIANO, VERMELHO = K.cores.VERMELHO;
+    var tela = montar67(painel, K);
+    K.aoMudar(tela.m, function () {
+      var v = { U: USOS[tela.uso.valor()], la: tela.lado.valor() === "la",
+        G: Number(tela.sG.value), Q: Number(tela.sQ.value), W: Number(tela.sW.value) };
+      var r = conta67(v);
+      desenhar67(K, tela, v, r);
+      K.mostrar(tela.m, mostrador67(v, r));
+      tela.conta.mostrar(passos67(v, r));
+      julgar67(K, tela, v, r);
+    });
+  }
+
+  function montar67(painel, K) {
     var m = K.moldura(painel, {
       id: "6.7", larg: 600, alt: 280,
       prancha: ["XXXVIII", "Do pilar, das três ações e da regra que escolhe a pior"],
@@ -37,171 +57,219 @@
       missao: "com o pilar de lá, ache um vento forte o bastante para a combinação em que o vento manda virar a pior.",
       nota: "G, Q e W são as forças que chegam a este pilar, já calculadas. O pilar <b>deste modelo</b> aguenta NRd = 3.000 kN, com as resistências do concreto e do aço já divididas pelos seus coeficientes (1,4 e 1,15). Os coeficientes das ações são os da NBR 6118.",
     });
-    var uso = K.escolha(m, { id: "rc67-uso", nome: "Uso do prédio", valor: "casa",
+    var tela = { m: m };
+    tela.uso = K.escolha(m, { id: "rc67-uso", nome: "Uso do prédio", valor: "casa",
       opcoes: [["casa", "Casa"], ["escritorio", "Escritório"], ["biblioteca", "Biblioteca"]] });
-    var lado = K.escolha(m, { id: "rc67-pilar", nome: "Qual pilar", valor: "la",
+    tela.lado = K.escolha(m, { id: "rc67-pilar", nome: "Qual pilar", valor: "la",
       opcoes: [["la", "O de lá (o vento aperta)"], ["vento", "O do lado do vento (o vento puxa)"]] });
     var kn = function (v) { return n(v) + " kN"; };
-    var sG = K.slider(m, { id: "rc67-g", rotulo: "Peso permanente (G)", nome: "Peso permanente que chega ao pilar, em quilonewtons",
+    tela.sG = K.slider(m, { id: "rc67-g", rotulo: "Peso permanente (G)", nome: "Peso permanente que chega ao pilar, em quilonewtons",
       min: 100, max: 2000, passo: 50, valor: 900, texto: kn });
-    var sQ = K.slider(m, { id: "rc67-q", rotulo: "Uso: gente e móveis (Q)", nome: "Carga de uso que chega ao pilar, em quilonewtons",
+    tela.sQ = K.slider(m, { id: "rc67-q", rotulo: "Uso: gente e móveis (Q)", nome: "Carga de uso que chega ao pilar, em quilonewtons",
       min: 0, max: 1000, passo: 25, valor: 300, texto: kn });
-    var sW = K.slider(m, { id: "rc67-w", rotulo: "Vento (W)", nome: "Força que o vento faz no pilar, em quilonewtons",
+    tela.sW = K.slider(m, { id: "rc67-w", rotulo: "Vento (W)", nome: "Força que o vento faz no pilar, em quilonewtons",
       min: 0, max: 1000, passo: 25, valor: 200, texto: kn });
-    var conta = K.passos(m);
-    var g = K.el("g", null, m.svg);
+    tela.conta = K.passos(m);
+    tela.g = K.el("g", null, m.svg);
+    return tela;
+  }
 
-    K.aoMudar(m, function () {
-      var U = USOS[uso.valor()], la = lado.valor() === "la";
-      var G = Number(sG.value), Q = Number(sQ.value), W = Number(sW.value);
-      var c1, c2;
-      if (la) {
-        c1 = GAMA * G + GAMA * (Q + PSI0_VENTO * W);   // o uso manda
-        c2 = GAMA * G + GAMA * (W + U.psi0 * Q);        // o vento manda
-      } else {
-        c1 = GAMA * G + GAMA * Q;                        // sem vento: deste lado ele alivia, e o que alivia fica de fora
-        c2 = G - GAMA * W;                               // o vento puxa: o peso ajuda só com 1,0, e o uso fica de fora
+  // As combinações do ELU (duas, cada uma com uma ação variável principal) e
+  // a do dia comum (ELS). No pilar de lá o vento aperta; no do lado do vento,
+  // ele puxa, e aí o peso só ajuda com 1,0.
+  function conta67(v) {
+    var G = v.G, Q = v.Q, W = v.W, U = v.U, r = {};
+    if (v.la) {
+      r.c1 = GAMA * G + GAMA * (Q + PSI0_VENTO * W);   // o uso manda
+      r.c2 = GAMA * G + GAMA * (W + U.psi0 * Q);        // o vento manda
+    } else {
+      r.c1 = GAMA * G + GAMA * Q;                        // sem vento: deste lado ele alivia, e o que alivia fica de fora
+      r.c2 = G - GAMA * W;                               // o vento puxa: o peso ajuda só com 1,0, e o uso fica de fora
+    }
+    r.els = G + U.psi2 * Q;                              // quase permanente (o ψ2 do vento é 0)
+    r.manda = v.la && r.c2 > r.c1 + 1e-9 ? 2 : 1;
+    r.Nd = v.la ? Math.max(r.c1, r.c2) : r.c1;
+    r.passa = r.Nd <= NRD + 1e-9; r.arranca = !v.la && r.c2 < -1e-9;
+    return r;
+  }
+
+  function desenhar67(K, tela, v, r) {
+    tela.g.innerHTML = "";
+    predio67(K, tela.g, v, r);
+    barras67(K, tela.g, v, r);
+  }
+
+  // O prédio: chão, 3 pilares (o escolhido em laranja), 4 lajes, as setas do
+  // vento e, se a tração vencer, a seta vermelha do "arranca!"
+  function predio67(K, g, v, r) {
+    var TINTA = K.cores.TINTA, CIANO = K.cores.CIANO, VERMELHO = K.cores.VERMELHO, la = v.la, W = v.W;
+    var YC = 248, XE = 74, XM = 144, XD = 214, AND = 42, TOPO = YC - 4 * AND;
+    K.el("rect", { x: 14, y: YC, width: 268, height: 40, class: "sv-chao" }, g);
+    K.el("line", { x1: 14, y1: YC, x2: 282, y2: YC, class: "sv-linha-chao" }, g);
+    [XE, XM, XD].forEach(function (x) {
+      var este = (x === XD && la) || (x === XE && !la);
+      K.el("rect", { x: x - 5, y: TOPO, width: 10, height: YC - TOPO, fill: este ? LARANJA : "#d6cfbf", stroke: TINTA, "stroke-width": este ? 1.8 : 1.1 }, g);
+    });
+    for (var i = 1; i <= 4; i++) {
+      K.el("rect", { x: XE - 14, y: YC - AND * i - 3, width: XD - XE + 28, height: 7, fill: "#b9b2a4", stroke: TINTA, "stroke-width": 1.2 }, g);
+    }
+    if (W > 0) {
+      var comp = 12 + 30 * W / 1000;
+      [100, 142, 184, 226].forEach(function (y) { K.seta(g, d1(XE - 18 - comp), y, XE - 18, y, CIANO, 2.2); });
+      K.texto(g, d1(XE - 18 - comp / 2), 90, "vento", { class: "sv-texto sv-numero", "text-anchor": "middle" });
+      K.texto(g, XE, TOPO - 12, "puxado", { class: "sv-texto sv-numero", "text-anchor": "middle" });
+      K.texto(g, XD, TOPO - 12, "apertado", { class: "sv-texto sv-numero", "text-anchor": "middle" });
+    }
+    if (r.arranca) {
+      K.seta(g, XE + 18, YC + 26, XE + 18, YC + 2, VERMELHO, 2.4);
+      K.texto(g, XE + 26, YC + 20, "arranca!", { class: "sv-texto sv-numero" });
+    }
+  }
+
+  // As cores das pilhas: G em cinza, Q em laranja, W em azul
+  var COR_G = "#b9b2a4", COR_Q = "rgba(199, 91, 18, 0.6)", COR_W = "rgba(0, 151, 167, 0.55)";
+
+  // As 3 barras do gráfico: cada uma, uma pilha de pedaços [valor, cor, letra]
+  // (a do vento puxando é desenhada de outro jeito: veja barraPuxa67)
+  function listaBarras67(v, r) {
+    var G = v.G, Q = v.Q, W = v.W, U = v.U;
+    var els = { nome: "ELS: dia comum", total: r.els, leve: true, pedacos: [[G, COR_G, "G"], [U.psi2 * Q, COR_Q, "Q"]] };
+    return v.la ? [
+      { nome: "ELU: uso manda", total: r.c1, pedacos: [[GAMA * G, COR_G, "G"], [GAMA * Q, COR_Q, "Q"], [GAMA * PSI0_VENTO * W, COR_W, "W"]] },
+      { nome: "ELU: vento manda", total: r.c2, pedacos: [[GAMA * G, COR_G, "G"], [GAMA * W, COR_W, "W"], [GAMA * U.psi0 * Q, COR_Q, "Q"]] },
+      els,
+    ] : [
+      { nome: "ELU: sem vento", total: r.c1, pedacos: [[GAMA * G, COR_G, "G"], [GAMA * Q, COR_Q, "Q"]] },
+      { nome: "ELU: vento puxa", total: r.c2, puxa: true },
+      els,
+    ];
+  }
+
+  // O gráfico das forças no pilar: a escala (com espaço para a tração), a
+  // linha do zero, as 3 barras com os destaques e, por último, o NRd
+  function barras67(K, g, v, r) {
+    var TINTA = K.cores.TINTA, VERMELHO = K.cores.VERMELHO;
+    var barras = listaBarras67(v, r);
+    var vMax = Math.max(NRD, r.c1, r.c2, r.els) * 1.1, vMin = Math.min(0, r.c2) * 1.1;
+    var YT = 44, YB = 226;
+    var esc = { py: function (x) { return YB - (x - vMin) / (vMax - vMin) * (YB - YT); }, LB: 44 };
+    esc.y0 = esc.py(0);
+    var yN = esc.py(NRD);
+    K.texto(g, 420, 24, "as forças no pilar, em kN", { class: "sv-texto sv-numero", "text-anchor": "middle" });
+    K.el("line", { x1: 300, y1: d1(esc.y0), x2: 545, y2: d1(esc.y0), stroke: TINTA, "stroke-width": 1.4 }, g);
+    K.texto(g, 296, d1(esc.y0 + 4), "0", { class: "sv-texto sv-numero", "text-anchor": "end" });
+    var XS = [335, 420, 505];
+    barras.forEach(function (b, j) {
+      var x = XS[j] - esc.LB / 2;
+      if (b.puxa) barraPuxa67(K, g, esc, x, XS[j], v, r);
+      else barraPilha67(K, g, esc, x, XS[j], b);
+      // a pior combinação de compressão ganha contorno laranja; a tração, vermelho
+      var destaque = v.la ? j === r.manda - 1 : j === 0, perigoTracao = r.arranca && j === 1;
+      if (destaque || perigoTracao) {
+        var yt = Math.min(esc.py(b.total), esc.y0), yb = Math.max(esc.py(b.total), esc.y0);
+        K.el("rect", { x: x - 3, y: d1(yt - 3), width: esc.LB + 6, height: d1(yb - yt + 6), rx: 2, fill: "none", stroke: perigoTracao ? VERMELHO : LARANJA, "stroke-width": 2.5 }, g);
       }
-      var els = G + U.psi2 * Q;                          // quase permanente (o ψ2 do vento é 0)
-      var manda = la && c2 > c1 + 1e-9 ? 2 : 1;
-      var Nd = la ? Math.max(c1, c2) : c1;
-      var passa = Nd <= NRD + 1e-9, arranca = !la && c2 < -1e-9;
+      K.texto(g, XS[j], d1(b.total >= 0 ? esc.py(b.total) - 7 : esc.py(b.total) + 16), n(b.total), { class: "sv-valor rc-halo", "text-anchor": "middle" });
+      K.texto(g, XS[j], 262, b.nome, { class: "sv-texto sv-numero", "text-anchor": "middle" });
+    });
+    // o que o pilar aguenta (desenhada por último, por cima das barras)
+    K.el("line", { x1: 300, y1: d1(yN), x2: 528, y2: d1(yN), stroke: VERMELHO, "stroke-width": 1.3, "stroke-dasharray": "5 4" }, g);
+    K.texto(g, 532, d1(yN + 4), "NRd", { class: "sv-texto sv-numero" });
+  }
 
-      // ---- desenho: o prédio ----
-      g.innerHTML = "";
-      var YC = 248, XE = 74, XM = 144, XD = 214, AND = 42, TOPO = YC - 4 * AND;
-      K.el("rect", { x: 14, y: YC, width: 268, height: 40, class: "sv-chao" }, g);
-      K.el("line", { x1: 14, y1: YC, x2: 282, y2: YC, class: "sv-linha-chao" }, g);
-      [XE, XM, XD].forEach(function (x) {
-        var este = (x === XD && la) || (x === XE && !la);
-        K.el("rect", { x: x - 5, y: TOPO, width: 10, height: YC - TOPO, fill: este ? LARANJA : "#d6cfbf", stroke: TINTA, "stroke-width": este ? 1.8 : 1.1 }, g);
-      });
-      for (var i = 1; i <= 4; i++) {
-        K.el("rect", { x: XE - 14, y: YC - AND * i - 3, width: XD - XE + 28, height: 7, fill: "#b9b2a4", stroke: TINTA, "stroke-width": 1.2 }, g);
-      }
-      if (W > 0) {
-        var comp = 12 + 30 * W / 1000;
-        [100, 142, 184, 226].forEach(function (y) { K.seta(g, d1(XE - 18 - comp), y, XE - 18, y, CIANO, 2.2); });
-        K.texto(g, d1(XE - 18 - comp / 2), 90, "vento", { class: "sv-texto sv-numero", "text-anchor": "middle" });
-        K.texto(g, XE, TOPO - 12, "puxado", { class: "sv-texto sv-numero", "text-anchor": "middle" });
-        K.texto(g, XD, TOPO - 12, "apertado", { class: "sv-texto sv-numero", "text-anchor": "middle" });
-      }
-      if (arranca) {
-        K.seta(g, XE + 18, YC + 26, XE + 18, YC + 2, VERMELHO, 2.4);
-        K.texto(g, XE + 26, YC + 20, "arranca!", { class: "sv-texto sv-numero" });
-      }
-
-      // ---- desenho: as barras (cada uma, uma pilha de pedaços [valor, cor, letra]) ----
-      var cinza = "#b9b2a4", lar = "rgba(199, 91, 18, 0.6)", azul = "rgba(0, 151, 167, 0.55)";
-      var barras = la ? [
-        { nome: "ELU: uso manda", total: c1, pedacos: [[GAMA * G, cinza, "G"], [GAMA * Q, lar, "Q"], [GAMA * PSI0_VENTO * W, azul, "W"]] },
-        { nome: "ELU: vento manda", total: c2, pedacos: [[GAMA * G, cinza, "G"], [GAMA * W, azul, "W"], [GAMA * U.psi0 * Q, lar, "Q"]] },
-        { nome: "ELS: dia comum", total: els, leve: true, pedacos: [[G, cinza, "G"], [U.psi2 * Q, lar, "Q"]] },
-      ] : [
-        { nome: "ELU: sem vento", total: c1, pedacos: [[GAMA * G, cinza, "G"], [GAMA * Q, lar, "Q"]] },
-        { nome: "ELU: vento puxa", total: c2, puxa: true },
-        { nome: "ELS: dia comum", total: els, leve: true, pedacos: [[G, cinza, "G"], [U.psi2 * Q, lar, "Q"]] },
-      ];
-      var vMax = Math.max(NRD, c1, c2, els) * 1.1, vMin = Math.min(0, c2) * 1.1;
-      var YT = 44, YB = 226, py = function (v) { return YB - (v - vMin) / (vMax - vMin) * (YB - YT); };
-      var y0 = py(0), yN = py(NRD);
-      K.texto(g, 420, 24, "as forças no pilar, em kN", { class: "sv-texto sv-numero", "text-anchor": "middle" });
-      K.el("line", { x1: 300, y1: d1(y0), x2: 545, y2: d1(y0), stroke: TINTA, "stroke-width": 1.4 }, g);
-      K.texto(g, 296, d1(y0 + 4), "0", { class: "sv-texto sv-numero", "text-anchor": "end" });
-      var XS = [335, 420, 505], LB = 44;
-      barras.forEach(function (b, j) {
-        var x = XS[j] - LB / 2;
-        if (b.puxa) {
-          // o peso G (com 1,0) sobe; a seta azul é o vento (1,4·W) puxando para baixo; o traço é o que sobra
-          var yG = py(G), yR = py(c2), yS = Math.min(yR, y0);
-          if (yS - yG > 0.5) K.el("rect", { x: x, y: d1(yG), width: LB, height: d1(yS - yG), fill: cinza, stroke: TINTA, "stroke-width": 1.2, opacity: 0.35 }, g);
-          if (!arranca && y0 - yR > 0.5) K.el("rect", { x: x, y: d1(yR), width: LB, height: d1(y0 - yR), fill: cinza, stroke: TINTA, "stroke-width": 1.2 }, g);
-          if (arranca) K.el("rect", { x: x, y: d1(y0), width: LB, height: d1(yR - y0), fill: "rgba(198, 40, 40, 0.45)", stroke: VERMELHO, "stroke-width": 1.2 }, g);
-          // a letra G vai na parte que sobrou do peso (ou, se o vento levou tudo, na parte clara)
-          if (!arranca && y0 - yR >= 14) K.texto(g, XS[j], d1((y0 + yR) / 2 + 4), "G", { class: "sv-rotulo", "text-anchor": "middle" });
-          else if (arranca && y0 - yG >= 14) K.texto(g, XS[j], d1((y0 + yG) / 2 + 4), "G", { class: "sv-rotulo", "text-anchor": "middle" });
-          if (yR - yG > 10) {
-            K.seta(g, x + LB + 9, d1(yG), x + LB + 9, d1(yR), CIANO, 2.4);
-            K.texto(g, x + LB + 15, d1((yG + yR) / 2 + 4), "W", { class: "sv-rotulo" });
-          }
-          K.el("line", { x1: x - 4, y1: d1(yR), x2: x + LB + 4, y2: d1(yR), stroke: arranca ? VERMELHO : TINTA, "stroke-width": 3 }, g);
-        } else {
-          var base = 0;
-          b.pedacos.forEach(function (p) {
-            if (p[0] <= 0) return;
-            var yA = py(base + p[0]), yZ = py(base);
-            K.el("rect", { x: x, y: d1(yA), width: LB, height: d1(yZ - yA), fill: p[1], stroke: TINTA, "stroke-width": 1.2, opacity: b.leve ? 0.6 : 1 }, g);
-            if (yZ - yA >= 14) K.texto(g, XS[j], d1((yA + yZ) / 2 + 4), p[2], { class: "sv-rotulo", "text-anchor": "middle" });
-            base += p[0];
-          });
-        }
-        // a pior combinação de compressão ganha contorno laranja; a tração, vermelho
-        var destaque = la ? j === manda - 1 : j === 0, perigoTracao = arranca && j === 1;
-        if (destaque || perigoTracao) {
-          var yt = Math.min(py(b.total), y0), yb = Math.max(py(b.total), y0);
-          K.el("rect", { x: x - 3, y: d1(yt - 3), width: LB + 6, height: d1(yb - yt + 6), rx: 2, fill: "none", stroke: perigoTracao ? VERMELHO : LARANJA, "stroke-width": 2.5 }, g);
-        }
-        K.texto(g, XS[j], d1(b.total >= 0 ? py(b.total) - 7 : py(b.total) + 16), n(b.total), { class: "sv-valor rc-halo", "text-anchor": "middle" });
-        K.texto(g, XS[j], 262, b.nome, { class: "sv-texto sv-numero", "text-anchor": "middle" });
-      });
-      // o que o pilar aguenta (desenhada por último, por cima das barras)
-      K.el("line", { x1: 300, y1: d1(yN), x2: 528, y2: d1(yN), stroke: VERMELHO, "stroke-width": 1.3, "stroke-dasharray": "5 4" }, g);
-      K.texto(g, 532, d1(yN + 4), "NRd", { class: "sv-texto sv-numero" });
-
-      // ---- números e conta ----
-      var nomeC = manda === 2 ? "o vento manda" : "o uso manda";
-      K.mostrar(m, la ? [
-        ["Pior combinação (ELU)", n(Nd) + " kN, quando " + nomeC],
-        ["O pilar aguenta", "NRd = " + n(NRD) + " kN"],
-        ["Dia comum (ELS)", n(els) + " kN"],
-      ] : [
-        ["Compressão máxima (ELU)", n(c1) + " kN (NRd = " + n(NRD) + ")"],
-        ["Com o vento puxando", n(c2) + " kN" + (arranca ? " (tração)" : "")],
-        ["Dia comum (ELS)", n(els) + " kN"],
-      ]);
-
-      var itens = [
-        { t: "As ações, com os valores que o livro manda usar (os valores característicos):",
-          c: "G = " + n(G) + " kN (permanente) · Q = " + n(Q) + " kN (uso) · W = " + n(W) + " kN (vento)" },
-        { t: "Os coeficientes da NBR 6118: γ = 1,4 infla o que pesa contra; ψ0 diz que parte de uma ação variável se soma quando a outra é a principal.",
-          c: "γ = 1,4 · ψ0 do uso (" + U.nome + ") = " + curto(U.psi0) + " · ψ0 do vento = 0,6" },
-      ];
-      if (la) {
-        itens.push(
-          { t: "Combinação 1: o uso é o principal e entra inteiro; o vento entra com 60%.",
-            c: "Nd = 1,4·G + 1,4·(Q + 0,6·W) = 1,4 × " + n(G) + " + 1,4 × (" + n(Q) + " + 0,6 × " + n(W) + ") = <b>" + n(c1) + " kN</b>" },
-          { t: "Combinação 2: o vento é o principal; o uso entra com " + Math.round(U.psi0 * 100) + "%.",
-            c: "Nd = 1,4·G + 1,4·(W + " + curto(U.psi0) + "·Q) = 1,4 × " + n(G) + " + 1,4 × (" + n(W) + " + " + curto(U.psi0) + " × " + n(Q) + ") = <b>" + n(c2) + " kN</b>" },
-          { t: "A pior manda, e ela precisa caber no que o pilar aguenta (Sd ≤ Rd):",
-            c: "Nd = " + n(Nd) + (passa ? " ≤ " : " > ") + "NRd = " + n(NRD) + " kN → <b>" + (passa ? "passou" : "não passou") + "</b>" });
-      } else {
-        itens.push(
-          { t: "Combinação 1, sem vento: deste lado ele alivia o pilar, e o que alivia fica de fora.",
-            c: "Nd = 1,4·G + 1,4·Q = 1,4 × " + n(G) + " + 1,4 × " + n(Q) + " = <b>" + n(c1) + " kN</b>" },
-          { t: "Combinação 2, o vento puxa. Agora o peso ajuda, e a regra só confia em 1,0 dele; o uso fica de fora, porque o prédio pode estar vazio.",
-            c: "Nd = 1,0·G − 1,4·W = " + n(G) + " − 1,4 × " + n(W) + " = <b>" + n(c2) + " kN</b>" + (arranca ? " (tração!)" : "") },
-          { t: "A compressão máxima precisa caber no pilar; e, se a combinação 2 ficar negativa, a fundação precisa segurá-lo para baixo.",
-            c: n(c1) + (passa ? " ≤ " : " > ") + n(NRD) + " kN → <b>" + (passa ? "passou" : "não passou") + "</b> · combinação 2: <b>" + (arranca ? "tração de " + n(-c2) + " kN" : "continua apertado") + "</b>" });
-      }
-      itens.push({ t: "E num dia comum (ELS, combinação quase permanente): sem o 1,4 e com o ψ2. O vento forte quase nunca está lá, e o ψ2 dele é 0.",
-        c: "N = G + " + curto(U.psi2) + "·Q = " + n(G) + " + " + curto(U.psi2) + " × " + n(Q) + " = <b>" + n(els) + " kN</b>: é com essa que se calculam a fluência e a flecha" });
-      conta.mostrar(itens);
-
-      if (!passa) K.veredito(m, "perigo", "Não passou: a pior combinação pede " + n(Nd) + " kN, mais do que os " + n(NRD) + " kN que o pilar aguenta. É hora de um pilar maior ou de um concreto mais forte.");
-      else if (arranca) K.veredito(m, "alerta", "O vento arranca: na combinação em que ele puxa, sobra uma tração de " + n(-c2) + " kN. O pilar e a fundação precisam segurar o prédio para baixo, com estacas que trabalham puxadas ou um bloco bem pesado.");
-      else if (la) K.veredito(m, "ok", "Passou: a pior combinação (" + nomeC + ") pede " + n(Nd) + " kN, e o pilar aguenta " + n(NRD) + " kN. Num dia comum, ele leva só " + n(els) + " kN.");
-      else K.veredito(m, "ok", "Passou: comprimido no máximo com " + n(c1) + " kN, e nem o vento puxando tira todo o aperto: sobram " + n(c2) + " kN.");
-
-      if (la && manda === 2) {
-        var k = (1 - U.psi0) / (1 - PSI0_VENTO);
-        K.cumprir(m, "O vento virou a ação principal! " + U.em.charAt(0).toUpperCase() + U.em.slice(1) + ", isso acontece quando W passa de " + curto(k) + " × Q. Cada ação variável tem a sua vez de ser a principal, e a pior combinação manda.");
-      }
+  // Uma barra empilhada: cada pedaço em cima do outro, com a letra se couber
+  function barraPilha67(K, g, esc, x, xMeio, b) {
+    var TINTA = K.cores.TINTA, py = esc.py, base = 0;
+    b.pedacos.forEach(function (p) {
+      if (p[0] <= 0) return;
+      var yA = py(base + p[0]), yZ = py(base);
+      K.el("rect", { x: x, y: d1(yA), width: esc.LB, height: d1(yZ - yA), fill: p[1], stroke: TINTA, "stroke-width": 1.2, opacity: b.leve ? 0.6 : 1 }, g);
+      if (yZ - yA >= 14) K.texto(g, xMeio, d1((yA + yZ) / 2 + 4), p[2], { class: "sv-rotulo", "text-anchor": "middle" });
+      base += p[0];
     });
   }
 
-  // =====================================================================
-  // O TEXTO, A FICHA E AS PERGUNTAS DO GRIMÓRIO
-  // =====================================================================
+  // A barra do vento puxando: o peso G (com 1,0) sobe; a seta azul é o vento
+  // (1,4·W) puxando para baixo; o traço grosso marca o que sobra
+  function barraPuxa67(K, g, esc, x, xMeio, v, r) {
+    var TINTA = K.cores.TINTA, CIANO = K.cores.CIANO, VERMELHO = K.cores.VERMELHO;
+    var py = esc.py, y0 = esc.y0, LB = esc.LB, arranca = r.arranca;
+    var yG = py(v.G), yR = py(r.c2), yS = Math.min(yR, y0);
+    if (yS - yG > 0.5) K.el("rect", { x: x, y: d1(yG), width: LB, height: d1(yS - yG), fill: COR_G, stroke: TINTA, "stroke-width": 1.2, opacity: 0.35 }, g);
+    if (!arranca && y0 - yR > 0.5) K.el("rect", { x: x, y: d1(yR), width: LB, height: d1(y0 - yR), fill: COR_G, stroke: TINTA, "stroke-width": 1.2 }, g);
+    if (arranca) K.el("rect", { x: x, y: d1(y0), width: LB, height: d1(yR - y0), fill: "rgba(198, 40, 40, 0.45)", stroke: VERMELHO, "stroke-width": 1.2 }, g);
+    // a letra G vai na parte que sobrou do peso (ou, se o vento levou tudo, na parte clara)
+    if (!arranca && y0 - yR >= 14) K.texto(g, xMeio, d1((y0 + yR) / 2 + 4), "G", { class: "sv-rotulo", "text-anchor": "middle" });
+    else if (arranca && y0 - yG >= 14) K.texto(g, xMeio, d1((y0 + yG) / 2 + 4), "G", { class: "sv-rotulo", "text-anchor": "middle" });
+    if (yR - yG > 10) {
+      K.seta(g, x + LB + 9, d1(yG), x + LB + 9, d1(yR), CIANO, 2.4);
+      K.texto(g, x + LB + 15, d1((yG + yR) / 2 + 4), "W", { class: "sv-rotulo" });
+    }
+    K.el("line", { x1: x - 4, y1: d1(yR), x2: x + LB + 4, y2: d1(yR), stroke: arranca ? VERMELHO : TINTA, "stroke-width": 3 }, g);
+  }
+
+  // Qual ação variável é a principal na pior combinação
+  function nomeManda67(r) { return r.manda === 2 ? "o vento manda" : "o uso manda"; }
+
+  function mostrador67(v, r) {
+    return v.la ? [
+      ["Pior combinação (ELU)", n(r.Nd) + " kN, quando " + nomeManda67(r)],
+      ["O pilar aguenta", "NRd = " + n(NRD) + " kN"],
+      ["Dia comum (ELS)", n(r.els) + " kN"],
+    ] : [
+      ["Compressão máxima (ELU)", n(r.c1) + " kN (NRd = " + n(NRD) + ")"],
+      ["Com o vento puxando", n(r.c2) + " kN" + (r.arranca ? " (tração)" : "")],
+      ["Dia comum (ELS)", n(r.els) + " kN"],
+    ];
+  }
+
+  // As ações e os coeficientes, as 2 combinações do pilar escolhido, a
+  // conferência Sd ≤ Rd e, no fim, o dia comum
+  function passos67(v, r) {
+    var G = v.G, Q = v.Q, W = v.W, U = v.U, c1 = r.c1, c2 = r.c2, passa = r.passa;
+    var itens = [
+      { t: "As ações, com os valores que o livro manda usar (os valores característicos):",
+        c: "G = " + n(G) + " kN (permanente) · Q = " + n(Q) + " kN (uso) · W = " + n(W) + " kN (vento)" },
+      { t: "Os coeficientes da NBR 6118: γ = 1,4 infla o que pesa contra; ψ0 diz que parte de uma ação variável se soma quando a outra é a principal.",
+        c: "γ = 1,4 · ψ0 do uso (" + U.nome + ") = " + curto(U.psi0) + " · ψ0 do vento = 0,6" },
+    ];
+    if (v.la) {
+      itens.push(
+        { t: "Combinação 1: o uso é o principal e entra inteiro; o vento entra com 60%.",
+          c: "Nd = 1,4·G + 1,4·(Q + 0,6·W) = 1,4 × " + n(G) + " + 1,4 × (" + n(Q) + " + 0,6 × " + n(W) + ") = <b>" + n(c1) + " kN</b>" },
+        { t: "Combinação 2: o vento é o principal; o uso entra com " + Math.round(U.psi0 * 100) + "%.",
+          c: "Nd = 1,4·G + 1,4·(W + " + curto(U.psi0) + "·Q) = 1,4 × " + n(G) + " + 1,4 × (" + n(W) + " + " + curto(U.psi0) + " × " + n(Q) + ") = <b>" + n(c2) + " kN</b>" },
+        { t: "A pior manda, e ela precisa caber no que o pilar aguenta (Sd ≤ Rd):",
+          c: "Nd = " + n(r.Nd) + (passa ? " ≤ " : " > ") + "NRd = " + n(NRD) + " kN → <b>" + (passa ? "passou" : "não passou") + "</b>" });
+    } else {
+      itens.push(
+        { t: "Combinação 1, sem vento: deste lado ele alivia o pilar, e o que alivia fica de fora.",
+          c: "Nd = 1,4·G + 1,4·Q = 1,4 × " + n(G) + " + 1,4 × " + n(Q) + " = <b>" + n(c1) + " kN</b>" },
+        { t: "Combinação 2, o vento puxa. Agora o peso ajuda, e a regra só confia em 1,0 dele; o uso fica de fora, porque o prédio pode estar vazio.",
+          c: "Nd = 1,0·G − 1,4·W = " + n(G) + " − 1,4 × " + n(W) + " = <b>" + n(c2) + " kN</b>" + (r.arranca ? " (tração!)" : "") },
+        { t: "A compressão máxima precisa caber no pilar; e, se a combinação 2 ficar negativa, a fundação precisa segurá-lo para baixo.",
+          c: n(c1) + (passa ? " ≤ " : " > ") + n(NRD) + " kN → <b>" + (passa ? "passou" : "não passou") + "</b> · combinação 2: <b>" + (r.arranca ? "tração de " + n(-c2) + " kN" : "continua apertado") + "</b>" });
+    }
+    itens.push({ t: "E num dia comum (ELS, combinação quase permanente): sem o 1,4 e com o ψ2. O vento forte quase nunca está lá, e o ψ2 dele é 0.",
+      c: "N = G + " + curto(U.psi2) + "·Q = " + n(G) + " + " + curto(U.psi2) + " × " + n(Q) + " = <b>" + n(r.els) + " kN</b>: é com essa que se calculam a fluência e a flecha" });
+    return itens;
+  }
+
+  // O veredito (não passou, arranca ou passou) e a missão: o vento como ação principal
+  function julgar67(K, tela, v, r) {
+    var m = tela.m, U = v.U;
+    if (!r.passa) K.veredito(m, "perigo", "Não passou: a pior combinação pede " + n(r.Nd) + " kN, mais do que os " + n(NRD) + " kN que o pilar aguenta. É hora de um pilar maior ou de um concreto mais forte.");
+    else if (r.arranca) K.veredito(m, "alerta", "O vento arranca: na combinação em que ele puxa, sobra uma tração de " + n(-r.c2) + " kN. O pilar e a fundação precisam segurar o prédio para baixo, com estacas que trabalham puxadas ou um bloco bem pesado.");
+    else if (v.la) K.veredito(m, "ok", "Passou: a pior combinação (" + nomeManda67(r) + ") pede " + n(r.Nd) + " kN, e o pilar aguenta " + n(NRD) + " kN. Num dia comum, ele leva só " + n(r.els) + " kN.");
+    else K.veredito(m, "ok", "Passou: comprimido no máximo com " + n(r.c1) + " kN, e nem o vento puxando tira todo o aperto: sobram " + n(r.c2) + " kN.");
+
+    if (v.la && r.manda === 2) {
+      var k = (1 - U.psi0) / (1 - PSI0_VENTO);
+      K.cumprir(m, "O vento virou a ação principal! " + U.em.charAt(0).toUpperCase() + U.em.slice(1) + ", isso acontece quando W passa de " + curto(k) + " × Q. Cada ação variável tem a sua vez de ser a principal, e a pior combinação manda.");
+    }
+  }
+
+  // ---------- O texto, a ficha e as perguntas do Grimório ----------
   runasCalculo.registrar({
     etapa: 3,
     runas: [
