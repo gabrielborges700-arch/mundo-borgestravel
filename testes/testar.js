@@ -196,6 +196,10 @@ async function abrir(navegador, url, viewport) {
     await missao("4.2", [["#sr42-altura", 828], ["#sr42-anos", 30]]);
     await missao("5.1", [["#sr51-dist", 40], ["#sr51-carga", 3]]);
     await missao("5.3", [["#sr53-dir-rolete", "clique"], ["#sr53-calor", 40]]);
+    // runas de cálculo (js/calculo): só confere as etapas que estão no index.html
+    await missao("3.7", [["#rc37-mat-aco", "clique"], ["#rc37-area", 1], ["#rc37-comp", 1], ["#rc37-forca", 20]]);
+    await missao("4.7", [["#rc47-girar", "clique"]]);
+    await missao("4.8", [["#rc48-sx", 0], ["#rc48-sy", 0], ["#rc48-txy", 40]]);
 
     let grimorio = 0;
     if (window.grimorioMago) {
