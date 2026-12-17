@@ -25,7 +25,9 @@
  *   passos(m)        o PASSO A PASSO: a conta resolvida com os números que
  *                    o jogador escolheu, e que muda junto com os controles;
  *   num(v, casas)    número no jeito brasileiro (1.234,5), nunca "NaN";
- *   sig(v, alg)      número com poucos algarismos significativos.
+ *   sig(v, alg)      número com poucos algarismos significativos;
+ *   n, s3, curto, par  os mesmos, com o sinal de menos de verdade (−20);
+ *   cota(g, ...)     linha de cota; apoio(g, x, y, rolete) apoio de viga.
  *
  * Carregar DEPOIS do grimorio-dados.js e do simuladores-runas.js, e ANTES
  * do grimorio.js e do livro.js. CSS: estilos/calculo.css.
@@ -64,6 +66,20 @@ var runasCalculo = (function () {
     return num(v, Math.max(0, Math.min(6, casas)));
   }
 
+  // Com o sinal de menos de verdade (−20, e não -20)
+  function nm(v, casas) { return num(v, casas).replace(/^-/, "\u2212"); }
+  function s3(v) { return sig(v, 3).replace(/^-/, "\u2212"); }
+  // Até 2 casas, sem zeros sobrando: 2 · 2,5 · 0,75
+  function curto(v) {
+    if (typeof v !== "number" || !isFinite(v)) return "—";
+    for (var c = 0; c < 2; c++) if (Math.abs(v * Math.pow(10, c) - Math.round(v * Math.pow(10, c))) < 1e-9) return nm(v, c);
+    return nm(v, 2);
+  }
+  // Negativo entre parênteses, para caber numa conta: 60 + (−20)
+  function par(v) { return v < 0 ? "(" + curto(v) + ")" : curto(v); }
+  // Coordenada de desenho com 1 casa (SVG mais curto)
+  function d1(v) { return Math.round(v * 10) / 10; }
+
   // ---------------------------------------------------------------------
   // O passo a passo (vai dentro da calculadora, antes do veredito)
   // ---------------------------------------------------------------------
@@ -98,7 +114,29 @@ var runasCalculo = (function () {
     if (pecasProntas) return pecasProntas;
     var base = window.simuladoresRunas && window.simuladoresRunas.pecas;
     if (!base) return null;
-    pecasProntas = Object.assign({}, base, { passos: passos, num: num, sig: sig });
+    var el = base.el;
+    pecasProntas = Object.assign({}, base, {
+      passos: passos, num: num, sig: sig, n: nm, s3: s3, curto: curto, par: par, d1: d1,
+      // linha de cota com tracinhos nas pontas (horizontal ou vertical)
+      cota: function (g, x1, y1, x2, y2) {
+        el("line", { x1: x1, y1: y1, x2: x2, y2: y2, class: "sv-cota" }, g);
+        if (y1 === y2) {
+          el("line", { x1: x1, y1: y1 - 5, x2: x1, y2: y1 + 5, class: "sv-cota" }, g);
+          el("line", { x1: x2, y1: y2 - 5, x2: x2, y2: y2 + 5, class: "sv-cota" }, g);
+        } else {
+          el("line", { x1: x1 - 5, y1: y1, x2: x1 + 5, y2: y1, class: "sv-cota" }, g);
+          el("line", { x1: x2 - 5, y1: y2, x2: x2 + 5, y2: y2, class: "sv-cota" }, g);
+        }
+      },
+      // apoio de viga: triângulo, com rolinhos se for o apoio que desliza
+      apoio: function (g, x, y, rolete) {
+        el("path", { d: "M" + x + " " + y + "l-11 18h22z", class: "sv-apoio-claro" }, g);
+        if (rolete) {
+          el("circle", { cx: x - 6, cy: y + 22, r: 3.2, class: "sv-apoio-claro" }, g);
+          el("circle", { cx: x + 6, cy: y + 22, r: 3.2, class: "sv-apoio-claro" }, g);
+        }
+      },
+    });
     return pecasProntas;
   }
 
@@ -242,5 +280,7 @@ var runasCalculo = (function () {
     pecas: pecas,
     num: num,
     sig: sig,
+    // os mesmos formatos, para usar fora das calculadoras (textos das etapas)
+    formato: { n: nm, s3: s3, curto: curto, par: par, d1: d1 },
   };
 })();

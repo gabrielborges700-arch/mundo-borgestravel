@@ -16,41 +16,8 @@
   "use strict";
   if (typeof runasCalculo === "undefined") return;
 
-  var num = runasCalculo.num, sig = runasCalculo.sig;
+  var F = runasCalculo.formato, n = F.n, s3 = F.s3, curto = F.curto, par = F.par, d1 = F.d1;
   var LARANJA = "#c75b12", ROXO = "#7a4fb0";
-
-  // Números com o sinal de menos de verdade (−20, e não -20)
-  function n(v, casas) { return num(v, casas).replace(/^-/, "−"); }
-  function s3(v) { return sig(v, 3).replace(/^-/, "−"); }
-  // Até 2 casas, sem zeros sobrando: 2 · 2,5 · 0,75
-  function curto(v) {
-    if (typeof v !== "number" || !isFinite(v)) return "—";
-    for (var c = 0; c < 2; c++) if (Math.abs(v * Math.pow(10, c) - Math.round(v * Math.pow(10, c))) < 1e-9) return n(v, c);
-    return n(v, 2);
-  }
-  // Número negativo entre parênteses, para caber numa conta: 60 + (−20)
-  function par(v) { return v < 0 ? "(" + curto(v) + ")" : curto(v); }
-
-  // Linha de cota com tracinhos nas pontas
-  function cota(K, g, x1, y1, x2, y2) {
-    K.el("line", { x1: x1, y1: y1, x2: x2, y2: y2, class: "sv-cota" }, g);
-    if (y1 === y2) {
-      K.el("line", { x1: x1, y1: y1 - 5, x2: x1, y2: y1 + 5, class: "sv-cota" }, g);
-      K.el("line", { x1: x2, y1: y2 - 5, x2: x2, y2: y2 + 5, class: "sv-cota" }, g);
-    } else {
-      K.el("line", { x1: x1 - 5, y1: y1, x2: x1 + 5, y2: y1, class: "sv-cota" }, g);
-      K.el("line", { x1: x2 - 5, y1: y2, x2: x2 + 5, y2: y2, class: "sv-cota" }, g);
-    }
-  }
-  // Apoio de viga: triângulo (com rolinhos, se for o apoio que desliza)
-  function apoio(K, g, x, y, rolete) {
-    K.el("path", { d: "M" + x + " " + y + "l-11 18h22z", class: "sv-apoio-claro" }, g);
-    if (rolete) {
-      K.el("circle", { cx: x - 6, cy: y + 22, r: 3.2, class: "sv-apoio-claro" }, g);
-      K.el("circle", { cx: x + 6, cy: y + 22, r: 3.2, class: "sv-apoio-claro" }, g);
-    }
-  }
-  function d1(v) { return Math.round(v * 10) / 10; }
 
   // =====================================================================
   // 3.7 — O NÚMERO DA RIGIDEZ (módulo de elasticidade e Poisson)
@@ -142,11 +109,11 @@
       // cotas: o esticão (em cima) e o comprimento (embaixo)
       if (!quebrou && delta > 0) {
         var yC = CY - H2 - 12;
-        cota(K, g, X0 + L0, yC, d1(fim), yC);
+        K.cota(g, X0 + L0, yC, d1(fim), yC);
         K.texto(g, d1(X0 + L0 + s / 2), yC - 8, "δ " + (passou ? "> " : "= ") + s3(delta) + " mm", { "text-anchor": "middle" });
       }
       var yL = CY + H2 + 14;
-      cota(K, g, X0, yL, X0 + L0, yL);
+      K.cota(g, X0, yL, X0 + L0, yL);
       K.texto(g, X0 + L0 / 2, yL + 17, "L = " + n(Lm, 1) + " m", { "text-anchor": "middle" });
       K.texto(g, 300, 200, "barra de " + M.nome + " · E = " + n(M.E) + " GPa · ν = " + n(M.nu, 2), { class: "sv-valor", "text-anchor": "middle" });
       K.texto(g, 590, 22, "esticão exagerado no desenho", { class: "sv-texto sv-nota", "text-anchor": "end" });
@@ -307,14 +274,14 @@
         K.el("line", { x1: X1, y1: YV, x2: X2, y2: YV, class: "sv-tracejado" }, g);
         K.el("path", { d: "M" + X1 + " " + YV + "Q" + XM + " " + d1(YV + 2 * amp) + " " + X2 + " " + YV + "V" + d1(YV + esp) + "Q" + XM + " " + d1(YV + esp + 2 * amp) + " " + X1 + " " + d1(YV + esp) + "Z",
           class: "sv-madeira" }, g);
-        apoio(K, g, X1, d1(YV + esp), false);
-        apoio(K, g, X2, d1(YV + esp), true);
+        K.apoio(g, X1, d1(YV + esp), false);
+        K.apoio(g, X2, d1(YV + esp), true);
         if (Pk > 0) {
           K.seta(g, XM, d1(YV + amp - 26 - Math.min(Pk, 20) * 1.6), XM, d1(YV + amp - 2), LARANJA, 4);
           K.texto(g, XM, 26, "P = " + curto(Pk) + " kN", { class: "sv-valor", "text-anchor": "middle" });
         }
         K.texto(g, XM, 212, "flecha " + s3(flecha) + " mm (até " + s3(flechaLim) + ")", { "text-anchor": "middle" });
-        cota(K, g, X1, 226, X2, 226);
+        K.cota(g, X1, 226, X2, 226);
         K.texto(g, XM, 246, "L = " + n(Lm, 1) + " m", { "text-anchor": "middle" });
 
         K.mostrar(m, [
@@ -364,7 +331,7 @@
           K.texto(g, d1(xe + (e > 0 ? 8 : -8)), 18, "N = " + n(N) + " kN", { class: "sv-valor", "text-anchor": e > 0 ? "start" : "end" });
         }
         if (e > 0) {
-          cota(K, g, XC, TOP + 40, d1(xe), TOP + 40);
+          K.cota(g, XC, TOP + 40, d1(xe), TOP + 40);
           K.texto(g, d1((XC + xe) / 2), TOP + 34, "e", { "text-anchor": "middle", class: "sv-valor" });
         }
         // a base: terço central (verde), ponto da carga e o diagrama de tensões
