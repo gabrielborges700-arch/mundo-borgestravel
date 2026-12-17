@@ -57,6 +57,8 @@
 /* ---------- desenho: texto que passa por cima de uma linha ---------- */
 /* um contorno da cor do papel por baixo das letras apaga a linha só ali */
 .rc-halo { paint-order: stroke; stroke: var(--cor-pergaminho); stroke-width: 4px; stroke-linejoin: round; }
+/* grupo de botões escondido (a 1.8 mostra só os controles do material escolhido) */
+.sr-escolha[hidden] { display: none; }
 
 /* ---------- selo "cálculo" no cartão da runa ---------- */
 .rc-selo {
