@@ -57,41 +57,27 @@ const ANEL_COROA_RUBI = "#a02020";
 // texto central. Devolve as peças que mudam, pra atualizar sem redesenhar.
 function anelReinoCriarSVG(tamanhoViewBox, raio, traco, classe) {
   const centro = tamanhoViewBox / 2;
-  const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("viewBox", `0 0 ${tamanhoViewBox} ${tamanhoViewBox}`);
-  svg.setAttribute("class", classe);
-  svg.setAttribute("aria-hidden", "true"); // quem fala é o role="img" do invólucro
-  svg.setAttribute("focusable", "false");
+  // criarSVG (kit comum, base.js) cria a peça, põe os atributos e pendura no pai
+  const svg = criarSVG("svg", {
+    viewBox: `0 0 ${tamanhoViewBox} ${tamanhoViewBox}`,
+    class: classe,
+    "aria-hidden": "true", // quem fala é o role="img" do invólucro
+    focusable: "false",
+  });
 
-  const trilho = document.createElementNS(SVG_NS, "circle");
-  trilho.setAttribute("class", "trilho");
-  trilho.setAttribute("cx", centro);
-  trilho.setAttribute("cy", centro);
-  trilho.setAttribute("r", raio);
-  trilho.setAttribute("stroke-width", traco);
+  criarSVG("circle", { class: "trilho", cx: centro, cy: centro, r: raio, "stroke-width": traco }, svg);
 
   const circunferencia = 2 * Math.PI * raio;
-  const preenchimento = document.createElementNS(SVG_NS, "circle");
-  preenchimento.setAttribute("class", "preenchimento");
-  preenchimento.setAttribute("cx", centro);
-  preenchimento.setAttribute("cy", centro);
-  preenchimento.setAttribute("r", raio);
-  preenchimento.setAttribute("stroke-width", traco);
-  preenchimento.setAttribute("transform", `rotate(-90 ${centro} ${centro})`);
+  const preenchimento = criarSVG("circle", {
+    class: "preenchimento", cx: centro, cy: centro, r: raio, "stroke-width": traco,
+    transform: `rotate(-90 ${centro} ${centro})`,
+  }, svg);
   preenchimento.style.strokeDasharray = `${circunferencia} ${circunferencia}`;
   preenchimento.style.strokeDashoffset = `${circunferencia}`;
 
   // dy .35em centraliza na vertical sem depender de dominant-baseline
-  const texto = document.createElementNS(SVG_NS, "text");
-  texto.setAttribute("class", "anel-texto");
-  texto.setAttribute("x", centro);
-  texto.setAttribute("y", centro);
-  texto.setAttribute("dy", "0.35em");
-  texto.setAttribute("text-anchor", "middle");
+  const texto = criarSVG("text", { class: "anel-texto", x: centro, y: centro, dy: "0.35em", "text-anchor": "middle" }, svg);
 
-  svg.appendChild(trilho);
-  svg.appendChild(preenchimento);
-  svg.appendChild(texto);
   return { svg, preenchimento, texto, circunferencia };
 }
 
@@ -243,18 +229,9 @@ function painelDoReinoCriarCoroa(bloco, julgamento, supremo) {
   coroa.setAttribute("title", `${nome}: ${situacao}`);
   coroa.dataset.coroaBloco = bloco.id;
 
-  const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("viewBox", "0 0 60 50");
-  svg.setAttribute("class", "coroa-svg");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
+  const svg = criarSVG("svg", { viewBox: "0 0 60 50", class: "coroa-svg", "aria-hidden": "true", focusable: "false" });
 
-  const forma = (tag, atributos) => {
-    const el = document.createElementNS(SVG_NS, tag);
-    Object.keys(atributos).forEach((k) => el.setAttribute(k, atributos[k]));
-    svg.appendChild(el);
-    return el;
-  };
+  const forma = (tag, atributos) => criarSVG(tag, atributos, svg); // kit comum (base.js)
   const corCorpo = acesa ? ANEL_COROA_OURO : ANEL_COROA_APAGADA;
   forma("path", {
     d: "M8,40 L8,22 L18,32 L30,12 L42,32 L52,22 L52,40 Z",
