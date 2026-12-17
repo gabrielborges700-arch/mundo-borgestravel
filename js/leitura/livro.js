@@ -104,6 +104,12 @@
     return usadas;
   }
 
+  // Roteiro de montarLivro:
+  //   1. etiqueta cada pedaço do painel com a sua página (classificar)
+  //   2. se sobrar só uma página, desfaz as etiquetas e sai (não vira livro)
+  //   3. cria a barra de abas, a fita, a folha que vira e o rodapé ‹ ›
+  //   4. irPara(n) troca de página: marca a aba, os pontinhos e anima a folha
+  //   5. liga os jeitos de folhear: abas, ‹ ›, setas do teclado e o dedo
   function montarLivro(negra) {
     var painel = document.querySelector("#modal-overlay .painel-leitura");
     if (!painel || painel.classList.contains("livro")) return;

@@ -611,6 +611,16 @@ function temaCorPorBloco(blocoId) {
 }
 
 // ---------- Modal de leitura de uma runa ----------
+// Roteiro de abrirModalRuna (na ordem em que o código aparece):
+//   1. som, marca a runa como lida e redesenha os cards (o ✓ aparece atrás)
+//   2. monta o fundo escuro (overlay) e o painel com o texto da runa:
+//      título, curiosidade, segredos, desafio, dica, fechamento e caderno
+//   3. encaixa o simulador da runa (criarPainelSimulacao) antes do fechamento
+//   4. liga os botões: favoritar ⭐, caderno (salva sozinho) e desafio ✅
+//   5. põe na tela e liga os jeitos de fechar (X, clique fora, Esc)
+// Depois que ela termina, outros arquivos ainda mexem no painel pelo aviso
+// depoisDeRodar("abrirModalRuna"): glossário, Atlas, vida.js e, por último,
+// o livro.js, que transforma tudo num livro com abas.
 
 function abrirModalRuna(runaId) {
   const dadosRuna = dadosEspecificosCards[runaId];

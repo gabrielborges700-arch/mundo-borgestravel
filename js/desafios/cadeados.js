@@ -275,7 +275,11 @@ function desenharCadeadosReinos() {
 
 // ---------- Galeria de Conquistas ----------
 
-// Decora a galeria que o atualizarGaleriaConquistas (jogo-2-conquistas.js) acabou de montar
+// Decora a galeria que o atualizarGaleriaConquistas (jogo-2-conquistas.js) acabou de montar.
+// Roteiro: 1) selos ainda não ganhos recebem o cadeado (e "trancado" para o
+// leitor de tela); 2) Sprint e Torre ganham cadeado enquanto não há pergunta
+// liberada, e o perdem quando há; 3) enquanto não termina tudo, o certificado
+// vira um aviso trancado com quantas runas já foram lidas e reinos vencidos.
 function decorarGaleriaComCadeados() {
   const secao = document.getElementById("galeria-conquistas");
   const grade = document.getElementById("grade-conquistas");

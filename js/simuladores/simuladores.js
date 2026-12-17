@@ -933,6 +933,15 @@ function simuladorBloco6OrcamentoConstrutor(painel) {
 // slot (1 correta + 2 amaldiçoadas que repetem erros das runas E.1-E.6).
 // Teste em 3 estágios de carga; peça amaldiçoada = colapso temático
 // apontando pra crônica correspondente. Combo correto = redenção + selo.
+//
+// Roteiro do código abaixo:
+//   SLOTS / ESTAGIOS   os dados: as peças de cada grupo e as 3 cargas
+//   desenharPaleta     desenha os botões das peças (◉ = escolhida)
+//   pecaAmaldicoada    acha a peça ruim que falha primeiro (ou null)
+//   testarPonte        passa as cargas uma a uma (1 s cada) e chama
+//                      mostrarColapso ou mostrarSucesso
+//   animarColapso      o jeito de cair muda conforme o erro histórico
+// Para criar uma peça nova, basta acrescentar um item em "opcoes".
 // =====================================================================
 function simuladorMonteSuaPonte(painel) {
   const SLOTS = [

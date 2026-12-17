@@ -117,6 +117,12 @@ function sugerirProximoPasso() {
   return { texto: "Tudo completo! Baixe seu Certificado de Mestre Rúnico 🎓", acao: null };
 }
 
+// Roteiro de abrirModalDiario:
+//   1. lê o progresso (estado do jogo, runas lidas, nível)
+//   2. monta as partes do diário como texto: linhas por reino, favoritas,
+//      anotações do caderno e o "próximo passo" (sugerirProximoPasso)
+//   3. junta tudo no painel, põe na tela e liga os botões
+//      (fechar, próximo passo, abrir favorita, abrir anotação, Esc)
 function abrirModalDiario() {
   fecharModalRuna();
   fecharModalDiario(); // evita empilhar dois diários

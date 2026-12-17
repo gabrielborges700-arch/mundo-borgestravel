@@ -65,6 +65,14 @@
     var X0 = 80, Y0 = 190, ESC = 110;
     function px(no) { return [X0 + NOS[no][0] * ESC, Y0 - NOS[no][1] * ESC]; }
 
+    // Método dos nós, montado como um sistema de equações:
+    //   - cada nó dá 2 equações (soma das forças em x = 0 e em y = 0),
+    //     então 9 nós dão 18 equações (linhas 2n e 2n+1 da matriz A);
+    //   - as incógnitas são as 15 forças nas barras e as 3 reações dos
+    //     apoios (2 no fixo da esquerda, 1 no rolete da direita): 18 também;
+    //   - força positiva = barra tracionada (puxada), negativa = comprimida.
+    // Com a diagonal tirada a conta nem é feita: a treliça vira um mecanismo
+    // e o desenho mostra o desabamento (ver aoMudar logo abaixo).
     function resolver(noCarga) {
       var N = NOS.length, P = 10, A = [], rhs = [];
       for (var r = 0; r < 2 * N; r++) { A.push(new Array(BARRAS.length + 3).fill(0)); rhs.push(0); }
