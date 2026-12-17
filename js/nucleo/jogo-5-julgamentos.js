@@ -77,137 +77,35 @@ function marcarOpcaoJulgamento(opcoesContainer, botaoEscolhido, classeMarcada) {
   botaoEscolhido.setAttribute("aria-pressed", "true");
 }
 
+// Os dois Julgamentos usam a mesma janela (montarModalJulgamento, logo abaixo).
+// Cada um só descreve o que tem de seu: textos, nota mínima, cor e prêmio.
 function abrirModalMissao(blocoId) {
   const bloco = reinosDados.find((b) => b.id === blocoId);
   const perguntas = missoesPorBloco[blocoId];
   if (!bloco || !perguntas) return;
 
   fecharModalRuna(); // reaproveita a função de fechar modal do app.js
-
-  const overlay = document.createElement("div");
-  overlay.id = "modal-missao-overlay";
-  overlay.style.cssText = `
-    position: fixed; inset: 0; z-index: 50;
-    background: rgba(6,7,10,0.9);
-    display: flex; align-items: center; justify-content: center;
-    padding: 1rem;
-  `;
-
-  const painel = document.createElement("div");
-  painel.className = "painel-leitura";
-  painel.style.cssText = "max-width: 560px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2rem; position: relative;";
-
-  const respostas = new Array(perguntas.length).fill(null);
-
-  painel.innerHTML = `
-    <button id="fechar-modal-missao" aria-label="Fechar" class="btn-gotico"
-      style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">
-      ✕
-    </button>
-    <h2 class="font-display" style="margin-top:0;">⚔️ Julgamento: ${(bloco.title.split("—")[1] || bloco.title).trim()}</h2>
-    <p style="font-style: italic; opacity: 0.85;">O Mago Aurelius testa o que você aprendeu. Acerte pelo menos 2 de 3 perguntas para conquistar o selo deste reino.</p>
-    <div class="divisor-rune"></div>
-    <div id="lista-perguntas-missao"></div>
-    <button id="confirmar-missao" class="btn-gotico" style="width:100%; margin-top:1rem;">Confirmar respostas</button>
-    <div id="resultado-missao" style="margin-top:1rem;"></div>
-  `;
-
-  const listaPerguntas = painel.querySelector("#lista-perguntas-missao");
-  perguntas.forEach((p, indicePergunta) => {
-    const bloco2 = document.createElement("div");
-    bloco2.style.cssText = "margin-bottom:1.2rem;";
-    bloco2.innerHTML = `<p style="font-weight:bold; margin-bottom:0.5rem;">${indicePergunta + 1}. ${p.pergunta}</p>`;
-
-    const opcoesContainer = document.createElement("div");
-    opcoesContainer.style.cssText = "display:flex; flex-direction:column; gap:0.4rem;";
-
-    // ordem embaralhada na tela; indiceOpcao é o índice ORIGINAL (o de p.correta)
-    opcoesEmbaralhadas(p).forEach(({ texto: textoOpcao, indiceOriginal: indiceOpcao }) => {
-      const botaoOpcao = document.createElement("button");
-      botaoOpcao.type = "button";
-      botaoOpcao.className = "btn-gotico";
-      botaoOpcao.style.cssText = "text-align:left; font-size:0.78rem; padding:0.5rem 0.75rem;";
-      botaoOpcao.textContent = textoOpcao;
-      botaoOpcao.setAttribute("aria-pressed", "false");
-      botaoOpcao.addEventListener("click", () => {
-        respostas[indicePergunta] = indiceOpcao;
-        // marca visualmente qual opção está selecionada nessa pergunta (classe
-        // .opcao-marcada do pergaminho-1-cores-fontes.css: tinta escura no ciano, que vence até o
-        // creme do :hover — antes o texto creme no ciano dava contraste 1,14:1)
-        marcarOpcaoJulgamento(opcoesContainer, botaoOpcao, "opcao-marcada");
-      });
-      opcoesContainer.appendChild(botaoOpcao);
-    });
-
-    bloco2.appendChild(opcoesContainer);
-    listaPerguntas.appendChild(bloco2);
+  montarModalJulgamento(bloco, perguntas, {
+    sufixo: "missao", // ids: modal-missao-overlay, confirmar-missao...
+    bordaPainel: "",
+    titulo: "⚔️ Julgamento",
+    intro: "O Mago Aurelius testa o que você aprendeu. Acerte pelo menos 2 de 3 perguntas para conquistar o selo deste reino.",
+    minimo: 2,
+    // classe .opcao-marcada do pergaminho-1-cores-fontes.css: tinta escura no ciano, que vence até o
+    // creme do :hover — antes o texto creme no ciano dava contraste 1,14:1
+    classeMarcada: "opcao-marcada",
+    listaVencidos: "missoesCompletas", // em obterEstadoJogo()
+    xp: 30,
+    conquista: "selo-" + blocoId,
+    avisoVitoria: () => mostrarToast(`Julgamento superado! +30 PR`, SELOS_MISSAO[blocoId].icone),
+    vitoria: "Julgamento superado! 🏆",
+    falaVitoria: '"O Reino reconhece a sua sabedoria. Que a próxima runa espere por você de braços abertos." — Mago Aurelius',
+    derrota: "quase lá!",
+    falaDerrota: "Releia as runas deste reino e tente de novo quando quiser. Feche esta janela e reabra o Julgamento quando estiver pronto.",
+    chaveConsolo: "missao-" + blocoId,
+    fechar: fecharModalMissao,
+    fecharComEsc: fecharComEscMissao,
   });
-
-  overlay.appendChild(painel);
-  document.body.appendChild(overlay);
-
-  overlay.addEventListener("click", (evento) => {
-    if (evento.target === overlay) fecharModalMissao();
-  });
-  painel.querySelector("#fechar-modal-missao").addEventListener("click", fecharModalMissao);
-
-  painel.querySelector("#confirmar-missao").addEventListener("click", () => {
-    if (respostas.includes(null)) {
-      mostrarToast("Responda todas as perguntas antes de confirmar!", "⚠️");
-      return;
-    }
-    let acertos = 0;
-    perguntas.forEach((p, i) => {
-      if (respostas[i] === p.correta) acertos++;
-    });
-
-    const resultadoEl = painel.querySelector("#resultado-missao");
-    const passou = acertos >= 2;
-    if (typeof somTocar === "function") somTocar(passou ? "acerto" : "erro");
-
-    if (passou) {
-      const estado = obterEstadoJogo();
-      if (!estado.missoesCompletas.includes(blocoId)) {
-        estado.missoesCompletas.push(blocoId);
-        estado.xp += 30;
-        const selo = "selo-" + blocoId;
-        if (!estado.conquistas.includes(selo)) estado.conquistas.push(selo);
-        salvarEstadoJogo(estado);
-        atualizarBarraXP();
-        atualizarGaleriaConquistas();
-        mostrarToast(`Julgamento superado! +30 PR`, SELOS_MISSAO[blocoId].icone);
-        if (typeof somTocar === "function") somTocar("conquista");
-      }
-      resultadoEl.innerHTML = `
-        <div class="painel-pergaminho-velho" style="padding:1rem; border-radius:10px;">
-          <strong>${acertos}/3 corretas — Julgamento superado! 🏆</strong>
-          <p style="margin-top:0.5rem; font-style:italic;">"O Reino reconhece a sua sabedoria. Que a próxima runa espere por você de braços abertos." — Mago Aurelius</p>
-        </div>
-      `;
-      aposRenderizarBlocos(); // troca (sem duplicar) o botão do bloco pra "Julgamento superado"
-    } else {
-      const consolo = concederXPConsolo("missao-" + blocoId);
-      resultadoEl.innerHTML = `
-        <div class="painel-pergaminho-velho" style="padding:1rem; border-radius:10px;">
-          <strong>${acertos}/3 corretas — quase lá!</strong>
-          <p style="margin-top:0.5rem;">Releia as runas deste reino e tente de novo quando quiser. Feche esta janela e reabra o Julgamento quando estiver pronto.</p>
-          ${consolo ? '<p style="margin-top:0.5rem;"><strong>✨ Seu esforço não foi em vão: +5 Poder Rúnico!</strong></p>' : ""}
-        </div>
-      `;
-    }
-  });
-
-  document.addEventListener("keydown", fecharComEscMissao);
-}
-
-function fecharComEscMissao(evento) {
-  if (evento.key === "Escape") fecharModalMissao();
-}
-
-function fecharModalMissao() {
-  const overlay = document.getElementById("modal-missao-overlay");
-  if (overlay) overlay.remove();
-  document.removeEventListener("keydown", fecharComEscMissao);
 }
 
 function abrirModalMissaoBoss(blocoId) {
@@ -219,9 +117,36 @@ function abrirModalMissaoBoss(blocoId) {
 
   fecharModalRuna();
   fecharModalMissao();
+  montarModalJulgamento(bloco, perguntas, {
+    sufixo: "missao-boss",
+    bordaPainel: " border-color:#c0392b;", // borda rubra
+    titulo: "👑 Julgamento Supremo",
+    intro: "O desafio extra do Mago Aurelius. Acerte pelo menos 4 de 5 perguntas para conquistar o selo supremo deste reino.",
+    minimo: 4,
+    // rubro do Julgamento Supremo com texto branco (o creme no rubro dava 4:1)
+    classeMarcada: "opcao-marcada-suprema",
+    listaVencidos: "missoesBossCompletas",
+    xp: 50,
+    conquista: "boss-" + blocoId,
+    avisoVitoria: () => mostrarToast(`Julgamento Supremo superado! +50 PR`, "👑"),
+    vitoria: "Julgamento Supremo superado! 👑",
+    falaVitoria: '"Poucos chegam tão longe. O Reino reconhece você como verdadeiro Mestre." — Mago Aurelius',
+    derrota: "ainda não é dessa vez",
+    falaDerrota: "O Julgamento Supremo é exigente. Releia as runas deste reino e tente de novo quando quiser.",
+    chaveConsolo: "boss-" + blocoId,
+    fechar: fecharModalMissaoBoss,
+    fecharComEsc: fecharComEscMissaoBoss,
+  });
+}
+
+// A janela de um Julgamento: perguntas com opções embaralhadas, botão de
+// confirmar, nota e prêmio. "cfg" vem de abrirModalMissao / abrirModalMissaoBoss.
+function montarModalJulgamento(bloco, perguntas, cfg) {
+  const blocoId = bloco.id;
+  const s = cfg.sufixo;
 
   const overlay = document.createElement("div");
-  overlay.id = "modal-missao-boss-overlay";
+  overlay.id = "modal-" + s + "-overlay";
   overlay.style.cssText = `
     position: fixed; inset: 0; z-index: 50;
     background: rgba(6,7,10,0.9);
@@ -231,24 +156,24 @@ function abrirModalMissaoBoss(blocoId) {
 
   const painel = document.createElement("div");
   painel.className = "painel-leitura";
-  painel.style.cssText = "max-width: 560px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2rem; position: relative; border-color:#c0392b;";
+  painel.style.cssText = "max-width: 560px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2rem; position: relative;" + cfg.bordaPainel;
 
   const respostas = new Array(perguntas.length).fill(null);
 
   painel.innerHTML = `
-    <button id="fechar-modal-missao-boss" aria-label="Fechar" class="btn-gotico"
+    <button id="fechar-modal-${s}" aria-label="Fechar" class="btn-gotico"
       style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">
       ✕
     </button>
-    <h2 class="font-display" style="margin-top:0;">👑 Julgamento Supremo: ${(bloco.title.split("—")[1] || bloco.title).trim()}</h2>
-    <p style="font-style: italic; opacity: 0.85;">O desafio extra do Mago Aurelius. Acerte pelo menos 4 de 5 perguntas para conquistar o selo supremo deste reino.</p>
+    <h2 class="font-display" style="margin-top:0;">${cfg.titulo}: ${(bloco.title.split("—")[1] || bloco.title).trim()}</h2>
+    <p style="font-style: italic; opacity: 0.85;">${cfg.intro}</p>
     <div class="divisor-rune"></div>
-    <div id="lista-perguntas-missao-boss"></div>
-    <button id="confirmar-missao-boss" class="btn-gotico" style="width:100%; margin-top:1rem;">Confirmar respostas</button>
-    <div id="resultado-missao-boss" style="margin-top:1rem;"></div>
+    <div id="lista-perguntas-${s}"></div>
+    <button id="confirmar-${s}" class="btn-gotico" style="width:100%; margin-top:1rem;">Confirmar respostas</button>
+    <div id="resultado-${s}" style="margin-top:1rem;"></div>
   `;
 
-  const listaPerguntas = painel.querySelector("#lista-perguntas-missao-boss");
+  const listaPerguntas = painel.querySelector("#lista-perguntas-" + s);
   perguntas.forEach((p, indicePergunta) => {
     const blocoPergunta = document.createElement("div");
     blocoPergunta.style.cssText = "margin-bottom:1.2rem;";
@@ -267,8 +192,7 @@ function abrirModalMissaoBoss(blocoId) {
       botaoOpcao.setAttribute("aria-pressed", "false");
       botaoOpcao.addEventListener("click", () => {
         respostas[indicePergunta] = indiceOpcao;
-        // rubro do Julgamento Supremo com texto branco (o creme no rubro dava 4:1)
-        marcarOpcaoJulgamento(opcoesContainer, botaoOpcao, "opcao-marcada-suprema");
+        marcarOpcaoJulgamento(opcoesContainer, botaoOpcao, cfg.classeMarcada);
       });
       opcoesContainer.appendChild(botaoOpcao);
     });
@@ -281,11 +205,11 @@ function abrirModalMissaoBoss(blocoId) {
   document.body.appendChild(overlay);
 
   overlay.addEventListener("click", (evento) => {
-    if (evento.target === overlay) fecharModalMissaoBoss();
+    if (evento.target === overlay) cfg.fechar();
   });
-  painel.querySelector("#fechar-modal-missao-boss").addEventListener("click", fecharModalMissaoBoss);
+  painel.querySelector("#fechar-modal-" + s).addEventListener("click", cfg.fechar);
 
-  painel.querySelector("#confirmar-missao-boss").addEventListener("click", () => {
+  painel.querySelector("#confirmar-" + s).addEventListener("click", () => {
     if (respostas.includes(null)) {
       mostrarToast("Responda todas as perguntas antes de confirmar!", "⚠️");
       return;
@@ -295,43 +219,53 @@ function abrirModalMissaoBoss(blocoId) {
       if (respostas[i] === p.correta) acertos++;
     });
 
-    const resultadoEl = painel.querySelector("#resultado-missao-boss");
-    const passou = acertos >= 4;
+    const resultadoEl = painel.querySelector("#resultado-" + s);
+    const passou = acertos >= cfg.minimo;
     if (typeof somTocar === "function") somTocar(passou ? "acerto" : "erro");
 
     if (passou) {
       const estado = obterEstadoJogo();
-      if (!estado.missoesBossCompletas.includes(blocoId)) {
-        estado.missoesBossCompletas.push(blocoId);
-        estado.xp += 50;
-        const selo = "boss-" + blocoId;
-        if (!estado.conquistas.includes(selo)) estado.conquistas.push(selo);
+      const vencidos = estado[cfg.listaVencidos];
+      if (!vencidos.includes(blocoId)) { // o prêmio só vem na primeira vitória
+        vencidos.push(blocoId);
+        estado.xp += cfg.xp;
+        if (!estado.conquistas.includes(cfg.conquista)) estado.conquistas.push(cfg.conquista);
         salvarEstadoJogo(estado);
         atualizarBarraXP();
         atualizarGaleriaConquistas();
-        mostrarToast(`Julgamento Supremo superado! +50 PR`, "👑");
+        cfg.avisoVitoria();
         if (typeof somTocar === "function") somTocar("conquista");
       }
       resultadoEl.innerHTML = `
         <div class="painel-pergaminho-velho" style="padding:1rem; border-radius:10px;">
-          <strong>${acertos}/5 corretas — Julgamento Supremo superado! 👑</strong>
-          <p style="margin-top:0.5rem; font-style:italic;">"Poucos chegam tão longe. O Reino reconhece você como verdadeiro Mestre." — Mago Aurelius</p>
+          <strong>${acertos}/${perguntas.length} corretas — ${cfg.vitoria}</strong>
+          <p style="margin-top:0.5rem; font-style:italic;">${cfg.falaVitoria}</p>
         </div>
       `;
-      aposRenderizarBlocos(); // troca (sem duplicar) o botão pra "Julgamento Supremo superado"
+      aposRenderizarBlocos(); // troca (sem duplicar) o botão do bloco pra "superado"
     } else {
-      const consolo = concederXPConsolo("boss-" + blocoId);
+      const consolo = concederXPConsolo(cfg.chaveConsolo);
       resultadoEl.innerHTML = `
         <div class="painel-pergaminho-velho" style="padding:1rem; border-radius:10px;">
-          <strong>${acertos}/5 corretas — ainda não é dessa vez</strong>
-          <p style="margin-top:0.5rem;">O Julgamento Supremo é exigente. Releia as runas deste reino e tente de novo quando quiser.</p>
+          <strong>${acertos}/${perguntas.length} corretas — ${cfg.derrota}</strong>
+          <p style="margin-top:0.5rem;">${cfg.falaDerrota}</p>
           ${consolo ? '<p style="margin-top:0.5rem;"><strong>✨ Seu esforço não foi em vão: +5 Poder Rúnico!</strong></p>' : ""}
         </div>
       `;
     }
   });
 
-  document.addEventListener("keydown", fecharComEscMissaoBoss);
+  document.addEventListener("keydown", cfg.fecharComEsc);
+}
+
+function fecharComEscMissao(evento) {
+  if (evento.key === "Escape") fecharModalMissao();
+}
+
+function fecharModalMissao() {
+  const overlay = document.getElementById("modal-missao-overlay");
+  if (overlay) overlay.remove();
+  document.removeEventListener("keydown", fecharComEscMissao);
 }
 
 function fecharComEscMissaoBoss(evento) {
