@@ -27,7 +27,8 @@ linha que você quer mudar.
 | as runas negras da Ilha Amaldiçoada | `ilha-amaldicoada.js` |
 | a Crônica Fundadora e as curiosidades do Mago | `cronica-fundadora.js` |
 | perguntas e respostas do Grimório do Mago | `grimorio-dados.js` |
-| as 7 obras da Mesa de Projeto (dados e desenhos) | `obras-catalogo.js` |
+| uma das 7 obras da Mesa de Projeto (materiais, cálculo e desenhos) | `obras/torre-de-vigia.js`, `celeiro.js`, `ponte-do-mercado.js`, `ponte-dos-tendoes.js`, `sino-da-forja.js`, `mirante-trelicado.js`, `cidadela-da-alianca.js` (um por reino, do 0 ao 6) |
+| as ferramentas que todas as obras usam (céu, figuras, veredito, custo) | `obras-catalogo.js` |
 | as listas vazias que os reinos preenchem | `reinos-comeco.js` |
 
 ### O jogo — pastas `js/nucleo/` e `js/desafios/`

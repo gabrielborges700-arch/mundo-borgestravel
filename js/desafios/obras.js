@@ -1,7 +1,8 @@
 /**
  * obras.js — OBRAS DO REINO: o MOTOR da Mesa de Projeto (etapa A2 do "Reino Vivo")
  * O visual fica em estilos/obras.css. As obras (dados, física e desenhos)
- * ficam em obras-catalogo.js, que precisa ser carregado ANTES deste arquivo.
+ * ficam em js/dados/obras/ (um arquivo por reino), montadas sobre as
+ * ferramentas de obras-catalogo.js; todos carregados ANTES deste arquivo.
  *
  * O QUE ELE FAZ
  *  Cada reino ganha UMA obra, projetada numa MESA DE PROJETO:
