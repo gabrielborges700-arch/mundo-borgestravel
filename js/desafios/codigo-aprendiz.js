@@ -113,18 +113,8 @@
   }
 
   // ---------- a seção dentro do Diário ----------
-  function el(tag, classe, texto) {
-    var e = document.createElement(tag);
-    if (classe) e.className = classe;
-    if (texto) e.textContent = texto;
-    return e;
-  }
-  function botao(rotulo, acao, classe) {
-    var b = el("button", "btn-gotico ca-botao" + (classe ? " " + classe : ""), rotulo);
-    b.type = "button";
-    b.addEventListener("click", acao);
-    return b;
-  }
+  var el = criarElemento; // kit comum (base.js)
+  function botao(rotulo, acao, classe) { return criarBotao(rotulo, acao, "ca-botao" + (classe ? " " + classe : "")); }
 
   function montarSecao(painel) {
     var sec = el("section", "painel-pergaminho-velho ca-secao");

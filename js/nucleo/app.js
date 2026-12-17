@@ -8,6 +8,16 @@
  *
  * Usa reinosDados e dadosEspecificosCards, que vêm de js/dados
  * (carregado antes deste arquivo no index.html).
+ *
+ * MAPA DO ARQUIVO (procure pelos títulos "// ---------- ... ----------"):
+ *   Renderização dos blocos       renderizarListaBlocos decide lista ou mapa
+ *   Modo lista (celular/tablet)   o acordeão: um reino aberto por vez
+ *   Ilha Amaldiçoada              o painel das runas negras (erros famosos)
+ *   Guardiões dos Reinos          faixa do guardião, cards e janela das runas negras
+ *   Mapa do Reino (telas largas)  vários reinos abertos lado a lado
+ *   Card de cada runa             o cartãozinho clicável de cada runa
+ *   Modal de leitura de uma runa  a janela que abre ao clicar (abrirModalRuna)
+ *   Inicialização                 o que roda quando a página carrega
  */
 
 // Funções que avisam quando rodam (base.js): outros arquivos se inscrevem com
@@ -64,8 +74,7 @@ function renderizarListaBlocos() {
 
 function renderizarAcordeaoBlocos(container) {
   reinosDados.forEach((bloco) => {
-    const painel = document.createElement("div");
-    painel.className = "painel-reino-premium";
+    const painel = criarElemento("div", "painel-reino-premium");
     painel.style.marginBottom = "1.5rem";
     painel.style.cursor = "pointer";
     painel.style.setProperty("--cor-reino", bloco.hex); // tinte e brilho do reino via CSS
@@ -135,8 +144,7 @@ function renderizarAcordeaoBlocos(container) {
 function criarPainelIlhaAcordeao() {
   const aberto = blocoAbertoId === ilhaAmaldicoada.id;
 
-  const painel = document.createElement("div");
-  painel.className = "painel-reino-premium painel-ilha";
+  const painel = criarElemento("div", "painel-reino-premium painel-ilha");
   painel.style.marginBottom = "1.5rem";
   painel.style.cursor = "pointer";
   painel.dataset.blocoId = ilhaAmaldicoada.id;
@@ -214,8 +222,7 @@ function criarFaixaGuardiao(blocoId, progresso) {
     fala = guardiao.falas.saudacao;
   }
 
-  const faixa = document.createElement("div");
-  faixa.className = "guardiao-faixa";
+  const faixa = criarElemento("div", "guardiao-faixa");
   faixa.innerHTML = `
     <span class="guardiao-avatar" aria-hidden="true">${guardiao.emoji}</span>
     <div class="balao-fala guardiao-balao">
@@ -232,8 +239,7 @@ function criarCardRunaNegra(runa) {
   const construiu = runa.simulador && typeof obterEstadoJogo === "function" &&
     (obterEstadoJogo().simuladoresComXP || []).includes(runa.id);
 
-  const card = document.createElement("div");
-  card.className = "espada-card theme-oxblood runa-negra";
+  const card = criarElemento("div", "espada-card theme-oxblood runa-negra");
   if (lida || construiu) card.style.opacity = "0.7";
 
   card.innerHTML = `
@@ -264,28 +270,18 @@ function abrirModalRunaNegra(runaId) {
 
   const overlay = document.createElement("div");
   overlay.id = "modal-overlay";
-  overlay.style.cssText = `
-    position: fixed; inset: 0; z-index: 50;
-    background: rgba(6,7,10,0.85);
-    display: flex; align-items: center; justify-content: center;
-    padding: 1rem;
-  `;
+  overlay.classList.add("js-modal-fundo"); // visual em estilos/pecas-do-js.css
 
-  const painel = document.createElement("div");
-  painel.className = "painel-leitura capitular modal-runa-negra";
-  painel.style.cssText = `
-    max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto;
-    padding: 2rem; position: relative;
-  `;
+  const painel = criarElemento("div", "painel-leitura capitular modal-runa-negra");
+  painel.classList.add("js-janela-larga");
 
   painel.innerHTML = `
-    <button id="fechar-modal" aria-label="Fechar" class="btn-gotico"
-      style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">
+    <button id="fechar-modal" aria-label="Fechar" class="btn-gotico js-botao-fechar">
       ✕
     </button>
 
-    <h2 class="font-display" style="margin-top:0;">${runa.title}</h2>
-    <p style="font-style: italic; opacity: 0.85;">${runa.subtitle}</p>
+    <h2 class="font-display js-sem-margem-topo">${runa.title}</h2>
+    <p class="js-texto-nota">${runa.subtitle}</p>
 
     <p>${runa.desc}</p>
 
@@ -302,7 +298,7 @@ function abrirModalRunaNegra(runaId) {
       <div class="painel-pergaminho-velho" style="padding: 1rem; border-radius: 10px; margin: 1rem 0;">
         <strong>🕯️ A lição:</strong> ${runa.licao.texto}
         ${runa.licao.runaId ? `
-          <button id="botao-runa-salvadora" class="btn-gotico" style="display:block; margin-top:0.75rem; font-size:0.75rem;">
+          <button id="botao-runa-salvadora" class="btn-gotico js-botao-abaixo">
             🔮 Estudar a runa salvadora (${runa.licao.runaId})
           </button>
         ` : ""}
@@ -364,8 +360,7 @@ function renderizarMapaReino(container) {
     blocosAbertosDesktop.push(blocoAbertoId);
   }
 
-  const grid = document.createElement("div");
-  grid.className = "mapa-reino-grid";
+  const grid = criarElemento("div", "mapa-reino-grid");
 
   reinosDados.forEach((bloco) => {
     const progresso = calcularProgressoBloco(bloco);
@@ -495,8 +490,7 @@ function criarTileIlha() {
 }
 
 function criarPainelRunasIlha() {
-  const painel = document.createElement("div");
-  painel.className = "painel-reino-premium painel-runas-aberto painel-ilha animate-fadeIn";
+  const painel = criarElemento("div", "painel-reino-premium painel-runas-aberto painel-ilha animate-fadeIn");
   painel.style.setProperty("--cor-reino", ilhaAmaldicoada.hex);
 
   painel.innerHTML = `
@@ -533,8 +527,7 @@ function criarPainelRunasIlha() {
 }
 
 function criarPainelRunasAberto(bloco) {
-  const painel = document.createElement("div");
-  painel.className = "painel-reino-premium painel-runas-aberto animate-fadeIn";
+  const painel = criarElemento("div", "painel-reino-premium painel-runas-aberto animate-fadeIn");
   painel.style.setProperty("--cor-reino", bloco.hex);
   painel.style.setProperty("--cor-reino-titulo", misturarCorReino(bloco.hex, "#ffffff", 0.6));
 
@@ -585,8 +578,7 @@ function criarCardRuna(subtema, bloco) {
   const lida = runaFoiLida(subtema.id);
   const desafioResolvido = !!(dadosRuna && dadosRuna.desafio && typeof desafioFoiResolvido === "function" && desafioFoiResolvido(subtema.id));
 
-  const card = document.createElement("div");
-  card.className = `espada-card theme-${temaCorPorBloco(bloco.num)}${desafioResolvido ? " runa-desafio-resolvido" : ""}`;
+  const card = criarElemento("div", `espada-card theme-${temaCorPorBloco(bloco.num)}${desafioResolvido ? " runa-desafio-resolvido" : ""}`);
   if (lida) card.style.opacity = "0.7";
 
   card.innerHTML = `
@@ -611,6 +603,16 @@ function temaCorPorBloco(blocoId) {
 }
 
 // ---------- Modal de leitura de uma runa ----------
+// Roteiro de abrirModalRuna (na ordem em que o código aparece):
+//   1. som, marca a runa como lida e redesenha os cards (o ✓ aparece atrás)
+//   2. monta o fundo escuro (overlay) e o painel com o texto da runa:
+//      título, curiosidade, segredos, desafio, dica, fechamento e caderno
+//   3. encaixa o simulador da runa (criarPainelSimulacao) antes do fechamento
+//   4. liga os botões: favoritar ⭐, caderno (salva sozinho) e desafio ✅
+//   5. põe na tela e liga os jeitos de fechar (X, clique fora, Esc)
+// Depois que ela termina, outros arquivos ainda mexem no painel pelo aviso
+// depoisDeRodar("abrirModalRuna"): glossário, Atlas, vida.js e, por último,
+// o livro.js, que transforma tudo num livro com abas.
 
 function abrirModalRuna(runaId) {
   const dadosRuna = dadosEspecificosCards[runaId];
@@ -624,23 +626,13 @@ function abrirModalRuna(runaId) {
 
   const overlay = document.createElement("div");
   overlay.id = "modal-overlay";
-  overlay.style.cssText = `
-    position: fixed; inset: 0; z-index: 50;
-    background: rgba(6,7,10,0.85);
-    display: flex; align-items: center; justify-content: center;
-    padding: 1rem;
-  `;
+  overlay.classList.add("js-modal-fundo"); // visual em estilos/pecas-do-js.css
 
-  const painel = document.createElement("div");
-  painel.className = "painel-leitura capitular";
-  painel.style.cssText = `
-    max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto;
-    padding: 2rem; position: relative;
-  `;
+  const painel = criarElemento("div", "painel-leitura capitular");
+  painel.classList.add("js-janela-larga");
 
   painel.innerHTML = `
-    <button id="fechar-modal" aria-label="Fechar" class="btn-gotico"
-      style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">
+    <button id="fechar-modal" aria-label="Fechar" class="btn-gotico js-botao-fechar">
       ✕
     </button>
 
@@ -652,8 +644,8 @@ function abrirModalRuna(runaId) {
       </button>
     ` : ""}
 
-    <h2 class="font-display" style="margin-top:0;">${dadosRuna.title}</h2>
-    <p style="font-style: italic; opacity: 0.85;">${dadosRuna.subtitle}</p>
+    <h2 class="font-display js-sem-margem-topo">${dadosRuna.title}</h2>
+    <p class="js-texto-nota">${dadosRuna.subtitle}</p>
 
     <p>${dadosRuna.desc}</p>
 
@@ -667,7 +659,7 @@ function abrirModalRuna(runaId) {
     ${dadosRuna.desafio ? `
       <div class="painel-pergaminho-velho" style="padding: 1rem; border-radius: 10px; margin: 1rem 0;">
         <strong>⚔️ Desafio:</strong> ${dadosRuna.desafio}
-        <button id="botao-desafio-resolvido" class="btn-gotico" style="display:block; margin-top:0.75rem; font-size:0.75rem;"
+        <button id="botao-desafio-resolvido" class="btn-gotico js-botao-abaixo"
           ${typeof desafioFoiResolvido === "function" && desafioFoiResolvido(runaId) ? "disabled" : ""}>
           ${typeof desafioFoiResolvido === "function" && desafioFoiResolvido(runaId) ? "✅ Desafio resolvido!" : "✅ Marcar como resolvido"}
         </button>

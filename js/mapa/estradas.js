@@ -35,7 +35,7 @@
   if (typeof document === "undefined" || typeof reinosDados === "undefined") return;
 
   var NS = SVG_NS;
-  var TINTA = "#3b2412";
+  var TINTA = COR_TINTA; // kit comum (base.js)
   var CHAVE = "borgestravel_estradas";
   var ID_ILHA = typeof ilhaAmaldicoada !== "undefined" ? ilhaAmaldicoada.id : "ilha";
   var ORDEM = reinosDados.map(function (b) { return b.id; });
@@ -52,10 +52,7 @@
   // Save (armazenamento seguro do kit comum, base.js)
   // ---------------------------------------------------------------------
   function ler() {
-    try {
-      var bruto = armazenamentoLer(CHAVE);
-      return bruto ? JSON.parse(bruto) : null;
-    } catch (e) { return null; }
+    return armazenamentoLerJSON(CHAVE, null); // null = nada guardado ou save estragado
   }
   function gravar(estado) {
     try {
@@ -515,8 +512,9 @@
   function iniciar() { decorar(); vigiar(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
-  // a festa acaba à meia-noite: confere a cada minuto e ao voltar para a aba
-  setInterval(decorar, 60000);
+  // a festa acaba à meia-noite: confere a cada minuto (só com a aba à vista)
+  // e ao voltar para a aba
+  setInterval(function () { if (!document.hidden) decorar(); }, 60000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) decorar(); });
 
   window.estradasReino = {

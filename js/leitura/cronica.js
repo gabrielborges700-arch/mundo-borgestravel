@@ -220,15 +220,11 @@ let elementoFocoAntesCronica = null; // quem abriu a Crônica (o foco volta pra 
 // ---------- Progresso salvo (último capítulo e capítulos lidos) ----------
 
 function obterProgressoCronica() {
-  try {
-    const salvo = armazenamentoLer(CHAVE_CRONICA);
-    const dados = salvo ? JSON.parse(salvo) : null;
-    if (!dados || typeof dados !== "object") return { ultimo: 0, lidos: [] };
-    const ultimo = Number.isInteger(dados.ultimo) && dados.ultimo >= 0 && dados.ultimo < cronicaCapitulos.length ? dados.ultimo : 0;
-    return { ultimo, lidos: Array.isArray(dados.lidos) ? dados.lidos : [] };
-  } catch (erro) {
-    return { ultimo: 0, lidos: [] }; // save corrompido: começa do primeiro capítulo
-  }
+  // null: nada guardado ou save estragado, e aí começa do primeiro capítulo
+  const dados = armazenamentoLerJSON(CHAVE_CRONICA, null);
+  if (!dados || typeof dados !== "object") return { ultimo: 0, lidos: [] };
+  const ultimo = Number.isInteger(dados.ultimo) && dados.ultimo >= 0 && dados.ultimo < cronicaCapitulos.length ? dados.ultimo : 0;
+  return { ultimo, lidos: Array.isArray(dados.lidos) ? dados.lidos : [] };
 }
 
 function salvarProgressoCronica(indice) {
@@ -270,8 +266,7 @@ function abrirCronica(blocoIdOpcional) {
   overlay.id = "cronica-overlay";
   overlay.className = "cronica-overlay";
 
-  const painel = document.createElement("div");
-  painel.className = "cronica-pergaminho";
+  const painel = criarElemento("div", "cronica-pergaminho");
   painel.setAttribute("role", "dialog");
   painel.setAttribute("aria-modal", "true");
   painel.setAttribute("aria-labelledby", "cronica-titulo-capitulo");
@@ -359,7 +354,7 @@ function mostrarCapituloCronica(indice, anunciar) {
   const painel = document.querySelector("#cronica-overlay .cronica-pergaminho");
   if (!painel) return;
 
-  capituloCronicaAtual = Math.max(0, Math.min(cronicaCapitulos.length - 1, indice));
+  capituloCronicaAtual = limitarEntre(indice, 0, cronicaCapitulos.length - 1);
   const capitulo = cronicaCapitulos[capituloCronicaAtual];
   const reino = reinoDoCapitulo(capitulo);
   const total = cronicaCapitulos.length;
@@ -390,17 +385,11 @@ function mostrarCapituloCronica(indice, anunciar) {
   capitulo.trechos.forEach((trecho, i) => {
     let elemento;
     if (typeof trecho === "string") {
-      elemento = document.createElement("p");
-      elemento.className = i === 0 ? "cronica-paragrafo cronica-capitular" : "cronica-paragrafo";
-      elemento.textContent = aspasCurvasCronica(trecho);
+      elemento = criarElemento("p", i === 0 ? "cronica-paragrafo cronica-capitular" : "cronica-paragrafo", aspasCurvasCronica(trecho));
     } else if (trecho.citacao) {
-      elemento = document.createElement("blockquote");
-      elemento.className = "cronica-citacao";
-      elemento.textContent = aspasCurvasCronica(trecho.citacao);
+      elemento = criarElemento("blockquote", "cronica-citacao", aspasCurvasCronica(trecho.citacao));
     } else if (trecho.fecho) {
-      elemento = document.createElement("p");
-      elemento.className = "font-display cronica-fecho";
-      elemento.textContent = trecho.fecho;
+      elemento = criarElemento("p", "font-display cronica-fecho", trecho.fecho);
     }
     if (elemento) texto.appendChild(elemento);
   });

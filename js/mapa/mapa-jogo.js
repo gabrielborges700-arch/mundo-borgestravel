@@ -76,7 +76,7 @@
   // E1.2 · névoa que se desfaz na primeira visita
   // ---------------------------------------------------------------------
   function reveladas() {
-    try { return JSON.parse(ler("borgestravel_nevoa") || "[]") || []; } catch (e) { return []; }
+    return armazenamentoLerJSON("borgestravel_nevoa", []); // kit comum (base.js)
   }
   function cuidarNevoa(raiz) {
     var lista = reveladas(), mudou = false;

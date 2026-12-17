@@ -21,14 +21,28 @@ const CHAVE_PROGRESSO = "borgestravel_runas_lidas";
 
 // ---------- Progresso (localStorage) ----------
 
-function obterRunasLidas() {
-  try {
-    const salvo = armazenamentoLer(CHAVE_PROGRESSO);
-    const lista = salvo ? JSON.parse(salvo) : [];
-    return Array.isArray(lista) ? lista : []; // "null" ou outro JSON válido que não é lista
-  } catch (erro) {
-    return []; // save corrompido (JSON inválido): começa do zero sem quebrar o site
+// Memória da última leitura. Desenhar o mapa pergunta "essa runa já foi
+// lida?" centenas de vezes seguidas; sem esta memória, cada pergunta
+// relia e decodificava o JSON inteiro. Agora só decodifica de novo quando o
+// texto guardado muda (gravar uma runa nova muda o texto, então nunca fica
+// desatualizada).
+let runasLidasTexto;       // o texto guardado da última vez (undefined = nunca leu)
+let runasLidasLista = [];  // a lista que saiu daquele texto
+
+function listaRunasLidasAtual() {
+  const texto = armazenamentoLer(CHAVE_PROGRESSO);
+  if (texto !== runasLidasTexto) {
+    runasLidasTexto = texto;
+    // Padrão [] cobre os três casos: nada guardado, JSON estragado e JSON que não é lista
+    runasLidasLista = armazenamentoLerJSON(CHAVE_PROGRESSO, []);
   }
+  return runasLidasLista;
+}
+
+// Devolve uma CÓPIA: quem recebe pode mexer na lista (o marcarRunaComoLida
+// faz push) sem estragar a memória acima.
+function obterRunasLidas() {
+  return listaRunasLidasAtual().slice();
 }
 
 function marcarRunaComoLida(runaId) {
@@ -48,7 +62,7 @@ function marcarRunaComoLida(runaId) {
 }
 
 function runaFoiLida(runaId) {
-  return obterRunasLidas().includes(runaId);
+  return listaRunasLidasAtual().includes(runaId); // só consulta: dispensa a cópia
 }
 
 function atualizarContadorProgresso() {
@@ -66,12 +80,10 @@ function montarBarraNavegacao() {
   barra.className = "barra-navegacao";
   barra.setAttribute("aria-label", "Navegação entre blocos");
 
-  const listaBotoes = document.createElement("div");
-  listaBotoes.className = "barra-navegacao-lista";
+  const listaBotoes = criarElemento("div", "barra-navegacao-lista");
 
   reinosDados.forEach((bloco) => {
-    const botao = document.createElement("button");
-    botao.textContent = bloco.num;
+    const botao = criarElemento("button", null, bloco.num);
     botao.title = bloco.title;
     botao.className = "botao-bloco-nav";
     // "data-nav-bloco" (e NÃO "data-bloco-id") de propósito: o atributo
@@ -86,8 +98,7 @@ function montarBarraNavegacao() {
 
   // Ilha Amaldiçoada (conteúdo bônus) — botão 💀 no fim da fileira
   if (typeof ilhaAmaldicoada !== "undefined") {
-    const botaoIlha = document.createElement("button");
-    botaoIlha.textContent = "💀";
+    const botaoIlha = criarElemento("button", null, "💀");
     botaoIlha.title = ilhaAmaldicoada.title;
     botaoIlha.className = "botao-bloco-nav";
     botaoIlha.dataset.navBloco = ilhaAmaldicoada.id;
@@ -226,9 +237,15 @@ function montarBotaoVoltarTopo() {
   botao.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   document.body.appendChild(botao);
 
+  // Só mexe no estilo quando o botão troca de estado (a rolagem dispara
+  // dezenas de vezes por segundo). passive: a rolagem nunca espera este código.
+  let visivel = false;
   window.addEventListener("scroll", () => {
-    botao.style.display = window.scrollY > 400 ? "block" : "none";
-  });
+    const deveAparecer = window.scrollY > 400;
+    if (deveAparecer === visivel) return;
+    visivel = deveAparecer;
+    botao.style.display = visivel ? "block" : "none";
+  }, { passive: true });
 }
 
 // ---------- Flutuantes que se recolhem ao rolar (só no celular) ----------

@@ -77,7 +77,7 @@
       requestAnimationFrame(function () {
         pendente = false;
         var y = window.pageYOffset;
-        var giro = Math.max(-18, Math.min(18, (y - ultimoY) * 0.5));
+        var giro = limitarEntre((y - ultimoY) * 0.5, -18, 18); // kit comum (base.js)
         ultimoY = y;
         rosaFora.style.setProperty("--vida-giro", giro.toFixed(1) + "deg");
         clearTimeout(volta);
@@ -293,7 +293,7 @@
     }
   }
   function digitar(span, texto) {
-    var html = '<span class="vida-so-leitor">' + texto.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</span><span aria-hidden="true">';
+    var html = '<span class="vida-so-leitor">' + escaparHTML(texto) + '</span><span aria-hidden="true">';
     var letras = Array.from(texto);
     letras.forEach(function (c, i) {
       var seguro = c === "<" ? "&lt;" : c === "&" ? "&amp;" : c;

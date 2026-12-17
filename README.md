@@ -14,8 +14,8 @@ linha que você quer mudar.
    CSS e os `<script>` do JS). **A ordem importa** (veja as regras de ouro).
 3. O progresso fica salvo **só no navegador** de quem joga (localStorage,
    chaves `borgestravel_...`). Não há servidor nem dado pessoal.
-4. O `?fr=32` no fim dos endereços obriga o navegador a baixar a versão
-   nova: a cada publicação grande ele sobe (`?fr=33`, `?fr=34`...).
+4. O `?fr=35` no fim dos endereços obriga o navegador a baixar a versão
+   nova: a cada publicação grande ele sobe (`?fr=36`, `?fr=37`...).
 
 ## Quer mudar...? É aqui.
 
@@ -27,7 +27,8 @@ linha que você quer mudar.
 | as runas negras da Ilha Amaldiçoada | `ilha-amaldicoada.js` |
 | a Crônica Fundadora e as curiosidades do Mago | `cronica-fundadora.js` |
 | perguntas e respostas do Grimório do Mago | `grimorio-dados.js` |
-| as 7 obras da Mesa de Projeto (dados e desenhos) | `obras-catalogo.js` |
+| uma das 7 obras da Mesa de Projeto (materiais, cálculo e desenhos) | `obras/torre-de-vigia.js`, `celeiro.js`, `ponte-do-mercado.js`, `ponte-dos-tendoes.js`, `sino-da-forja.js`, `mirante-trelicado.js`, `cidadela-da-alianca.js` (um por reino, do 0 ao 6) |
+| as ferramentas que todas as obras usam (céu, figuras, veredito, custo) | `obras-catalogo.js` |
 | as listas vazias que os reinos preenchem | `reinos-comeco.js` |
 
 ### O jogo — pastas `js/nucleo/` e `js/desafios/`
@@ -69,7 +70,8 @@ linha que você quer mudar.
 | os simuladores de física (sliders, botões, cálculos) | `simuladores.js` |
 | acabamento dos 16 painéis (leitor de tela, contraste, visores desenhados) | `simuladores-polimento.js` |
 | as cenas animadas dos simuladores | `simuladores-vivos.js` |
-| um simulador para cada assunto (reinos 1 a 6) | `simuladores-runas.js` |
+| um simulador para cada assunto (reinos 1 a 6) | `runas/reino-1-vilarejo.js` ... `runas/reino-6-grande-alianca.js` (um por reino) |
+| as peças de montar desses simuladores (moldura, slider, veredito...) | `simuladores-runas.js` |
 
 ### Mapa — pasta `js/mapa/`
 
@@ -97,7 +99,7 @@ linha que você quer mudar.
 | a hora do reino (amanhecer, dia, noite) | `ambiente/relogio.js` |
 | o clima do dia | `ambiente/clima.js` |
 | o pergaminho do Arauto (o recado do dia) | `ambiente/arauto.js` |
-| o kit comum: salvar, "menos movimento", avisos | `nucleo/base.js` |
+| o kit comum: salvar, "menos movimento", avisos, montar HTML/SVG, números e datas | `nucleo/base.js` |
 
 ### Visual (CSS) — pasta `estilos/`
 
@@ -108,6 +110,14 @@ O visual vem em 3 camadas, nesta ordem (a de baixo ganha da de cima):
 | 1. o tema base (era o antigo `style.css`) | `tema-1-base.css` ... `tema-8-progresso.css` |
 | 2. o redesign "pergaminho", vestido por cima | `pergaminho-1-cores-fontes.css`, `pergaminho-2-molduras.css`, `pergaminho-3-animacoes.css` |
 | 3. um arquivo por recurso | mesmo nome do JS: `obras.css`, `relogio.css`, `gaveta.css`... |
+| 4. por último, `pecas-do-js.css` | os estilos que antes vinham escritos dentro do JavaScript (classes `js-...`) |
+
+**Estilo no JavaScript:** em vez de escrever `style="..."` ou
+`elemento.style.cssText = "..."` no JS, crie uma classe `js-nome` em
+`estilos/pecas-do-js.css` e só ponha a classe no JS
+(`elemento.classList.add("js-nome")`). Procure o nome da classe para achar
+quem usa. Fica no JS só o que é calculado na hora (posição, cor do reino,
+largura de uma barra que muda).
 
 As 8 partes do tema:
 
@@ -122,6 +132,26 @@ As 8 partes do tema:
 | simuladores | `tema-7-simuladores.css` (26) |
 | cadeados, anéis e coroas, horizonte, espaço do Mago | `tema-8-progresso.css` (27–30) |
 
+## O kit comum (`js/nucleo/base.js`)
+
+Ferramentas pequenas que o site inteiro usa. **Antes de escrever uma função
+de ajuda nova, veja se ela já está aqui.** Dentro de um arquivo, dá para
+dar um apelido curto, como já se faz: `var el = criarSVG;`.
+
+| Função | Para que serve |
+|---|---|
+| `armazenamentoLer(chave)` / `armazenamentoGravar(chave, valor)` | ler e guardar no aparelho (funciona até com o localStorage bloqueado) |
+| `armazenamentoLerJSON(chave, padrao)` | ler uma lista ou objeto guardado; volta o `padrao` se não houver nada, se estiver estragado ou se o tipo não bater |
+| `menosMovimento()` / `combinaMidia(consulta)` | "reduzir movimento" ligado? a tela combina com a consulta CSS? |
+| `criarElemento(tag, classe, texto)` | peça de HTML pronta |
+| `criarBotao(rotulo, acao, classe)` | botão no estilo do site, que roda a ação no clique |
+| `criarSVG(tag, atributos, pai)` | peça de SVG pronta, já dentro do pai |
+| `COR_TINTA` | `"#3b2412"`, a tinta marrom dos traços desenhados pelo código |
+| `escaparHTML(texto)` | texto seguro para pôr dentro do HTML |
+| `limitarEntre(valor, min, max)` / `arredondar1(valor)` | prende um número entre dois limites / 1 casa decimal |
+| `numeroBR(valor, casas)` / `dataISO(data)` | `"1.234,50"` / `"2026-12-17"` |
+| `anunciarFuncao` / `antesDeRodar` / `depoisDeRodar` | os avisos entre arquivos (regra de ouro 3) |
+
 ## O que fica salvo no navegador
 
 | Chave | O que guarda | Quem cuida |
@@ -134,6 +164,11 @@ As 8 partes do tema:
 
 O Código do Aprendiz (`desafios/codigo-aprendiz.js`) junta todas elas num
 código só, para levar o progresso a outro aparelho.
+
+Para ler as runas lidas, use `obterRunasLidas()` ou `runaFoiLida(id)`
+(`nucleo/navegacao.js`): elas guardam a última lista na memória e só
+decodificam o save de novo quando ele muda, porque o mapa faz essa
+pergunta centenas de vezes a cada desenho.
 
 ## Regras de ouro (para não quebrar nada)
 

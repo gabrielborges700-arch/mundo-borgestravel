@@ -112,10 +112,11 @@ var runasCalculo = (function () {
   var pecasProntas = null;
   function pecas() {
     if (pecasProntas) return pecasProntas;
-    var base = window.simuladoresRunas && window.simuladoresRunas.pecas;
+    var base = window.SIM_RUNAS && window.SIM_RUNAS.pecas;
     if (!base) return null;
     var el = base.el;
     pecasProntas = Object.assign({}, base, {
+      cores: { TINTA: base.TINTA, CIANO: base.CIANO, VERMELHO: base.VERMELHO },
       passos: passos, num: num, sig: sig, n: nm, s3: s3, curto: curto, par: par, d1: d1,
       // linha de cota com tracinhos nas pontas (horizontal ou vertical)
       cota: function (g, x1, y1, x2, y2) {

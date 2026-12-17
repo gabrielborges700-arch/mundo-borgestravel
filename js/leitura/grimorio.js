@@ -230,33 +230,25 @@
 
   function bolha(msg) {
     var doUsuario = msg.autor === "usuario";
-    var el = document.createElement("div");
-    el.className = "gm-bolha " + (doUsuario ? "gm-bolha-usuario" : "gm-bolha-mago") + (msg.curiosidade ? " gm-bolha-curiosidade" : "");
+    var el = criarElemento("div", "gm-bolha " + (doUsuario ? "gm-bolha-usuario" : "gm-bolha-mago") + (msg.curiosidade ? " gm-bolha-curiosidade" : ""));
     if (msg.curiosidade) {
-      var selo = document.createElement("strong");
-      selo.className = "gm-selo";
-      selo.textContent = "✨ Curiosidade construtiva";
+      var selo = criarElemento("strong", "gm-selo", "✨ Curiosidade construtiva");
       el.appendChild(selo);
     }
-    var p = document.createElement("p");
-    p.textContent = msg.texto;
+    var p = criarElemento("p", null, msg.texto);
     el.appendChild(p);
     if (msg.convite) {
-      var conv = document.createElement("p");
-      conv.className = "gm-convite";
-      conv.textContent = "Quer saber uma curiosidade construtiva?";
+      var conv = criarElemento("p", "gm-convite", "Quer saber uma curiosidade construtiva?");
       el.appendChild(conv);
       if (!msg.usado) {
-        var linha = document.createElement("div");
-        linha.className = "gm-linha-botoes";
+        var linha = criarElemento("div", "gm-linha-botoes");
         linha.appendChild(botao("Sim, quero!", "gm-sim", function () { enviar("sim", "Sim, quero!"); }));
         linha.appendChild(botao("Agora não", "gm-nao", function () { enviar("não", "Agora não"); }));
         el.appendChild(linha);
       }
     }
     if (msg.opcoes && !msg.usado) {
-      var lista = document.createElement("div");
-      lista.className = "gm-lista-botoes";
+      var lista = criarElemento("div", "gm-lista-botoes");
       msg.opcoes.forEach(function (op) { lista.appendChild(botao(op, "gm-opcao", function () { enviar(op); })); });
       el.appendChild(lista);
     }
@@ -269,8 +261,7 @@
     container.innerHTML = "";
 
     if (!chatAberto) {
-      var abrir = document.createElement("button");
-      abrir.className = "avatar-mago flutuando";
+      var abrir = criarElemento("button", "avatar-mago flutuando");
       abrir.style.cssText = "width:56px; height:56px; border-radius:50%; background:var(--pedra-ardosia, #1c1e22); border:none; font-size:1.5rem; cursor:pointer;";
       abrir.textContent = "🧙‍♂️";
       abrir.setAttribute("aria-label", "Abrir o Grimório do Mago Aurelius");
@@ -279,8 +270,7 @@
       return;
     }
 
-    var balao = document.createElement("div");
-    balao.className = "balao-fala gm-balao";
+    var balao = criarElemento("div", "balao-fala gm-balao");
     balao.setAttribute("role", "dialog");
     balao.setAttribute("aria-label", "Grimório do Mago Aurelius");
     balao.innerHTML =
@@ -296,9 +286,7 @@
     var mensagens = balao.querySelector("#mensagens-oraculo");
     historicoChat.forEach(function (m) { mensagens.appendChild(bolha(m)); });
     if (esperando) {
-      var pensando = document.createElement("p");
-      pensando.className = "gm-pensando";
-      pensando.textContent = "O Mago folheia o grimório...";
+      var pensando = criarElemento("p", "gm-pensando", "O Mago folheia o grimório...");
       mensagens.appendChild(pensando);
     }
     // rola até o COMEÇO da última fala (resposta longa não fica cortada no meio);
@@ -316,9 +304,7 @@
     var caixa = balao.querySelector(".gm-sugestoes");
     var sug = sugestoes();
     if (sug.length && !esperando) {
-      var titulo = document.createElement("span");
-      titulo.className = "gm-sugestoes-titulo";
-      titulo.textContent = "Pergunte:";
+      var titulo = criarElemento("span", "gm-sugestoes-titulo", "Pergunte:");
       caixa.appendChild(titulo);
       sug.forEach(function (s) { caixa.appendChild(botao(s, "gm-chip", function () { enviar(s); })); });
     }

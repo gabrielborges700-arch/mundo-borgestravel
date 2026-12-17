@@ -37,7 +37,7 @@
   }
 
   var NS = SVG_NS;
-  var TINTA = "#3b2412";
+  var TINTA = COR_TINTA; // kit comum (base.js)
   var ID_ILHA = typeof ilhaAmaldicoada !== "undefined" ? ilhaAmaldicoada.id : "ilha";
   var ORDEM = reinosDados.map(function (b) { return b.id; });
 
@@ -65,9 +65,7 @@
     // tira o emoji e os espaços do começo ("🗺️ Ilha..." → "Ilha...")
     return String(texto).replace(/^[^0-9A-Za-zÀ-ÿ]+/, "").trim();
   }
-  function escapar(texto) {
-    return String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
+  var escapar = escaparHTML; // kit comum (base.js)
 
   // ---------------------------------------------------------------------
   // Progresso (lê as funções do app.js; nada é gravado aqui)
@@ -94,7 +92,7 @@
   // ---------------------------------------------------------------------
   var T = ' stroke="' + TINTA + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
   var TF = ' stroke="' + TINTA + '" stroke-width="1" stroke-linecap="round" fill="none"';
-  var PEDRA = "#ecdfc2", PEDRA2 = "#d6c39b", PEDRA3 = "#b39c72";
+  var PEDRA = "#ecdfc2", PEDRA2 = "#d6c39b";
 
   function chao(rx) {
     return '<ellipse class="mm-chao" cx="80" cy="105" rx="' + (rx || 60) + '" ry="9"/>' +
@@ -300,7 +298,7 @@
       u * u * u * b[0][1] + 3 * u * u * t * b[1][1] + 3 * u * t * t * b[2][1] + t * t * t * b[3][1],
     ];
   }
-  function n1(v) { return Math.round(v * 10) / 10; }
+  var n1 = arredondar1; // kit comum (base.js)
   function dBezier(b) {
     return "M" + n1(b[0][0]) + " " + n1(b[0][1]) + "C" + n1(b[1][0]) + " " + n1(b[1][1]) + " " +
       n1(b[2][0]) + " " + n1(b[2][1]) + " " + n1(b[3][0]) + " " + n1(b[3][1]);
@@ -660,7 +658,7 @@
     function limitar(desejado, foco) {
       var maximo = foco - foco / ESCALA_ZOOM;
       var minimo = foco + (100 - foco) / ESCALA_ZOOM - 100;
-      return Math.max(minimo, Math.min(maximo, desejado));
+      return limitarEntre(desejado, minimo, maximo); // kit comum (base.js)
     }
     return {
       focoX: focoX, focoY: focoY,

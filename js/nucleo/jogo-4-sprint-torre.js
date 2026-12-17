@@ -64,20 +64,18 @@ function abrirModalSprint() {
 
   const overlay = document.createElement("div");
   overlay.id = "modal-sprint-overlay";
-  overlay.style.cssText = "position:fixed; inset:0; z-index:70; background:rgba(6,7,10,0.92); display:flex; align-items:center; justify-content:center; padding:1rem;";
+  overlay.classList.add("js-modal-fundo-escuro"); // visual em estilos/pecas-do-js.css
 
-  const painel = document.createElement("div");
-  painel.className = "painel-leitura";
-  painel.style.cssText = "max-width:520px; width:100%; max-height:85vh; overflow-y:auto; padding:1.5rem 2rem; position:relative;";
+  const painel = criarElemento("div", "painel-leitura");
+  painel.classList.add("js-janela-media");
 
   const estado = obterEstadoJogo();
   const premiaHoje = estado.sprintUltimoDia !== dataDeHoje();
 
   painel.innerHTML = `
-    <button id="fechar-modal-sprint" aria-label="Fechar" class="btn-gotico"
-      style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">✕</button>
-    <h2 class="font-display" style="margin-top:0;">⚡ Sprint Rúnico</h2>
-    <p style="font-style:italic; opacity:0.85;">Responda o máximo de perguntas em ${SPRINT_DURACAO_SEGUNDOS} segundos! São as perguntas dos Julgamentos que você já liberou (${pool.length} no banco), embaralhadas.</p>
+    <button id="fechar-modal-sprint" aria-label="Fechar" class="btn-gotico js-botao-fechar">✕</button>
+    <h2 class="font-display js-sem-margem-topo">⚡ Sprint Rúnico</h2>
+    <p class="js-texto-nota">Responda o máximo de perguntas em ${SPRINT_DURACAO_SEGUNDOS} segundos! São as perguntas dos Julgamentos que você já liberou (${pool.length} no banco), embaralhadas.</p>
     <p style="font-size:0.78rem;">Cada acerto vale <strong>+2 Poder Rúnico</strong> — mas o prêmio só é pago <strong>uma vez por dia</strong> (o recorde conta sempre).${premiaHoje ? "" : " <strong>Hoje já foi premiado — esse sprint vale só pelo recorde e pela prática!</strong>"}</p>
     <div class="divisor-rune"></div>
     <div id="area-sprint" style="min-height:220px;">
@@ -123,16 +121,16 @@ function iniciarSprint(painel) {
     const p = fila[indice];
     indice++;
 
-    perguntaEl.innerHTML = `<p style="font-weight:bold; margin-bottom:0.5rem; font-size:0.85rem;">${p.pergunta}</p>`;
+    perguntaEl.innerHTML = `<p class="js-enunciado">${p.pergunta}</p>`;
     const opcoesContainer = document.createElement("div");
-    opcoesContainer.style.cssText = "display:flex; flex-direction:column; gap:0.4rem;";
+    opcoesContainer.classList.add("js-coluna-opcoes");
 
     // ordem embaralhada na tela; indiceOpcao é o índice ORIGINAL (o de p.correta)
     opcoesEmbaralhadas(p).forEach(({ texto: textoOpcao, indiceOriginal: indiceOpcao }) => {
       const botaoOpcao = document.createElement("button");
       botaoOpcao.type = "button";
       botaoOpcao.className = "btn-gotico";
-      botaoOpcao.style.cssText = "text-align:left; font-size:0.78rem; padding:0.5rem 0.75rem;";
+      botaoOpcao.classList.add("js-escolha-pergunta");
       botaoOpcao.textContent = textoOpcao;
       botaoOpcao.addEventListener("click", () => {
         respondidas++;
@@ -180,12 +178,12 @@ function encerrarSprint(area, acertos, respondidas) {
   verificarConquistas();
 
   area.innerHTML = `
-    <div class="painel-pergaminho-velho" style="padding:1rem; border-radius:10px; text-align:center;">
+    <div class="painel-pergaminho-velho js-caixa-centro">
       <strong style="font-size:1rem;">⏱️ Tempo esgotado!</strong>
-      <p style="margin:0.5rem 0;">Você acertou <strong>${acertos}</strong> de ${respondidas} pergunta(s).</p>
-      ${novoRecorde ? `<p style="margin:0.5rem 0;"><strong>🏆 Novo recorde pessoal!</strong></p>` : `<p style="margin:0.5rem 0; font-size:0.8rem;">Recorde atual: ${estado.sprintRecorde}</p>`}
-      ${xpGanho > 0 ? `<p style="margin:0.5rem 0;"><strong>⚡ +${xpGanho} Poder Rúnico!</strong></p>` : `<p style="margin:0.5rem 0; font-size:0.8rem;">Sem XP dessa vez (prêmio diário já pago) — mas a prática forja o mestre!</p>`}
-      <button id="repetir-sprint" class="btn-gotico" style="margin-top:0.5rem; font-size:0.75rem;">🔄 Correr de novo</button>
+      <p class="js-margem-meia">Você acertou <strong>${acertos}</strong> de ${respondidas} pergunta(s).</p>
+      ${novoRecorde ? `<p class="js-margem-meia"><strong>🏆 Novo recorde pessoal!</strong></p>` : `<p class="js-margem-meia-pequena">Recorde atual: ${estado.sprintRecorde}</p>`}
+      ${xpGanho > 0 ? `<p class="js-margem-meia"><strong>⚡ +${xpGanho} Poder Rúnico!</strong></p>` : `<p class="js-margem-meia-pequena">Sem XP dessa vez (prêmio diário já pago) — mas a prática forja o mestre!</p>`}
+      <button id="repetir-sprint" class="btn-gotico js-botao-repetir">🔄 Correr de novo</button>
     </div>
   `;
   const botaoRepetir = area.querySelector("#repetir-sprint");
@@ -227,20 +225,18 @@ function abrirModalTorre() {
 
   const overlay = document.createElement("div");
   overlay.id = "modal-torre-overlay";
-  overlay.style.cssText = "position:fixed; inset:0; z-index:70; background:rgba(6,7,10,0.92); display:flex; align-items:center; justify-content:center; padding:1rem;";
+  overlay.classList.add("js-modal-fundo-escuro"); // visual em estilos/pecas-do-js.css
 
-  const painel = document.createElement("div");
-  painel.className = "painel-leitura";
-  painel.style.cssText = "max-width:520px; width:100%; max-height:85vh; overflow-y:auto; padding:1.5rem 2rem; position:relative;";
+  const painel = criarElemento("div", "painel-leitura");
+  painel.classList.add("js-janela-media");
 
   const estado = obterEstadoJogo();
   const premiaHoje = estado.torreUltimoDia !== dataDeHoje();
 
   painel.innerHTML = `
-    <button id="fechar-modal-torre" aria-label="Fechar" class="btn-gotico"
-      style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">✕</button>
-    <h2 class="font-display" style="margin-top:0;">🗼 Torre do Desafio Infinito</h2>
-    <p style="font-style:italic; opacity:0.85;">Suba um andar a cada acerto — sem tempo, mas com apenas ${TORRE_VIDAS} vidas. Erre ${TORRE_VIDAS} vezes e a escalada acaba! (${pool.length} pergunta(s) no banco${estado.torreRecorde ? ` · recorde: andar ${estado.torreRecorde}` : ""})</p>
+    <button id="fechar-modal-torre" aria-label="Fechar" class="btn-gotico js-botao-fechar">✕</button>
+    <h2 class="font-display js-sem-margem-topo">🗼 Torre do Desafio Infinito</h2>
+    <p class="js-texto-nota">Suba um andar a cada acerto — sem tempo, mas com apenas ${TORRE_VIDAS} vidas. Erre ${TORRE_VIDAS} vezes e a escalada acaba! (${pool.length} pergunta(s) no banco${estado.torreRecorde ? ` · recorde: andar ${estado.torreRecorde}` : ""})</p>
     <p style="font-size:0.78rem;">Cada andar vale <strong>+1 Poder Rúnico</strong> (máx. ${TORRE_TETO_XP_DIA} por dia, prêmio pago <strong>uma vez por dia</strong> — o recorde conta sempre).${premiaHoje ? "" : " <strong>Hoje já foi premiado — essa escalada vale pelo recorde e pela prática!</strong>"}</p>
     <div class="divisor-rune"></div>
     <div id="area-torre" style="min-height:220px;">
@@ -285,16 +281,16 @@ function iniciarTorre(painel) {
     const p = fila[indice];
     indice++;
 
-    perguntaEl.innerHTML = `<p style="font-weight:bold; margin-bottom:0.5rem; font-size:0.85rem;">${p.pergunta}</p>`;
+    perguntaEl.innerHTML = `<p class="js-enunciado">${p.pergunta}</p>`;
     const opcoesContainer = document.createElement("div");
-    opcoesContainer.style.cssText = "display:flex; flex-direction:column; gap:0.4rem;";
+    opcoesContainer.classList.add("js-coluna-opcoes");
 
     // ordem embaralhada na tela; indiceOpcao é o índice ORIGINAL (o de p.correta)
     opcoesEmbaralhadas(p).forEach(({ texto: textoOpcao, indiceOriginal: indiceOpcao }) => {
       const botaoOpcao = document.createElement("button");
       botaoOpcao.type = "button";
       botaoOpcao.className = "btn-gotico";
-      botaoOpcao.style.cssText = "text-align:left; font-size:0.78rem; padding:0.5rem 0.75rem;";
+      botaoOpcao.classList.add("js-escolha-pergunta");
       botaoOpcao.textContent = textoOpcao;
       botaoOpcao.addEventListener("click", () => {
         if (typeof somTocar === "function") somTocar(indiceOpcao === p.correta ? "acerto" : "erro");
@@ -339,12 +335,12 @@ function encerrarTorre(area, andar) {
   verificarConquistas();
 
   area.innerHTML = `
-    <div class="painel-pergaminho-velho" style="padding:1rem; border-radius:10px; text-align:center;">
+    <div class="painel-pergaminho-velho js-caixa-centro">
       <strong style="font-size:1rem;">💔 As vidas acabaram!</strong>
-      <p style="margin:0.5rem 0;">Você chegou ao <strong>andar ${andar}</strong> da Torre.</p>
-      ${novoRecorde ? `<p style="margin:0.5rem 0;"><strong>🏆 Novo recorde pessoal!</strong></p>` : `<p style="margin:0.5rem 0; font-size:0.8rem;">Recorde atual: andar ${estado.torreRecorde}</p>`}
-      ${xpGanho > 0 ? `<p style="margin:0.5rem 0;"><strong>🗼 +${xpGanho} Poder Rúnico!</strong></p>` : `<p style="margin:0.5rem 0; font-size:0.8rem;">Sem XP dessa vez (prêmio diário já pago) — mas cada escalada afia a lâmina!</p>`}
-      <button id="repetir-torre" class="btn-gotico" style="margin-top:0.5rem; font-size:0.75rem;">🔄 Escalar de novo</button>
+      <p class="js-margem-meia">Você chegou ao <strong>andar ${andar}</strong> da Torre.</p>
+      ${novoRecorde ? `<p class="js-margem-meia"><strong>🏆 Novo recorde pessoal!</strong></p>` : `<p class="js-margem-meia-pequena">Recorde atual: andar ${estado.torreRecorde}</p>`}
+      ${xpGanho > 0 ? `<p class="js-margem-meia"><strong>🗼 +${xpGanho} Poder Rúnico!</strong></p>` : `<p class="js-margem-meia-pequena">Sem XP dessa vez (prêmio diário já pago) — mas cada escalada afia a lâmina!</p>`}
+      <button id="repetir-torre" class="btn-gotico js-botao-repetir">🔄 Escalar de novo</button>
     </div>
   `;
   const botaoRepetir = area.querySelector("#repetir-torre");

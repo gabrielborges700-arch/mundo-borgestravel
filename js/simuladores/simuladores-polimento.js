@@ -118,16 +118,10 @@ function polirLerNumero(painel, seletor) {
   return el ? Number(String(el.textContent).trim()) : NaN;
 }
 
-function polirLimitar(valor, minimo, maximo) {
-  return Math.min(maximo, Math.max(minimo, valor));
-}
+const polirLimitar = limitarEntre; // kit comum (base.js)
 
 // Cria um elemento SVG com atributos
-function polirSvg(tag, atributos) {
-  const el = document.createElementNS(SVG_NS, tag);
-  Object.keys(atributos || {}).forEach((nome) => el.setAttribute(nome, atributos[nome]));
-  return el;
-}
+const polirSvg = criarSVG; // kit comum (base.js)
 
 // Moldura comum dos visores: svg decorativo, sem texto, fora do foco
 function polirCriarVisor(classeExtra, viewBox) {

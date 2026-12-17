@@ -31,23 +31,13 @@
   if (typeof reinosDados === "undefined") return;
 
   var ler = armazenamentoLer, gravar = armazenamentoGravar; // kit comum (base.js)
-  function lerJSON(k, padrao) { try { var v = JSON.parse(ler(k) || "null"); return v === null ? padrao : v; } catch (e) { return padrao; } }
+  var lerJSON = armazenamentoLerJSON; // kit comum (base.js)
   var reduzido = menosMovimento();
   function movimento() { return !reduzido && !document.documentElement.classList.contains("ex-menos-movimento"); }
   function tocar(t) { if (typeof somTocar === "function") somTocar(t); }
   function vibrar(p) { try { if (navigator.vibrate && movimento()) navigator.vibrate(p); } catch (e) {} }
-  function el(tag, classe, texto) {
-    var e = document.createElement(tag);
-    if (classe) e.className = classe;
-    if (texto !== undefined) e.textContent = texto;
-    return e;
-  }
-  function botao(rotulo, acao, classe) {
-    var b = el("button", "btn-gotico " + (classe || ""), rotulo);
-    b.type = "button";
-    b.addEventListener("click", acao);
-    return b;
-  }
+  var el = criarElemento; // kit comum (base.js)
+  var botao = criarBotao; // kit comum (base.js)
   function nomeReino(b) { return (b.title.split("—")[1] || b.title).trim(); }
   function lidas() { return typeof obterRunasLidas === "function" ? obterRunasLidas() : []; }
   function estadoJogo() { try { return obterEstadoJogo(); } catch (e) { return {}; } }

@@ -62,12 +62,7 @@ const cadeadosRecemAbertos = new Set();
 // mini = true → só o cadeado, num viewBox recortado em volta dele
 // (selos da galeria, botões e certificado: em 12–22px os elos virariam borrão).
 function criarSvgCadeado(mini) {
-  // Cria um elemento SVG com atributos (mesmo jeito do brasoes.js)
-  const criarElementoCadeado = (tag, atributos) => {
-    const el = document.createElementNS(SVG_NS, tag);
-    Object.keys(atributos || {}).forEach((nome) => el.setAttribute(nome, atributos[nome]));
-    return el;
-  };
+  const criarElementoCadeado = criarSVG; // kit comum (base.js): cria a peça SVG com os atributos
   const svg = criarElementoCadeado("svg", {
     viewBox: mini ? "37 61 26 27" : "0 0 100 120",
     class: mini ? "cadeado-svg cadeado-svg-mini" : "cadeado-svg",
@@ -119,8 +114,7 @@ function criarProvaTrancada(bloco, tipo, lidas, total, compacta) {
     ? `Leia mais ${faltam} ${faltam === 1 ? "runa" : "runas"} deste reino para destrancar`
     : "Vença o Julgamento do Reino para destrancar";
 
-  const prova = document.createElement("div");
-  prova.className = compacta ? "prova-trancada prova-compacta" : "prova-trancada";
+  const prova = criarElemento("div", compacta ? "prova-trancada prova-compacta" : "prova-trancada");
   prova.setAttribute("role", "note");
   prova.title = `${titulo} trancado: ${acao.charAt(0).toLowerCase()}${acao.slice(1)}.`;
 
@@ -128,8 +122,7 @@ function criarProvaTrancada(bloco, tipo, lidas, total, compacta) {
   // elemento filtrado (irmão, em position absolute): se ficasse dentro, o
   // grayscale/brightness do .escudo-modulo-bloqueado apagaria o cadeado junto.
   const tamanho = compacta ? CADEADO_TAMANHO_COMPACTO : CADEADO_TAMANHO_BRASAO;
-  const escudo = document.createElement("span");
-  escudo.className = "escudo-trancado";
+  const escudo = criarElemento("span", "escudo-trancado");
   escudo.setAttribute("aria-hidden", "true");
   const brasao = typeof criarBrasaoSVG === "function"
     ? criarBrasaoSVG(bloco.id, tamanho, { decorativo: true })
@@ -149,8 +142,7 @@ function criarProvaTrancada(bloco, tipo, lidas, total, compacta) {
   escudo.appendChild(criarSvgCadeado(false));
   prova.appendChild(escudo);
 
-  const texto = document.createElement("div");
-  texto.className = "prova-trancada-texto";
+  const texto = criarElemento("div", "prova-trancada-texto");
 
   if (compacta) {
     // No tile do mapa: uma linha só; a frase completa fica no title (e no leitor de tela).
@@ -159,23 +151,17 @@ function criarProvaTrancada(bloco, tipo, lidas, total, compacta) {
     linha.textContent = tipo === "julgamento"
       ? `Julgamento: faltam ${faltam}`
       : "Supremo: vença o Julgamento";
-    const leitor = document.createElement("span");
-    leitor.className = "sr-only";
-    leitor.textContent = ` (${titulo}: ${acao.charAt(0).toLowerCase()}${acao.slice(1)})`;
+    const leitor = criarElemento("span", "sr-only", ` (${titulo}: ${acao.charAt(0).toLowerCase()}${acao.slice(1)})`);
     texto.appendChild(linha);
     texto.appendChild(leitor);
   } else {
-    const forte = document.createElement("strong");
-    forte.className = "font-display";
-    forte.textContent = titulo;
-    const linha = document.createElement("span");
-    linha.textContent = `🔒 ${acao}`;
+    const forte = criarElemento("strong", "font-display", titulo);
+    const linha = criarElemento("span", null, `🔒 ${acao}`);
     texto.appendChild(forte);
     texto.appendChild(linha);
     // Trilho lidas/total na cor do reino (--cor-reino, que o painel já define)
     if (tipo === "julgamento") {
-      const trilho = document.createElement("span");
-      trilho.className = "prova-trancada-trilho";
+      const trilho = criarElemento("span", "prova-trancada-trilho");
       trilho.setAttribute("aria-hidden", "true");
       const preenchido = document.createElement("span");
       preenchido.style.width = `${total > 0 ? Math.round((lidas / total) * 100) : 0}%`;
@@ -277,7 +263,11 @@ function desenharCadeadosReinos() {
 
 // ---------- Galeria de Conquistas ----------
 
-// Decora a galeria que o atualizarGaleriaConquistas (jogo-2-conquistas.js) acabou de montar
+// Decora a galeria que o atualizarGaleriaConquistas (jogo-2-conquistas.js) acabou de montar.
+// Roteiro: 1) selos ainda não ganhos recebem o cadeado (e "trancado" para o
+// leitor de tela); 2) Sprint e Torre ganham cadeado enquanto não há pergunta
+// liberada, e o perdem quando há; 3) enquanto não termina tudo, o certificado
+// vira um aviso trancado com quantas runas já foram lidas e reinos vencidos.
 function decorarGaleriaComCadeados() {
   const secao = document.getElementById("galeria-conquistas");
   const grade = document.getElementById("grade-conquistas");
@@ -301,14 +291,11 @@ function decorarGaleriaComCadeados() {
       nome.classList.add("selo-nome");
       nome.style.color = ""; // a cor (legível, ≈6:1) vem do .selo-trancado .selo-nome
     }
-    const cadeado = document.createElement("span");
-    cadeado.className = "selo-cadeado";
+    const cadeado = criarElemento("span", "selo-cadeado");
     cadeado.setAttribute("aria-hidden", "true");
     cadeado.appendChild(criarSvgCadeado(true));
     item.appendChild(cadeado);
-    const leitor = document.createElement("span");
-    leitor.className = "sr-only";
-    leitor.textContent = " (trancado)";
+    const leitor = criarElemento("span", "sr-only", " (trancado)");
     item.appendChild(leitor);
   });
 
@@ -331,8 +318,7 @@ function decorarGaleriaComCadeados() {
       if (!botao || botao.classList.contains("botao-trancado")) return;
       botao.classList.add("botao-trancado");
       botao.setAttribute("aria-describedby", "dica-cadeado-desafios");
-      const mini = document.createElement("span");
-      mini.className = "selo-cadeado-mini";
+      const mini = criarElemento("span", "selo-cadeado-mini");
       mini.setAttribute("aria-hidden", "true");
       mini.appendChild(criarSvgCadeado(true));
       botao.insertBefore(mini, botao.firstChild);
@@ -359,20 +345,14 @@ function decorarGaleriaComCadeados() {
     const totalReinos = reinosDados.length;
     const vencidos = Math.min((estado.missoesCompletas || []).length, totalReinos);
 
-    const cert = document.createElement("div");
-    cert.className = "prova-trancada certificado-trancado";
+    const cert = criarElemento("div", "prova-trancada certificado-trancado");
     cert.setAttribute("role", "note");
-    const mini = document.createElement("span");
-    mini.className = "certificado-cadeado";
+    const mini = criarElemento("span", "certificado-cadeado");
     mini.setAttribute("aria-hidden", "true");
     mini.appendChild(criarSvgCadeado(true));
-    const texto = document.createElement("div");
-    texto.className = "prova-trancada-texto";
-    const forte = document.createElement("strong");
-    forte.className = "font-display";
-    forte.textContent = "Certificado de Mestre Rúnico";
-    const linha = document.createElement("span");
-    linha.textContent = `🔒 Leia as ${totalRunas} runas (${lidas}/${totalRunas}) e vença os ${totalReinos} Julgamentos (${vencidos}/${totalReinos}) para destrancar`;
+    const texto = criarElemento("div", "prova-trancada-texto");
+    const forte = criarElemento("strong", "font-display", "Certificado de Mestre Rúnico");
+    const linha = criarElemento("span", null, `🔒 Leia as ${totalRunas} runas (${lidas}/${totalRunas}) e vença os ${totalReinos} Julgamentos (${vencidos}/${totalReinos}) para destrancar`);
     texto.appendChild(forte);
     texto.appendChild(linha);
     cert.appendChild(mini);

@@ -177,7 +177,7 @@
 .ob-range .ob-tabuleiro { animation: obRange 1.6s ease-in-out infinite; }
 
 /* ---------- 4b. As 6 obras da etapa A2 ----------
-   Cada obra desenha as próprias peças (obras-catalogo.js). Os nomes de
+   Cada obra desenha as próprias peças (js/dados/obras/). Os nomes de
    queda se repetem entre obras ("tomba", "rompe"...), então toda queda
    vale só dentro da janela daquela obra: .ob-obra-<bloco>.
    Grupos com transform-origin no style (pé da torre, base da treliça...)

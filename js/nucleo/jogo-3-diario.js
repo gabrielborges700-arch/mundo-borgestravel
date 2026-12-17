@@ -117,6 +117,12 @@ function sugerirProximoPasso() {
   return { texto: "Tudo completo! Baixe seu Certificado de Mestre Rúnico 🎓", acao: null };
 }
 
+// Roteiro de abrirModalDiario:
+//   1. lê o progresso (estado do jogo, runas lidas, nível)
+//   2. monta as partes do diário como texto: linhas por reino, favoritas,
+//      anotações do caderno e o "próximo passo" (sugerirProximoPasso)
+//   3. junta tudo no painel, põe na tela e liga os botões
+//      (fechar, próximo passo, abrir favorita, abrir anotação, Esc)
 function abrirModalDiario() {
   fecharModalRuna();
   fecharModalDiario(); // evita empilhar dois diários
@@ -128,11 +134,11 @@ function abrirModalDiario() {
 
   const overlay = document.createElement("div");
   overlay.id = "modal-diario-overlay";
-  overlay.style.cssText = "position:fixed; inset:0; z-index:50; background:rgba(6,7,10,0.85); display:flex; align-items:center; justify-content:center; padding:1rem;";
+  overlay.classList.add("js-modal-fundo"); // visual em estilos/pecas-do-js.css
 
   const painel = document.createElement("div");
   painel.className = "painel-leitura";
-  painel.style.cssText = "max-width:520px; width:100%; max-height:85vh; overflow-y:auto; padding:1.5rem 2rem; position:relative;";
+  painel.classList.add("js-janela-media");
 
   // Progresso por bloco (linha a linha)
   const linhasBlocos = reinosDados.map((bloco) => {
@@ -173,10 +179,9 @@ function abrirModalDiario() {
   const passo = sugerirProximoPasso();
 
   painel.innerHTML = `
-    <button id="fechar-modal-diario" aria-label="Fechar" class="btn-gotico"
-      style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">✕</button>
+    <button id="fechar-modal-diario" aria-label="Fechar" class="btn-gotico js-botao-fechar">✕</button>
 
-    <h2 class="font-display" style="margin-top:0;">📖 Diário do Aprendiz</h2>
+    <h2 class="font-display js-sem-margem-topo">📖 Diário do Aprendiz</h2>
     <p style="font-style:italic; opacity:0.85; margin-top:-0.25rem;">O registro da sua jornada pelo Reino.</p>
     <div class="divisor-rune"></div>
 
@@ -198,10 +203,10 @@ function abrirModalDiario() {
 
     <div class="divisor-rune"></div>
 
-    <div class="painel-pergaminho-velho" style="padding:1rem; border-radius:10px;">
+    <div class="painel-pergaminho-velho js-caixa">
       <strong>👉 Próximo passo sugerido:</strong>
       <p style="margin:0.5rem 0 0;">${passo.texto}</p>
-      ${passo.acao ? '<button id="botao-proximo-passo" class="btn-gotico" style="display:block; margin-top:0.75rem; font-size:0.75rem;">Ir agora ➜</button>' : ""}
+      ${passo.acao ? '<button id="botao-proximo-passo" class="btn-gotico js-botao-abaixo">Ir agora ➜</button>' : ""}
     </div>
   `;
 

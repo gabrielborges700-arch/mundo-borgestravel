@@ -1,7 +1,8 @@
 /**
  * obras.js — OBRAS DO REINO: o MOTOR da Mesa de Projeto (etapa A2 do "Reino Vivo")
  * O visual fica em estilos/obras.css. As obras (dados, física e desenhos)
- * ficam em obras-catalogo.js, que precisa ser carregado ANTES deste arquivo.
+ * ficam em js/dados/obras/ (um arquivo por reino), montadas sobre as
+ * ferramentas de obras-catalogo.js; todos carregados ANTES deste arquivo.
  *
  * O QUE ELE FAZ
  *  Cada reino ganha UMA obra, projetada numa MESA DE PROJETO:
@@ -64,14 +65,7 @@
   // ---------------------------------------------------------------------
   // Números em português e utilidades
   // ---------------------------------------------------------------------
-  function fmt(n, casas) {
-    casas = casas || 0;
-    try { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }); }
-    catch (e) { return String(Math.round(n * Math.pow(10, casas)) / Math.pow(10, casas)).replace(".", ","); }
-  }
-  function escapar(texto) {
-    return String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
+  var fmt = numeroBR, escapar = escaparHTML; // kit comum (base.js)
   var ILHA = typeof ilhaAmaldicoada !== "undefined" ? ilhaAmaldicoada : null;
   function blocoDe(id) {
     if (ILHA && id === ILHA.id) return ILHA;
@@ -90,7 +84,7 @@
     var p = String(iso || "").split("-");
     return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : "";
   }
-  function limitar(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  var limitar = limitarEntre; // kit comum (base.js)
   // texto vindo do catálogo: valor fixo ou função; se a função não puder
   // responder ainda (ex.: precisa do estágio), devolve o reserva
   function texto(valor, args, reserva) {
@@ -345,6 +339,195 @@
 
   var ROMANOS = ["I", "II", "III", "IV", "V", "VI"];
 
+  // ---------------------------------------------------------------------
+  // Peças da Mesa de Projeto que não dependem de a janela estar aberta
+  // (recebem tudo de que precisam e devolvem um resultado)
+  // ---------------------------------------------------------------------
+
+  // O HTML inteiro da mesa: guardiã, prancha, medidores, cartas, ajustes,
+  // orçamento e o botão de erguer. As cartas e os números entram depois.
+  function htmlDaMesa(obra, bloco, cfg) {
+  var tilesHTML = obra.tiles.map(function (t, i) {
+    var sub = typeof t.sub === "string" ? t.sub : (t.vazio || "");
+    return '<div class="ob-tile"><span class="ob-tile-rotulo">' + escapar(t.rotulo) + '</span><strong class="ob-tile-valor" id="' + (t.fs ? "ob-m-fs" : "ob-m-tile-" + i) + '">—</strong><span class="ob-tile-sub" id="ob-m-tile-' + i + '-sub">' + escapar(sub) + "</span></div>";
+  }).join("");
+  var cartasHTML = obra.cartas.map(function (c, i) {
+    return '<div class="ob-secao" role="group" aria-labelledby="ob-sec-' + (i + 1) + '"><h3 id="ob-sec-' + (i + 1) + '" class="font-display ob-secao-titulo"><span class="ob-romano">' + ROMANOS[i] + "</span> " + escapar(c.titulo) + '</h3><div class="ob-cartas" id="ob-cartas-' + escapar(c.id) + '"></div></div>';
+  }).join("");
+  var nAj = obra.cartas.length + 1;
+  var ajustesHTML = obra.ajustes.map(function (a) {
+    return '<label class="ob-ajuste"><span class="ob-ajuste-rotulo">' + escapar(a.rotulo) + ' <output id="ob-aj-' + escapar(a.id) + '-valor"></output></span><input type="range" id="ob-aj-' + escapar(a.id) + '" data-ob-ajuste="' + escapar(a.id) + '" min="' + a.min + '" max="' + a.max + '" step="' + a.passo + '" value="' + cfg[a.id] + '"><span class="ob-ajuste-dica">' + escapar(a.dica || "") + "</span></label>";
+  }).join("");
+
+  return (
+    '<button type="button" id="ob-fechar" class="btn-gotico ob-fechar" aria-label="Fechar a mesa de projeto">✕</button>' +
+    '<span class="ob-kicker">Mesa de Projeto · ' + escapar(nomeCurto(bloco)) + "</span>" +
+    '<h2 id="ob-titulo" class="font-display ob-titulo">' + obra.icone + " " + escapar(obra.nome) + "</h2>" +
+    '<div class="ob-guardia"><span class="ob-guardia-avatar" aria-hidden="true">' + obra.emoji + "</span>" +
+    '<div class="ob-guardia-balao"><strong class="font-display ob-guardia-nome">' + escapar(obra.guardia) + "</strong>" +
+    '<span class="font-body" id="ob-fala" aria-live="polite"></span></div></div>' +
+    // a prancha
+    '<div class="ob-prancha" id="ob-prancha">' +
+      '<div class="ob-prancha-cab"><span class="ob-prancha-rotulo">Prancha I · planta da obra, em escala</span><span class="ob-prancha-escala" id="ob-escala"></span></div>' +
+      '<svg class="ob-cena-svg" id="ob-cena" viewBox="0 36 360 174" aria-hidden="true" focusable="false"><g class="ob-fundo">' + obra.planta.fundo() + '</g><g class="ob-estrutura" id="ob-estrutura"></g></svg>' +
+      '<p class="ob-cena-legenda" id="ob-legenda" aria-live="polite"></p>' +
+    "</div>" +
+    // medidores
+    '<div class="ob-medidores" id="ob-medidores">' +
+      '<div class="ob-medidor"><span class="ob-med-titulo">' + escapar(obra.medidor.titulo) + "</span>" + svgMedidor() + '<strong class="ob-med-valor" id="ob-m-medidor">—</strong><span class="ob-med-sub" id="ob-m-medidor-sub">—</span></div>' +
+      '<div class="ob-tiles">' + tilesHTML + "</div>" +
+    "</div>" +
+    '<div class="divisor-rune"></div>' +
+    cartasHTML +
+    '<div class="ob-secao" role="group" aria-labelledby="ob-sec-' + nAj + '"><h3 id="ob-sec-' + nAj + '" class="font-display ob-secao-titulo"><span class="ob-romano">' + ROMANOS[nAj - 1] + "</span> Os ajustes</h3>" +
+      '<div class="ob-ajustes">' + ajustesHTML + "</div>" +
+    "</div>" +
+    // o orçamento
+    '<div class="ob-orcamento" id="ob-orcamento" aria-live="polite"><div class="ob-orc-cab"><span class="ob-orc-rotulo">Custo da obra</span><strong class="ob-orc-valor" id="ob-orc-valor"></strong></div>' +
+      '<div class="ob-orc-barra" id="ob-orc-barra" aria-hidden="true"></div>' +
+      '<span class="ob-orc-detalhe" id="ob-orc-detalhe"></span></div>' +
+    '<button type="button" id="ob-erguer" class="btn-gotico ob-erguer" disabled></button>' +
+    '<div id="ob-laudo" class="ob-laudo-area" aria-live="polite"></div>'
+  );
+  }
+
+  // Subtítulos dos quadrinhos que já dá para mostrar só com as cartas
+  // (antes do teste). Os que são texto fixo ficam como estão.
+  function atualizarSubtitulosTiles(painel, obra, cfg, r) {
+    obra.tiles.forEach(function (t, i) {
+      if (typeof t.sub === "string") return;
+      painel.querySelector("#ob-m-tile-" + i + "-sub").textContent = r.completo ? texto(t.sub, [null, cfg], t.vazio || "") : (t.vazio || "");
+    });
+  }
+
+  // A runa que o laudo manda reler: a da queda, ou a do primeiro motivo de
+  // "rangeu" que tiver runa. null quando não há o que reler.
+  function runaDoLaudo(r) {
+    if (r.veredito === "ferida") return r.queda.runa || null;
+    for (var i = 0; i < r.motivosFraca.length; i++) if (r.motivosFraca[i].runa) return r.motivosFraca[i].runa;
+    return null;
+  }
+
+  // O laudo carimbado que aparece depois do teste (tabela dos 3 estágios,
+  // explicação, medalhas, XP e os botões de reler a runa e voltar à mesa)
+  function laudoHTML(obra, r, novo, reconstruiuAgora, ganhouXP) {
+    var carimbo = r.veredito === "pe" ? "Aprovada" : r.veredito === "fraca" ? "Com ressalva" : "Interditada";
+    var colEsforco = String(obra.medidor.titulo).split(/\s+/)[0];
+    var linhas = r.estagios.map(function (e) {
+      var marca = e.resultado === "ok" ? "✓" : e.resultado === "range" ? "⚠" : e.resultado === "falha" ? "✗" : "—";
+      var cls = e.resultado === "ok" ? "ob-bom" : e.resultado === "range" ? "ob-atencao" : e.resultado === "falha" ? "ob-ruim" : "ob-neutro";
+      var vazio = e.resultado === "nao";
+      return "<tr><td>" + e.emoji + " " + escapar(e.nome.charAt(0).toUpperCase() + e.nome.slice(1)) + "</td>" +
+        "<td>" + (vazio ? "—" : escapar(e.cargaTexto || "")) + "</td><td>" + (vazio ? "—" : escapar(e.esforcoTexto || "")) + "</td><td>" + (vazio ? "—" : fmt(e.fs, 2)) + '</td><td class="' + cls + '">' + marca + "</td></tr>";
+    }).join("");
+    var beleza = motivoOuro(r) === "beleza";
+    var t;
+    if (r.veredito === "ferida") t = r.queda.porque;
+    else if (r.veredito === "fraca") t = "Passou, mas " + r.motivosFraca.map(function (m) { return m.texto; }).join("; e ") + ". A obra fica de pé com ressalva: a grande tempestade decide.";
+    else t = (r.resumo || "") + (r.ouro ? (beleza ? " Segura e bela: medalha de ouro do reino." : " E custou " + fmt(r.custo.total) + " moedas, dentro de 80% do orçamento: medalha de ouro da economia.") : "");
+    var runaLink = runaDoLaudo(r);
+    var medalha = r.ouro ? (beleza ? "🏅 Medalha de ouro: segura e bela. " : "🏅 Medalha de ouro da economia. ") : "";
+    var bronze = novo.reconstruida && r.veredito !== "ferida" ? "🥉 Placa de bronze: reconstruída depois de uma queda." : "";
+    return '<div class="ob-laudo ob-laudo-' + r.veredito + '">' +
+      '<div class="ob-laudo-cab"><span class="ob-kicker">Laudo da Obra · ' + escapar(diaPorExtenso(novo.dia)) + "</span><h3 class=\"font-display\">" + escapar(obra.nome) + "</h3>" +
+      '<span class="ob-carimbo" aria-label="Veredito: ' + carimbo + '">' + carimbo + "</span></div>" +
+      '<div class="ob-laudo-tabela-caixa"><table class="ob-laudo-tabela"><thead><tr><th>Estágio</th><th>Carga</th><th>' + escapar(colEsforco) + "</th><th>FS</th><th></th></tr></thead><tbody>" + linhas + "</tbody></table></div>" +
+      '<p class="ob-laudo-texto">' + escapar(t) + "</p>" +
+      '<ul class="ob-laudo-itens">' +
+        (r.itens || []).map(function (h) { return "<li>" + h + "</li>"; }).join("") + // HTML montado pelo catálogo (valores já escapados lá)
+        "<li><strong>Custo:</strong> " + fmt(r.custo.total) + " de " + fmt(obra.orcamento) + " moedas</li>" +
+      "</ul>" +
+      (medalha || bronze ? '<p class="ob-laudo-medalha">' + medalha + bronze + "</p>" : "") +
+      (ganhouXP ? '<p class="ob-xp">✨ +' + ganhouXP + " Poder Rúnico</p>" : "") +
+      '<p class="ob-assinatura">Assinado e selado: ' + escapar(obra.guardia) + "</p>" +
+      '<div class="ob-acoes">' + (runaLink ? '<button type="button" class="btn-gotico" data-ob-ler="' + escapar(runaLink) + '">📖 Ler a runa ' + escapar(runaLink) + "</button>" : "") +
+        '<button type="button" class="btn-gotico" id="ob-voltar">' + (r.veredito === "ferida" ? "🔨 Reformar (de graça)" : "📐 Voltar à mesa") + "</button></div>" +
+      (r.nota ? '<p class="ob-nota">' + escapar(r.nota) + "</p>" : "") +
+      "</div>";
+  }
+
+  // O que fica guardado depois de um teste: o novo registro da obra, se ela
+  // acabou de ser reconstruída e quanto XP ganhou (só na 1ª vez de pé e na
+  // 1ª medalha de ouro). "antes" é o registro antigo ({} se nunca testou).
+  function registroDoTeste(obra, cfg, r, antes) {
+    var caiu = r.veredito === "ferida";
+    var novo = {
+      estado: caiu ? "ferida" : "pe",
+      fraca: r.veredito === "fraca",
+      cfg: copiarCfg(obra, cfg),
+      laudo: {
+        veredito: r.veredito, custo: r.custo.total, fsMin: r.fsMin, runa: runaDoLaudo(r),
+        estagioQueda: caiu ? r.queda.estagio : null, tipoQueda: caiu ? r.queda.tipo : null, nomeQueda: caiu ? r.queda.nome : null,
+        ouroMotivo: motivoOuro(r),
+      },
+      xpDado: !!antes.xpDado, xpOuroDado: !!antes.xpOuroDado,
+      reconstruida: !!antes.reconstruida || (!caiu && antes.estado === "ferida"),
+      ouro: !caiu && (r.ouro || !!antes.ouro),
+      quedas: (antes.quedas || 0) + (caiu ? 1 : 0),
+      dia: diaDeHoje(),
+    };
+    var reconstruiuAgora = !caiu && antes.estado === "ferida";
+    var ganhouXP = 0;
+    if (!caiu && !novo.xpDado) { novo.xpDado = true; ganhouXP += XP_OBRA; }
+    if (!caiu && r.ouro && !novo.xpOuroDado) { novo.xpOuroDado = true; ganhouXP += XP_OURO; }
+    return { novo: novo, reconstruiuAgora: reconstruiuAgora, ganhouXP: ganhouXP };
+  }
+
+  // Soma o XP no jogo, mostra o aviso e confere os selos
+  function darXPDaObra(ganhouXP, ouro) {
+    if (typeof obterEstadoJogo !== "function" || typeof salvarEstadoJogo !== "function") return;
+    try {
+      var jogo = obterEstadoJogo();
+      jogo.xp += ganhouXP;
+      salvarEstadoJogo(jogo);
+      if (typeof atualizarBarraXP === "function") atualizarBarraXP();
+      if (typeof mostrarToast === "function") mostrarToast("Obra de pé! +" + ganhouXP + " PR", ouro ? "🏅" : "🏗️");
+      if (typeof verificarConquistas === "function") verificarConquistas();
+    } catch (e) { /* o XP é um bônus: a obra continua salva */ }
+  }
+
+  // Medidores da mesa (o ponteiro e os quadrinhos): zerarMedidores volta
+  // tudo para "—" antes de um teste; preencherMedidores mostra os números
+  // de um estágio (est) e gira o ponteiro conforme o esforço.
+  function zerarMedidores(painel, obra, cfg) {
+    painel.querySelector("#ob-m-medidor").textContent = "—";
+    obra.tiles.forEach(function (t, i) {
+      var el = painel.querySelector("#" + (t.fs ? "ob-m-fs" : "ob-m-tile-" + i));
+      el.textContent = "—";
+      el.className = "ob-tile-valor";
+    });
+    var r = obra.calcular(cfg);
+    atualizarSubtitulosTiles(painel, obra, cfg, r);
+    painel.querySelector(".ob-med-ponteiro").style.transform = "rotate(-90deg)";
+  }
+  function preencherMedidores(painel, obra, cfg, est) {
+    painel.querySelector("#ob-m-medidor").textContent = texto(obra.medidor.valor, [est, cfg], "—");
+    painel.querySelector("#ob-m-medidor-sub").textContent = texto(obra.medidor.sub, [est, cfg], "—");
+    obra.tiles.forEach(function (t, i) {
+      var el = painel.querySelector("#" + (t.fs ? "ob-m-fs" : "ob-m-tile-" + i));
+      if (t.fs) {
+        el.textContent = fmt(est.fs, 2);
+        el.className = "ob-tile-valor " + (est.fs >= 1.5 ? "ob-bom" : est.fs >= 1 ? "ob-atencao" : "ob-ruim");
+      } else {
+        el.textContent = texto(t.valor, [est, cfg], "—");
+      }
+      if (typeof t.sub !== "string") painel.querySelector("#ob-m-tile-" + i + "-sub").textContent = texto(t.sub, [est, cfg], t.vazio || "");
+    });
+    var razao = isFinite(est.razao) ? est.razao : (est.fs > 0 ? 1 / est.fs : 0);
+    painel.querySelector(".ob-med-ponteiro").style.transform = "rotate(" + (-90 + 180 * limitar(razao / 1.5, 0, 1)) + "deg)";
+  }
+
+  // Abre a Mesa de Projeto de uma obra. As funções de dentro compartilham o
+  // estado da mesa aberta (cfg, testando, painel); o que não depende dele
+  // fica nas peças acima (htmlDaMesa, laudoHTML, registroDoTeste...).
+  // Roteiro, na ordem em que aparece:
+  //   1. monta a janela com htmlDaMesa;
+  //   2. dizer / desenharCartas / atualizarPlanta / atualizarAjustes /
+  //      atualizarBotao: redesenham a mesa a cada escolha;
+  //   3. limparMedidores / mostrarMedidores / deformar / pxDaQueda: o teste;
+  //   4. erguerETestar -> estagio (3 cargas) -> concluir (guarda com
+  //      registroDoTeste e mostra o laudoHTML);
+  //   5. "eventos" (cliques e réguas) e "estado inicial" no fim.
   function abrirModalObra(id) {
     var obra = OBRAS[id], bloco = blocoDe(id);
     if (!obra || !bloco) return;
@@ -366,47 +549,7 @@
     painel.setAttribute("aria-labelledby", "ob-titulo");
     painel.style.setProperty("--cor-reino", bloco.hex);
 
-    var tilesHTML = obra.tiles.map(function (t, i) {
-      var sub = typeof t.sub === "string" ? t.sub : (t.vazio || "");
-      return '<div class="ob-tile"><span class="ob-tile-rotulo">' + escapar(t.rotulo) + '</span><strong class="ob-tile-valor" id="' + (t.fs ? "ob-m-fs" : "ob-m-tile-" + i) + '">—</strong><span class="ob-tile-sub" id="ob-m-tile-' + i + '-sub">' + escapar(sub) + "</span></div>";
-    }).join("");
-    var cartasHTML = obra.cartas.map(function (c, i) {
-      return '<div class="ob-secao" role="group" aria-labelledby="ob-sec-' + (i + 1) + '"><h3 id="ob-sec-' + (i + 1) + '" class="font-display ob-secao-titulo"><span class="ob-romano">' + ROMANOS[i] + "</span> " + escapar(c.titulo) + '</h3><div class="ob-cartas" id="ob-cartas-' + escapar(c.id) + '"></div></div>';
-    }).join("");
-    var nAj = obra.cartas.length + 1;
-    var ajustesHTML = obra.ajustes.map(function (a) {
-      return '<label class="ob-ajuste"><span class="ob-ajuste-rotulo">' + escapar(a.rotulo) + ' <output id="ob-aj-' + escapar(a.id) + '-valor"></output></span><input type="range" id="ob-aj-' + escapar(a.id) + '" data-ob-ajuste="' + escapar(a.id) + '" min="' + a.min + '" max="' + a.max + '" step="' + a.passo + '" value="' + cfg[a.id] + '"><span class="ob-ajuste-dica">' + escapar(a.dica || "") + "</span></label>";
-    }).join("");
-
-    painel.innerHTML =
-      '<button type="button" id="ob-fechar" class="btn-gotico ob-fechar" aria-label="Fechar a mesa de projeto">✕</button>' +
-      '<span class="ob-kicker">Mesa de Projeto · ' + escapar(nomeCurto(bloco)) + "</span>" +
-      '<h2 id="ob-titulo" class="font-display ob-titulo">' + obra.icone + " " + escapar(obra.nome) + "</h2>" +
-      '<div class="ob-guardia"><span class="ob-guardia-avatar" aria-hidden="true">' + obra.emoji + "</span>" +
-      '<div class="ob-guardia-balao"><strong class="font-display ob-guardia-nome">' + escapar(obra.guardia) + "</strong>" +
-      '<span class="font-body" id="ob-fala" aria-live="polite"></span></div></div>' +
-      // a prancha
-      '<div class="ob-prancha" id="ob-prancha">' +
-        '<div class="ob-prancha-cab"><span class="ob-prancha-rotulo">Prancha I · planta da obra, em escala</span><span class="ob-prancha-escala" id="ob-escala"></span></div>' +
-        '<svg class="ob-cena-svg" id="ob-cena" viewBox="0 36 360 174" aria-hidden="true" focusable="false"><g class="ob-fundo">' + obra.planta.fundo() + '</g><g class="ob-estrutura" id="ob-estrutura"></g></svg>' +
-        '<p class="ob-cena-legenda" id="ob-legenda" aria-live="polite"></p>' +
-      "</div>" +
-      // medidores
-      '<div class="ob-medidores" id="ob-medidores">' +
-        '<div class="ob-medidor"><span class="ob-med-titulo">' + escapar(obra.medidor.titulo) + "</span>" + svgMedidor() + '<strong class="ob-med-valor" id="ob-m-medidor">—</strong><span class="ob-med-sub" id="ob-m-medidor-sub">—</span></div>' +
-        '<div class="ob-tiles">' + tilesHTML + "</div>" +
-      "</div>" +
-      '<div class="divisor-rune"></div>' +
-      cartasHTML +
-      '<div class="ob-secao" role="group" aria-labelledby="ob-sec-' + nAj + '"><h3 id="ob-sec-' + nAj + '" class="font-display ob-secao-titulo"><span class="ob-romano">' + ROMANOS[nAj - 1] + "</span> Os ajustes</h3>" +
-        '<div class="ob-ajustes">' + ajustesHTML + "</div>" +
-      "</div>" +
-      // o orçamento
-      '<div class="ob-orcamento" id="ob-orcamento" aria-live="polite"><div class="ob-orc-cab"><span class="ob-orc-rotulo">Custo da obra</span><strong class="ob-orc-valor" id="ob-orc-valor"></strong></div>' +
-        '<div class="ob-orc-barra" id="ob-orc-barra" aria-hidden="true"></div>' +
-        '<span class="ob-orc-detalhe" id="ob-orc-detalhe"></span></div>' +
-      '<button type="button" id="ob-erguer" class="btn-gotico ob-erguer" disabled></button>' +
-      '<div id="ob-laudo" class="ob-laudo-area" aria-live="polite"></div>';
+    painel.innerHTML = htmlDaMesa(obra, bloco, cfg);
 
     var cena = painel.querySelector("#ob-cena");
     var estrutura = painel.querySelector("#ob-estrutura");
@@ -440,7 +583,7 @@
       var orc = r.custo, sobra = orc.orcamento;
       painel.querySelector("#ob-orc-valor").textContent = fmt(orc.total) + " de " + fmt(orc.orcamento) + " moedas";
       painel.querySelector("#ob-orc-barra").innerHTML = orc.itens.map(function (it, i) {
-        var largura = Math.max(0, Math.min(it.valor, sobra));
+        var largura = limitar(it.valor, 0, sobra);
         sobra -= largura;
         return '<i class="ob-orc-seg ob-orc-seg-' + i + '" style="width:' + (100 * largura / orc.orcamento) + '%"></i>';
       }).join("");
@@ -448,10 +591,7 @@
       painel.querySelector("#ob-orcamento").classList.toggle("ob-orc-estourado", !orc.dentro);
       // subtítulos que já dá para mostrar só com as cartas
       painel.querySelector("#ob-m-medidor-sub").textContent = r.completo ? texto(obra.medidor.sub, [null, cfg], "—") : "—";
-      obra.tiles.forEach(function (t, i) {
-        if (typeof t.sub === "string") return;
-        painel.querySelector("#ob-m-tile-" + i + "-sub").textContent = r.completo ? texto(t.sub, [null, cfg], t.vazio || "") : (t.vazio || "");
-      });
+      atualizarSubtitulosTiles(painel, obra, cfg, r);
       atualizarBotao(r);
     }
 
@@ -462,36 +602,8 @@
       botaoErguer.textContent = !r.completo ? "⚒️ Escolha as cartas " + juntarComE(numerosCartas) : !r.custo.dentro ? "⚒️ Passa do orçamento: afine o projeto" : testando ? "⚒️ Erguendo e testando..." : "⚒️ Erguer e testar a obra";
     }
 
-    function limparMedidores() {
-      painel.querySelector("#ob-m-medidor").textContent = "—";
-      obra.tiles.forEach(function (t, i) {
-        var el = painel.querySelector("#" + (t.fs ? "ob-m-fs" : "ob-m-tile-" + i));
-        el.textContent = "—";
-        el.className = "ob-tile-valor";
-      });
-      var r = obra.calcular(cfg);
-      obra.tiles.forEach(function (t, i) {
-        if (typeof t.sub === "string") return;
-        painel.querySelector("#ob-m-tile-" + i + "-sub").textContent = r.completo ? texto(t.sub, [null, cfg], t.vazio || "") : (t.vazio || "");
-      });
-      painel.querySelector(".ob-med-ponteiro").style.transform = "rotate(-90deg)";
-    }
-    function mostrarMedidores(est) {
-      painel.querySelector("#ob-m-medidor").textContent = texto(obra.medidor.valor, [est, cfg], "—");
-      painel.querySelector("#ob-m-medidor-sub").textContent = texto(obra.medidor.sub, [est, cfg], "—");
-      obra.tiles.forEach(function (t, i) {
-        var el = painel.querySelector("#" + (t.fs ? "ob-m-fs" : "ob-m-tile-" + i));
-        if (t.fs) {
-          el.textContent = fmt(est.fs, 2);
-          el.className = "ob-tile-valor " + (est.fs >= 1.5 ? "ob-bom" : est.fs >= 1 ? "ob-atencao" : "ob-ruim");
-        } else {
-          el.textContent = texto(t.valor, [est, cfg], "—");
-        }
-        if (typeof t.sub !== "string") painel.querySelector("#ob-m-tile-" + i + "-sub").textContent = texto(t.sub, [est, cfg], t.vazio || "");
-      });
-      var razao = isFinite(est.razao) ? est.razao : (est.fs > 0 ? 1 / est.fs : 0);
-      painel.querySelector(".ob-med-ponteiro").style.transform = "rotate(" + (-90 + 180 * Math.min(Math.max(razao, 0) / 1.5, 1)) + "deg)";
-    }
+    function limparMedidores() { zerarMedidores(painel, obra, cfg); }
+    function mostrarMedidores(est) { preencherMedidores(painel, obra, cfg, est); }
 
     // deforma a obra até o deslocamento do estágio (exagerado), se ela souber
     var deflAtual = 0;
@@ -544,35 +656,12 @@
       }, dur.estagio);
     }
 
-    function runaDoLaudo(r) {
-      if (r.veredito === "ferida") return r.queda.runa || null;
-      for (var i = 0; i < r.motivosFraca.length; i++) if (r.motivosFraca[i].runa) return r.motivosFraca[i].runa;
-      return null;
-    }
-
     function concluir(r) {
       var estado = obterEstadoObras();
       var antes = estado[id] || {};
       var caiu = r.veredito === "ferida";
-      var novo = {
-        estado: caiu ? "ferida" : "pe",
-        fraca: r.veredito === "fraca",
-        cfg: copiarCfg(obra, cfg),
-        laudo: {
-          veredito: r.veredito, custo: r.custo.total, fsMin: r.fsMin, runa: runaDoLaudo(r),
-          estagioQueda: caiu ? r.queda.estagio : null, tipoQueda: caiu ? r.queda.tipo : null, nomeQueda: caiu ? r.queda.nome : null,
-          ouroMotivo: motivoOuro(r),
-        },
-        xpDado: !!antes.xpDado, xpOuroDado: !!antes.xpOuroDado,
-        reconstruida: !!antes.reconstruida || (!caiu && antes.estado === "ferida"),
-        ouro: !caiu && (r.ouro || !!antes.ouro),
-        quedas: (antes.quedas || 0) + (caiu ? 1 : 0),
-        dia: diaDeHoje(),
-      };
-      var reconstruiuAgora = !caiu && antes.estado === "ferida";
-      var ganhouXP = 0;
-      if (!caiu && !novo.xpDado) { novo.xpDado = true; ganhouXP += XP_OBRA; }
-      if (!caiu && r.ouro && !novo.xpOuroDado) { novo.xpOuroDado = true; ganhouXP += XP_OURO; }
+      var conta = registroDoTeste(obra, cfg, r, antes);
+      var novo = conta.novo, reconstruiuAgora = conta.reconstruiuAgora, ganhouXP = conta.ganhouXP;
       estado[id] = novo;
       salvarEstadoObras(estado);
 
@@ -588,21 +677,12 @@
       legenda.textContent = caiu ? "💥 Estágio " + r.queda.estagio + ": " + r.queda.nome + "... e a obra cai." : (novo.fraca ? "⚠️ Passou nos três estágios, rangendo." : "🎉 Passou nos três estágios.");
       if (typeof somTocar === "function") { try { somTocar(caiu ? "erro" : "acerto"); } catch (e) {} }
 
-      if (ganhouXP && typeof obterEstadoJogo === "function" && typeof salvarEstadoJogo === "function") {
-        try {
-          var jogo = obterEstadoJogo();
-          jogo.xp += ganhouXP;
-          salvarEstadoJogo(jogo);
-          if (typeof atualizarBarraXP === "function") atualizarBarraXP();
-          if (typeof mostrarToast === "function") mostrarToast("Obra de pé! +" + ganhouXP + " PR", r.ouro ? "🏅" : "🏗️");
-          if (typeof verificarConquistas === "function") verificarConquistas();
-        } catch (e) { /* o XP é um bônus: a obra continua salva */ }
-      }
+      if (ganhouXP) darXPDaObra(ganhouXP, r.ouro);
 
       // selo Mestre de Obras: confere toda vez que uma obra fica de pé
       if (!caiu && !ganhouXP && typeof verificarConquistas === "function") { try { verificarConquistas(); } catch (e) {} }
 
-      areaLaudo.innerHTML = laudoHTML(r, novo, reconstruiuAgora, ganhouXP);
+      areaLaudo.innerHTML = laudoHTML(obra, r, novo, reconstruiuAgora, ganhouXP);
       var falaFinal = caiu ? obra.falas.ferida : reconstruiuAgora ? obra.falas.reconstruida : novo.fraca ? obra.falas.fraca : r.ouro ? obra.falas.ouro : obra.falas.pe;
       dizer(falaFinal);
 
@@ -628,42 +708,6 @@
       atualizarBotao(r);
       try { decorar(); } catch (e) {}
       if (typeof areaLaudo.scrollIntoView === "function") { try { areaLaudo.scrollIntoView({ block: "nearest", behavior: movimento ? "smooth" : "auto" }); } catch (e) {} }
-    }
-
-    function laudoHTML(r, novo, reconstruiuAgora, ganhouXP) {
-      var carimbo = r.veredito === "pe" ? "Aprovada" : r.veredito === "fraca" ? "Com ressalva" : "Interditada";
-      var colEsforco = String(obra.medidor.titulo).split(/\s+/)[0];
-      var linhas = r.estagios.map(function (e) {
-        var marca = e.resultado === "ok" ? "✓" : e.resultado === "range" ? "⚠" : e.resultado === "falha" ? "✗" : "—";
-        var cls = e.resultado === "ok" ? "ob-bom" : e.resultado === "range" ? "ob-atencao" : e.resultado === "falha" ? "ob-ruim" : "ob-neutro";
-        var vazio = e.resultado === "nao";
-        return "<tr><td>" + e.emoji + " " + escapar(e.nome.charAt(0).toUpperCase() + e.nome.slice(1)) + "</td>" +
-          "<td>" + (vazio ? "—" : escapar(e.cargaTexto || "")) + "</td><td>" + (vazio ? "—" : escapar(e.esforcoTexto || "")) + "</td><td>" + (vazio ? "—" : fmt(e.fs, 2)) + '</td><td class="' + cls + '">' + marca + "</td></tr>";
-      }).join("");
-      var beleza = motivoOuro(r) === "beleza";
-      var t;
-      if (r.veredito === "ferida") t = r.queda.porque;
-      else if (r.veredito === "fraca") t = "Passou, mas " + r.motivosFraca.map(function (m) { return m.texto; }).join("; e ") + ". A obra fica de pé com ressalva: a grande tempestade decide.";
-      else t = (r.resumo || "") + (r.ouro ? (beleza ? " Segura e bela: medalha de ouro do reino." : " E custou " + fmt(r.custo.total) + " moedas, dentro de 80% do orçamento: medalha de ouro da economia.") : "");
-      var runaLink = runaDoLaudo(r);
-      var medalha = r.ouro ? (beleza ? "🏅 Medalha de ouro: segura e bela. " : "🏅 Medalha de ouro da economia. ") : "";
-      var bronze = novo.reconstruida && r.veredito !== "ferida" ? "🥉 Placa de bronze: reconstruída depois de uma queda." : "";
-      return '<div class="ob-laudo ob-laudo-' + r.veredito + '">' +
-        '<div class="ob-laudo-cab"><span class="ob-kicker">Laudo da Obra · ' + escapar(diaPorExtenso(novo.dia)) + "</span><h3 class=\"font-display\">" + escapar(obra.nome) + "</h3>" +
-        '<span class="ob-carimbo" aria-label="Veredito: ' + carimbo + '">' + carimbo + "</span></div>" +
-        '<div class="ob-laudo-tabela-caixa"><table class="ob-laudo-tabela"><thead><tr><th>Estágio</th><th>Carga</th><th>' + escapar(colEsforco) + "</th><th>FS</th><th></th></tr></thead><tbody>" + linhas + "</tbody></table></div>" +
-        '<p class="ob-laudo-texto">' + escapar(t) + "</p>" +
-        '<ul class="ob-laudo-itens">' +
-          (r.itens || []).map(function (h) { return "<li>" + h + "</li>"; }).join("") + // HTML montado pelo catálogo (valores já escapados lá)
-          "<li><strong>Custo:</strong> " + fmt(r.custo.total) + " de " + fmt(obra.orcamento) + " moedas</li>" +
-        "</ul>" +
-        (medalha || bronze ? '<p class="ob-laudo-medalha">' + medalha + bronze + "</p>" : "") +
-        (ganhouXP ? '<p class="ob-xp">✨ +' + ganhouXP + " Poder Rúnico</p>" : "") +
-        '<p class="ob-assinatura">Assinado e selado: ' + escapar(obra.guardia) + "</p>" +
-        '<div class="ob-acoes">' + (runaLink ? '<button type="button" class="btn-gotico" data-ob-ler="' + escapar(runaLink) + '">📖 Ler a runa ' + escapar(runaLink) + "</button>" : "") +
-          '<button type="button" class="btn-gotico" id="ob-voltar">' + (r.veredito === "ferida" ? "🔨 Reformar (de graça)" : "📐 Voltar à mesa") + "</button></div>" +
-        (r.nota ? '<p class="ob-nota">' + escapar(r.nota) + "</p>" : "") +
-        "</div>";
     }
 
     // ---- eventos ----

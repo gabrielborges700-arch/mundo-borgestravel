@@ -24,18 +24,8 @@
 
   var focoAntes = null;
 
-  function el(tag, classe, texto) {
-    var e = document.createElement(tag);
-    if (classe) e.className = classe;
-    if (texto !== undefined) e.textContent = texto;
-    return e;
-  }
-  function botao(rotulo, acao, classe) {
-    var b = el("button", "btn-gotico " + (classe || ""), rotulo);
-    b.type = "button";
-    b.addEventListener("click", acao);
-    return b;
-  }
+  var el = criarElemento; // kit comum (base.js)
+  var botao = criarBotao; // kit comum (base.js)
   function nomeReino(bloco) { return (bloco.title.split("—")[1] || bloco.title).trim(); }
   function limpo(t) { return String(t || "").replace(/^💡\s*/, ""); }
 

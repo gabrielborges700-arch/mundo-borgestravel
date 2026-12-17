@@ -57,48 +57,34 @@ const ANEL_COROA_RUBI = "#a02020";
 // texto central. Devolve as peças que mudam, pra atualizar sem redesenhar.
 function anelReinoCriarSVG(tamanhoViewBox, raio, traco, classe) {
   const centro = tamanhoViewBox / 2;
-  const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("viewBox", `0 0 ${tamanhoViewBox} ${tamanhoViewBox}`);
-  svg.setAttribute("class", classe);
-  svg.setAttribute("aria-hidden", "true"); // quem fala é o role="img" do invólucro
-  svg.setAttribute("focusable", "false");
+  // criarSVG (kit comum, base.js) cria a peça, põe os atributos e pendura no pai
+  const svg = criarSVG("svg", {
+    viewBox: `0 0 ${tamanhoViewBox} ${tamanhoViewBox}`,
+    class: classe,
+    "aria-hidden": "true", // quem fala é o role="img" do invólucro
+    focusable: "false",
+  });
 
-  const trilho = document.createElementNS(SVG_NS, "circle");
-  trilho.setAttribute("class", "trilho");
-  trilho.setAttribute("cx", centro);
-  trilho.setAttribute("cy", centro);
-  trilho.setAttribute("r", raio);
-  trilho.setAttribute("stroke-width", traco);
+  criarSVG("circle", { class: "trilho", cx: centro, cy: centro, r: raio, "stroke-width": traco }, svg);
 
   const circunferencia = 2 * Math.PI * raio;
-  const preenchimento = document.createElementNS(SVG_NS, "circle");
-  preenchimento.setAttribute("class", "preenchimento");
-  preenchimento.setAttribute("cx", centro);
-  preenchimento.setAttribute("cy", centro);
-  preenchimento.setAttribute("r", raio);
-  preenchimento.setAttribute("stroke-width", traco);
-  preenchimento.setAttribute("transform", `rotate(-90 ${centro} ${centro})`);
+  const preenchimento = criarSVG("circle", {
+    class: "preenchimento", cx: centro, cy: centro, r: raio, "stroke-width": traco,
+    transform: `rotate(-90 ${centro} ${centro})`,
+  }, svg);
   preenchimento.style.strokeDasharray = `${circunferencia} ${circunferencia}`;
   preenchimento.style.strokeDashoffset = `${circunferencia}`;
 
   // dy .35em centraliza na vertical sem depender de dominant-baseline
-  const texto = document.createElementNS(SVG_NS, "text");
-  texto.setAttribute("class", "anel-texto");
-  texto.setAttribute("x", centro);
-  texto.setAttribute("y", centro);
-  texto.setAttribute("dy", "0.35em");
-  texto.setAttribute("text-anchor", "middle");
+  const texto = criarSVG("text", { class: "anel-texto", x: centro, y: centro, dy: "0.35em", "text-anchor": "middle" }, svg);
 
-  svg.appendChild(trilho);
-  svg.appendChild(preenchimento);
-  svg.appendChild(texto);
   return { svg, preenchimento, texto, circunferencia };
 }
 
 // Quanto do traço fica escondido pra mostrar a fração (0 = cheio).
 // Com 0 o arco some de vez: o cabo redondo deixaria um pontinho às 12h.
 function anelReinoAplicarFracao(preenchimento, circunferencia, fracao) {
-  const f = Math.max(0, Math.min(1, fracao || 0));
+  const f = limitarEntre(fracao || 0, 0, 1);
   preenchimento.style.strokeDashoffset = `${circunferencia * (1 - f)}`;
   preenchimento.style.strokeOpacity = f > 0 ? "" : "0";
 }
@@ -135,8 +121,7 @@ function anelReinoDesenharNoPainel(painel) {
 
   let anel = cabecalho.querySelector(".anel-reino");
   if (!anel) {
-    anel = document.createElement("span");
-    anel.className = "anel-reino";
+    anel = criarElemento("span", "anel-reino");
     anel.setAttribute("role", "img");
     anel.appendChild(anelReinoCriarSVG(36, ANEL_REINO_RAIO, ANEL_REINO_TRACO, "anel-reino-svg").svg);
     // Antes do último filho (o ▾), pra seta continuar colada na borda direita
@@ -200,8 +185,7 @@ function painelDoReinoContar() {
 // Um anel grande (72px) com o rótulo embaixo. Começa vazio; quem enche é o
 // painelDoReinoAnimar, no quadro seguinte.
 function painelDoReinoCriarAnel(dado) {
-  const caixa = document.createElement("div");
-  caixa.className = `anel-progresso-grande anel-${dado.chave}`;
+  const caixa = criarElemento("div", `anel-progresso-grande anel-${dado.chave}`);
   caixa.setAttribute("role", "img");
   const rotulo = `${dado.rotulo}: ${dado.feito} de ${dado.total}`;
   caixa.setAttribute("aria-label", rotulo);
@@ -214,9 +198,7 @@ function painelDoReinoCriarAnel(dado) {
   pecas.preenchimento.dataset.fracao = String(dado.total > 0 ? dado.feito / dado.total : 0);
   if (!(dado.feito > 0)) pecas.preenchimento.style.strokeOpacity = "0";
 
-  const legenda = document.createElement("span");
-  legenda.className = "anel-rotulo font-display";
-  legenda.textContent = dado.rotulo;
+  const legenda = criarElemento("span", "anel-rotulo font-display", dado.rotulo);
 
   caixa.appendChild(pecas.svg);
   caixa.appendChild(legenda);
@@ -241,25 +223,15 @@ function painelDoReinoCriarCoroa(bloco, julgamento, supremo) {
       ? "Julgamento vencido, Supremo ainda não"
       : "Julgamento ainda não vencido";
 
-  const coroa = document.createElement("div");
-  coroa.className = `coroa-julgamento ${estadoCoroa}`;
+  const coroa = criarElemento("div", `coroa-julgamento ${estadoCoroa}`);
   coroa.setAttribute("role", "img");
   coroa.setAttribute("aria-label", `${nome}: ${situacao}`);
   coroa.setAttribute("title", `${nome}: ${situacao}`);
   coroa.dataset.coroaBloco = bloco.id;
 
-  const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("viewBox", "0 0 60 50");
-  svg.setAttribute("class", "coroa-svg");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
+  const svg = criarSVG("svg", { viewBox: "0 0 60 50", class: "coroa-svg", "aria-hidden": "true", focusable: "false" });
 
-  const forma = (tag, atributos) => {
-    const el = document.createElementNS(SVG_NS, tag);
-    Object.keys(atributos).forEach((k) => el.setAttribute(k, atributos[k]));
-    svg.appendChild(el);
-    return el;
-  };
+  const forma = (tag, atributos) => criarSVG(tag, atributos, svg); // kit comum (base.js)
   const corCorpo = acesa ? ANEL_COROA_OURO : ANEL_COROA_APAGADA;
   forma("path", {
     d: "M8,40 L8,22 L18,32 L30,12 L42,32 L52,22 L52,40 Z",
@@ -281,8 +253,7 @@ function painelDoReinoCriarCoroa(bloco, julgamento, supremo) {
   // Reflexo no rubi
   if (supremo) forma("circle", { cx: "28.8", cy: "15.8", r: "1.1", fill: "#ffd9d9" });
 
-  const numero = document.createElement("span");
-  numero.className = "coroa-numero font-display";
+  const numero = criarElemento("span", "coroa-numero font-display");
   numero.setAttribute("aria-hidden", "true");
   numero.textContent = String(bloco.num);
 
@@ -297,30 +268,23 @@ function painelDoReinoCriar() {
   const missoes = estado.missoesCompletas || [];
   const supremos = estado.missoesBossCompletas || [];
 
-  const secao = document.createElement("section");
-  secao.className = "painel-do-reino";
+  const secao = criarElemento("section", "painel-do-reino");
   secao.setAttribute("aria-label", "Painel do Reino");
 
-  const titulo = document.createElement("h3");
-  titulo.className = "font-display painel-do-reino-titulo";
-  titulo.textContent = "🏰 Painel do Reino";
+  const titulo = criarElemento("h3", "font-display painel-do-reino-titulo", "🏰 Painel do Reino");
   secao.appendChild(titulo);
 
-  const linhaAneis = document.createElement("div");
-  linhaAneis.className = "painel-do-reino-aneis";
+  const linhaAneis = criarElemento("div", "painel-do-reino-aneis");
   aneis.forEach((dado) => linhaAneis.appendChild(painelDoReinoCriarAnel(dado)));
   secao.appendChild(linhaAneis);
 
-  const faixa = document.createElement("div");
-  faixa.className = "faixa-coroas";
+  const faixa = criarElemento("div", "faixa-coroas");
   reinosDados.forEach((bloco) => {
     faixa.appendChild(painelDoReinoCriarCoroa(bloco, missoes.includes(bloco.id), supremos.includes(bloco.id)));
   });
   secao.appendChild(faixa);
 
-  const legenda = document.createElement("p");
-  legenda.className = "faixa-coroas-legenda";
-  legenda.textContent = "Cada Julgamento vencido acende uma coroa; o Supremo crava o rubi.";
+  const legenda = criarElemento("p", "faixa-coroas-legenda", "Cada Julgamento vencido acende uma coroa; o Supremo crava o rubi.");
   secao.appendChild(legenda);
 
   return secao;

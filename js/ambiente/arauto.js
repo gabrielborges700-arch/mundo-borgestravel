@@ -29,15 +29,12 @@
   var CHAVE = "borgestravel_arauto";
   var C = function () { return window.climaReino || null; };
 
-  var ler = armazenamentoLer, gravar = armazenamentoGravar; // kit comum (base.js)
-  function lerEstado() { try { var o = JSON.parse(ler(CHAVE) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
-  function iso(d) {
-    var m = String(d.getMonth() + 1), dia = String(d.getDate());
-    return d.getFullYear() + "-" + (m.length < 2 ? "0" + m : m) + "-" + (dia.length < 2 ? "0" + dia : dia);
-  }
+  var gravar = armazenamentoGravar; // kit comum (base.js)
+  function lerEstado() { return armazenamentoLerJSON(CHAVE, {}); } // kit comum (base.js)
+  var iso = dataISO; // kit comum (base.js)
   function deIso(t) { var p = String(t).split("-"); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
   function diasEntre(a, b) { return Math.round((deIso(b) - deIso(a)) / 86400000); }
-  function escapar(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  var escapar = escaparHTML; // kit comum (base.js)
 
   function obras() { try { return window.obrasReino ? window.obrasReino.obterEstadoObras() : {}; } catch (e) { return {}; } }
   function temProgresso() {

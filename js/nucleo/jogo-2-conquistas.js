@@ -135,8 +135,7 @@ function obterPilhaToasts() {
 }
 
 function mostrarToast(texto, icone) {
-  const toast = document.createElement("div");
-  toast.textContent = `${icone} ${texto}`;
+  const toast = criarElemento("div", null, `${icone} ${texto}`);
   toast.style.cssText = `
     background: var(--pedra-ardosia); color: var(--ouro-velho);
     border: 1px solid var(--bronze-envelhecido); border-radius: 8px;
@@ -194,7 +193,7 @@ function atualizarBarraXP() {
     barraEl.style.width = "100%";
   } else {
     const progresso = ((estado.xp - limiteAtual) / (limiteProximo - limiteAtual)) * 100;
-    barraEl.style.width = `${Math.max(0, Math.min(100, progresso))}%`;
+    barraEl.style.width = `${limitarEntre(progresso, 0, 100)}%`;
   }
 
   // Item 10: o brasão do cabeçalho evolui junto com o nível
@@ -244,8 +243,7 @@ function atualizarGaleriaConquistas() {
   });
 
   // Botão do card compartilhável — sempre disponível
-  const botaoCard = document.createElement("button");
-  botaoCard.className = "btn-gotico";
+  const botaoCard = criarElemento("button", "btn-gotico");
   botaoCard.style.cssText = "display:block; margin:1rem auto 0; padding:0.5rem 1rem; font-size:0.75rem;";
   botaoCard.textContent = "📤 Gerar Card de Conquistas";
   botaoCard.addEventListener("click", abrirModalCardConquista);
@@ -253,26 +251,23 @@ function atualizarGaleriaConquistas() {
 
   // Botão do Sprint Rúnico (item 9) — sempre visível; se nenhum reino
   // estiver completo ainda, o clique mostra um aviso explicando
-  const botaoSprint = document.createElement("button");
-  botaoSprint.className = "btn-gotico";
-  botaoSprint.style.cssText = "display:block; margin:0.6rem auto 0; padding:0.5rem 1rem; font-size:0.75rem;";
+  const botaoSprint = criarElemento("button", "btn-gotico");
+  botaoSprint.classList.add("js-botao-extra");
   botaoSprint.textContent = "⚡ Sprint Rúnico (desafio cronometrado)";
   botaoSprint.addEventListener("click", abrirModalSprint);
   secao.appendChild(botaoSprint);
 
   // Botão da Torre do Desafio Infinito — mesma regra do Sprint: sempre
   // visível, e sem reino completo o clique explica como liberar
-  const botaoTorre = document.createElement("button");
-  botaoTorre.className = "btn-gotico";
-  botaoTorre.style.cssText = "display:block; margin:0.6rem auto 0; padding:0.5rem 1rem; font-size:0.75rem;";
+  const botaoTorre = criarElemento("button", "btn-gotico");
+  botaoTorre.classList.add("js-botao-extra");
   botaoTorre.textContent = "🗼 Torre do Desafio Infinito";
   botaoTorre.addEventListener("click", abrirModalTorre);
   secao.appendChild(botaoTorre);
 
   // Botão do certificado — só aparece quando o jogador termina 100% (todas as runas + 7 missões)
   if (concluiuTudo(estado)) {
-    const botaoCert = document.createElement("button");
-    botaoCert.className = "btn-gotico";
+    const botaoCert = criarElemento("button", "btn-gotico");
     botaoCert.style.cssText = "display:block; margin:0.6rem auto 0; padding:0.6rem 1.2rem; font-size:0.8rem; border-color:var(--ouro-velho);";
     botaoCert.textContent = "🎓 Baixar Certificado de Mestre Rúnico";
     botaoCert.addEventListener("click", abrirModalCertificado);
@@ -294,15 +289,14 @@ function abrirModalCertificado() {
 
   const overlay = document.createElement("div");
   overlay.id = "modal-certificado-overlay";
-  overlay.style.cssText = "position: fixed; inset:0; z-index:70; background:rgba(6,7,10,0.92); display:flex; align-items:center; justify-content:center; padding:1rem;";
+  overlay.classList.add("js-modal-fundo-escuro"); // visual em estilos/pecas-do-js.css
 
-  const painel = document.createElement("div");
-  painel.className = "painel-leitura";
+  const painel = criarElemento("div", "painel-leitura");
   painel.style.cssText = "max-width:520px; width:100%; max-height:90vh; overflow-y:auto; padding:1.5rem; position:relative;";
   painel.innerHTML = `
     <div id="area-nao-imprimir">
-      <button id="fechar-modal-certificado" aria-label="Fechar" class="btn-gotico" style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">✕</button>
-      <h2 class="font-display" style="margin-top:0;">🎓 Gerar Certificado</h2>
+      <button id="fechar-modal-certificado" aria-label="Fechar" class="btn-gotico js-botao-fechar">✕</button>
+      <h2 class="font-display js-sem-margem-topo">🎓 Gerar Certificado</h2>
       <p>Parabéns por completar o Reino inteiro! Digite seu nome pra aparecer no certificado:</p>
       <input id="input-nome-certificado" type="text" placeholder="Seu nome" class="chat-input" style="width:100%; padding:0.5rem; margin:0.5rem 0; box-sizing:border-box;">
       <button id="botao-gerar-certificado" class="btn-gotico" style="width:100%; margin-top:0.5rem;">🖨️ Gerar e Imprimir / Salvar como PDF</button>
@@ -371,14 +365,13 @@ function abrirModalCardConquista() {
 
   const overlay = document.createElement("div");
   overlay.id = "modal-card-overlay";
-  overlay.style.cssText = "position:fixed; inset:0; z-index:70; background:rgba(6,7,10,0.92); display:flex; align-items:center; justify-content:center; padding:1rem;";
+  overlay.classList.add("js-modal-fundo-escuro"); // visual em estilos/pecas-do-js.css
 
-  const painel = document.createElement("div");
-  painel.className = "painel-leitura";
+  const painel = criarElemento("div", "painel-leitura");
   painel.style.cssText = "max-width:420px; width:100%; padding:1.5rem; text-align:center; position:relative;";
   painel.innerHTML = `
-    <button id="fechar-modal-card" aria-label="Fechar" class="btn-gotico" style="position:absolute; top:0.75rem; right:0.75rem; padding:0.3rem 0.7rem; font-size:0.9rem;">✕</button>
-    <h2 class="font-display" style="margin-top:0;">📤 Card de Conquistas</h2>
+    <button id="fechar-modal-card" aria-label="Fechar" class="btn-gotico js-botao-fechar">✕</button>
+    <h2 class="font-display js-sem-margem-topo">📤 Card de Conquistas</h2>
     <canvas id="canvas-card-conquista" width="600" height="750" style="width:100%; max-width:280px; border-radius:10px; margin:1rem auto; display:block; box-shadow:0 4px 14px rgba(0,0,0,0.5);"></canvas>
     <a id="link-baixar-card" class="btn-gotico" style="display:inline-block; text-decoration:none; padding:0.6rem 1.2rem;" download="mundo-borgestravel-conquistas.png">⬇️ Baixar imagem</a>
   `;

@@ -78,11 +78,7 @@ function nomeReinoBrasao(blocoId) {
 // ---------- Desenho ----------
 
 // Atalho pra criar um nó SVG com atributos
-function elementoSVG(tag, atributos) {
-  const elemento = document.createElementNS(SVG_NS, tag);
-  Object.keys(atributos || {}).forEach((nome) => elemento.setAttribute(nome, atributos[nome]));
-  return elemento;
-}
+const elementoSVG = criarSVG; // kit comum (base.js)
 
 // Traço "duplo": um contorno grosso na cor da borda e o miolo marfim por cima.
 // Assim uma linha fina continua visível em cima de qualquer campo, mesmo pequena.
