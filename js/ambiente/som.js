@@ -53,14 +53,9 @@ let somRaizAmbiente = RAIZES_REINOS[0];
 
 function lerPreferenciasSom() {
   const padrao = { mudo: false, ambiente: false };
-  try {
-    const salvo = armazenamentoLer(CHAVE_SOM);
-    const dados = salvo ? JSON.parse(salvo) : null;
-    if (!dados || typeof dados !== "object") return padrao;
-    return { mudo: dados.mudo === true, ambiente: dados.ambiente === true };
-  } catch (erro) {
-    return padrao; // JSON corrompido: volta pro padrão sem quebrar nada
-  }
+  const dados = armazenamentoLerJSON(CHAVE_SOM, null); // null: nada guardado ou estragado
+  if (!dados || typeof dados !== "object") return padrao;
+  return { mudo: dados.mudo === true, ambiente: dados.ambiente === true };
 }
 
 const preferenciasSom = lerPreferenciasSom();

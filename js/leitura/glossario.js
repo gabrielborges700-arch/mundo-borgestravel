@@ -129,11 +129,8 @@
 
   // ---------- Coleção (palavras já tocadas) ----------
   function lerColecao() {
-    try {
-      var bruto = armazenamentoLer(CHAVE);
-      var lista = bruto ? JSON.parse(bruto) : [];
-      return Array.isArray(lista) ? lista.filter(function (id) { return porId[id]; }) : [];
-    } catch (e) { return []; }
+    // só fica o que ainda existe no glossário (uma palavra pode ter saído)
+    return armazenamentoLerJSON(CHAVE, []).filter(function (id) { return porId[id]; });
   }
   function gravarColecao(lista) {
     var texto = JSON.stringify(lista);

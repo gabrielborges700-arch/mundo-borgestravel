@@ -293,7 +293,7 @@
     }
   }
   function digitar(span, texto) {
-    var html = '<span class="vida-so-leitor">' + texto.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</span><span aria-hidden="true">';
+    var html = '<span class="vida-so-leitor">' + escaparHTML(texto) + '</span><span aria-hidden="true">';
     var letras = Array.from(texto);
     letras.forEach(function (c, i) {
       var seguro = c === "<" ? "&lt;" : c === "&" ? "&amp;" : c;

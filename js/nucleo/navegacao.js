@@ -22,13 +22,8 @@ const CHAVE_PROGRESSO = "borgestravel_runas_lidas";
 // ---------- Progresso (localStorage) ----------
 
 function obterRunasLidas() {
-  try {
-    const salvo = armazenamentoLer(CHAVE_PROGRESSO);
-    const lista = salvo ? JSON.parse(salvo) : [];
-    return Array.isArray(lista) ? lista : []; // "null" ou outro JSON válido que não é lista
-  } catch (erro) {
-    return []; // save corrompido (JSON inválido): começa do zero sem quebrar o site
-  }
+  // Padrão [] cobre os três casos: nada guardado, JSON estragado e JSON que não é lista
+  return armazenamentoLerJSON(CHAVE_PROGRESSO, []);
 }
 
 function marcarRunaComoLida(runaId) {

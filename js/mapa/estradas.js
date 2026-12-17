@@ -52,10 +52,7 @@
   // Save (armazenamento seguro do kit comum, base.js)
   // ---------------------------------------------------------------------
   function ler() {
-    try {
-      var bruto = armazenamentoLer(CHAVE);
-      return bruto ? JSON.parse(bruto) : null;
-    } catch (e) { return null; }
+    return armazenamentoLerJSON(CHAVE, null); // null = nada guardado ou save estragado
   }
   function gravar(estado) {
     try {

@@ -493,7 +493,7 @@
         if (typeof t.sub !== "string") painel.querySelector("#ob-m-tile-" + i + "-sub").textContent = texto(t.sub, [est, cfg], t.vazio || "");
       });
       var razao = isFinite(est.razao) ? est.razao : (est.fs > 0 ? 1 / est.fs : 0);
-      painel.querySelector(".ob-med-ponteiro").style.transform = "rotate(" + (-90 + 180 * Math.min(Math.max(razao, 0) / 1.5, 1)) + "deg)";
+      painel.querySelector(".ob-med-ponteiro").style.transform = "rotate(" + (-90 + 180 * limitar(razao / 1.5, 0, 1)) + "deg)";
     }
 
     // deforma a obra até o deslocamento do estágio (exagerado), se ela souber

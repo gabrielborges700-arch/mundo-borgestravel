@@ -220,15 +220,11 @@ let elementoFocoAntesCronica = null; // quem abriu a Crônica (o foco volta pra 
 // ---------- Progresso salvo (último capítulo e capítulos lidos) ----------
 
 function obterProgressoCronica() {
-  try {
-    const salvo = armazenamentoLer(CHAVE_CRONICA);
-    const dados = salvo ? JSON.parse(salvo) : null;
-    if (!dados || typeof dados !== "object") return { ultimo: 0, lidos: [] };
-    const ultimo = Number.isInteger(dados.ultimo) && dados.ultimo >= 0 && dados.ultimo < cronicaCapitulos.length ? dados.ultimo : 0;
-    return { ultimo, lidos: Array.isArray(dados.lidos) ? dados.lidos : [] };
-  } catch (erro) {
-    return { ultimo: 0, lidos: [] }; // save corrompido: começa do primeiro capítulo
-  }
+  // null: nada guardado ou save estragado, e aí começa do primeiro capítulo
+  const dados = armazenamentoLerJSON(CHAVE_CRONICA, null);
+  if (!dados || typeof dados !== "object") return { ultimo: 0, lidos: [] };
+  const ultimo = Number.isInteger(dados.ultimo) && dados.ultimo >= 0 && dados.ultimo < cronicaCapitulos.length ? dados.ultimo : 0;
+  return { ultimo, lidos: Array.isArray(dados.lidos) ? dados.lidos : [] };
 }
 
 function salvarProgressoCronica(indice) {
