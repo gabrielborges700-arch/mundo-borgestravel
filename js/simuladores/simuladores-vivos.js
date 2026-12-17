@@ -39,7 +39,7 @@
   "use strict";
   if (typeof criarPainelSimulacao !== "function") return;
 
-  var TINTA = "#3b2412";
+  var TINTA = COR_TINTA; // kit comum (base.js)
   var CIANO = "#0097a7", CIANO_CLARO = "#00e5ff", VERMELHO = "#c62828";
   var contador = 0;
 

@@ -137,6 +137,7 @@ dar um apelido curto, como já se faz: `var el = criarSVG;`.
 | `criarElemento(tag, classe, texto)` | peça de HTML pronta |
 | `criarBotao(rotulo, acao, classe)` | botão no estilo do site, que roda a ação no clique |
 | `criarSVG(tag, atributos, pai)` | peça de SVG pronta, já dentro do pai |
+| `COR_TINTA` | `"#3b2412"`, a tinta marrom dos traços desenhados pelo código |
 | `escaparHTML(texto)` | texto seguro para pôr dentro do HTML |
 | `limitarEntre(valor, min, max)` / `arredondar1(valor)` | prende um número entre dois limites / 1 casa decimal |
 | `numeroBR(valor, casas)` / `dataISO(data)` | `"1.234,50"` / `"2026-12-17"` |

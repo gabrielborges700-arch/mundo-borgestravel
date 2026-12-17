@@ -11,6 +11,7 @@
  *   combinaMidia("(min-width: 768px)") true se a tela combina com a consulta
  *   menosMovimento()                 true se a pessoa pediu "reduzir movimento"
  *   SVG_NS                           o endereço oficial do SVG (para desenhar pelo código)
+ *   COR_TINTA                        "#3b2412", a tinta marrom dos desenhos (mapa, obras, simuladores)
  *   criarElemento(tag, classe, texto) peça de HTML pronta, com classe e texto
  *   criarBotao(rotulo, acao, classe)  botão btn-gotico que roda a ação no clique
  *   criarSVG(tag, atributos, pai)    peça de SVG pronta, já dentro do pai
@@ -82,6 +83,8 @@ function menosMovimento() {
 
 // ---------- Desenho ----------
 const SVG_NS = "http://www.w3.org/2000/svg";
+// A tinta marrom-escura de todos os traços desenhados pelo código (mapa, obras, simuladores)
+const COR_TINTA = "#3b2412";
 
 // Cria uma peça de HTML já com a classe e o texto. Ex.: criarElemento("p", "aviso", "Oi")
 function criarElemento(tag, classe, texto) {

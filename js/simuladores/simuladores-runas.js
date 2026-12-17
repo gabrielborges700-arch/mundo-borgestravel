@@ -33,7 +33,7 @@
   "use strict";
   if (typeof SIMULADORES_POR_RUNA === "undefined") return;
 
-  var TINTA = "#3b2412";
+  var TINTA = COR_TINTA; // kit comum (base.js)
   var CIANO = "#0097a7", VERMELHO = "#c62828";
   var contador = 0;
   // id único para padrões SVG (hachura, concreto...); um só contador para todos os simuladores

@@ -35,7 +35,7 @@
   if (typeof document === "undefined" || typeof reinosDados === "undefined") return;
 
   var NS = SVG_NS;
-  var TINTA = "#3b2412";
+  var TINTA = COR_TINTA; // kit comum (base.js)
   var CHAVE = "borgestravel_estradas";
   var ID_ILHA = typeof ilhaAmaldicoada !== "undefined" ? ilhaAmaldicoada.id : "ilha";
   var ORDEM = reinosDados.map(function (b) { return b.id; });

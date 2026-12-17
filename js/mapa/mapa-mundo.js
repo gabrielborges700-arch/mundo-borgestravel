@@ -37,7 +37,7 @@
   }
 
   var NS = SVG_NS;
-  var TINTA = "#3b2412";
+  var TINTA = COR_TINTA; // kit comum (base.js)
   var ID_ILHA = typeof ilhaAmaldicoada !== "undefined" ? ilhaAmaldicoada.id : "ilha";
   var ORDEM = reinosDados.map(function (b) { return b.id; });
 

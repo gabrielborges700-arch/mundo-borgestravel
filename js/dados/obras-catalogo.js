@@ -30,7 +30,7 @@
  */
 (function () {
   "use strict";
-  var TINTA = "#3b2412";
+  var TINTA = COR_TINTA; // kit comum (base.js)
   var T = ' stroke="' + TINTA + '" stroke-linejoin="round" stroke-linecap="round"';
 
   var fmt = numeroBR; // kit comum (base.js)
