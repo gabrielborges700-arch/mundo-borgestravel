@@ -226,9 +226,15 @@ function montarBotaoVoltarTopo() {
   botao.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   document.body.appendChild(botao);
 
+  // Só mexe no estilo quando o botão troca de estado (a rolagem dispara
+  // dezenas de vezes por segundo). passive: a rolagem nunca espera este código.
+  let visivel = false;
   window.addEventListener("scroll", () => {
-    botao.style.display = window.scrollY > 400 ? "block" : "none";
-  });
+    const deveAparecer = window.scrollY > 400;
+    if (deveAparecer === visivel) return;
+    visivel = deveAparecer;
+    botao.style.display = visivel ? "block" : "none";
+  }, { passive: true });
 }
 
 // ---------- Flutuantes que se recolhem ao rolar (só no celular) ----------

@@ -84,7 +84,7 @@ function ativarParallax() {
       });
       ticking = false;
     });
-  });
+  }, { passive: true }); // passive: a rolagem nunca espera este código
 }
 
 // Header compacto: encolhe o brasão e o padding do hero quando a página rola.
@@ -106,7 +106,7 @@ function ativarHeroCompacto() {
       else if (rolagem < 80) hero.classList.remove("hero-compacto");
       ticking = false;
     });
-  });
+  }, { passive: true }); // passive: a rolagem nunca espera este código
 }
 
 function inicializarEfeitos() {
