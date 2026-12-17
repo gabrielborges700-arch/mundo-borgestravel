@@ -486,14 +486,47 @@
     } catch (e) { /* o XP é um bônus: a obra continua salva */ }
   }
 
-  // Abre a Mesa de Projeto de uma obra. É uma função longa de propósito: as
-  // funções de dentro compartilham o estado da mesa (cfg, testando, painel).
+  // Medidores da mesa (o ponteiro e os quadrinhos): zerarMedidores volta
+  // tudo para "—" antes de um teste; preencherMedidores mostra os números
+  // de um estágio (est) e gira o ponteiro conforme o esforço.
+  function zerarMedidores(painel, obra, cfg) {
+    painel.querySelector("#ob-m-medidor").textContent = "—";
+    obra.tiles.forEach(function (t, i) {
+      var el = painel.querySelector("#" + (t.fs ? "ob-m-fs" : "ob-m-tile-" + i));
+      el.textContent = "—";
+      el.className = "ob-tile-valor";
+    });
+    var r = obra.calcular(cfg);
+    atualizarSubtitulosTiles(painel, obra, cfg, r);
+    painel.querySelector(".ob-med-ponteiro").style.transform = "rotate(-90deg)";
+  }
+  function preencherMedidores(painel, obra, cfg, est) {
+    painel.querySelector("#ob-m-medidor").textContent = texto(obra.medidor.valor, [est, cfg], "—");
+    painel.querySelector("#ob-m-medidor-sub").textContent = texto(obra.medidor.sub, [est, cfg], "—");
+    obra.tiles.forEach(function (t, i) {
+      var el = painel.querySelector("#" + (t.fs ? "ob-m-fs" : "ob-m-tile-" + i));
+      if (t.fs) {
+        el.textContent = fmt(est.fs, 2);
+        el.className = "ob-tile-valor " + (est.fs >= 1.5 ? "ob-bom" : est.fs >= 1 ? "ob-atencao" : "ob-ruim");
+      } else {
+        el.textContent = texto(t.valor, [est, cfg], "—");
+      }
+      if (typeof t.sub !== "string") painel.querySelector("#ob-m-tile-" + i + "-sub").textContent = texto(t.sub, [est, cfg], t.vazio || "");
+    });
+    var razao = isFinite(est.razao) ? est.razao : (est.fs > 0 ? 1 / est.fs : 0);
+    painel.querySelector(".ob-med-ponteiro").style.transform = "rotate(" + (-90 + 180 * limitar(razao / 1.5, 0, 1)) + "deg)";
+  }
+
+  // Abre a Mesa de Projeto de uma obra. As funções de dentro compartilham o
+  // estado da mesa aberta (cfg, testando, painel); o que não depende dele
+  // fica nas peças acima (htmlDaMesa, laudoHTML, registroDoTeste...).
   // Roteiro, na ordem em que aparece:
-  //   1. monta o HTML da janela (cartas, réguas, medidores, planta);
+  //   1. monta a janela com htmlDaMesa;
   //   2. dizer / desenharCartas / atualizarPlanta / atualizarAjustes /
   //      atualizarBotao: redesenham a mesa a cada escolha;
   //   3. limparMedidores / mostrarMedidores / deformar / pxDaQueda: o teste;
-  //   4. erguerETestar -> estagio (3 cargas) -> concluir -> laudoHTML;
+  //   4. erguerETestar -> estagio (3 cargas) -> concluir (guarda com
+  //      registroDoTeste e mostra o laudoHTML);
   //   5. "eventos" (cliques e réguas) e "estado inicial" no fim.
   function abrirModalObra(id) {
     var obra = OBRAS[id], bloco = blocoDe(id);
@@ -569,33 +602,8 @@
       botaoErguer.textContent = !r.completo ? "⚒️ Escolha as cartas " + juntarComE(numerosCartas) : !r.custo.dentro ? "⚒️ Passa do orçamento: afine o projeto" : testando ? "⚒️ Erguendo e testando..." : "⚒️ Erguer e testar a obra";
     }
 
-    function limparMedidores() {
-      painel.querySelector("#ob-m-medidor").textContent = "—";
-      obra.tiles.forEach(function (t, i) {
-        var el = painel.querySelector("#" + (t.fs ? "ob-m-fs" : "ob-m-tile-" + i));
-        el.textContent = "—";
-        el.className = "ob-tile-valor";
-      });
-      var r = obra.calcular(cfg);
-      atualizarSubtitulosTiles(painel, obra, cfg, r);
-      painel.querySelector(".ob-med-ponteiro").style.transform = "rotate(-90deg)";
-    }
-    function mostrarMedidores(est) {
-      painel.querySelector("#ob-m-medidor").textContent = texto(obra.medidor.valor, [est, cfg], "—");
-      painel.querySelector("#ob-m-medidor-sub").textContent = texto(obra.medidor.sub, [est, cfg], "—");
-      obra.tiles.forEach(function (t, i) {
-        var el = painel.querySelector("#" + (t.fs ? "ob-m-fs" : "ob-m-tile-" + i));
-        if (t.fs) {
-          el.textContent = fmt(est.fs, 2);
-          el.className = "ob-tile-valor " + (est.fs >= 1.5 ? "ob-bom" : est.fs >= 1 ? "ob-atencao" : "ob-ruim");
-        } else {
-          el.textContent = texto(t.valor, [est, cfg], "—");
-        }
-        if (typeof t.sub !== "string") painel.querySelector("#ob-m-tile-" + i + "-sub").textContent = texto(t.sub, [est, cfg], t.vazio || "");
-      });
-      var razao = isFinite(est.razao) ? est.razao : (est.fs > 0 ? 1 / est.fs : 0);
-      painel.querySelector(".ob-med-ponteiro").style.transform = "rotate(" + (-90 + 180 * limitar(razao / 1.5, 0, 1)) + "deg)";
-    }
+    function limparMedidores() { zerarMedidores(painel, obra, cfg); }
+    function mostrarMedidores(est) { preencherMedidores(painel, obra, cfg, est); }
 
     // deforma a obra até o deslocamento do estágio (exagerado), se ela souber
     var deflAtual = 0;
