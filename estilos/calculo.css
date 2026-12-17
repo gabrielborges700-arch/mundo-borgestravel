@@ -54,6 +54,10 @@
 .rc-grade .rc-zero { opacity: 0.45; }
 .rc-grade .rc-diag { color: #7ff3ff; font-weight: 700; }
 
+/* ---------- desenho: texto que passa por cima de uma linha ---------- */
+/* um contorno da cor do papel por baixo das letras apaga a linha só ali */
+.rc-halo { paint-order: stroke; stroke: var(--cor-pergaminho); stroke-width: 4px; stroke-linejoin: round; }
+
 /* ---------- selo "cálculo" no cartão da runa ---------- */
 .rc-selo {
   align-self: center; flex: 0 0 auto; padding: 0.1rem 0.45rem;
