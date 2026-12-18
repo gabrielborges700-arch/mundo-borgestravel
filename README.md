@@ -14,8 +14,9 @@ linha que você quer mudar.
    CSS e os `<script>` do JS). **A ordem importa** (veja as regras de ouro).
 3. O progresso fica salvo **só no navegador** de quem joga (localStorage,
    chaves `borgestravel_...`). Não há servidor nem dado pessoal.
-4. O `?fr=35` no fim dos endereços obriga o navegador a baixar a versão
-   nova: a cada publicação grande ele sobe (`?fr=36`, `?fr=37`...).
+4. O `?fr=36` no fim dos endereços obriga o navegador a baixar a versão
+   nova: a cada publicação grande ele sobe (`?fr=37`, `?fr=38`...). O 36
+   chegou com as 12 runas de cálculo.
 
 ## Quer mudar...? É aqui.
 
@@ -72,6 +73,26 @@ linha que você quer mudar.
 | as cenas animadas dos simuladores | `simuladores-vivos.js` |
 | um simulador para cada assunto (reinos 1 a 6) | `runas/reino-1-vilarejo.js` ... `runas/reino-6-grande-alianca.js` (um por reino) |
 | as peças de montar desses simuladores (moldura, slider, veredito...) | `simuladores-runas.js` |
+
+### Runas de cálculo — pasta `js/calculo/`
+
+São 12 runas a mais nos reinos (de 45 para 57), cada uma com a conta de
+verdade: uma calculadora com o passo a passo, a faixa "Na faculdade" (as
+matérias que ensinam aquilo), os botões "Leia antes" e perguntas para o Mago.
+
+| Quer mudar... | Arquivo |
+|---|---|
+| o motor: põe as runas nos reinos, a ficha do topo, o passo a passo, o selo "cálculo" e os formatos de número | `calculo/motor.js` (visual em `estilos/calculo.css`) |
+| 3.7 O Número da Rigidez, 4.7 A Forma Que Aguenta, 4.8 O Círculo de Mohr | `calculo/etapa-1.js` |
+| 5.7 A Carga Que Anda, 5.8 Domando o Osso Extra | `calculo/etapa-2.js` |
+| 6.7 O Livro das Regras | `calculo/etapa-3.js` |
+| 1.7 Quanto Aço Vai no Concreto, 1.8 Aço, Madeira e Tijolo no Cálculo | `calculo/etapa-4.js` |
+| 2.7 O Vento Tem Número, 2.8 Por Que a Ponte Balança | `calculo/etapa-5.js` |
+| 6.8 O Computador Calcula, 6.9 O Prédio Que Não Tomba | `calculo/etapa-6.js` |
+
+Cada etapa entrega as suas runas (textos, calculadora e perguntas do
+Grimório) ao `runasCalculo.registrar` e precisa carregar **antes** do
+`grimorio.js`. Tirar a linha de uma etapa no `index.html` desfaz só ela.
 
 ### Mapa — pasta `js/mapa/`
 
