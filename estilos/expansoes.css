@@ -1,0 +1,89 @@
+/* =====================================================================
+   expansoes.css — EXPANSÕES DO REINO: a seção com os portais (Guilda dos
+   Peritos e Torre das Eras) e a janela comum que as duas usam.
+   O JS está em js/expansoes/expansoes.js. Cores e tamanhos vêm da régua
+   (regua.css) e das variáveis do pergaminho. Tirar este <link> e os
+   scripts de js/expansoes/ desfaz tudo.
+   ===================================================================== */
+
+/* ---------- 1. A seção na página, antes da galeria de selos ---------- */
+.expansoes-reino {
+  max-width: 1100px; margin: 2.5rem auto 1.5rem; padding: 0 1rem;
+}
+.expansoes-titulo {
+  text-align: center; color: var(--vinho); font-size: var(--letra-2xl);
+  margin: 0 0 0.35rem;
+}
+.expansoes-intro {
+  text-align: center; color: var(--tinta-suave); font-size: var(--letra-md);
+  margin: 0 auto 1.1rem; max-width: 42rem; line-height: 1.45;
+}
+.expansoes-grade {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* ---------- 2. Cartão de portal (madeira com placa de latão) ---------- */
+.expansao-portal {
+  display: flex; gap: 0.85rem; align-items: flex-start;
+  padding: 1rem 1.1rem; position: relative;
+  background: linear-gradient(180deg, var(--madeira-clara), var(--couro));
+  border: 1px solid var(--latao); border-radius: var(--canto-md);
+  box-shadow: var(--sombra-elev-2), inset 0 1px 0 rgba(255,235,190,0.18);
+  color: #f5dc9a;
+}
+.expansao-portal-icone { flex: 0 0 auto; font-size: 2.2rem; line-height: 1; margin-top: 0.15rem; }
+.expansao-portal-corpo { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; flex: 1 1 auto; }
+.expansao-portal-fita {
+  align-self: flex-start; font-family: var(--font-unicase); font-size: var(--letra-2xs);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.12rem 0.5rem; border-radius: var(--canto-pilula);
+  background: var(--cera); color: #fff1e6;
+}
+.expansao-portal-titulo { margin: 0; font-size: var(--letra-lg); color: #fff1c9; }
+.expansao-portal-texto { margin: 0; font-size: var(--letra-sm); line-height: 1.4; color: #e8d3a3; }
+.expansao-portal-progresso { margin: 0; font-size: var(--letra-xs); color: #f5dc9a; min-height: 1em; }
+.expansao-portal-botao { align-self: flex-start; margin-top: 0.25rem; font-size: var(--letra-sm) !important; }
+
+/* ---------- 3. A janela (painel de pergaminho por cima da página) ---------- */
+.expansao-janela {
+  position: relative; width: 100%; max-width: 680px; max-height: 90vh;
+  overflow-y: auto; padding: 1.4rem 1.6rem 1.6rem;
+  color: var(--tinta);
+}
+.expansao-janela:hover { transform: none; } /* a janela não "pula" com o mouse */
+.expansao-conteudo { line-height: 1.5; font-size: var(--letra-base); }
+.expansao-conteudo h2, .expansao-conteudo h3 { padding-right: 2.6rem; }
+.expansao-conteudo h2:focus, .expansao-conteudo h3:focus { outline: none; }
+body.expansao-aberta { overflow: hidden; }
+@media (max-width: 520px) {
+  .expansao-janela { padding: 1.1rem 1rem 1.2rem; max-height: 94vh; }
+}
+
+/* Entrada suave de cada tela (desligada quando o aparelho pede menos movimento) */
+.expansao-entrar { animation: expansaoEntrar 0.28s ease-out; }
+@keyframes expansaoEntrar { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .expansao-entrar { animation: none; } }
+
+/* ---------- 4. Card de leitura (Manual do Perito e cards da Torre) ---------- */
+.expansao-card { margin: 0.4rem 0 0.6rem; }
+.expansao-card-id {
+  margin: 0; font-family: var(--font-unicase); font-size: var(--letra-xs);
+  letter-spacing: 0.1em; color: var(--ouro-tinta);
+}
+.expansao-card-titulo { margin: 0.1rem 0 0.15rem; color: var(--vinho); font-size: var(--letra-xl); }
+.expansao-card-sub { margin: 0 0 0.75rem; font-style: italic; color: var(--tinta-suave); }
+.expansao-card p { margin: 0 0 0.7rem; }
+.expansao-revelacao {
+  margin: 0.55rem 0; padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--ouro-envelhecido); border-radius: var(--canto-sm);
+  background: rgba(255,248,230,0.45);
+}
+.expansao-revelacao > summary { cursor: pointer; font-weight: bold; color: var(--vinho); }
+.expansao-revelacao[open] > summary { margin-bottom: 0.4rem; }
+.expansao-dica, .expansao-pense, .expansao-desafio {
+  margin: 0.7rem 0 0; padding: 0.55rem 0.8rem; border-radius: var(--canto-sm);
+  border-left: 4px solid var(--latao); background: rgba(255,248,230,0.55);
+}
+.expansao-pense { border-left-color: var(--musgo); }
+.expansao-desafio { border-left-color: var(--cera); }

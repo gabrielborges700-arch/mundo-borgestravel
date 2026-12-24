@@ -1,0 +1,97 @@
+/* =====================================================================
+   guilda.css — A GUILDA DOS PERITOS (js/expansoes/guilda.js)
+   Casa da Guilda, dossiê com croqui e pistas, laudo, Tribunal e veredito.
+   As opções usam o mesmo botão do Julgamento (.js-escolha-pergunta).
+   ===================================================================== */
+
+.guilda-titulo { color: var(--vinho); font-size: var(--letra-xl); margin: 0.3rem 0 0.5rem; }
+.guilda-titulo-pequeno { color: var(--vinho); font-size: var(--letra-lg); margin: 0.5rem 0 0.2rem; }
+.guilda-intro { color: var(--tinta-suave); font-size: var(--letra-md); }
+.guilda-fala { margin: 0.5rem 0; padding: 0.5rem 0.75rem; border-left: 3px solid var(--latao); background: rgba(255,248,230,0.5); border-radius: 0 var(--canto-sm) var(--canto-sm) 0; }
+.guilda-fala-defesa { border-left-color: var(--cera); }
+.guilda-aviso { margin-top: 1rem; font-size: var(--letra-xs); color: var(--tinta-suave); font-style: italic; }
+.guilda-acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.guilda-voltar { font-size: var(--letra-xs) !important; padding: 0.3rem 0.7rem !important; margin-bottom: 0.4rem; }
+.guilda-falta { color: var(--cera); font-weight: bold; min-height: 1.2em; margin: 0.4rem 0 0; }
+
+/* ---------- Casa da Guilda ---------- */
+.guilda-brasao {
+  display: flex; align-items: center; gap: 0.75rem; margin: 0.8rem 0;
+  padding: 0.6rem 0.85rem; border: 1px solid var(--latao); border-radius: var(--canto-md);
+  background: linear-gradient(180deg, rgba(255,240,200,0.7), rgba(230,211,168,0.7));
+}
+.guilda-brasao-icone { font-size: 2rem; line-height: 1; }
+.guilda-brasao-estrelas { color: var(--ouro-tinta); font-size: var(--letra-sm); }
+.guilda-lista-casos, .guilda-lista-manual, .guilda-pistas, .guilda-correcao { list-style: none; margin: 0; padding: 0; }
+.guilda-caso-item {
+  display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(92,67,12,0.25);
+}
+.guilda-caso-icone { font-size: 1.6rem; flex: 0 0 auto; }
+.guilda-caso-texto { flex: 1 1 auto; min-width: 0; }
+.guilda-caso-lugar { font-size: var(--letra-sm); color: var(--tinta-suave); }
+.guilda-estrelas { color: var(--ouro-tinta); letter-spacing: 0.1em; }
+.guilda-botao-caso { flex: 0 0 auto; font-size: var(--letra-xs) !important; }
+.guilda-lista-manual li { margin: 0.35rem 0; }
+.guilda-botao-capitulo { width: 100%; text-align: left; font-size: var(--letra-sm) !important; }
+@media (max-width: 480px) {
+  .guilda-caso-item { flex-wrap: wrap; }
+  .guilda-botao-caso { margin-left: auto; }
+}
+
+/* ---------- Etapas do caso ---------- */
+.guilda-passos { display: flex; flex-wrap: wrap; gap: 0.3rem; list-style: none; margin: 0.2rem 0 0.4rem; padding: 0; font-size: var(--letra-xs); }
+.guilda-passos li { padding: 0.15rem 0.55rem; border-radius: var(--canto-pilula); border: 1px solid rgba(92,67,12,0.35); color: var(--tinta-suave); }
+.guilda-passos .guilda-passo-feito { color: var(--musgo); border-color: var(--musgo); }
+.guilda-passos .guilda-passo-atual { background: var(--vinho); border-color: var(--vinho); color: #fff1e6; }
+
+/* ---------- Croqui (SVG) ---------- */
+.guilda-figura { margin: 0.8rem 0; }
+.guilda-figura figcaption { font-size: var(--letra-xs); color: var(--tinta-suave); text-align: center; margin-top: 0.25rem; }
+.guilda-croqui { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
+.guilda-croqui .gc-fundo { fill: #fbf3df; stroke: var(--ouro-envelhecido); stroke-width: 1; }
+.guilda-croqui .gc-texto { fill: var(--tinta-suave); font-family: var(--font-body); font-size: 10px; }
+.guilda-croqui .gc-peca { fill: #e9dcc0; stroke: var(--cor-tinta-madeira); stroke-width: 1.5; }
+.guilda-croqui .gc-apoio { fill: #c9b48c; stroke: var(--cor-tinta-madeira); stroke-width: 1.2; }
+.guilda-croqui .gc-seta { fill: none; stroke: var(--tinta-suave); stroke-width: 1.3; }
+.guilda-croqui .gc-fissura { fill: none; stroke: var(--cor-tinta); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.guilda-croqui .gc-fissura-fina { fill: none; stroke: var(--cor-tinta); stroke-width: 0.8; opacity: 0.7; }
+.guilda-croqui .gc-junta { fill: none; stroke: #b49a6c; stroke-width: 0.6; }
+.guilda-croqui .gc-fundacao { fill: #b9a27a; stroke: var(--cor-tinta-madeira); stroke-width: 1; }
+.guilda-croqui .gc-selo { fill: #f4f0e6; stroke: var(--cor-tinta-madeira); stroke-width: 1; }
+.guilda-croqui .gc-barra-escondida { fill: none; stroke: #8a6a4a; stroke-width: 0.8; stroke-dasharray: 4 3; }
+.guilda-croqui .gc-mancha { fill: #9b5a2a; opacity: 0.45; }
+.guilda-croqui .gc-buraco { fill: #a89878; stroke: var(--cor-tinta-madeira); stroke-width: 1; }
+.guilda-croqui .gc-barra { fill: none; stroke: #7a3a14; stroke-width: 3; stroke-linecap: round; }
+.guilda-croqui .gc-umido { fill: #8f7a5a; opacity: 0.4; }
+.guilda-croqui .gc-sal { fill: #ffffff; stroke: #b9ab90; stroke-width: 0.5; }
+.guilda-croqui .gc-descasca { fill: #f7efdc; stroke: var(--cor-tinta-madeira); stroke-width: 0.8; }
+.guilda-croqui .gc-piso { fill: none; stroke: var(--cor-tinta-madeira); stroke-width: 2; }
+
+/* ---------- Pistas e horas ---------- */
+.guilda-horas { margin: 0.6rem 0 0.4rem; font-size: var(--letra-md); }
+.guilda-pista { margin: 0.4rem 0; }
+.guilda-botao-pista { width: 100%; text-align: left; font-size: var(--letra-sm) !important; }
+.guilda-botao-pista:disabled { opacity: 0.5; cursor: not-allowed; }
+.guilda-pista-vista { padding: 0.5rem 0.75rem; border: 1px solid rgba(62,90,43,0.45); border-radius: var(--canto-sm); background: rgba(232,242,220,0.55); }
+.guilda-pista-vista:focus { outline: 2px solid var(--vinho); outline-offset: 2px; }
+.guilda-pista-nome { margin: 0 0 0.2rem; font-weight: bold; }
+.guilda-pista-texto { margin: 0; font-size: var(--letra-md); }
+.guilda-dica-caixa { margin-top: 0.6rem; }
+.guilda-botao-dica { font-size: var(--letra-xs) !important; }
+
+/* ---------- Laudo e Tribunal ---------- */
+.guilda-pergunta { margin: 0.9rem 0; }
+.guilda-resumo { margin: 0.5rem 0; font-size: var(--letra-md); }
+.guilda-resumo > summary { cursor: pointer; color: var(--vinho); font-weight: bold; }
+.guilda-resumo ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+
+/* ---------- Veredito ---------- */
+.guilda-estrelas-grandes { font-size: 2.2rem; color: var(--ouro-tinta); text-align: center; margin: 0.2rem 0; letter-spacing: 0.15em; }
+.guilda-placar { text-align: center; margin: 0 0 0.6rem; color: var(--tinta-suave); }
+.guilda-correcao li { margin: 0.45rem 0; padding: 0.45rem 0.7rem; border-radius: var(--canto-sm); font-size: var(--letra-md); }
+.guilda-certo { background: rgba(232,242,220,0.65); border-left: 4px solid var(--musgo); }
+.guilda-errado { background: rgba(250,226,220,0.65); border-left: 4px solid var(--cera); }
+.guilda-porque { color: var(--tinta-suave); }
+.guilda-resposta-certa { color: var(--musgo); font-weight: bold; }
+.guilda-premio { margin: 0.7rem 0; font-weight: bold; color: var(--ouro-tinta); }
