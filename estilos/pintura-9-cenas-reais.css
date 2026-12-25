@@ -1,0 +1,25 @@
+/* =====================================================================
+   pintura-9-cenas-reais.css — acabamento dos simuladores com cenário realista.
+   Par do js/ambiente/cenas-reais.js. Aqui só se esconde o desenho antigo das
+   peças que ganharam versão realista e se ajusta a leitura de setas e letras.
+   ===================================================================== */
+.sv-real { background: #8f9a94 !important; }
+.sv-real .sv-linha-chao { stroke-opacity: 0; }
+.sv-real .cre-tomba { transition: none; }
+
+/* peças vestidas pelo cenas-reais.js: o desenho antigo continua lá (é ele que tem a medida), só não aparece */
+.sv-real[data-cena="1.4"] :is(.sr-represa, .sr-agua, .sr-onda, .sr-galhos),
+.sv-real[data-cena="5.1"] .sv-cena > g:not(.cr-cenario) > g > :not(text),
+.sv-real[data-cena="2.5"] .sv-cena > g:not(.cr-cenario) > :is([fill="#b9a27a"], [fill="#b07a43"], [fill="#d9c49a"], path[fill="none"]) { visibility: hidden; }
+
+.sv-real .sr-vazamento { stroke: #dff4f6; stroke-width: 3.4; filter: drop-shadow(0 1px 1px rgba(10, 40, 50, 0.7)); }
+
+/* letras e setas: contorno fino e sombra, para ler em cima de qualquer fundo */
+.sv-pintada.sv-real text:not(.sv-claro):not(.sv-ciano):not(.sv-vermelho) { stroke: rgba(255, 252, 243, 0.92); stroke-width: 3.4px; }
+
+/* setas: clareadas e com contorno escuro sobre a água; com halo claro sobre a madeira */
+.sv-real[data-cena="1.4"] .sv-cena > g:not(.cr-cenario) :is(line, path, polygon) { filter: drop-shadow(0 0 0.8px #04262b) drop-shadow(0 0 0.8px #04262b); }
+.sv-real[data-cena="1.4"] .sv-cena > g:not(.cr-cenario) [stroke]:not([stroke="none"]) { stroke: #c8fbff; }
+.sv-real[data-cena="1.4"] .sv-cena > g:not(.cr-cenario) [fill]:not([fill="none"]) { fill: #c8fbff; }
+.sv-real[data-cena="2.5"] .sv-cena > g:not(.cr-cenario) :is([fill="#c75b12"], [stroke="#c75b12"]) { filter: drop-shadow(0 0 1.1px #fffaf0) drop-shadow(0 0 1.1px #fffaf0) drop-shadow(0 1px 2px rgba(20, 10, 0, 0.6)); }
+.sv-pintada.sv-real text.sv-nota { font-weight: 700; }

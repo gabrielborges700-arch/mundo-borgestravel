@@ -172,6 +172,7 @@ barra de couro, faixas ilustradas no alto das janelas):
 | mapas do Atlas | `imagens/atlas-mundo.svg` e `imagens/atlas-europa.svg` (os pontos das obras são postos pelo `leitura/atlas.js`) |
 | desenhos no lugar dos emojis | os desenhos em `js/ambiente/emblemas-1.js`, `-2.js` e `-3.js` (um por emoji); a troca em `js/ambiente/emblemas.js`; tamanho e borda em `estilos/emblemas.css` |
 | cenário pintado dos simuladores das runas (céu, cidade, oficina, rio...) | `js/ambiente/cenas-runas.js` e `estilos/pintura-8-simuladores.css` (as contas ficam em `js/simuladores/`); tirar as duas linhas do `index.html` devolve o papel quadriculado |
+| cenário realista de três simuladores (represa 1.4, tábua 2.5 e guindaste 5.1), ainda em amostra | `js/ambiente/cenas-reais.js`, `estilos/pintura-9-cenas-reais.css` e `imagens/cenas/` (imagens próprias, montadas em 3D no Blender, sem foto de terceiros); se uma imagem falhar, volta o cenário pintado |
 | vida do mapa: balão, barco, rebanho, acampamento, árvores da trilha | `js/mapa/mapa-vida.js` e `estilos/pintura-9-vida.css`; tirar a linha do `.js` desfaz |
 | medalha no aviso de conquista e a luz de quando a janela abre | `js/ambiente/medalha.js` e `estilos/pintura-9-vida.css`; tirar a linha do `.js` devolve a plaquinha |
 | quem põe cada faixa em cada janela | `js/ambiente/pintura.js` |

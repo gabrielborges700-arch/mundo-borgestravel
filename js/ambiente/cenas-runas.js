@@ -427,9 +427,11 @@
   }
 
   // Põe o cenário no desenho, logo depois do <defs>. Devolve true se havia cenário para a runa.
-  function pintar(svg, caixa, id, reserva) {
+  function pintar(svg, caixa, id, reserva, semReal) {
     var c = CENARIOS[id] || (reserva && CENARIOS[reserva]);
     if (!svg || !c) return false;
+    // cenário realista, quando a runa já tem um; se a imagem falhar, volta o pintado
+    if (window.cenasReais && !semReal && window.cenasReais.montar(svg, caixa, id, function () { pintar(svg, caixa, id, reserva, true); })) { tintas(); return true; }
     try {
       tintas();
       var pai = document.createElementNS("http://www.w3.org/2000/svg", "g"), soma = 7;
