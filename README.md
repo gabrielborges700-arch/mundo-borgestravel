@@ -14,9 +14,9 @@ linha que você quer mudar.
    CSS e os `<script>` do JS). **A ordem importa** (veja as regras de ouro).
 3. O progresso fica salvo **só no navegador** de quem joga (localStorage,
    chaves `borgestravel_...`). Não há servidor nem dado pessoal.
-4. O `?fr=36` no fim dos endereços obriga o navegador a baixar a versão
-   nova: a cada publicação grande ele sobe (`?fr=37`, `?fr=38`...). O 36
-   chegou com as 12 runas de cálculo.
+4. O `?fr=37` no fim dos endereços obriga o navegador a baixar a versão
+   nova: a cada publicação grande ele sobe (`?fr=38`, `?fr=39`...). O 36
+   chegou com as 12 runas de cálculo; o 37, com as Expansões do Reino.
 
 ## Quer mudar...? É aqui.
 
@@ -122,6 +122,23 @@ Grimório) ao `runasCalculo.registrar` e precisa carregar **antes** do
 | o pergaminho do Arauto (o recado do dia) | `ambiente/arauto.js` |
 | o kit comum: salvar, "menos movimento", avisos, montar HTML/SVG, números e datas | `nucleo/base.js` |
 
+### Expansões do Reino — pasta `js/expansoes/`
+
+Uma seção nova logo antes da galeria de conquistas, com um portal para
+cada expansão. Nenhuma delas tranca o jogo principal.
+
+| Quer mudar... | Arquivo |
+|---|---|
+| a seção, os portais, a janela comum, o card de leitura e o XP das expansões | `expansoes/expansoes.js` (visual em `estilos/expansoes.css`) |
+| A Guilda dos Peritos: Casa da Guilda, dossiê com croqui e pistas, laudo, Tribunal, veredito e estrelas | `expansoes/guilda.js` (visual em `estilos/guilda.css`) |
+| os 4 casos da Guilda e os 8 capítulos do Manual do Perito | `dados/guilda-casos.js` |
+| A Torre das Eras: lista de andares, vitral, missões e as 3 simulações (corrente, onda, tanque) | `expansoes/torre-eras.js` (visual em `estilos/torre-eras.css`) |
+| os 8 andares da Torre (cards, missões, relíquias) e os números das simulações | `dados/torre-eras-dados.js` |
+
+Os scripts carregam depois dos reinos e antes do `palco.js`. Tirar as
+linhas de `js/expansoes/` e `estilos/expansoes.css` do `index.html`
+desfaz tudo; tirar só as de uma expansão desfaz só ela.
+
 ### Visual (CSS) — pasta `estilos/`
 
 O visual vem em 3 camadas, nesta ordem (a de baixo ganha da de cima):
@@ -181,6 +198,8 @@ dar um apelido curto, como já se faz: `var el = criarSVG;`.
 | `borgestravel_runas_lidas` | runas já lidas | `nucleo/navegacao.js` |
 | `borgestravel_obras` | obras da Mesa de Projeto | `desafios/obras.js` |
 | `borgestravel_termometro` | respostas do "Entendeu?" | `leitura/termometro.js` |
+| `borgestravel_guilda` | melhores estrelas de cada caso da Guilda | `expansoes/guilda.js` |
+| `borgestravel_torre_eras` | andares vencidos e cards lidos da Torre | `expansoes/torre-eras.js` |
 | outras (`_som`, `_horizonte`, `_glossario`, `_bau`, `_leitura_facil`...) | preferências e lembretes pequenos | o arquivo do recurso |
 
 O Código do Aprendiz (`desafios/codigo-aprendiz.js`) junta todas elas num

@@ -1,0 +1,96 @@
+/* =====================================================================
+   torre-eras.css — A TORRE DAS ERAS (js/expansoes/torre-eras.js)
+   Lista de andares, vitral, cards, missões com consequências e as três
+   simulações (corrente, onda e tanque).
+   As opções usam o mesmo botão do Julgamento (.js-escolha-pergunta).
+   ===================================================================== */
+
+.torre-titulo { color: var(--vinho); font-size: var(--letra-xl); margin: 0.3rem 0 0.5rem; }
+.torre-titulo-pequeno { color: var(--vinho); font-size: var(--letra-lg); margin: 0.2rem 0; }
+.torre-subtitulo { color: var(--vinho); font-size: var(--letra-lg); margin: 1rem 0 0.4rem; }
+.torre-fala { margin: 0.5rem 0; padding: 0.5rem 0.75rem; border-left: 3px solid var(--latao); background: rgba(255,248,230,0.5); border-radius: 0 var(--canto-sm) var(--canto-sm) 0; }
+.torre-intro, .torre-resumo { color: var(--tinta-suave); font-size: var(--letra-md); }
+.torre-aviso { margin-top: 1rem; font-size: var(--letra-xs); color: var(--tinta-suave); font-style: italic; }
+.torre-acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.torre-voltar { font-size: var(--letra-xs) !important; padding: 0.3rem 0.7rem !important; margin-bottom: 0.4rem; }
+.torre-andar-lugar { font-size: var(--letra-sm); color: var(--tinta-suave); }
+.torre-fechamento { margin: 0.8rem 0 0; padding: 0.5rem 0.75rem; font-style: italic; color: var(--vinho); border-top: 1px dashed var(--ouro-envelhecido); }
+
+/* ---------- Vitral ---------- */
+.torre-topo { display: flex; align-items: center; gap: 1rem; margin: 0.6rem 0; flex-wrap: wrap; justify-content: center; }
+.torre-vitral { width: 170px; max-width: 45%; height: auto; flex: 0 0 auto; }
+.torre-contagem { flex: 1 1 180px; font-family: var(--font-display); color: var(--vinho); font-size: var(--letra-lg); margin: 0; }
+.torre-vitral .tv-moldura { fill: #3a2a1e; stroke: var(--latao); stroke-width: 4; }
+.torre-vitral .tv-rosacea { fill: #4a3b30; stroke: var(--latao); stroke-width: 2; }
+.torre-vitral .tv-raio { stroke: var(--latao); stroke-width: 1.5; opacity: 0.6; }
+.torre-vitral .tv-vidro { fill: #4a3b30; stroke: var(--latao); stroke-width: 2; }
+.torre-vitral .tv-icone { font-size: 18px; fill: #d9c9a8; font-family: var(--font-body); }
+.torre-vitral .tv-icone-grande { font-size: 24px; fill: #d9c9a8; }
+.torre-vitral .tv-aceso { stroke: #f3d27a; }
+.torre-vitral .tv-vidro-1.tv-aceso { fill: #8c5a2b; }
+.torre-vitral .tv-vidro-2.tv-aceso { fill: #a0302c; }
+.torre-vitral .tv-vidro-3.tv-aceso { fill: #c08a1e; }
+.torre-vitral .tv-vidro-4.tv-aceso { fill: #5c6b7a; }
+.torre-vitral .tv-vidro-5.tv-aceso { fill: #2c6a8c; }
+.torre-vitral .tv-vidro-6.tv-aceso { fill: #3e5a2b; }
+.torre-vitral .tv-vidro-7.tv-aceso { fill: #6a3d7a; }
+.torre-vitral .tv-vidro-8.tv-aceso { fill: #9a5a1c; }
+.torre-vitral .tv-rosacea.tv-aceso { fill: #c9a227; }
+
+/* ---------- Lista de andares ---------- */
+.torre-lista, .torre-cards { list-style: none; margin: 0; padding: 0; }
+.torre-andar-item { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0; border-bottom: 1px solid rgba(92,67,12,0.25); }
+.torre-andar-icone { font-size: 1.6rem; flex: 0 0 auto; }
+.torre-andar-texto { flex: 1 1 auto; min-width: 0; }
+.torre-andar-estado { font-size: var(--letra-xs); color: var(--musgo); }
+.torre-trancado { opacity: 0.6; }
+.torre-trancado .torre-andar-estado { color: var(--tinta-suave); }
+.torre-botao-andar { flex: 0 0 auto; font-size: var(--letra-xs) !important; }
+.torre-cards li { margin: 0.35rem 0; }
+.torre-botao-card { width: 100%; text-align: left; font-size: var(--letra-sm) !important; }
+.torre-reliquia-feita { margin-top: 0.8rem; font-size: var(--letra-sm); }
+@media (max-width: 480px) {
+  .torre-andar-item { flex-wrap: wrap; }
+  .torre-botao-andar { margin-left: auto; }
+}
+
+/* ---------- Missão ---------- */
+.torre-progresso-missao { margin: 0; font-size: var(--letra-xs); color: var(--tinta-suave); text-transform: uppercase; letter-spacing: 0.08em; }
+.torre-cena { font-style: italic; }
+.torre-opcoes { margin: 0.4rem 0; }
+.torre-opcoes .torre-opcao-certa { border-color: var(--musgo) !important; }
+.torre-opcoes .torre-opcao-errada { opacity: 0.55; text-decoration: line-through; }
+.torre-consequencia { margin-top: 0.6rem; border-radius: var(--canto-sm); }
+.torre-consequencia:empty { display: none; }
+.torre-consequencia p { margin: 0.3rem 0; }
+.torre-consequencia-certa { padding: 0.5rem 0.75rem; background: rgba(232,242,220,0.65); border-left: 4px solid var(--musgo); }
+.torre-consequencia-errada { padding: 0.5rem 0.75rem; background: rgba(250,226,220,0.65); border-left: 4px solid var(--cera); }
+.torre-tente { font-weight: bold; color: var(--cera); }
+.torre-botao-seguir { margin-top: 0.4rem; }
+.torre-placar { color: var(--tinta-suave); }
+.torre-reliquia { display: flex; align-items: center; gap: 0.7rem; margin: 0.7rem 0; padding: 0.6rem 0.85rem; border: 1px solid var(--latao); border-radius: var(--canto-md); background: linear-gradient(180deg, rgba(255,240,200,0.7), rgba(230,211,168,0.7)); }
+.torre-reliquia-icone { font-size: 2rem; line-height: 1; flex: 0 0 auto; }
+.torre-reliquia-nova { animation: torre-brilho 1.2s ease-out 1; }
+.torre-premio { margin: 0.7rem 0; font-weight: bold; color: var(--ouro-tinta); }
+@keyframes torre-brilho { from { box-shadow: 0 0 0 0 rgba(243,210,122,0.9); } to { box-shadow: 0 0 0 14px rgba(243,210,122,0); } }
+@media (prefers-reduced-motion: reduce) { .torre-reliquia-nova { animation: none; } }
+html.ex-menos-movimento .torre-reliquia-nova { animation: none; }
+
+/* ---------- Simulações ---------- */
+.torre-sim-controles { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.6rem 0; }
+.torre-radio, .torre-campo { display: block; font-size: var(--letra-sm); }
+.torre-campo select, .torre-campo input[type="range"] { display: block; width: 100%; max-width: 420px; margin-top: 0.2rem; font: inherit; }
+.torre-virar { margin-top: 0.3rem; font-weight: bold; }
+.torre-sim-desenho { margin: 0.6rem 0; }
+.torre-svg-sim { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; background: #fbf3df; border: 1px solid var(--ouro-envelhecido); border-radius: var(--canto-sm); }
+.torre-svg-sim .ts-apoio { stroke: var(--cor-tinta-madeira); stroke-width: 4; }
+.torre-svg-sim .ts-corrente { fill: none; stroke: #6b6b6b; stroke-width: 3; stroke-dasharray: 6 2; stroke-linejoin: round; }
+.torre-svg-sim .ts-arco { fill: none; stroke: #9a7a52; stroke-width: 7; stroke-linejoin: round; }
+.torre-svg-sim .ts-fio { stroke: var(--tinta-suave); stroke-width: 1; }
+.torre-svg-sim .ts-peso { fill: var(--vinho); }
+.torre-svg-sim .ts-texto { fill: var(--tinta-suave); font-family: var(--font-body); font-size: 11px; }
+.torre-sim-leitura, .torre-sim-resultado { font-size: var(--letra-sm); }
+.torre-sim-ruim { font-weight: bold; color: var(--cera); }
+.torre-sim-bom { font-weight: bold; color: var(--musgo); }
+.torre-medidor { display: block; margin: 0.4rem 0; font-size: var(--letra-xs); color: var(--tinta-suave); }
+.torre-medidor meter { display: block; width: 100%; max-width: 420px; height: 1.1rem; margin-top: 0.2rem; }
