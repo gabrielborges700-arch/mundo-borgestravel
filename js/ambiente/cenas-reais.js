@@ -15,7 +15,7 @@
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg", vez = 0;
-  var PASTA = "imagens/cenas/" + (window.ESTILO_CENA || ""), VERSAO = "?fr=44";
+  var PASTA = "imagens/cenas/" + (window.ESTILO_CENA || ""), VERSAO = "?fr=45";
   function celular() { return window.matchMedia && window.matchMedia("(max-width: 600px)").matches; }
   function fundo(nome) { return PASTA + nome + (celular() ? "-p" : "") + ".webp" + VERSAO; }
   function arq(nome) { return PASTA + nome + ".webp" + VERSAO; }
@@ -150,21 +150,185 @@
     } },
   };
 
+
+  // ---- As outras cenas -------------------------------------------------
+  // lugar(fundo, altura da foto, chão da foto, altura do desenho, chão do desenho, quem monta as peças)
+  function lugar(nome, altFoto, chaoFoto, alt, chao, montarPecas) {
+    var e = Math.max(1, chao / chaoFoto, (alt - chao) / (altFoto - chaoFoto));
+    return { alt: alt, fundo: nome, caixa: [n(300 - 300 * e), n(chao - chaoFoto * e), n(600 * e), n(altFoto * e)], montar: montarPecas || function () { return function () {}; } };
+  }
+  function fora(svg, q) { // só as peças do simulador, nunca as do cenário
+    return Array.prototype.filter.call(svg.querySelectorAll(q), function (e) { return !e.closest(".cr-cenario"); });
+  }
+  function piso(g, i, cx, cy, rx, ry, op) { return el("ellipse", { cx: cx, cy: cy, rx: rx, ry: ry, fill: "url(#" + i + "s)", opacity: op == null ? 0.7 : op }, g); }
+  // sombras de contato fixas: cada uma é [meio, chão, largura, altura]
+  function sombras(lista) {
+    return function (defs, g, svg, i) { sombra(defs, i + "s"); lista.forEach(function (p) { piso(g, i, p[0], p[1], p[2], p[3], p[4]); }); return function () {}; };
+  }
+  function mostrar(e, sim) { por(e, { visibility: sim ? "visible" : "hidden" }); }
+
+  // 2.2 — as meias-esferas de cobre, os cavalos e a árvore
+  function magdeburgo(defs, g, svg, i) {
+    sombra(defs, i + "s"); piso(g, i, 300, 206, 52, 6, 0.55);
+    var arv = img(arq("arvore"), 410, 38, 130, 170, g), somA = piso(g, i, 482, 206, 46, 6), cav = [];
+    for (var k = 0; k < 6; k++) { var c = el("g", null, g); piso(c, i, 0, 0, 27, 4, 0.75); img(arq("cavalo"), -27.5, -40, 55, 42, c); cav.push(c); }
+    var eE = img(arq("esfera-e"), 258.5, 100, 50, 96, g), eD = img(arq("esfera-d"), 291.5, 100, 50, 96, g);
+    return function () {
+      var a = fora(svg, 'path[fill="#c47a3c"]')[0], b = fora(svg, 'path[fill="#b06a30"]')[0]; if (!a || !b) return;
+      por(eE, { x: n(pontos(a.getAttribute("d"))[0] - 41.5) }); por(eD, { x: n(pontos(b.getAttribute("d"))[0] - 8.5) });
+      var gs = fora(svg, 'g[transform^="translate"][transform*="205"]'), t = fora(svg, 'rect[fill="#7a4a24"]').length > 0;
+      cav.forEach(function (c, k) { var m = gs[k] && pontos(gs[k].getAttribute("transform")); mostrar(c, !!m); if (m) por(c, { transform: "translate(" + m[0] + " 205) scale(" + (m[2] < 0 ? -1 : 1) + " 1)" }); });
+      mostrar(arv, t); mostrar(somA, t);
+    };
+  }
+  // 2.4 — a fachada da igreja, dentro do contorno que o simulador desenha
+  function catedral(defs, g, svg, i) {
+    sombra(defs, i + "s"); piso(g, i, 104, 241, 84, 6); piso(g, i, 342, 241, 60, 6);
+    por(recorte(defs, i + "n"), { d: "M40 240V90q60-40 120 0V240z" });
+    img(arq("nave"), 40, 60, 120, 180, el("g", { "clip-path": "url(#" + i + "n)" }, g));
+    return function () {};
+  }
+  // 3.2 — os dois patinadores
+  function patins(defs, g, svg, i) {
+    sombra(defs, i + "s");
+    var ps = [["patinador-1", 1], ["patinador-2", -1]].map(function (p) { var c = el("g", null, g); piso(c, i, 0, 1, 34, 4, 0.55); img(arq(p[0]), -32, -97, 64, 100, c); return [c, p[1]]; });
+    return function () {
+      var gs = fora(svg, 'g[transform^="translate"][transform*=" 190"]');
+      ps.forEach(function (p, k) { if (gs[k]) { var m = pontos(gs[k].getAttribute("transform")); por(p[0], { transform: "translate(" + m[0] + " 190) scale(" + p[1] + " 1)" }); } });
+    };
+  }
+  // 4.1 — o salto, o tênis e a pata
+  function pisada(defs, g, svg, i) {
+    var q = { salto: img(arq("salto"), 200, 0, 150, 172, g), tenis: img(arq("tenis"), 236, -1, 122.4, 172.8, g), elefante: img(arq("elefante"), 205, 0, 190, 172, g) };
+    return function () { var v = svg.querySelector("[data-peca]"), k = v && v.getAttribute("data-peca"); for (var j in q) mostrar(q[j], j === k); };
+  }
+  // 4.2 — o prédio: a fachada fotografada, na largura e na altura que o simulador manda
+  function encolhe(defs, g, svg, i) {
+    sombra(defs, i + "s"); var s = piso(g, i, 308, 241, 60, 6);
+    deg(defs, i + "v", [[0, "#fff", 0.22], [0.3, "#fff", 0], [0.7, "#000", 0.05], [1, "#000", 0.42]], { x1: 0, y1: 0, x2: 1, y2: 0 });
+    var r = recorte(defs, i + "p"), c = el("g", { "clip-path": "url(#" + i + "p)" }, g), f = img(arq("fachada"), 270, 60, 60, 180, c);
+    deg(defs, i + "t", [[0, "#e9e5da"], [1, "#8d877a"]], { x1: 0, y1: 0, x2: 1, y2: 0.3 });
+    var luz = el("path", { fill: "url(#" + i + "v)" }, g), topo = el("path", { fill: "url(#" + i + "t)", stroke: "#4a4337", "stroke-width": 0.6 }, g), cx = el("rect", { height: 3, fill: "#d9d4c6", stroke: "#4a4337", "stroke-width": 0.5 }, g);
+    return function () {
+      var p = fora(svg, 'path[fill="#c9c4b6"]')[0]; if (!p) return;
+      var d = p.getAttribute("d"), m = pontos(d), l = m[0], y = m[2], ax = m[3], ay = m[4], w = (ax - l) * 2;
+      por(r, { d: d }); por(luz, { d: d }); por(f, { x: n(ax - w / 2 - 1), width: n(w + 2), y: 60 });
+      por(topo, { d: "M" + n(l - 1.5) + " " + n(y) + "L" + n(ax) + " " + n(ay) + "L" + n(l + w + 1.5) + " " + n(y) + "Z" }); por(cx, { x: n(l - 2), y: n(y - 1), width: n(w + 4) }); por(s, { rx: n(w + 14) });
+    };
+  }
+  // 4.4 e 4.5 — a morsa
+  function morsa(defs, g, svg, i) { sombra(defs, i + "s"); piso(g, i, 72, 226, 62, 8); img(arq("torno"), 26, 66, 86, 162, g); return function () {}; }
+  // 4.6 — o mastro, a coluna e a casa
+  function trio(defs, g, svg, i) {
+    sombra(defs, i + "s"); [[44, 211, 26], [306, 211, 52], [500, 211, 104]].forEach(function (p) { piso(g, i, p[0], p[1], p[2], 6); });
+    img(arq("casa"), 405, 88, 180, 122, g); return function () {};
+  }
+  // 5.2, 5.4 e 5.5 — a folha de papel onde o simulador traça o diagrama
+  function folha(defs, g) { el("rect", { x: 7, y: 170, width: 586, height: 74, rx: 3, fill: "url(#crePapel)", opacity: 0.94, filter: "url(#creRelevo)" }, g); return function () {}; }
+  // 6.1 — a torre
+  function torre(defs, g, svg, i) {
+    sombra(defs, i + "s"); piso(g, i, 306, 256, 74, 7, 0.9); var t = el("g", null, g); img(arq("torre"), 256, 4, 88, 251, t);
+    return function () { var p = fora(svg, 'rect[fill="#8fa8a0"]')[0]; if (p) por(t, { transform: p.parentNode.getAttribute("transform") || "" }); };
+  }
+  // 6.2, 6.4 e 6.5 — os quatro prédios da cidade: perdem a cor quando a beleza cai
+  function cidade(defs, g, svg, i) {
+    sombra(defs, i + "s"); [[122, 201, 50], [196, 201, 46], [448, 201, 52], [532, 201, 56]].forEach(function (p) { piso(g, i, p[0], p[1], p[2], 5); });
+    var B = [[86, 62, 110], [162, 58, 150], [410, 64, 125], [490, 72, 92]], par = [];
+    function por4() { // a foto entra dentro do prédio do simulador, para balançar junto com ele
+      var ps = fora(svg, "g.sv-predio"); if (ps.length < 4) return;
+      B.forEach(function (b, k) {
+        var f = img(arq("predio-" + (k + 1)), b[0] - 6, 200 - b[2] - 26, b[1] + 12, b[2] + 26, null, { class: "cre-predio" });
+        ps[k].insertBefore(f, ps[k].firstChild); par.push([f, ps[k].querySelector("rect[fill]")]);
+      });
+    }
+    var ult = {};
+    return function () {
+      if (!par.length) por4();
+      par.forEach(function (p, k) {
+        var c = p[1].getAttribute("fill") || ""; if (c === ult[k] || c.charAt(0) !== "#") return; ult[k] = c;
+        var r = [1, 3, 5].map(function (j) { return parseInt(c.substr(j, 2), 16); }), t = Math.max.apply(null, r) - Math.min.apply(null, r), cheio = [122, 124, 162, 107][k] * 0.62;
+        p[0].style.filter = "saturate(" + n(Math.min(1, t / cheio)) + ") brightness(" + n(0.82 + 0.18 * Math.min(1, t / cheio)) + ")";
+      });
+    };
+  }
+  var dia = 200;
+  var OUTRAS = {
+    "0.3": lugar("ventania", 290, 215, 250, 222, sombras([[312, 223, 44, 5]])),
+    "0.7": lugar("aldeia", 290, 215, 230, 205, sombras([[154, 206, 34, 5], [454, 206, 34, 5], [306, 207, 190, 5, 0.4]])),
+    "0.8": lugar("poente", 290, 215, 230, 208, sombras([[204, 209, 40, 5], [410, 209, 40, 5]])),
+    "0.9": lugar("lousa", 222, 200, 220, 200),
+    "1.1": lugar("salao", 300, 222, 250, 222, sombras([[312, 223, 74, 7], [484, 212, 24, 4]])),
+    "1.2": lugar("patio", 290, 215, 250, 222, sombras([[312, 223, 74, 7], [484, 212, 24, 4]])),
+    "1.3": lugar("obra", 290, 215, 260, 222, sombras([[72, 223, 26, 4], [232, 223, 26, 4], [372, 223, 26, 4], [542, 223, 26, 4]])),
+    "1.5": lugar("canteiro-chuva", 270, 250, 170, 150, sombras([[308, 151, 74, 5], [434, 151, 26, 4]])),
+    "1.6": lugar("solo", 252, 220, 250, 220),
+    "2.1": lugar("mesa", 192, 170, 190, 170), "2.6": lugar("mesa", 192, 170, 190, 170),
+    "2.2": lugar("torneio", 290, 215, 240, 205, magdeburgo),
+    "2.3": lugar("forja", 260, 184, 200, 180),
+    "2.4": lugar("praca", 290, 240, 280, 240, catedral),
+    "3.1": lugar("rio", 290, 215, 250, 214, sombras([[82, 215, 30, 4], [522, 212, 24, 4]])),
+    "3.2": lugar("gelo", 240, 190, 220, 190, patins),
+    "3.3": lugar("porto", 240, 225, 240, 225),
+    "3.4": lugar("bancada", 270, 203, 230, 200, sombras([[30, 201, 26, 4]])), "3.5": lugar("bancada", 270, 203, 230, 200, sombras([[30, 201, 26, 4]])),
+    "3.6": lugar("estudo", 270, 205, 230, 205, sombras([[306, 206, 30, 4], [306, 207, 190, 5, 0.35]])),
+    "4.1": lugar("circo", 270, 214, 230, 214, pisada),
+    "4.2": lugar("poente-cidade", 290, 240, 260, 240, encolhe),
+    "4.3": lugar("quimica", 270, 220, 240, 216),
+    "4.4": lugar("forja", 260, 184, 220, 184, morsa), "4.5": lugar("salao3", 300, 222, 220, 190, morsa),
+    "4.6": lugar("trio", 290, 210, 252, 210, trio),
+    "5.2": lugar("rio", 290, 215, 250, 180, folha), "5.4": lugar("salao2", 300, 222, 250, 180, folha), "5.5": lugar("canteiro-tarde", 270, 250, 250, 220, folha),
+    "5.3": lugar("margem", 290, 215, 230, 200, sombras([[114, 201, 34, 5], [494, 201, 34, 5]])),
+    "5.6": lugar("portico", 290, 200, 220, 200, sombras([[106, 201, 28, 5], [516, 201, 28, 5]])),
+    "6.1": lugar("tempestade", 290, 255, 270, 255, torre),
+    "6.2": lugar("cidade-dia", 290, dia, 230, 200, cidade), "6.4": lugar("cidade-tarde", 290, dia, 230, 200, cidade), "6.5": lugar("cidade-baia", 290, dia, 230, 200, cidade),
+    "6.3": lugar("salao2", 300, 222, 230, 200, sombras([[190, 201, 28, 5], [418, 201, 28, 5]])),
+    "6.6": lugar("rio2", 290, 215, 240, 208),
+  };
+  for (var k0 in OUTRAS) CENAS[k0] = OUTRAS[k0];
+
+  // Os materiais (pedra, madeira, aço...): fotos que se repetem, usadas pelo pintura-9. Uma vez só por página.
+  var MATERIAIS = [["Concreto", "concreto", 150, 150], ["ConcretoFrio", "concreto-frio", 150, 150], ["Pedra", "pedra", 130, 130], ["Muro", "muro", 88, 88], ["Tijolo", "tijolo", 100, 100], ["Madeira", "madeira", 150, 50], ["Viga", "viga", 150, 50],
+    ["MadeiraPe", "madeira", 150, 50, "rotate(90)"], ["VigaPe", "viga", 150, 50, "rotate(90)"], ["Aco", "aco", 120, 120], ["Aluminio", "aluminio", 120, 120], ["Ferro", "ferro", 110, 110], ["Latao", "latao", 90, 90], ["Cobre", "cobre", 90, 90], ["Papel", "papel", 180, 180], ["Reboco", "reboco", 130, 130]];
+  function materiais() {
+    if (document.getElementById("creConcreto") || !document.body) return;
+    var s = document.createElement("div"); s.setAttribute("aria-hidden", "true"); s.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    var d = el("defs", null, el("svg", { width: 0, height: 0, focusable: "false" }, s));
+    MATERIAIS.forEach(function (m) { img(arq("t-" + m[1]), 0, 0, m[2] + 0.3, m[3] + 0.3, el("pattern", { id: "cre" + m[0], width: m[2], height: m[3], patternUnits: "userSpaceOnUse", patternTransform: m[4] }, d)); });
+    // régua de madeira clara, telha e vidro saem das mesmas fotos, com uma tinta por cima
+    var rg = el("pattern", { id: "creRegua", width: 150, height: 50, patternUnits: "userSpaceOnUse" }, d); img(arq("t-madeira"), 0, 0, 150.3, 50.3, rg); el("rect", { width: 151, height: 51, fill: "#f6e2ac", opacity: 0.62 }, rg);
+    var te = el("pattern", { id: "creTelha", width: 100, height: 100, patternUnits: "userSpaceOnUse", patternTransform: "scale(.4)" }, d); img(arq("t-tijolo"), 0, 0, 100.3, 100.3, te); el("rect", { width: 101, height: 101, fill: "#8c3322", opacity: 0.6 }, te);
+    deg(d, "creVidro", [[0, "#f4fdff", 0.8], [0.16, "#bfe3ec", 0.5], [0.55, "#8fc4d2", 0.42], [0.86, "#d9f3f8", 0.62], [1, "#7fb0bd", 0.8]], { x1: 0, y1: 0, x2: 0, y2: 1 });
+    // gelo: o mesmo concreto claro por baixo de um azul de lago congelado
+    var ge = el("pattern", { id: "creGelo", width: 150, height: 150, patternUnits: "userSpaceOnUse" }, d); img(arq("t-concreto-frio"), 0, 0, 150.3, 150.3, ge); el("rect", { width: 151, height: 151, fill: "#d8f1fa", opacity: 0.72 }, ge);
+    // relevo: a luz vem do alto, à esquerda; a borda escurece do outro lado e a peça faz sombra
+    [["creRelevo", { x: "-20%", y: "-20%", width: "150%", height: "150%" }, 1.5, 2.4, 1.24], ["creRelevoFino", { filterUnits: "userSpaceOnUse", x: 0, y: 0, width: 600, height: 300 }, 1.1, 2.2, 1.5]].forEach(function (f) {
+      var at = f[1]; at.id = f[0]; at["color-interpolation-filters"] = "sRGB"; var e = el("filter", at, d);
+      el("feGaussianBlur", { in: "SourceAlpha", stdDeviation: f[2], result: "b" }, e);
+      el("feDistantLight", { azimuth: 235, elevation: 52 }, el("feDiffuseLighting", { in: "b", surfaceScale: f[3], diffuseConstant: f[4], "lighting-color": "#fff8ea", result: "l" }, e));
+      el("feComposite", { in: "SourceGraphic", in2: "l", operator: "arithmetic", k1: 1.02, k2: 0, k3: 0, k4: 0, result: "m" }, e);
+      el("feComposite", { in: "m", in2: "SourceAlpha", operator: "in", result: "p" }, e);
+      el("feDropShadow", { in: "p", dx: 1.6, dy: 2.2, stdDeviation: 1.7, "flood-color": "#120a04", "flood-opacity": 0.5 }, e);
+    });
+    document.body.appendChild(s);
+  }
+
   // Devolve true quando montou a cena realista; false deixa o cenário pintado trabalhar.
   function montar(svg, caixa, id, falhou) {
     var c = CENAS[id]; if (!c || !svg) return false;
     try {
       var i = "cre" + (++vez) + "-", raiz = el("g", { class: "cr-cenario cre-cena" }), defs = el("defs", null, raiz);
-      var f = img(fundo(c.fundo), 0, 0, 600, c.alt, raiz, { class: "cre-fundo" });
+      var cx = c.caixa || [0, 0, 600, c.alt], f = img(fundo(c.fundo), cx[0], cx[1], cx[2], cx[3], raiz, { class: "cre-fundo" });
+      materiais();
       var camada = el("g", { class: "cre-pecas" }, raiz), mover = c.montar(defs, camada, svg, i);
-      f.addEventListener("error", function () { obs.disconnect(); raiz.remove(); if (caixa) { caixa.classList.remove("sv-real"); } if (falhou) falhou(); });
+      f.addEventListener("error", function () { obs.disconnect(); raiz.remove(); svg.querySelectorAll(".cre-predio").forEach(function (e) { e.remove(); }); if (caixa) { caixa.classList.remove("sv-real"); } if (falhou) falhou(); });
       var d0 = svg.querySelector("defs"); svg.insertBefore(raiz, d0 && d0.parentNode === svg ? d0.nextSibling : svg.firstChild);
       caixa.classList.add("sv-pintada", "sv-real"); caixa.setAttribute("data-cena", id);
       // o simulador redesenha as peças dele a cada mudança; aqui só acompanhamos
       var obs = new MutationObserver(function (lista) {
         for (var k = 0; k < lista.length; k++) if (!raiz.contains(lista[k].target)) { mover(); return; }
       });
-      obs.observe(svg, { childList: true, subtree: true, attributes: true, attributeFilter: ["d", "transform"] });
+      obs.observe(svg, { childList: true, subtree: true, attributes: true, attributeFilter: ["d", "transform", "fill"] });
+      mover();
       return true;
     } catch (e) { return false; }
   }

@@ -402,7 +402,7 @@
     if (!grupo || !PECAS[nome]) return false;
     try {
       var g0 = document.createElementNS("http://www.w3.org/2000/svg", "g");
-      g0.setAttribute("class", "cr-peca");
+      g0.setAttribute("class", "cr-peca"); g0.setAttribute("data-peca", nome);
       g0.innerHTML = PECAS[nome].apply(null, Array.prototype.slice.call(arguments, 2));
       grupo.appendChild(g0);
       return true;

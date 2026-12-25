@@ -62,7 +62,7 @@
     bloco6: [[22, 70, 6, 9], [132, 70, 6, 9], [64, 54, 6, 9], [90, 54, 6, 9]],
   };
   function svgJanelas(id) {
-    var lista = JANELAS[id];
+    var lista = (window.mapaReal ? window.mapaReal.JANELAS : JANELAS)[id]; // nas fotos, as janelas ficam noutro ponto
     if (!lista) return "";
     return '<svg class="rr-janelas-svg" viewBox="0 0 160 120" aria-hidden="true" focusable="false">' +
       lista.map(function (j, i) {

@@ -14,8 +14,8 @@ linha que você quer mudar.
    CSS e os `<script>` do JS). **A ordem importa** (veja as regras de ouro).
 3. O progresso fica salvo **só no navegador** de quem joga (localStorage,
    chaves `borgestravel_...`). Não há servidor nem dado pessoal.
-4. O `?fr=44` no fim dos endereços obriga o navegador a baixar a versão
-   nova: a cada publicação grande ele sobe (`?fr=44`, `?fr=44`...). O 36
+4. O `?fr=45` no fim dos endereços obriga o navegador a baixar a versão
+   nova: a cada publicação grande ele sobe (`?fr=44`, `?fr=45`...). O 36
    chegou com as 12 runas de cálculo; o 37, com as Expansões do Reino; o
    38, com as perguntas delas no Grimório; o 39, com as obras delas no Atlas; o
    40, com os nomes de Gloucester e Nova York afastados no mapa; o 41, com
@@ -172,7 +172,8 @@ barra de couro, faixas ilustradas no alto das janelas):
 | mapas do Atlas | `imagens/atlas-mundo.svg` e `imagens/atlas-europa.svg` (os pontos das obras são postos pelo `leitura/atlas.js`) |
 | desenhos no lugar dos emojis | os desenhos em `js/ambiente/emblemas-1.js`, `-2.js` e `-3.js` (um por emoji); a troca em `js/ambiente/emblemas.js`; tamanho e borda em `estilos/emblemas.css` |
 | cenário pintado dos simuladores das runas (céu, cidade, oficina, rio...) | `js/ambiente/cenas-runas.js` e `estilos/pintura-8-simuladores.css` (as contas ficam em `js/simuladores/`); tirar as duas linhas do `index.html` devolve o papel quadriculado |
-| cenário realista de três simuladores (represa 1.4, tábua 2.5 e guindaste 5.1), ainda em amostra | `js/ambiente/cenas-reais.js`, `estilos/pintura-9-cenas-reais.css` e `imagens/cenas/` (imagens próprias, montadas em 3D no Blender, sem foto de terceiros); se uma imagem falhar, volta o cenário pintado |
+| cenário realista dos 40 simuladores com cenário (vale, cidade, oficina, forja, porto...) e os materiais das peças (pedra, tijolo, aço, madeira) | `js/ambiente/cenas-reais.js`, `estilos/pintura-9-cenas-reais.css` e `imagens/cenas/` (imagens próprias, montadas em 3D no Blender, sem foto de terceiros); as peças seguem as medidas que o simulador calcula, e se uma imagem não abrir volta o cenário pintado |
+| mapa realista: a carta do computador, a trilha do celular, os oito lugares e os viajantes | `js/mapa/mapa-real.js`, `estilos/pintura-10-mapa-real.css` e `imagens/mapa/` (também próprias, em 3D); tirar as duas linhas do `index.html` devolve o mapa desenhado |
 | vida do mapa: balão, barco, rebanho, acampamento, árvores da trilha | `js/mapa/mapa-vida.js` e `estilos/pintura-9-vida.css`; tirar a linha do `.js` desfaz |
 | medalha no aviso de conquista e a luz de quando a janela abre | `js/ambiente/medalha.js` e `estilos/pintura-9-vida.css`; tirar a linha do `.js` devolve a plaquinha |
 | quem põe cada faixa em cada janela | `js/ambiente/pintura.js` |

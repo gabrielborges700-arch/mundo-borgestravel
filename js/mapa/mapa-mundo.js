@@ -167,7 +167,7 @@
         '<path d="M112 100l5-40h14l5 40z" fill="' + PEDRA2 + '"' + T + '/>' +
         '<path d="M114 60h20l-10-10z" fill="#8a5a2b"' + T + '/>' +
         '<g class="mm-gira mm-moinho" style="transform-origin:124px 56px">' +
-          '<path d="M124 56l-2-26h4zM124 56l26-2v4zM124 56l2 26h-4zM124 56l-26 2v-4z" fill="#f3e7c9"' + T + '/>' +
+          '<path d="M124 56l-2-26h4zM124 56l26-2v4zM124 56l2 26h-4zM124 56l-26 2v-4z" fill="#f3e7c9"' + T + '/>' + (window.mapaReal ? window.mapaReal.pas() : "") +
         '</g>' +
         '<circle cx="124" cy="56" r="2.6" fill="' + TINTA + '"/>' +
         '<path class="mm-sombra" d="M88 34h8v66h-8zM80 6L100 36H80ZM126 60h5l5 40h-10z"/>';
@@ -267,8 +267,10 @@
 
   function htmlIlustra(id, classeExtra) {
     var desenho = ILUSTRAS[id] || ILUSTRAS.bloco0;
-    return '<svg class="mm-ilustra mm-ilustra-' + id + (classeExtra ? " " + classeExtra : "") +
-      '" viewBox="0 0 160 120" aria-hidden="true" focusable="false">' + desenho() + "</svg>";
+    // com as fotos (js/mapa/mapa-real.js), só o que se mexe continua desenhado
+    var dentro = window.mapaReal ? window.mapaReal.lugar(ILUSTRAS[id] ? id : "bloco0", desenho()) : desenho();
+    return '<svg class="mm-ilustra mm-ilustra-' + id + (window.mapaReal ? " mr" : "") + (classeExtra ? " " + classeExtra : "") +
+      '" viewBox="0 0 160 120" aria-hidden="true" focusable="false">' + dentro + "</svg>";
   }
 
   // Névoa dos lugares ainda não visitados (só aparece por CSS em .estado-nao-iniciado)
@@ -462,6 +464,7 @@
         '<circle class="mm-moldura-rosinha" cx="' + (c[0] + f / 2) + '" cy="' + (c[1] + f / 2) + '" r="3"/>';
     }).join("");
     return '<g class="mm-moldura">' +
+      '<path class="mr-margem" fill="none" d="M0 0H' + LARG + 'V' + ALT + 'H0zM' + (m + f) + ' ' + (m + f) + 'V' + (ALT - m - f) + 'H' + (LARG - m - f) + 'V' + (m + f) + 'z"/>' +
       '<rect class="mm-moldura-linha" x="' + m + '" y="' + m + '" width="' + (LARG - 2 * m) + '" height="' + (ALT - 2 * m) + '"/>' +
       '<rect class="mm-moldura-linha" x="' + (m + f) + '" y="' + (m + f) + '" width="' + (LARG - 2 * (m + f)) + '" height="' + (ALT - 2 * (m + f)) + '"/>' +
       '<rect class="mm-moldura-fina" x="' + (m + f + 5) + '" y="' + (m + f + 5) + '" width="' + (LARG - 2 * (m + f + 5)) + '" height="' + (ALT - 2 * (m + f + 5)) + '"/>' +
@@ -494,6 +497,7 @@
   }
   // Caravela com a cruz vermelha nas velas
   function caravela() {
+    if (window.mapaReal) return '<g class="mm-navio"><g transform="translate(1518 800)">' + window.mapaReal.figura("caravela") + "</g></g>";
     return '<g class="mm-navio"><g transform="translate(18 -92)">' +
       '<path class="mm-casco" d="M1450 868H1550L1542 884Q1500 894 1460 884Z"/>' +
       '<path class="mm-casco" d="M1528 868V856H1548L1551 868Z"/>' +
@@ -509,6 +513,7 @@
   }
   // Serpente marinha ("aqui há dragões") nadando ao lado da ilha
   function serpente() {
+    if (window.mapaReal) return '<g class="mm-serpente"><g transform="translate(1155 972)">' + window.mapaReal.figura("serpente") + "</g></g>";
     return '<g class="mm-serpente">' +
       '<path class="mm-serpente-corpo" d="M1124 972C1124 948 1150 948 1150 972Z"/>' +
       '<path class="mm-serpente-corpo" d="M1160 972C1160 952 1182 952 1182 972Z"/>' +
@@ -609,7 +614,7 @@
         "</g>" +
         '<path class="mm-trilha-morta" d="M' + n1(emCarta("bloco4")[0] + 90) + " " + n1(emCarta("bloco4")[1] + 120) + "Q1200 760 " + n1(emCarta(ID_ILHA)[0] - 60) + " " + n1(emCarta(ID_ILHA)[1] - 10) + '"/>' +
         // ponte sobre o rio
-        '<g transform="translate(' + n1(pontoPonte[0]) + " " + n1(pontoPonte[1]) + ") rotate(" + n1(anguloPonte) + ')">' +
+        '<g transform="translate(' + n1(pontoPonte[0]) + " " + n1(pontoPonte[1]) + ") rotate(" + n1(anguloPonte) + ')" class="mm-ponte">' +
           '<path d="M-26 -11h52M-26 11h52" stroke="' + TINTA + '" stroke-width="3"/>' +
           '<path d="M-22 -11v22M-12 -11v22M-2 -11v22M8 -11v22M18 -11v22" stroke="' + TINTA + '" stroke-width="1.6"/>' +
         "</g>" +

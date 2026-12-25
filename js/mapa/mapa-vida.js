@@ -98,6 +98,23 @@
   }
   function arbusto() { return cam("M-10 1q-4-7 3-8q2-6 8-3q7-3 8 4q5 2 1 7z", "#7f9c48", 1.3) + bola(-2, -4, 1.2, "#c0392b") + bola(4, -5, 1.2, "#c0392b"); }
 
+  // Com as fotos (js/mapa/mapa-real.js), cada figura vira a foto dela, no mesmo pé.
+  // Só o fogo ganha um brilho por cima, para continuar vivo.
+  var R = window.mapaReal;
+  if (R) {
+    ovelha = function (cor) { return R.figura(!cor ? "ovelha" : cor === "#6b5644" ? "ovelha3" : "ovelha2"); };
+    pastor = function () { return R.figura("pastor"); };
+    balao = function () { return R.figura("balao"); };
+    barcoPesca = function () { return R.figura("barco"); };
+    lavoura = function () { return R.figura("lavoura"); };
+    cervo = function () { return R.figura("cervo"); };
+    pinheiro = function () { return R.figura("pinheiro"); };
+    copada = function () { return R.figura("copada"); };
+    arbusto = function () { return R.figura("arbusto"); };
+    acampamento = function () { return R.figura("acampamento") + '<circle class="mv-fogo" cx="18.5" cy="-5" r="13" fill="url(#mr-brasa)"/>'; };
+    fumo = function () { return [[0, 0, 7], [3, -9, 9], [-1, -19, 11]].map(function (b, i) { return '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="url(#mr-fumo)" class="mv-fumo mv-fumo-' + (i + 1) + '"/>'; }).join(""); };
+  }
+
   // ---------- A carta do computador ----------
   // Cada enfeite é um quadradinho próprio por cima do terreno: assim o
   // navegador só move uma figura pequena, e não redesenha a carta inteira.

@@ -219,6 +219,8 @@
     },
   };
   var TIPOS = ["carroca", "pe", "cavaleiro"];
+  // com as fotos (mapa-real.js), só a luz da lanterna continua desenhada
+  var LANTERNAS = { carroca: '<circle class="ed-lume" cx="1" cy="-16" r="7"/>', pe: '<circle class="ed-lume" cx="8" cy="-22" r="7"/>', cavaleiro: "" };
   // velocidade em unidades da carta (1600 × 1000) ou em px da trilha, por segundo
   var VELOCIDADE = { carroca: 22, pe: 13, cavaleiro: 36 };
 
@@ -273,7 +275,7 @@
         var olhaDireita = volta ? !paraDireita : paraDireita;
         var dur = Math.max(6, comp / (VELOCIDADE[tipo] * (carta ? 1 : 0.55)) * lento);
         var fase = (k / qtd + i * 0.37) % 1; // espalha os viajantes ao longo do trecho
-        var figura = '<g transform="scale(' + (olhaDireita ? escala : -escala) + " " + escala + ')"><g class="ed-passo">' + FIGURAS[tipo]() + "</g></g>";
+        var figura = '<g transform="scale(' + (olhaDireita ? escala : -escala) + " " + escala + ')"><g class="ed-passo">' + (window.mapaReal ? window.mapaReal.figura(tipo) + LANTERNAS[tipo] : FIGURAS[tipo]()) + "</g></g>";
         if (anima) {
           var inicio = "-" + r1(dur * fase) + "s";
           html += '<g class="ed-viajante ed-' + tipo + '" data-ed-trecho="' + i + '" opacity="0">' +

@@ -1,0 +1,69 @@
+/* pintura-10-mapa-real.css — o mapa feito de fotos (par do js/mapa/mapa-real.js)
+   Esconde os desenhos que viraram foto e deixa por cima só o que se mexe ou
+   informa: estrada, nomes, alfinete, rosa-dos-ventos, título e escala. */
+
+/* ---------- 1. Os lugares ---------- */
+.mm-ilustra.mr > :not(.mr-foto, .mm-halo, .mm-gira, .mm-pulsa, .mm-chama, .mm-faiscas, .mm-fornalha, .mm-cabos-brilho, .mm-bandeira, .mm-olho, .mm-nevoa-ilha, .ed-chamine, .ed-bandeirolas) { display: none; }
+.mm-ilustra:not(.mr) .mr-foto, .mm-ilustra:not(.mr) .mr-pas { display: none; }
+.mr .ed-chamine > :not(.ed-fumaca), .mr .mm-moinho > path, .mr .mm-gira-lento { display: none; }
+.mr .ed-baforada { fill: url(#mr-fumo); stroke: none; scale: 1.9; transform-box: fill-box; transform-origin: center; }
+.mr .ed-fumaca-escura .ed-baforada { fill: url(#mr-fumo-escuro); stroke: none; }
+.mm-ilustra.mr .mm-chama { fill: url(#mr-brasa); stroke: none; }
+.mm-ilustra.mr .mm-fornalha { fill: #ffd27a; opacity: 0.12; animation: none; }
+@media (prefers-reduced-motion: no-preference) { .mm-ilustra.mr .mm-fornalha { animation: mrFornalha 1.7s ease-in-out infinite alternate; } }
+@keyframes mrFornalha { from { opacity: 0.04; } to { opacity: 0.34; } }
+.mm-ilustra.mr .mm-pulsa { fill: url(#mr-magia); stroke: none; }
+.mm-ilustra.mr .mm-portal-giro { opacity: 0.6; mix-blend-mode: soft-light; }
+.mm-ilustra.mr .mm-olho { fill: url(#mr-olho); }
+.mm-ilustra.mr .mm-bandeira { stroke: rgba(30, 12, 34, 0.55); stroke-width: 0.5; }
+/* o facho do farol só aparece quando escurece */
+.mm-ilustra.mr .mm-farol { display: none; }
+[data-hora-reino="entardecer"] .mm-ilustra.mr .mm-farol, [data-hora-reino="noite"] .mm-ilustra.mr .mm-farol { display: inline; }
+.mm-ilustra.mr .mm-raio { fill: rgba(255, 244, 200, 0.85); opacity: 0.4; }
+.mr-carta .rr-janela { fill: #ffc35a; stroke: none; mix-blend-mode: screen; }
+.mm-ilustra.mr .mm-nevoa-ilha ellipse { fill: url(#mr-fumo); }
+.mm-ilustra.mr .ed-flamula { stroke-width: 0.25; }
+/* a sombra já vem na foto */
+.mm-lugar .mm-ilustra.mr, .mm-trilha .mm-ilustra.mr, .mm-mapa > .tile-reino .mm-ilustra.mr { filter: none; }
+.mm-lugar.estado-nao-iniciado .mm-ilustra.mr, .mm-mapa > .tile-reino.estado-nao-iniciado .mm-ilustra.mr { filter: saturate(0.72) brightness(1.04); }
+[data-hora-reino="entardecer"] .mm-lugar .mm-ilustra.mr, [data-hora-reino="entardecer"] .mm-mapa > .tile-reino .mm-ilustra.mr { filter: sepia(0.22) saturate(1.12); }
+[data-hora-reino="noite"] .mm-lugar .mm-ilustra.mr, [data-hora-reino="noite"] .mm-mapa > .tile-reino .mm-ilustra.mr { filter: brightness(0.6) saturate(0.75) hue-rotate(8deg); }
+
+/* ---------- 2. A carta do computador ---------- */
+@media (min-width: 1024px) {
+  .mr-carta .mm-terreno { background: url("../imagens/mapa/carta.webp?fr=45") center / 100% 100% no-repeat, url("data:image/webp;base64,UklGRiYBAABXRUJQVlA4IBoBAABwBgCdASogABQAPslQnkunpKKhsAwA8BkJZgDJSYylAVQI4FcA61CHZR4lPvBLHhL9JfS5909TL6RHcAAA2Apam0FgQkJVcf707MGGZeAAu6+RTBQkmS0K/dtTZgg9+1zVZcoTMtbOPm1iUOVboXZQou4VnX0KErPo/VCq1Gd3mwWU/RbcZndJaz0X+DbSroC0WdSUI8st1kOIVQVdYLmiUBjmhTcPXUkrttzmMvl2WHO5+BlSs+5eBTa1DaV4sJ00XJpA4VrSHchqL151Af56KgKa/k6eJuOG0aMc6zUC1BEgCMBmXOpZ3YNM7y+NZ4T52MTv1Z0fQq9BH3A55m9tZ9bUCnM/Q978ZrwvZwK6gRqMJe3P4AjAAAA=") center / 100% 100% no-repeat, #7d8749; }
+  .mr-carta .mm-terreno > :is(.mm-envelhecido, .mm-mar, .mm-linha-agua, .mm-costa, .mm-ilha-terra, .mm-rumos, .mm-rio-margem, .mm-rio, .mm-rio-brilho, .mv-capim, .mm-montanha, .mm-montanha-sombra, .mm-montanha-hachura, .mm-neve, .mm-arvore, .mm-arvore-sombra, .mm-arvore-chao, .mm-arvore-luz, .mm-arvore-risco, .mm-tronco, .mm-estrada-leito, .mm-ponte, .mm-onda-mar) { display: none; }
+  .mr-carta .mm-terreno > .mm-rosa ~ .mm-rosa { display: none; }
+  .mr-carta .mm-terreno .mm-estrada-seg:not(.mm-acesa) { stroke: rgba(92, 58, 28, 0.6); stroke-width: 3.4; }
+  .mr-carta .mm-terreno .mm-trilha-morta { stroke: rgba(150, 24, 24, 0.85); }
+  .mr-margem { fill-rule: evenodd; }
+  .mr-carta .mr-margem { fill: #ead9ae; }
+  .mr-carta .mm-escala-escura { fill: #2a180c; stroke: #fbf0d2; stroke-width: 1; }
+  .mr-carta .mm-terreno .mm-escala text { fill: #fff6df; stroke: rgba(12, 40, 58, 0.75); stroke-width: 3; paint-order: stroke; }
+  .mr-carta .mv-balao { filter: drop-shadow(12px 70px 3px rgba(30, 26, 10, 0.28)); }
+}
+.mr-carta .mv-fogo { animation-duration: 1.1s; }
+
+/* ---------- 3. A trilha do celular e do tablet ---------- */
+@media (max-width: 1023.98px) {
+  .mr-carta #lista-blocos.mm-trilha::before { background: #86904f url("../imagens/mapa/trilha.webp?fr=45") 50% 0 / max(100%, 560px) auto repeat-y; }
+  .mr-carta[data-hora-reino="entardecer"] #lista-blocos.mm-trilha::before { background-image: linear-gradient(rgba(214, 120, 50, 0.2), rgba(190, 80, 40, 0.2)), url("../imagens/mapa/trilha.webp?fr=45"); }
+  .mr-carta[data-hora-reino="noite"] #lista-blocos.mm-trilha::before { background-image: linear-gradient(rgba(16, 24, 76, 0.6), rgba(12, 20, 64, 0.64)), url("../imagens/mapa/trilha.webp?fr=45"); }
+  /* a sombra comprida dos lugares passa por baixo do cartão */
+  .mr-carta #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) .cabecalho-identidade { position: relative; z-index: 3; }
+  .mr-carta #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) .cabecalho-bloco > .anel-reino { z-index: 4; }
+  .mr-carta .mm-trilha-leito { stroke: rgba(206, 178, 128, 0.96); }
+}
+
+/* ---------- 4. Quem anda na estrada ---------- */
+.ed-lume { fill: none; }
+[data-hora-reino="noite"] .ed-lume { fill: url(#mr-brasa); }
+
+/* ---------- 5. Noite: a vida miúda e o caminho escurecem junto com o campo ---------- */
+[data-hora-reino="noite"].mr-carta .mr-figura { filter: brightness(0.5) saturate(0.7) hue-rotate(8deg); }
+[data-hora-reino="noite"].mr-carta .mm-terreno .mr-figura { filter: none; }
+[data-hora-reino="noite"].mr-carta .mm-nevoa { opacity: 0.5; }
+@media (max-width: 1023.98px) {
+  [data-hora-reino="noite"].mr-carta .mm-trilha-leito { stroke: rgba(112, 100, 98, 0.95); }
+  [data-hora-reino="noite"].mr-carta .mm-trilha .mm-ilustra.mr { filter: brightness(0.62) saturate(0.75) hue-rotate(8deg); }
+}

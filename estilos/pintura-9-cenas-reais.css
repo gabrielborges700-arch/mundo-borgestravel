@@ -23,3 +23,89 @@
 .sv-real[data-cena="1.4"] .sv-cena > g:not(.cr-cenario) [fill]:not([fill="none"]) { fill: #c8fbff; }
 .sv-real[data-cena="2.5"] .sv-cena > g:not(.cr-cenario) :is([fill="#c75b12"], [stroke="#c75b12"]) { filter: drop-shadow(0 0 1.1px #fffaf0) drop-shadow(0 0 1.1px #fffaf0) drop-shadow(0 1px 2px rgba(20, 10, 0, 0.6)); }
 .sv-pintada.sv-real text.sv-nota { font-weight: 700; }
+
+/* ---------- Materiais de verdade nas peças (as fotos ficam no cenas-reais.js, em "MATERIAIS") ---------- */
+.sv-pintada.sv-real .sv-cena > :not(.cr-cenario) [fill="#c9c4b6"], .sv-pintada.sv-real .sv-cena > [fill="#c9c4b6"], .sv-pintada.sv-real .sv-apoio-claro { fill: url(#creConcreto); }
+.sv-pintada.sv-real .sv-cena > :not(.cr-cenario) [fill="#a8a8a2"], .sv-pintada.sv-real .sv-cena > :not(.cr-cenario) [fill="#8d9aa8"] { fill: url(#creConcretoFrio); }
+.sv-pintada.sv-real .sv-cena > :not(.cr-cenario) :is([fill="#d9c49a"], [fill="#b9a27a"], [fill="#c9b48a"], [fill="#cbb38a"]), .sv-pintada.sv-real .sv-pedra { fill: url(#crePedra); }
+.sv-pintada.sv-real .sv-torre, .sv-pintada.sv-real .sv-cena > :not(.cr-cenario) [fill="#cdb991"] { fill: url(#creMuro); }
+.sv-pintada.sv-real .sv-cena > :not(.cr-cenario) :is([fill="#b07a43"], [fill="#c99a5e"]), .sv-pintada.sv-real .sv-madeira { fill: url(#creMadeira); }
+.sv-pintada.sv-real .sv-cena > :not(.cr-cenario) :is([fill="#e3b84a"], [fill="#c9a14a"]), .sv-pintada.sv-real .sv-cena > [fill="#e3b84a"] { fill: url(#creLatao); }
+.sv-pintada.sv-real .sv-cena > :not(.cr-cenario) :is([fill="#6d6d6d"], [fill="#4a4a4a"], [fill="#7d858c"]), .sv-pintada.sv-real .sv-caixa-peso { fill: url(#creFerro); }
+.sv-pintada.sv-real .sv-aco, .sv-pintada.sv-real .sv-cena > :not(.cr-cenario) :is([fill="#8f8a7f"], [fill="#9aa3a8"]) { fill: url(#creAco); }
+.sv-pintada.sv-real .sv-cena > :not(.cr-cenario) [fill="#b5583a"] { fill: url(#creTijolo); }
+.sv-pintada.sv-real .sv-cena > :not(.cr-cenario) rect[fill="#fbf3dc"] { fill: url(#crePapel); }
+
+/* luz na quina e sombra embaixo */
+.sv-real .sv-cena > :not(.cr-cenario) :is(rect, path, polygon, circle):is([fill="#c9c4b6"], [fill="#a8a8a2"], [fill="#8d9aa8"], [fill="#d9c49a"], [fill="#b9a27a"], [fill="#c9b48a"], [fill="#cbb38a"], [fill="#cdb991"], [fill="#b07a43"], [fill="#c99a5e"], [fill="#e3b84a"], [fill="#c9a14a"], [fill="#6d6d6d"], [fill="#4a4a4a"], [fill="#7d858c"], [fill="#8f8a7f"], [fill="#9aa3a8"], [fill="#b5583a"]),
+.sv-real .sv-cena > :not(.cr-cenario) :is(.sv-pedra, .sv-madeira, .sv-caixa-peso, .sv-apoio-claro, .sv-aco) { filter: url(#creRelevo); stroke: rgba(28, 18, 10, 0.55); stroke-width: 0.7; }
+
+/* peças trocadas por fotos do 3D: o desenho antigo fica escondido, mas é ele que manda na posição */
+.sv-real[data-cena="2.2"] :is(path[fill="#c47a3c"], path[fill="#b06a30"], rect[fill="#e3b84a"], rect[fill="#7a4a24"], .cr-peca), .sv-real[data-cena="2.2"] .sv-cena > g:not(.cr-cenario) > g[transform*="205"],
+.sv-real[data-cena="2.4"] :is([fill="#ecdfc2"], .cr-peca:nth-of-type(1)),
+.sv-real[data-cena="3.2"] .sv-cena > g:not(.cr-cenario) > g[transform^="translate"],
+.sv-real[data-cena="4.1"] .cr-peca,
+.sv-real[data-cena="4.2"] :is([fill="#c9c4b6"], .cr-vidros),
+.sv-real:is([data-cena="4.4"], [data-cena="4.5"]) .sv-cena > :is(rect[fill="#5c5c5c"], rect[fill="#7a7a7a"], rect[fill="#6a6a6a"], rect.sv-sombra),
+.sv-real[data-cena="4.6"] :is([fill="#ecdfc2"], .cr-peca),
+.sv-real[data-cena="6.1"] .sv-cena > g:not(.cr-cenario) > :is([fill="#8fa8a0"], [fill="#a7beb6"], .cr-janelas-torre, .cr-porta-torre, line[y2="8"]) { visibility: hidden; }
+.sv-real .sv-predio:not(.sv-ponte-cidade) > :is(rect:not(.sv-sombra), .sv-sombra, .sv-janelas) { visibility: hidden; }
+
+/* linhas que são peças de verdade: viga, mola, barras, cabos */
+.sv-pintada.sv-real .sv-viga-simples { stroke: url(#creViga); stroke-width: 10; filter: url(#creRelevoFino); }
+.sv-pintada.sv-real .sv-mola { stroke: #a9b6c0; filter: url(#creRelevoFino); }
+.sv-real .sv-cena > g:not(.cr-cenario) > [stroke="#d9c49a"] { stroke: url(#crePedra); filter: url(#creRelevoFino); }
+.sv-real[data-cena="4.6"] .sv-cena > g:not(.cr-cenario) > [stroke="#d9c49a"] { stroke: #aeb6bb; }
+.sv-real:is([data-cena="1.3"], [data-cena="3.1"]) .sv-cena > g:not(.cr-cenario) > line:is([stroke="#c9a46a"], [stroke="#c62828"], [stroke="#0097a7"]) { filter: url(#creRelevoFino); }
+.sv-real .sv-cena > g:not(.cr-cenario) > [stroke="#c9a46a"] { stroke: #d2a566; }
+.sv-real[data-cena="1.5"] .sv-cena > g:not(.cr-cenario) > [stroke="#e3b84a"] { filter: url(#creRelevoFino); }
+.sv-real .sv-sombra:not(.sv-peca-pedra) { opacity: 0.35; }
+.sv-real .sv-torre-topo { fill: url(#creTelha); stroke: rgba(28, 14, 10, 0.6); stroke-width: 0.8; }
+.sv-real .sv-juntas, .sv-real .sv-torre-andares { stroke: rgba(30, 20, 10, 0.55); }
+.sv-real .sv-veio { opacity: 0.35; }
+
+/* pilares: tijolo, concreto e madeira de verdade */
+.sv-real .sv-pilar-corpo { filter: url(#creRelevo); stroke: rgba(28, 18, 10, 0.55); stroke-width: 0.8; }
+.sv-real[data-material="alvenaria"] .sv-pilar-corpo { fill: url(#creTijolo); }
+.sv-real[data-material="concreto"] .sv-pilar-corpo { fill: url(#creConcreto); }
+.sv-real[data-material="madeira"] .sv-pilar-corpo { fill: url(#creMadeiraPe); }
+.sv-real .sv-caco { stroke-width: 0.5; }
+.sv-real[data-cena="1.6"] .sv-cena > rect[fill^="url"] { fill: url(#creConcreto); stroke: rgba(20, 14, 8, 0.7); stroke-width: 1; }
+.sv-real[data-cena="1.6"] ellipse:not(.cr-cenario ellipse) { filter: url(#creRelevo); stroke-width: 0.4; }
+.sv-real[data-cena="4.6"] [fill="#b07a43"] { fill: url(#creMadeiraPe) !important; }
+.sv-real[data-cena="6.6"] [fill="#c9b48a"] { fill: url(#creMuro) !important; }
+
+/* réguas de madeira clara, papel dos gráficos e arcos da lupa */
+.sv-real :is([fill="#e8c977"], [fill="#e8d9a8"]) { fill: url(#creRegua); stroke: rgba(28, 18, 10, 0.6); stroke-width: 0.8; }
+.sv-real .sv-cena > g:not(.cr-cenario):not([clip-path]) > :is([fill="#e8c977"], [fill="#e8d9a8"]) { filter: url(#creRelevo); }
+.sv-real .sv-cena > rect[fill="#fbf3dc"] { fill: url(#crePapel); filter: url(#creRelevo); stroke-width: 0.6; }
+.sv-real .sv-lupa-aro { stroke: url(#creLatao); stroke-width: 5; filter: url(#creRelevoFino); }
+.sv-real .sv-lupa-cabo { stroke: #7a4a24; filter: url(#creRelevoFino); }
+.sv-real [fill="rgba(160, 210, 225, 0.75)"] { fill: url(#creVidro); stroke: rgba(230, 250, 255, 0.85); stroke-width: 0.9; filter: drop-shadow(0 3px 3px rgba(10, 14, 16, 0.5)); }
+
+/* o arco de pedra: o lugar vazio de cada pedra precisa aparecer em cima da mata */
+.sv-real .sv-peca-fantasma { fill: rgba(255, 252, 240, 0.34); stroke: #fff8e2; stroke-width: 1.4; opacity: 0.85; }
+.sv-real .sv-peca.sv-proxima .sv-peca-fantasma { stroke: #ffd257; stroke-width: 2.6; opacity: 1; fill: rgba(255, 214, 96, 0.45); }
+.sv-real :is(.sv-cimbre-arco, .sv-cimbre-viga, .sv-cimbre-escora) { stroke: url(#creViga); }
+.sv-real .sv-cimbre { filter: drop-shadow(1px 2px 1.6px rgba(12, 8, 4, 0.6)); }
+
+/* setas e cotas: halo claro para não sumirem na paisagem */
+.sv-real .sv-cena > g:not(.cr-cenario) :is([stroke="#c75b12"], [fill="#c75b12"], [stroke="#0097a7"], [fill="#0097a7"], [stroke="#5f6f78"], [fill="#5f6f78"]):not(line[stroke-width="5.5"]):not(circle) { paint-order: stroke; }
+.sv-real :is(.sv-seta-carga, .sv-seta-reacao, .sv-seta-ciclo, .sv-seta-vento, .sv-seta-peso, .sv-seta-empuxo) { filter: drop-shadow(0 0 0.9px #fffaf0) drop-shadow(0 0 0.9px #fffaf0) drop-shadow(0 1px 1.4px rgba(20, 10, 0, 0.55)); }
+.sv-real .sv-cota { stroke: #2b1a0e; filter: drop-shadow(0 0 0.8px #fffaf0) drop-shadow(0 0 0.8px #fffaf0); }
+
+/* a ponte e as flores da cidade */
+.sv-real .sv-ponte-cidade > rect { filter: url(#creRelevo); stroke-width: 0.6; }
+.sv-real .sv-ponte-cidade > path[fill="none"]:not([class]) { stroke: #5b6168; filter: url(#creRelevoFino); }
+.sv-real .sv-flores circle { stroke-width: 0.3; filter: url(#creRelevo); }
+.sv-real .sv-mastro { stroke: #cfd4d8; stroke-width: 1.2; }
+
+@media (prefers-reduced-motion: no-preference) { .sv-real .cre-predio { transition: filter 0.6s ease; } }
+.sv-real[data-cena="6.1"] .sv-cena > g:not(.cr-cenario) :is([stroke="#5f6f78"]) { stroke: #dbe8ee; }
+.sv-real[data-cena="6.1"] .sv-cena > g:not(.cr-cenario) :is([fill="#5f6f78"]) { fill: #dbe8ee; }
+.sv-real[data-cena="4.1"] :is([stroke="#c62828"], [fill="#c62828"]) { filter: drop-shadow(0 0 0.9px #fffaf0) drop-shadow(0 0 0.9px #fffaf0); }
+.sv-real[data-cena="1.5"] [fill="#6d7b8a"] { fill: url(#creFerro); filter: url(#creRelevo); }
+
+/* o bloco e o barco que boiam: aço escovado e gelo claro */
+.sv-real[data-cena="3.3"] .sv-cena > g:not(.cr-cenario) > [fill="#8f969b"] { fill: url(#creAco); filter: url(#creRelevo); stroke: rgba(20, 26, 32, 0.6); stroke-width: 0.8; }
+.sv-real[data-cena="3.3"] .sv-cena > g:not(.cr-cenario) > [fill="#dff1f7"] { fill: url(#creGelo); filter: url(#creRelevo); stroke: rgba(240, 252, 255, 0.9); stroke-width: 1; }
