@@ -221,3 +221,11 @@
   #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) > .btn-gotico.selo-julgamento-feito, #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) > .btn-gotico.selo-supremo-feito { background: linear-gradient(180deg, #f3dc9c, #cfa04a); color: #3a2208; border-color: #8a6018 !important; text-shadow: none; }
   #lista-blocos.mm-trilha > .mm-no > .btn-gotico.botao-julgamento-reino::before, #lista-blocos.mm-trilha > .mm-no > .btn-gotico.botao-julgamento-reino::after { display: none; }
 }
+
+/* Tablet: o rótulo "Próxima missão" fica sempre numa linha só, mesmo com o nível comprido ao lado */
+@media (min-width: 768px) { .barra-navegacao > .mx-missao { overflow: hidden; } .barra-navegacao .mx-missao-rotulo { white-space: nowrap; } }
+@media (min-width: 768px) and (max-width: 1023.98px) { .barra-navegacao > .mx-missao { padding-inline: 0.6rem 0.7rem; min-width: 142px; } .barra-navegacao .mx-missao-rotulo { letter-spacing: 0.05em; } }
+/* Entre 768 e 1023 px a barra não pode passar da tela: some o contador de runas (ele continua no Diário)
+   e, no tablet em pé, o nome do site fica em duas linhas */
+@media (min-width: 768px) and (max-width: 1023.98px) { body.palco-largo .hud-jogador .contador-progresso { display: none; } }
+@media (min-width: 768px) and (max-width: 859.98px) { body.palco-largo .hud-brasao-titulo { white-space: normal; width: min-content; line-height: 1.1; } }

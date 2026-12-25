@@ -2,7 +2,7 @@
    Os desenhos do alto vêm do js/ambiente/cenas-salas.js; quem os põe no lugar é o pintura.js.
    Vem depois do pintura-4-livro.css. Tirar o <link> volta às janelas de antes. */
 
-@media print { .pt-faixa { display: none !important; } }
+@media print { .pt-faixa { display: none !important; } .pf-runa { background: none !important; } }
 .pt-janela .ex-topo { margin-top: 0.1rem; }
 @media (prefers-reduced-motion: no-preference) { .pt-faixa-janela .cn-brilho { animation: ptBrilha 2.6s ease-in-out infinite alternate; } }
 
