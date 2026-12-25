@@ -117,8 +117,11 @@
   function curiosidade(runa, resposta) {
     var cartas = typeof dadosEspecificosCards !== "undefined" ? dadosEspecificosCards : {};
     var c = cartas[runa] || {};
+    // perguntas das Expansões do Reino: a curiosidade vem das revelações do mesmo card (grimorio-expansoes.js)
+    var extras = [];
+    try { if (typeof window.grimorioCuriosidadesExtra === "function") extras = window.grimorioCuriosidadesExtra(runa) || []; } catch (e) {}
     // pula a curiosidade que só repete a resposta que a criança acabou de ler (mais da metade das palavras iguais)
-    var candidatas = [c.secreta1, c.secreta2].filter(function (t) {
+    var candidatas = [c.secreta1, c.secreta2].concat(extras).filter(function (t) {
       return t && !curiosidadesContadas[t] && !(resposta && semoverlap(t, resposta) > 0.5);
     });
     if (candidatas.length) {

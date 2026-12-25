@@ -14,9 +14,10 @@ linha que você quer mudar.
    CSS e os `<script>` do JS). **A ordem importa** (veja as regras de ouro).
 3. O progresso fica salvo **só no navegador** de quem joga (localStorage,
    chaves `borgestravel_...`). Não há servidor nem dado pessoal.
-4. O `?fr=37` no fim dos endereços obriga o navegador a baixar a versão
-   nova: a cada publicação grande ele sobe (`?fr=38`, `?fr=39`...). O 36
-   chegou com as 12 runas de cálculo; o 37, com as Expansões do Reino.
+4. O `?fr=38` no fim dos endereços obriga o navegador a baixar a versão
+   nova: a cada publicação grande ele sobe (`?fr=39`, `?fr=40`...). O 36
+   chegou com as 12 runas de cálculo; o 37, com as Expansões do Reino; o
+   38, com as perguntas delas no Grimório.
 
 ## Quer mudar...? É aqui.
 
@@ -27,7 +28,7 @@ linha que você quer mudar.
 | texto de uma runa, nome e cores de um reino, brasão, missões, perguntas do Julgamento, guardião | `reino-0-portal.js` ... `reino-6-grande-alianca.js` (um por reino) |
 | as runas negras da Ilha Amaldiçoada | `ilha-amaldicoada.js` |
 | a Crônica Fundadora e as curiosidades do Mago | `cronica-fundadora.js` |
-| perguntas e respostas do Grimório do Mago | `grimorio-dados.js` |
+| perguntas e respostas do Grimório do Mago | `grimorio-dados.js` (as da Guilda e da Torre ficam em `grimorio-expansoes.js`, que carrega logo depois) |
 | uma das 7 obras da Mesa de Projeto (materiais, cálculo e desenhos) | `obras/torre-de-vigia.js`, `celeiro.js`, `ponte-do-mercado.js`, `ponte-dos-tendoes.js`, `sino-da-forja.js`, `mirante-trelicado.js`, `cidadela-da-alianca.js` (um por reino, do 0 ao 6) |
 | as ferramentas que todas as obras usam (céu, figuras, veredito, custo) | `obras-catalogo.js` |
 | as listas vazias que os reinos preenchem | `reinos-comeco.js` |
