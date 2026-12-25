@@ -1,0 +1,162 @@
+/* =========================================================
+   MESA DE PROJETO EM QUASE FOTO (par do js/ambiente/obras-reais.js)
+   Vale só quando a foto do lugar entrou: .ob-cena-svg[data-real="..."].
+   Tirar esta linha do index.html devolve as obras desenhadas.
+   ========================================================= */
+.ob-cena-svg[data-real] .ob-ceu { fill: #b9cfdd; }
+.ob-cena-svg[data-real] .ob-paisagem, .ob-cena-svg[data-real] .ob-nuvens,
+.ob-cena-svg[data-real] .ob-fundo > :is(.ob-mar, .ob-onda, .ob-barquinho, .ob-margem, .ob-margem-borda, .ob-campo, .ob-colina, .ob-rio, .ob-hachura, .ob-hachura-forte, .ob-cascata, .ob-forja, .ob-forja-boca, .ob-rocha),
+.ob-cena-svg[data-real] .ob-estrutura .ob-hachura-forte { display: none; }
+.obr-foto { opacity: 0; transition: opacity 0.5s ease, filter 0.7s ease; }
+.obr-foto.obr-chegou { opacity: 1; }
+.obr-img { pointer-events: none; }
+.obr-luz { stroke: none !important; filter: none !important; pointer-events: none; }
+
+/* pedra, tijolo, taipa e tábua: o mesmo material que a carta diz */
+[data-real] [data-mat="pedra"] { fill: url(#obrPedra) !important; }
+[data-real] [data-mat="tijolo"] { fill: url(#obrTijolo) !important; }
+[data-real] [data-mat="taipa"] { fill: url(#obrTaipa) !important; }
+[data-real] [data-mat="tabua"] { fill: url(#obrTabuaPe) !important; }
+[data-real] .ob-estrutura :is(.ob-tv-parede, .ob-tv-ameias, .ob-ce-parede, .ob-fundacao, .ob-torre, .ob-torre-base, .ob-ancora, .ob-sf-poste, .ob-sf-trave, .ob-ci-pedra, .ob-ci-ameias, .ob-ci-contraforte, .ob-ci-cupula, .ob-ci-teto, .ob-pm-aco, .ob-mi-raiz, .ob-feno),
+[data-real] .ob-fundo > .ob-fundacao { stroke: none; filter: url(#obrRelevo); }
+
+/* terreno e fundações */
+[data-real] .ob-fundacao { fill: url(#obrPedra); }
+[data-real] .ob-estrutura .ob-rocha { fill: url(#obrRocha); stroke: none; filter: url(#obrTerra) url(#obrRelevo); }
+[data-real] .ob-areia { fill: url(#obrAreia); stroke: none; filter: url(#obrTerra); }
+[data-real] .ob-lama { fill: url(#obrLama); stroke: none; filter: url(#obrTerra); }
+[data-real] .ob-pontos { stroke: #2a1a0c; opacity: 0.55; }
+[data-real] .ob-estacas { stroke: url(#obrVigaPe); stroke-width: 3.6; stroke-linecap: butt; filter: url(#obrLinha); }
+[data-real] .ob-ancora { fill: url(#obrConcreto); }
+
+/* esboço: o que ainda não foi escolhido aparece em papel vegetal, tracejado */
+[data-real] g.ob-esboco { opacity: 0.8; }
+[data-real] :is(.ob-tabuleiro, .ob-torre, .ob-cabo-principal, .ob-pendurais).ob-esboco { opacity: 0.8; }
+[data-real] .ob-estrutura :is(g.ob-esboco :is(rect, path):not(.ob-tabuleiro):not(.ob-bandeira):not(.ob-bandeira-haste), rect.ob-esboco) { filter: none; stroke: #3a2614; stroke-width: 0.9; stroke-dasharray: 4 3; }
+[data-real] .ob-estrutura :is(g.ob-esboco rect, rect.ob-esboco, g.ob-esboco :is(.ob-tv-ameias, .ob-sf-bronze, .ob-ci-ameias, .ob-ci-cupula, .ob-ci-teto, .ob-ci-contraforte)) { fill: rgba(255, 248, 228, 0.62) !important; }
+[data-real] .ob-pm-viga.ob-esboco .ob-pm-barracas path { fill: rgba(255, 248, 228, 0.62); }
+[data-real] g.ob-esboco :is(.ob-tv-juntas, .ob-tv-janela, .ob-ce-tesoura, .ob-ce-telhas, .ob-ce-barras, .ob-mi-barras, .ob-mi-banzo, .ob-mi-guarda, .ob-pm-guarda, .ob-pm-vigas-linhas) { fill: none; }
+
+[data-real="cidadela"] .ob-estrutura g.ob-esboco :is(rect, .ob-ci-ameias, .ob-ci-cupula, .ob-ci-teto) { fill: rgba(255, 248, 228, 0.8) !important; }
+/* peças que várias obras usam */
+[data-real] .ob-tabuleiro { stroke: url(#obrTabua); filter: url(#obrLinha); }
+[data-real] .ob-tabuleiro.ob-esboco, [data-real] g.ob-esboco .ob-tabuleiro { stroke: rgba(255, 248, 228, 0.85); filter: none; }
+[data-real] :is(.ob-pm-guarda, .ob-mi-guarda) { stroke: #5b3a1e; stroke-width: 1.1; filter: url(#obrLinha); }
+[data-real] .ob-figura > :is(circle, path), [data-real] .ob-carroca > :is(rect, path, circle) { display: none; }
+[data-real] .ob-bandeira { fill: url(#obrPano); stroke: none; filter: url(#obrRelevo); }
+[data-real] .ob-bandeira-haste { stroke: #4a3018; stroke-width: 1.2; }
+[data-real] .ob-trinca { stroke: #1c0b06; stroke-width: 1.5; filter: drop-shadow(0.5px 0.4px 0 #ff7a55); }
+[data-real] .ob-cabo-rompido { stroke: #b3261a; filter: url(#obrLinha); }
+[data-real] .ob-cotas path { stroke: #7a1420; stroke-width: 1.1; filter: drop-shadow(0 0 0.5px #fff6df) drop-shadow(0 0 0.5px #fff6df) drop-shadow(0 0 0.7px #fff6df); }
+[data-real] .ob-cotas text { fill: #6d0f1c; stroke: #fff6df; stroke-width: 4px; }
+[data-real] .ob-setas-vento path { stroke: #1f4d78; stroke-width: 2.2; filter: drop-shadow(0 0 0.6px #fff) drop-shadow(0 0 0.6px #fff) drop-shadow(0 0 0.8px #fff); }
+[data-real] .ob-setas-forte path { stroke: #143a5e; stroke-width: 2.8; }
+
+/* tempestade: o mesmo lugar, com o céu fechado */
+[data-real] .ob-vento path { stroke: #e6eef4; }
+[data-real] .ob-chuva path { stroke: #eaf2f8; stroke-width: 0.8; }
+.obr-chuva { opacity: 0; transition: opacity 0.5s ease; }
+[data-real].ob-est-tempestade .obr-chuva { opacity: 1; animation: obrChove 0.45s linear infinite; }
+[data-real].ob-est-tempestade .obr-foto { filter: brightness(0.56) saturate(0.55) contrast(1.08); }
+[data-real].ob-est-tempestade .ob-estrutura { filter: brightness(0.86) saturate(0.85); }
+/* passou nos três estágios: o céu abre */
+[data-real].ob-est-tempestade.ob-ok .obr-foto, [data-real].ob-est-tempestade.ob-ok .ob-estrutura { filter: none; }
+[data-real].ob-est-tempestade.ob-ok .obr-chuva { opacity: 0; animation: none; }
+[data-real].ob-est-tempestade.ob-ok :is(.ob-chuva, .ob-vento, .ob-setas-vento, .ob-raio) { animation: none; opacity: 0; transition: opacity 0.6s ease; }
+@keyframes obrChove { from { transform: translate(11.5px, -46.2px); } to { transform: none; } }
+
+/* bloco0 · Torre de Vigia */
+[data-real] .ob-tv-juntas { opacity: 0; }
+[data-real] g.ob-esboco .ob-tv-juntas { opacity: 0.4; }
+[data-real] .ob-tv-janela { stroke: #0f0906; stroke-width: 1.9; stroke-linecap: butt; }
+[data-real] .ob-tv-janela.obr-moldura { stroke: #d8cbab; stroke-width: 3.8; stroke-linecap: square; filter: url(#obrLinha); }
+[data-real] .ob-tv-porta { fill: url(#obrTabuaPe); stroke: #1a0e06; stroke-width: 0.5; }
+[data-real] .ob-tv-porta.obr-moldura { fill: #d8cbab; stroke: #d8cbab; stroke-width: 2.4; filter: url(#obrRelevo); }
+[data-real] .ob-tv-vista { stroke-width: 1.2; filter: drop-shadow(0 0 0.5px #fff) drop-shadow(0 0 0.5px #fff); }
+[data-real] .ob-tv-vista-ok { stroke: #1f6b2a; }
+[data-real] .ob-tv-vista-nao { stroke: #b3151a; opacity: 0.95; }
+
+/* bloco1 · Celeiro */
+.obr-tabuas { fill: url(#obrTabuaPe); }
+.obr-ce-fundo { transition: opacity 0.7s ease; }
+.ob-erguendo .obr-ce-fundo { animation: obrSurge 0.7s ease 0.6s both; }
+.ob-caiu.ob-falha-tomba .obr-ce-fundo { opacity: 0; }
+@keyframes obrSurge { from { opacity: 0; } }
+[data-real] .ob-feno { fill: url(#obrFeno); opacity: 1; }
+[data-real] .ob-ce-telhado [data-mat="viga"] { stroke: url(#obrViga) !important; filter: url(#obrLinha); }
+[data-real] .ob-ce-telhado [data-mat="bambu"] { filter: url(#obrLinha); }
+[data-real] .ob-ce-tesoura { stroke-width: 3.4; }
+[data-real] .ob-ce-barras { stroke-width: 2; }
+[data-real] .ob-ce-telhas { stroke: url(#obrTelha); stroke-width: 4.6; opacity: 1; stroke-linecap: butt; stroke-linejoin: miter; transform: translateY(-1.6px); filter: url(#obrLinha); }
+[data-real] g.ob-esboco :is(.ob-ce-telhas, .ob-ce-tesoura, .ob-ce-barras) { stroke: #3a2614 !important; stroke-width: 1; filter: none; }
+[data-real] .ob-ce-cinta { fill: url(#obrFerro); stroke: none; filter: url(#obrRelevo); }
+
+/* bloco2 · Ponte do Mercado */
+[data-real] .ob-pm-aco { fill: url(#obrAco); }
+[data-real] .ob-pm-vigas-linhas { stroke: #1d2a33; stroke-width: 0.9; opacity: 0.75; filter: drop-shadow(0 0.5px 0 rgba(255, 255, 255, 0.45)); }
+[data-real] .ob-pm-viga:not(.ob-esboco) .ob-pm-barracas path { display: none; }
+[data-real] .ob-pm-apoio-curto { filter: drop-shadow(0 0 0.8px #fff) drop-shadow(0 0 0.8px #fff); }
+[data-real] .ob-pm-secao-caixa { fill: #fbf3dc; stroke: #6b4a1e; filter: url(#obrRelevo); }
+[data-real] .ob-pm-secao-txt { fill: #6d0f1c; paint-order: stroke; stroke: #fff6df; stroke-width: 3.4px; stroke-linejoin: round; font-weight: 700; }
+[data-real] .ob-pm-estandarte { fill: url(#obrPanoV); stroke: #4a3018; }
+
+/* bloco3 · Ponte dos Tendões */
+[data-real] .ob-torre { fill: url(#obrPedra); }
+[data-real] .ob-torre-base { fill: url(#obrConcreto); }
+[data-real] .ob-cabo { stroke: #39424a; filter: url(#obrLinha); }
+[data-real] .ob-cabo-aco { stroke: #7f8c96; }
+[data-real] .ob-cabo-forjado { stroke: #4d4a48; }
+[data-real] .ob-cabo-fundido { stroke: #33363a; }
+[data-real] .ob-cabo-esboco { stroke: #fff6df; filter: drop-shadow(0 0 0.6px #2a1a0c) drop-shadow(0 0 0.6px #2a1a0c); }
+[data-real] :is(.ob-cabo-brilho, .ob-cabo-elos, .ob-cabo-bolhas) { opacity: 0.6; }
+[data-real] .ob-pendurais { stroke: #2f3539; stroke-width: 0.9; filter: drop-shadow(0.3px 0 0 rgba(255, 255, 255, 0.55)); }
+[data-real] .ob-no { stroke: #3a4046; filter: url(#obrLinha); }
+
+/* bloco4 · Sino da Forja */
+[data-real] .ob-sf-poste { fill: url(#obrVigaPe); }
+[data-real] .ob-sf-trave { fill: url(#obrViga); }
+[data-real] .obr-com-sino .ob-sf-bronze { visibility: hidden; }
+[data-real] .obr-com-sino .obr-img { filter: drop-shadow(0.8px 1.2px 1px rgba(18, 10, 4, 0.6)); }
+[data-real] .ob-sf-badalo { fill: #2f2a26; stroke: none; filter: url(#obrRelevo); }
+[data-real] .ob-sf-tirante { filter: url(#obrLinha); }
+[data-real] .ob-sf-tirante[data-mat="aco"] { stroke: #97a3ac !important; }
+[data-real] .ob-sf-tirante[data-mat="fundido"] { stroke: #3b3e43 !important; }
+[data-real] .ob-sf-tirante[data-mat="aluminio"] { stroke: #e4ebef !important; }
+[data-real] :is(.ob-sf-olhal, .ob-sf-corda) { filter: url(#obrLinha); }
+[data-real] .ob-sf-olhal { stroke: #6d767d; stroke-width: 2; }
+[data-real] .ob-sf-corda { stroke: #b88f56; stroke-width: 2.4; }
+[data-real] .ob-sf-solda { fill: url(#obrFerro); stroke: none; filter: url(#obrRelevo); }
+[data-real] .ob-sf-polia path { stroke: #3a2614; filter: drop-shadow(0 0 0.6px #fff6df) drop-shadow(0 0 0.6px #fff6df); }
+.obr-brasa { mix-blend-mode: screen; animation: obrBrasa 1.9s ease-in-out infinite alternate; }
+@keyframes obrBrasa { 0% { opacity: 0.35; } 40% { opacity: 0.8; } 60% { opacity: 0.55; } 100% { opacity: 1; } }
+
+/* bloco5 · Mirante Treliçado */
+[data-real] .ob-mi-barras { stroke: #7d4f28; stroke-width: 2; filter: url(#obrLinha); }
+[data-real] .ob-mi-banzo { stroke: url(#obrViga); stroke-width: 3.4; filter: url(#obrLinha); }
+[data-real] g.ob-esboco :is(.ob-mi-barras, .ob-mi-banzo) { stroke: #3a2614; stroke-width: 1; filter: none; }
+[data-real] .ob-mi-raiz { fill: url(#obrViga); opacity: 1; }
+[data-real] .ob-mi-tirante { stroke: #8a969f; stroke-width: 2.2; filter: url(#obrLinha); }
+[data-real] .ob-mi-pino { fill: url(#obrLatao); stroke: none; filter: url(#obrRelevo); }
+[data-real] .ob-mi-fogos { stroke: #ffd257; filter: drop-shadow(0 0 1.6px #ff9a2e); }
+
+/* bloco6 · Cidadela da Aliança */
+[data-real] :is(.ob-ci-pedra, .ob-ci-ameias) { fill: url(#obrPedra); }
+[data-real] .ob-ci-esp { fill: rgba(160, 24, 30, 0.2); stroke: #a3141f; stroke-width: 0.9; }
+[data-real] .ob-ci-arco { fill: url(#obrPorta); stroke: #dccfae; stroke-width: 2.6; filter: url(#obrRelevo); }
+[data-real] .ob-ci-fecho { fill: #e9dcbb; stroke: none; filter: url(#obrRelevo); }
+[data-real] .ob-ci-vigas { stroke: url(#obrViga); stroke-width: 3; filter: url(#obrLinha); }
+[data-real] .ob-ci-contraforte { fill: url(#obrPedra); }
+[data-real] .ob-ci-vitral { fill: url(#obrVitral); stroke: #dccfae; stroke-width: 1.4; filter: url(#obrRelevo); }
+[data-real] .ob-ci-cupula { fill: url(#obrCobre); }
+[data-real] .ob-ci-teto { fill: url(#obrTelha); }
+[data-real] :is(.ob-ci-cupula, .ob-ci-teto).ob-ci-ouro { fill: url(#obrLatao); }
+[data-real] circle.ob-ci-ouro { stroke: none; filter: url(#obrRelevo); }
+[data-real] .ob-ci-flamula { fill: url(#obrPanoV); stroke: #4a3018; stroke-width: 0.6; }
+[data-real] .ob-ci-ariete rect { visibility: hidden; }
+[data-real] .ob-ci-ariete circle { fill: url(#obrTabua); stroke: #2f2016; stroke-width: 1.1; filter: url(#obrRelevo); }
+[data-real] .ob-ci-ariete path { stroke: #5b3a1e; stroke-width: 2; }
+[data-real] .ob-ci-fita { stroke: #f0b52e; filter: url(#obrLinha); }
+[data-real] .ob-ci-fita-txt { paint-order: stroke; stroke: #fff6df; stroke-width: 3px; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) { .obr-chuva, .obr-brasa, .ob-erguendo .obr-ce-fundo { animation: none !important; } }
+html.ex-menos-movimento :is(.obr-chuva, .obr-brasa, .obr-ce-fundo) { animation: none !important; }

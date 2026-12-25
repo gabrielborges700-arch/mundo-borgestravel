@@ -153,7 +153,7 @@ O visual vem em camadas, nesta ordem (a de baixo ganha da de cima):
 | 2. o redesign "pergaminho", vestido por cima | `pergaminho-1-cores-fontes.css`, `pergaminho-2-molduras.css`, `pergaminho-3-animacoes.css` |
 | 3. um arquivo por recurso | mesmo nome do JS: `obras.css`, `relogio.css`, `gaveta.css`... |
 | 4. `pecas-do-js.css` | os estilos que antes vinham escritos dentro do JavaScript (classes `js-...`) |
-| 5. por último, a pintura (o visual novo) | `pintura-1-mesa.css` ... `pintura-11-fotos.css` |
+| 5. por último, a pintura (o visual novo) | `pintura-1-mesa.css` ... `pintura-12-obras.css` |
 
 O visual novo ("mesa do engenheiro": mapa pintado sobre a mesa de madeira,
 barra de couro, faixas ilustradas no alto das janelas):
@@ -175,6 +175,7 @@ barra de couro, faixas ilustradas no alto das janelas):
 | cenário realista dos 40 simuladores com cenário (vale, cidade, oficina, forja, porto...) e os materiais das peças (pedra, tijolo, aço, madeira) | `js/ambiente/cenas-reais.js`, `estilos/pintura-9-cenas-reais.css` e `imagens/cenas/` (imagens próprias, montadas em 3D no Blender, sem foto de terceiros); as peças seguem as medidas que o simulador calcula, e se uma imagem não abrir volta o cenário pintado |
 | mapa realista: a carta do computador, a trilha do celular, os oito lugares e os viajantes | `js/mapa/mapa-real.js`, `estilos/pintura-10-mapa-real.css` e `imagens/mapa/` (também próprias, em 3D); tirar as duas linhas do `index.html` devolve o mapa desenhado |
 | abertura, faixas dos reinos e faixas das janelas em quase foto | `js/ambiente/cenas-fotos.js`, `estilos/pintura-11-fotos.css`, `imagens/abertura/`, `imagens/reinos/` e `imagens/janelas/` (também próprias, em 3D); tirar as duas linhas do `index.html` devolve os desenhos, e se uma imagem não abrir o desenho volta sozinho |
+| as sete obras da Mesa de Projeto em quase foto: o lugar de cada obra, a pedra, a madeira, o sino, as carroças e as pessoas | `js/ambiente/obras-reais.js`, `estilos/pintura-12-obras.css` e `imagens/cenas/obra-*.webp` e `obr-*.webp` (também próprias, em 3D); contas, medidas e quedas continuam em `js/dados/obras/`; tirar as duas linhas do `index.html` devolve as obras desenhadas, e se uma imagem não abrir o desenho volta sozinho |
 | vida do mapa: balão, barco, rebanho, acampamento, árvores da trilha | `js/mapa/mapa-vida.js` e `estilos/pintura-9-vida.css`; tirar a linha do `.js` desfaz |
 | medalha no aviso de conquista e a luz de quando a janela abre | `js/ambiente/medalha.js` e `estilos/pintura-9-vida.css`; tirar a linha do `.js` devolve a plaquinha |
 | quem põe cada faixa em cada janela | `js/ambiente/pintura.js` |

@@ -755,6 +755,7 @@
     // ---- estado inicial ----
     desenharCartas();
     atualizarPlanta();
+    if (window.obrasReais) window.obrasReais.vestir(cena, id);
     atualizarAjustes();
     limparMedidores();
     var sit = situacao(dados);

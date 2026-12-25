@@ -15,7 +15,7 @@
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg", vez = 0;
-  var PASTA = "imagens/cenas/" + (window.ESTILO_CENA || ""), VERSAO = "?fr=48";
+  var PASTA = "imagens/cenas/" + (window.ESTILO_CENA || ""), VERSAO = "?fr=49";
   function celular() { return window.matchMedia && window.matchMedia("(max-width: 600px)").matches; }
   function fundo(nome) { return PASTA + nome + (celular() ? "-p" : "") + ".webp" + VERSAO; }
   function arq(nome) { return PASTA + nome + ".webp" + VERSAO; }
