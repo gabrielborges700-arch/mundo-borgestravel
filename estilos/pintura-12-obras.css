@@ -109,6 +109,10 @@
 [data-real] .ob-cabo-fundido { stroke: #33363a; }
 [data-real] .ob-cabo-esboco { stroke: #fff6df; filter: drop-shadow(0 0 0.6px #2a1a0c) drop-shadow(0 0 0.6px #2a1a0c); }
 [data-real] :is(.ob-cabo-brilho, .ob-cabo-elos, .ob-cabo-bolhas) { opacity: 0.6; }
+/* na tempestade o cabo brilha de molhado: é a peça que ensina, não pode sumir no escuro */
+[data-real].ob-est-tempestade:not(.ob-ok) .ob-cabo-aco { stroke: #cdd8e0; }
+[data-real].ob-est-tempestade:not(.ob-ok) :is(.ob-cabo-forjado, .ob-cabo-fundido) { stroke: #a9b2b9; }
+[data-real].ob-est-tempestade:not(.ob-ok) .ob-pendurais { stroke: #aab3ba; }
 [data-real] .ob-pendurais { stroke: #2f3539; stroke-width: 0.9; filter: drop-shadow(0.3px 0 0 rgba(255, 255, 255, 0.55)); }
 [data-real] .ob-no { stroke: #3a4046; filter: url(#obrLinha); }
 
