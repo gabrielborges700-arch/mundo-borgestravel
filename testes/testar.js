@@ -11,6 +11,7 @@
  *      sem erro, sem "NaN"/"undefined" na tela e sem passar da largura;
  *   4. as missões dos simuladores que têm uma resposta conhecida;
  *   5. o Grimório do Mago acha a página certa para cada pergunta;
+ *   5b. as partes novas, uma por arquivo em testes/partes/ (trilha dos reinos...);
  *   6. tira prints dos 3 tamanhos em testes/prints/ (essa pasta não sobe pro site).
  *   (abre com ?semabertura para pular a tela de abertura e a visita guiada)
  *
@@ -45,6 +46,7 @@ function servidor() {
 }
 
 const TAMANHOS = [["computador", { width: 1440, height: 900 }], ["tablet", { width: 820, height: 1180 }], ["celular", { width: 390, height: 844 }]];
+const PARTES = ["trilha"];
 const falhas = [];
 function falhou(onde, o_que) { falhas.push(onde + ": " + o_que); }
 
@@ -64,6 +66,11 @@ async function abrir(navegador, url, viewport) {
   const url = "http://localhost:" + s.address().port + "/";
   fs.mkdirSync(PRINTS, { recursive: true });
   const navegador = await chromium.launch();
+
+  // As partes novas ficam em testes/partes/ (SO=trilha roda só uma delas)
+  const SO = process.env.SO;
+  for (const parte of PARTES) if (!SO || SO === parte) await require("./partes/" + parte + ".js")({ navegador, url, tamanhos: TAMANHOS, falhou, abrir });
+  if (SO) { await navegador.close(); s.close(); console.log(falhas.length ? "FALHOU:\n" + falhas.join("\n") : "TUDO CERTO"); process.exit(falhas.length ? 1 : 0); }
 
   for (const [nome, viewport] of TAMANHOS) {
     const { pagina, erros } = await abrir(navegador, url, viewport);

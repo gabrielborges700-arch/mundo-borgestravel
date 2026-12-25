@@ -1,0 +1,118 @@
+/* trilha-reino.css — o reino por dentro: a cena 3D com as runas na trilha (js/mapa/trilha-reino.js) */
+.tl-cena {
+  position: fixed; inset: 0; z-index: 46; overflow: hidden; background: #14100c;
+  opacity: 0; transition: opacity 0.35s ease; color: #f7ecd2; --ouro-luz: #ffd873;
+}
+.tl-cena.tl-visivel { opacity: 1; }
+body.tl-aberta { overflow: hidden; }
+body.tl-aberta .som-controles, body.tl-aberta #oraculo-container, body.tl-aberta #botao-topo, body.tl-aberta .vida-poeira { visibility: hidden; }
+
+.tl-camera { position: absolute; inset: 0; overflow: hidden; }
+.tl-palco { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform 1.1s cubic-bezier(0.3, 0.7, 0.2, 1); will-change: transform; }
+.tl-cena:not(.tl-visivel) .tl-palco { transition: none; }
+.tl-foto { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+.tl-camera::after { /* escurece as beiradas para o texto se ler */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(14, 9, 5, 0.72), rgba(14, 9, 5, 0) 21%), radial-gradient(130% 95% at 50% 45%, rgba(0, 0, 0, 0) 62%, rgba(10, 6, 3, 0.55));
+}
+
+/* o caminho andado */
+.tl-caminho { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.tl-caminho polyline {
+  fill: none; stroke: var(--ouro-luz); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round;
+  opacity: 0.55; filter: drop-shadow(0 0 6px #ffb52e); transition: stroke-dasharray 1s ease;
+}
+
+/* as pedras */
+.tl-pedra::after { content: ""; position: absolute; inset: -6px -14px -20px; } /* área de toque maior que o desenho */
+.tl-pedra { position: absolute; transform: translateX(-50%); padding: 0; margin: 0; border: 0; background: none; color: inherit; cursor: pointer; z-index: 2; }
+.tl-luz { position: absolute; inset: -22% -38% -8%; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity 0.35s; mix-blend-mode: screen; background: radial-gradient(closest-side, rgba(255, 214, 120, 0.75), rgba(255, 170, 50, 0.28) 55%, rgba(255, 170, 50, 0)); }
+.tl-lida .tl-luz { opacity: 0.55; }
+.tl-pedra:hover .tl-luz, .tl-pedra:focus-visible .tl-luz, .tl-escolhida .tl-luz { opacity: 0.95; }
+.tl-proxima .tl-luz { opacity: 0.9; animation: tl-pulso 1.9s ease-in-out infinite; }
+@keyframes tl-pulso { 50% { opacity: 0.35; transform: scale(1.18); } }
+.tl-placa {
+  position: absolute; left: 50%; top: 100%; transform: translate(-50%, -38%); display: inline-flex; align-items: center; gap: 0.22em; white-space: nowrap;
+  font-size: clamp(0.78rem, calc(var(--tl-u) * 1.75), 1.15rem); font-weight: 700; line-height: 1; padding: 0.32em 0.6em; border-radius: 0.5em;
+  color: #fdf3d8; background: rgba(33, 21, 11, 0.88); border: 1.5px solid rgba(214, 175, 92, 0.75); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.tl-placa i { font-style: normal; color: #ffd873; }
+.tl-placa i:empty { display: none; }
+.tl-lida .tl-placa { background: linear-gradient(#a7762a, #7b5214); border-color: #ffdf94; }
+.tl-lida .tl-placa i { color: #fff3c9; }
+.tl-proxima .tl-placa, .tl-escolhida .tl-placa { background: #fbe9bd; color: #3b2412; border-color: #fff6dc; }
+.tl-proxima .tl-placa i, .tl-escolhida .tl-placa i { color: #8a5a10; }
+.tl-pedra:focus-visible, .tl-ponto:focus-visible { outline: 3px solid #fff2c4; outline-offset: 4px; border-radius: 12px; }
+.tl-nome {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translate(-50%, 6px); opacity: 0; pointer-events: none; transition: 0.2s; white-space: nowrap;
+  font-size: 0.98rem; padding: 0.3em 0.7em; border-radius: 0.5em; background: rgba(33, 21, 11, 0.92); border: 1px solid rgba(214, 175, 92, 0.6);
+}
+@media (hover: hover) and (min-width: 900px) { .tl-pedra:hover { z-index: 6; } .tl-pedra:hover .tl-nome, .tl-pedra:focus-visible .tl-nome { opacity: 1; transform: translate(-50%, 0); } }
+
+/* a Mesa de Projeto e o Julgamento */
+.tl-ponto { position: absolute; transform: translate(-50%, -50%); z-index: 3; border: 0; background: none; padding: 0.3rem; color: #fdf3d8; cursor: pointer; display: grid; justify-items: center; gap: 0.2rem; }
+.tl-ponto-selo { width: clamp(38px, calc(var(--tl-u) * 5), 54px); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font-size: clamp(1.1rem, calc(var(--tl-u) * 2.6), 1.7rem); background: radial-gradient(circle at 35% 28%, #5c3a1c, #2a180b); border: 2px solid #d6af5c; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55); transition: transform 0.2s; }
+.tl-ponto:hover .tl-ponto-selo, .tl-ponto.tl-escolhida .tl-ponto-selo { transform: scale(1.12); }
+.tl-ponto-nome { font-size: clamp(0.72rem, calc(var(--tl-u) * 1.5), 0.95rem); padding: 0.22em 0.6em; border-radius: 0.5em; background: rgba(33, 21, 11, 0.85); white-space: nowrap; }
+.tl-marco:not(.tl-livre) .tl-ponto-selo { filter: grayscale(0.7) brightness(0.8); }
+.tl-marco.tl-livre:not(.tl-vencido) .tl-ponto-selo { animation: tl-chama 1.6s ease-in-out infinite; border-color: #ffdf94; }
+@keyframes tl-chama { 50% { box-shadow: 0 0 0 10px rgba(255, 196, 80, 0.22), 0 0 26px 8px rgba(255, 170, 50, 0.65); } }
+
+/* o herói */
+.tl-heroi { position: absolute; z-index: 5; width: 0; height: 0; pointer-events: none; }
+.tl-heroi::before { content: ""; position: absolute; left: -13px; top: -5px; width: 26px; height: 10px; border-radius: 50%; background: rgba(0, 0, 0, 0.45); transform: scale(var(--longe, 1)); }
+.tl-heroi-escudo {
+  position: absolute; left: -20px; bottom: 0; width: 40px; height: 60px; transform-origin: 50% 100%; transform: scale(calc(var(--longe, 1) * 1.15));
+  background: url("../imagens/trilhas/heroi.webp") 50% 100% / contain no-repeat;
+}
+.tl-andando .tl-heroi-escudo { animation: tl-passo 0.36s ease-in-out infinite; }
+@keyframes tl-passo { 50% { translate: 0 -5px; rotate: 3deg; } }
+
+/* alto */
+.tl-topo { position: absolute; left: 0; right: 0; top: 0; z-index: 8; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; gap: 0.8rem; align-items: start; padding: max(0.8rem, env(safe-area-inset-top)) 1rem 0; pointer-events: none; }
+.tl-topo > * { pointer-events: auto; }
+.tl-titulo { text-align: center; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8); }
+.tl-titulo h2 { margin: 0; font-size: clamp(1.1rem, 2.4vw, 1.9rem); line-height: 1.15; color: #fff3cf; }
+.tl-titulo p { margin: 0.15rem 0 0.35rem; font-size: 1rem; color: #fbeccb; }
+.tl-barra { display: block; width: min(15rem, 46vw); height: 8px; margin: 0 auto; border-radius: 6px; overflow: hidden; background: rgba(20, 12, 6, 0.7); border: 1px solid rgba(214, 175, 92, 0.6); }
+.tl-barra i { display: block; height: 100%; background: linear-gradient(90deg, #d79b2c, #ffe08c); transition: width 0.8s ease; }
+.tl-botao, .tl-vizinho { font: 700 0.95rem/1 var(--font-display, serif); color: #fdf3d8; min-height: 44px; padding: 0 1rem; border-radius: 0.7rem; background: rgba(33, 21, 11, 0.82); border: 1.5px solid rgba(214, 175, 92, 0.7); cursor: pointer; white-space: nowrap; }
+.tl-botao:hover, .tl-vizinho:hover { background: #5c3a1c; }
+.tl-voltar { justify-self: start; } .tl-lista { justify-self: end; }
+.tl-vizinho { position: absolute; top: 46%; z-index: 7; width: 46px; height: 62px; padding: 0; font-size: 1.9rem; opacity: 0.85; }
+.tl-ant { left: 0.8rem; } .tl-prox { right: 0.8rem; }
+
+/* a ficha de baixo */
+.tl-ficha {
+  position: absolute; z-index: 9; left: 50%; bottom: max(1.1rem, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(58rem, calc(100vw - 2rem));
+  display: flex; align-items: center; gap: 1.2rem; padding: 0.75rem 1.25rem; border-radius: 1rem; color: #3b2412;
+  background: linear-gradient(#fbf0d4, #efdcb0); border: 2px solid #b98a3c; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), inset 0 0 0 4px rgba(255, 255, 255, 0.35);
+}
+.tl-ficha-texto { flex: 1; min-width: 0; }
+.tl-ficha small { display: block; font-size: 0.85rem; letter-spacing: 0.03em; color: #7a4b12; }
+.tl-ficha h3 { margin: 0.1rem 0 0.2rem; font-size: 1.3rem; line-height: 1.2; color: #3b2412; }
+.tl-ficha p { margin: 0; font-size: 1.05rem; line-height: 1.35; color: #4d3319; }
+.tl-ficha-botoes { display: grid; grid-auto-flow: column; gap: 0.6rem; flex: none; }
+.tl-ficha .btn-gotico { min-height: 46px; padding: 0.4rem 1.1rem; font-size: 0.98rem; white-space: nowrap; }
+.tl-ficha .tl-principal { background: linear-gradient(#a7762a, #7b5214); color: #fff6dc; border-color: #5c3a0c; }
+.tl-ficha .tl-segundo { background: rgba(255, 255, 255, 0.45); color: #3b2412; border-color: #b98a3c; }
+.tl-ficha-nova > * { animation: tl-ficha 0.35s ease both; }
+@keyframes tl-ficha { from { opacity: 0; transform: translateY(10px); } }
+
+.tl-abrir { width: 100%; margin: 0.6rem 0; }
+
+@media (max-aspect-ratio: 95/100) {
+  .tl-topo { gap: 0.4rem; padding-left: 0.6rem; padding-right: 0.6rem; grid-template-columns: auto minmax(0, 1fr) auto; }
+  .tl-botao { padding: 0 0.7rem; font-size: 0.85rem; }
+  .tl-lista { font-size: 0; } .tl-lista::after { content: "Lista"; font-size: 0.85rem; }
+  .tl-titulo p { font-size: 0.92rem; }
+  .tl-vizinho { width: 44px; height: 44px; font-size: 1.5rem; top: 4.4rem; } .tl-ant { left: 0.6rem; } .tl-prox { right: 0.6rem; }
+  .tl-ficha { flex-direction: column; align-items: stretch; gap: 0.7rem; left: 0; right: 0; bottom: 0; transform: none; width: auto; padding: 0.8rem 1rem max(0.9rem, env(safe-area-inset-bottom)); border-radius: 1.1rem 1.1rem 0 0; border-width: 2px 0 0; }
+  .tl-ficha h3 { font-size: 1.15rem; } .tl-ficha p { min-height: 2.7em; font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tl-ficha-botoes { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .tl-ficha .btn-gotico { padding: 0.35rem 0.3rem; font-size: 0.9rem; letter-spacing: 0.03em; white-space: normal; line-height: 1.15; }
+}
+@media (max-height: 520px) and (orientation: landscape) { .tl-ficha { padding: 0.5rem 0.9rem; bottom: 0.4rem; } .tl-ficha p { display: none; } .tl-ficha-botoes { grid-auto-flow: column; } }
+
+@media (prefers-reduced-motion: reduce) { .tl-cena *, .tl-cena { animation: none !important; transition: none !important; } }
+html.ex-menos-movimento .tl-cena, html.ex-menos-movimento .tl-cena * { animation: none !important; transition: none !important; }
