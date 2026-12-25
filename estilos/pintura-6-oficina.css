@@ -185,3 +185,65 @@
 .guilda-croqui .gc-peca { fill: #dcc79c; }
 .guilda-croqui .gc-fissura { stroke: #8b1a1a; }
 @media print { .guilda-brasao { background: none; color: #000; } }
+
+/* ---------- 5. Sobras de espaço, baú e pranchas dos simuladores ---------- */
+#area-sprint:has(#comecar-sprint), #area-torre:has(#comecar-torre) { min-height: 0 !important; }
+
+/* baú: raios de luz girando devagar atrás do prêmio e chão de moedas */
+.ex-bau-cena {
+  width: 100%; max-width: 340px; height: 190px; margin: 0.6rem auto 1rem; overflow: hidden; border-radius: 12px; border: 2px solid #8a6320;
+  background: radial-gradient(60% 34% at 50% 96%, #d4a017, rgba(212, 160, 23, 0) 72%), radial-gradient(70% 80% at 50% 55%, #6d4320, #2a170b 85%);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.3), 0 5px 14px rgba(43, 29, 16, 0.3);
+}
+.ex-bau-cena::before {
+  content: ""; position: absolute; left: 50%; bottom: -70px; width: 380px; height: 380px; margin-left: -190px;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 226, 130, 0.32) 0 9deg, rgba(255, 226, 130, 0) 9deg 22.5deg);
+  -webkit-mask: radial-gradient(circle, #000 12%, transparent 66%); mask: radial-gradient(circle, #000 12%, transparent 66%);
+}
+.ex-bau-caixa { left: 50%; right: auto; width: 128px; margin-left: -64px; bottom: 16px; height: 66px; }
+.ex-bau-caixa::after {
+  content: ""; position: absolute; left: 50%; top: 4px; width: 20px; height: 24px; margin-left: -10px; border-radius: 4px 4px 10px 10px;
+  background: radial-gradient(circle at 50% 42%, #2b1d10 0 3px, transparent 3.5px), linear-gradient(180deg, #f6dd8c, #b8892c); border: 1px solid #5a3a10;
+}
+.ex-bau-tampa { left: 50%; right: auto; width: 136px; margin-left: -68px; bottom: 78px; height: 36px; }
+.ex-bau-luz { bottom: 66px; }
+.ex-bau-premio { bottom: 88px; box-shadow: 0 0 18px rgba(255, 226, 130, 0.8); }
+@media (prefers-reduced-motion: no-preference) {
+  .ex-bau-cena::before { animation: ptGiraRaio 40s linear infinite; }
+}
+@keyframes ptGiraRaio { to { transform: rotate(360deg); } }
+/* o prêmio é um selo de cera: miolo rebaixado e a marca do reino */
+.ex-bau-premio::after {
+  content: "✦"; position: absolute; inset: 5px; display: grid; place-items: center; border-radius: 50%; font-size: 1.1rem; line-height: 1;
+  color: rgba(255, 246, 214, 0.92); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* pranchas dos simuladores: papel quadriculado de projeto, bem claro, atrás do desenho */
+.sv-palco, .sv-caixa-cena {
+  background:
+    radial-gradient(75% 70% at 50% 42%, rgba(255, 252, 240, 0.95), rgba(255, 252, 240, 0) 75%),
+    repeating-linear-gradient(0deg, rgba(43, 100, 112, 0.1) 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(90deg, rgba(43, 100, 112, 0.1) 0 1px, transparent 1px 18px),
+    linear-gradient(180deg, #fbf3de, #ecdcb4) !important;
+}
+
+/* ---------- 6. Certificado: diploma em folha A4 deitada, numa página só ---------- */
+/* medidas em vw para o desenho e as letras crescerem juntos em qualquer papel */
+@page certificado { size: A4 landscape; margin: 0; }
+@media print {
+  body.modo-impressao-certificado { page: certificado; margin: 0 !important; padding: 0 !important; min-height: 0 !important; background: none !important; }
+  body.modo-impressao-certificado #modal-certificado-overlay { page: certificado; display: block !important; width: 100% !important; height: auto !important; min-height: 0 !important; margin: 0 !important; border: 0 !important; }
+  body.modo-impressao-certificado #modal-certificado-overlay .painel-leitura { display: block !important; width: 100% !important; max-width: none !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; }
+  body.modo-impressao-certificado #modal-certificado-overlay .painel-leitura::before,
+  body.modo-impressao-certificado #modal-certificado-overlay .painel-leitura::after,
+  body.modo-impressao-certificado #modal-certificado-overlay .pt-faixa-janela { display: none !important; }
+  .certificado-conteudo { position: relative; display: block; width: 100vw; height: 70.6vw; min-height: 0; overflow: hidden; break-inside: avoid; break-after: avoid; }
+  .certificado-arte { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .certificado-borda { position: absolute; left: 9vw; right: 9vw; top: 24vw; width: auto; padding: 0; border: 0; background: none; color: #2b1d10; font-size: 1.75vw; line-height: 1.35; text-align: center; }
+  .certificado-borda p { margin: 0; font-size: 1.75vw; }
+  .certificado-borda h1 { margin: 0 0 1.4vw; font-family: var(--font-display); font-size: 4.1vw; line-height: 1.1; color: #7a1f1f; }
+  .certificado-borda h2 { margin: 1.1vw 0 4.6vw; font-family: "MedievalSharp", var(--font-display); font-weight: 400; font-size: 4vw; line-height: 1.1; color: #6b4a10; overflow-wrap: anywhere; }
+  .certificado-borda .certificado-feito strong { display: inline-block; margin-top: 0.4vw; font-size: 2.6vw; color: #3e5a2b; }
+  .certificado-borda .certificado-data { margin-top: 3.2vw; font-style: italic; }
+  .certificado-borda .certificado-assina { margin-top: 0.6vw; }
+}
