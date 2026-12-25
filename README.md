@@ -14,8 +14,8 @@ linha que você quer mudar.
    CSS e os `<script>` do JS). **A ordem importa** (veja as regras de ouro).
 3. O progresso fica salvo **só no navegador** de quem joga (localStorage,
    chaves `borgestravel_...`). Não há servidor nem dado pessoal.
-4. O `?fr=45` no fim dos endereços obriga o navegador a baixar a versão
-   nova: a cada publicação grande ele sobe (`?fr=44`, `?fr=45`...). O 36
+4. O `?fr=46` no fim dos endereços obriga o navegador a baixar a versão
+   nova: a cada publicação grande ele sobe (`?fr=44`, `?fr=46`...). O 36
    chegou com as 12 runas de cálculo; o 37, com as Expansões do Reino; o
    38, com as perguntas delas no Grimório; o 39, com as obras delas no Atlas; o
    40, com os nomes de Gloucester e Nova York afastados no mapa; o 41, com

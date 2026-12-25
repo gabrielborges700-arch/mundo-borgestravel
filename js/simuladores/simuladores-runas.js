@@ -52,7 +52,7 @@
     return e;
   }
   function seta(pai, x1, y1, x2, y2, cor, largura) {
-    var g = el("g", null, pai);
+    var g = el("g", { class: "sr-seta" }, pai);
     var ang = Math.atan2(y2 - y1, x2 - x1), tam = 5 + largura * 1.6;
     var bx = x2 - Math.cos(ang) * tam, by = y2 - Math.sin(ang) * tam;
     el("line", { x1: n1(x1), y1: n1(y1), x2: n1(bx), y2: n1(by), stroke: cor, "stroke-width": largura, "stroke-linecap": "round" }, g);

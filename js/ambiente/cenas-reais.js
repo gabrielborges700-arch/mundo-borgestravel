@@ -15,7 +15,7 @@
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg", vez = 0;
-  var PASTA = "imagens/cenas/" + (window.ESTILO_CENA || ""), VERSAO = "?fr=45";
+  var PASTA = "imagens/cenas/" + (window.ESTILO_CENA || ""), VERSAO = "?fr=46";
   function celular() { return window.matchMedia && window.matchMedia("(max-width: 600px)").matches; }
   function fundo(nome) { return PASTA + nome + (celular() ? "-p" : "") + ".webp" + VERSAO; }
   function arq(nome) { return PASTA + nome + ".webp" + VERSAO; }
@@ -65,6 +65,7 @@
       var g5 = el("g", { "clip-path": "url(#" + i + "rt)" }, corpo), topoI = img(arq("galhos"), 300, 60, 240, 62, g5), topoS = el("path", { fill: "url(#" + i + "bruma)" }, g5);
       var g4 = el("g", { "clip-path": "url(#" + i + "rg)" }, corpo); img(arq("galhos"), 322, 47, 260, 180, g4); var luz = el("path", { fill: "url(#" + i + "volume)" }, g4);
       var fio = el("path", { fill: "none", stroke: "#f2fffb", "stroke-width": 1.5, "stroke-opacity": 0.8, "stroke-linecap": "round" }, g);
+      var castor = el("g", null, g); piso(castor, i, 34, 38, 34, 3.6, 0.7); img(arq("castor"), 0, 0, 84, 40, castor); // o dono da obra, no lado seco
       function atras(p) { return [CX + (p[0] - CX) * LONGE, HOR + (p[1] - HOR) * LONGE]; }
       function linha(ps) { return "M" + ps.map(function (p) { return n(p[0]) + " " + n(p[1]); }).join("L") + "Z"; }
       function roida(a, b, s) { // borda irregular, como pontas de galho (no máximo 2 px para fora da medida)
@@ -100,6 +101,7 @@
         var fE = atras(tE), fD = atras(tD), alta = tE[1] <= HOR, lado = alta ? [] : [[x, y], tE, fE, atras([x, y])], cima = alta ? [] : [tE, tD, fD, fE];
         por(rTopo, { d: alta ? "" : linha(lado) + linha(cima) }); por(topoI, { x: n(tE[0] - 130), y: n(Math.min(fE[1], tE[1]) - 2), height: n(Math.abs(y - fE[1]) + 8) });
         por(topoS, { d: alta ? "" : linha(lado) + linha(cima) });
+        por(castor, { transform: "translate(" + n(gira ? 520 : Math.min(520, bD[0] + 48)) + " 193)" }); // chega para o lado quando a parede engrossa ou tomba
         por(chao, { cx: n(bD[0] + 6), cy: FUNDO + 1, rx: 60, ry: 8 });
       };
     } },
@@ -191,7 +193,7 @@
   // 3.2 — os dois patinadores
   function patins(defs, g, svg, i) {
     sombra(defs, i + "s");
-    var ps = [["patinador-1", 1], ["patinador-2", -1]].map(function (p) { var c = el("g", null, g); piso(c, i, 0, 1, 34, 4, 0.55); img(arq(p[0]), -32, -97, 64, 100, c); return [c, p[1]]; });
+    var ps = [["patinador-1", 1], ["patinador-2", -1]].map(function (p) { var c = el("g", null, g); piso(c, i, 0, 1, 34, 4, 0.55); img(arq(p[0]), -32, -99, 64, 100, c); return [c, p[1]]; });
     return function () {
       var gs = fora(svg, 'g[transform^="translate"][transform*=" 190"]');
       ps.forEach(function (p, k) { if (gs[k]) { var m = pontos(gs[k].getAttribute("transform")); por(p[0], { transform: "translate(" + m[0] + " 190) scale(" + p[1] + " 1)" }); } });

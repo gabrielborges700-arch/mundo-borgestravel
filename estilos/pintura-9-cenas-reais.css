@@ -92,6 +92,8 @@
 /* setas e cotas: halo claro para não sumirem na paisagem */
 .sv-real .sv-cena > g:not(.cr-cenario) :is([stroke="#c75b12"], [fill="#c75b12"], [stroke="#0097a7"], [fill="#0097a7"], [stroke="#5f6f78"], [fill="#5f6f78"]):not(line[stroke-width="5.5"]):not(circle) { paint-order: stroke; }
 .sv-real :is(.sv-seta-carga, .sv-seta-reacao, .sv-seta-ciclo, .sv-seta-vento, .sv-seta-peso, .sv-seta-empuxo) { filter: drop-shadow(0 0 0.9px #fffaf0) drop-shadow(0 0 0.9px #fffaf0) drop-shadow(0 1px 1.4px rgba(20, 10, 0, 0.55)); }
+/* as setas que ensinam ganham um contorno creme de verdade: leem-se em cima de tijolo, fogo, mata ou céu */
+.sv-real:not([data-cena="1.4"]) .sr-seta { filter: drop-shadow(0 0 0.7px #fff6df) drop-shadow(0 0 0.7px #fff6df) drop-shadow(0 0 0.7px #fff6df) drop-shadow(0 1px 1.2px rgba(20, 10, 0, 0.6)); }
 .sv-real .sv-cota { stroke: #2b1a0e; filter: drop-shadow(0 0 0.8px #fffaf0) drop-shadow(0 0 0.8px #fffaf0); }
 
 /* a ponte e as flores da cidade */
