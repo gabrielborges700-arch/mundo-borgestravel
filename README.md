@@ -14,11 +14,12 @@ linha que você quer mudar.
    CSS e os `<script>` do JS). **A ordem importa** (veja as regras de ouro).
 3. O progresso fica salvo **só no navegador** de quem joga (localStorage,
    chaves `borgestravel_...`). Não há servidor nem dado pessoal.
-4. O `?fr=40` no fim dos endereços obriga o navegador a baixar a versão
-   nova: a cada publicação grande ele sobe (`?fr=40`, `?fr=41`...). O 36
+4. O `?fr=41` no fim dos endereços obriga o navegador a baixar a versão
+   nova: a cada publicação grande ele sobe (`?fr=41`, `?fr=42`...). O 36
    chegou com as 12 runas de cálculo; o 37, com as Expansões do Reino; o
    38, com as perguntas delas no Grimório; o 39, com as obras delas no Atlas; o
-   40, com os nomes de Gloucester e Nova York afastados no mapa.
+   40, com os nomes de Gloucester e Nova York afastados no mapa; o 41, com
+   o visual novo (a "mesa do engenheiro", camada 5 do CSS).
 
 ## Quer mudar...? É aqui.
 
@@ -143,14 +144,30 @@ desfaz tudo; tirar só as de uma expansão desfaz só ela.
 
 ### Visual (CSS) — pasta `estilos/`
 
-O visual vem em 3 camadas, nesta ordem (a de baixo ganha da de cima):
+O visual vem em camadas, nesta ordem (a de baixo ganha da de cima):
 
 | Camada | Arquivos |
 |---|---|
 | 1. o tema base (era o antigo `style.css`) | `tema-1-base.css` ... `tema-8-progresso.css` |
 | 2. o redesign "pergaminho", vestido por cima | `pergaminho-1-cores-fontes.css`, `pergaminho-2-molduras.css`, `pergaminho-3-animacoes.css` |
 | 3. um arquivo por recurso | mesmo nome do JS: `obras.css`, `relogio.css`, `gaveta.css`... |
-| 4. por último, `pecas-do-js.css` | os estilos que antes vinham escritos dentro do JavaScript (classes `js-...`) |
+| 4. `pecas-do-js.css` | os estilos que antes vinham escritos dentro do JavaScript (classes `js-...`) |
+| 5. por último, a pintura (o visual novo) | `pintura-1-mesa.css` ... `pintura-5-salas.css` |
+
+O visual novo ("mesa do engenheiro": mapa pintado sobre a mesa de madeira,
+barra de couro, faixas ilustradas no alto das janelas):
+
+| Quer mudar... | Arquivo |
+|---|---|
+| a mesa, a barra de cima, o mapa pintado, as placas e a galeria | `estilos/pintura-1-mesa.css` |
+| a abertura ilustrada | `estilos/pintura-2-abertura.css` e o desenho em `js/ambiente/cenas.js` |
+| faixas das janelas de desafio, dos portais e da Guilda/Torre | `estilos/pintura-3-janelas.css` e os desenhos em `js/ambiente/cenas-janelas.js` |
+| o livro das runas e a gaveta dos reinos (uma paisagem por reino) | `estilos/pintura-4-livro.css` e `js/ambiente/cenas-reinos.js` |
+| Diário, Atlas, Álbum, Bestiário, pausa, certificado, Professor | `estilos/pintura-5-salas.css` e `js/ambiente/cenas-salas.js` |
+| quem põe cada faixa em cada janela | `js/ambiente/pintura.js` |
+
+As faixas são desenhos SVG originais, feitos no próprio código. Para voltar
+ao visual antigo, desfaça a publicação dele no GitHub ("Revert").
 
 **Estilo no JavaScript:** em vez de escrever `style="..."` ou
 `elemento.style.cssText = "..."` no JS, crie uma classe `js-nome` em
