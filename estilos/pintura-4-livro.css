@@ -34,11 +34,11 @@
 }
 #modal-overlay > .pt-livro .btn-gotico:is(.js-botao-abaixo, .atlas-ver-no-mapa .btn-gotico, #botao-desafio-resolvido, .tm-botao, .js-botao-centralizado, #botao-forjar)::before,
 #modal-overlay > .pt-livro .btn-gotico:is(.js-botao-abaixo, .atlas-ver-no-mapa .btn-gotico, #botao-desafio-resolvido, .tm-botao, .js-botao-centralizado, #botao-forjar)::after { display: none; }
-#modal-overlay > .pt-livro .tm-botao { color: #4a2a0c !important; background: linear-gradient(180deg, #fffaec, #f1dfb4) !important; border-color: #a9803c; box-shadow: 0 2px 0 rgba(140, 98, 57, 0.5), 0 4px 10px rgba(43, 22, 8, 0.12); }
+#modal-overlay > .painel-leitura.livro.pt-livro .btn-gotico.tm-botao:is(button, #x) { color: #4a2a0c !important; background: linear-gradient(180deg, #fffaec, #f1dfb4) !important; border-color: #a9803c; box-shadow: 0 2px 0 rgba(140, 98, 57, 0.5), 0 4px 10px rgba(43, 22, 8, 0.12); }
 @media (hover: hover) {
   #modal-overlay > .pt-livro .btn-gotico:is(.js-botao-abaixo, .atlas-ver-no-mapa .btn-gotico, #botao-desafio-resolvido, .tm-botao, .js-botao-centralizado, #botao-forjar):hover { filter: brightness(1.06) saturate(1.06); transform: translateY(-1px); }
 }
-#modal-overlay > .pt-livro .tm-botao[aria-pressed="true"], #modal-overlay > .pt-livro .tm-botao.ativo, #modal-overlay > .pt-livro .tm-botao.tm-marcado { border-color: #8b1a1a; box-shadow: 0 0 0 2px #8b1a1a; }
+#modal-overlay > .painel-leitura.livro.pt-livro .btn-gotico.tm-botao[aria-pressed="true"]:is(button, #x) { border-color: #8b1a1a; box-shadow: 0 0 0 2px #8b1a1a; }
 
 /* ---------- 3. Segredos: cada um no seu bilhete, com selo ---------- */
 #modal-overlay > .pt-livro[data-pagina="segredos"] > p:not(.js-texto-nota) {
@@ -59,3 +59,36 @@
 #modal-overlay > .painel-leitura.pt-livro > h2 { margin-right: 0 !important; padding-right: 0 !important; max-width: none; text-wrap: balance; }
 #modal-overlay > .painel-leitura.pt-livro > h2::before { display: none; }
 @media (max-width: 600px) { #modal-overlay > .pt-livro #botao-desafio-resolvido { width: 100%; letter-spacing: 0.04em; padding-inline: 0.6rem; } }
+
+/* ---------- 5. A gaveta do reino: a paisagem desce até o título e as runas viram cartas de papel ---------- */
+.pt-gaveta { overflow-x: hidden; }
+.pt-faixa-gaveta {
+  height: 168px; flex: none; margin: calc(-1 * var(--pt-topo, 1.25rem)) calc(-1 * var(--pt-lado, 1.25rem)) -98px;
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 98%); mask-image: linear-gradient(180deg, #000 45%, transparent 98%);
+}
+.pt-faixa-gaveta .cn-pas { animation: none !important; }
+.pt-gaveta > .painel-runas-cabecalho, .pt-gaveta > .cabecalho-bloco { position: relative; }
+.pt-gaveta > .painel-runas-cabecalho .mm-cena-reino { display: none; }
+.pt-gaveta .titulo-reino, .pt-gaveta .tile-titulo { color: #fff3d6 !important; text-shadow: 0 2px 4px #1c1108, 0 0 14px rgba(28, 17, 8, 0.95), 0 0 26px rgba(28, 17, 8, 0.8) !important; }
+.pt-gaveta .painel-runas-identidade p { text-shadow: 0 1px 3px #1c1108, 0 0 10px #1c1108; }
+.pt-gaveta .lista-runas .espada-card { background: linear-gradient(180deg, #fffaec, #f2e2b9); opacity: 1; border-radius: 10px; }
+.pt-gaveta .ob-placa .ob-botao {
+  color: #3a2008 !important; text-shadow: 0 1px 0 rgba(255, 246, 214, 0.55); border: 1px solid #7d5312; border-radius: 999px; padding-inline: 1.1rem;
+  background: linear-gradient(180deg, #f8dc8d, #dcab45 55%, #c48d2c) !important; box-shadow: inset 0 1px 0 rgba(255, 250, 225, 0.85), 0 2px 0 #7d5312, 0 5px 12px rgba(0, 0, 0, 0.35);
+}
+.pt-gaveta .ob-placa .ob-botao::before, .pt-gaveta .ob-placa .ob-botao::after { display: none; }
+@media (max-width: 600px) { .pt-faixa-gaveta { height: 150px; margin-bottom: -74px; } }
+.pt-faixa-gaveta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28, 17, 8, 0.82), rgba(28, 17, 8, 0.6) 34%, transparent 62%); }
+.pt-gaveta > .painel-runas-cabecalho { position: static; }
+.pt-gaveta > .painel-runas-cabecalho > * { position: relative; z-index: 1; }
+.pt-gaveta > .painel-runas-cabecalho > .botao-fechar-painel { position: absolute; top: 14px; right: 14px; }
+.pt-gaveta .lista-runas .espada-card[style*="opacity"] { opacity: 1 !important; background: linear-gradient(180deg, #ecdcb2, #dcc68f); }
+.pt-gaveta .lista-runas .espada-card > span[title="Já lida"] {
+  flex: none; display: grid; place-items: center; width: 1.55rem; height: 1.55rem; border-radius: 50%; color: #fffbe9 !important; font-size: 0.85rem !important;
+  background: radial-gradient(circle at 35% 30%, #7ea35c, #4f7a35); box-shadow: 0 0 0 2px #c9a14a, 0 2px 4px rgba(43, 22, 8, 0.3);
+}
+@media (max-width: 1023px) {
+  .pt-faixa-gaveta { height: 104px; margin-bottom: 0.4rem; -webkit-mask-image: none; mask-image: none; border-bottom: 2px solid #c9a14a; }
+  .pt-faixa-gaveta::after { display: none; }
+  .pt-gaveta > .cabecalho-bloco .mm-local { display: none; }
+}

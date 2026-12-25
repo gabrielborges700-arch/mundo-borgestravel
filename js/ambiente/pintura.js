@@ -81,6 +81,14 @@
     if (fundo.id === "modal-guilda-overlay") return "guilda";
     if (fundo.id === "modal-torre-overlay") return painel.classList.contains("torre-janela") ? "torre" : "infinita";
     if (fundo.id === "modal-obra-overlay") return "obra";
+    if (fundo.id === "modal-diario-overlay") return "diario";
+    if (fundo.id === "modal-atlas-overlay") return "atlas";
+    if (fundo.id === "modal-certificado-overlay") return "certificado";
+    if (fundo.id === "modal-card-overlay") return "tesouro";
+    if (fundo.id === "pf-overlay") return "aula";
+    if (/ex-album/.test(fundo.className)) return "album";
+    if (/ex-bestiario/.test(fundo.className)) return "bestiario";
+    if (/ex-menu/.test(fundo.className)) return "pausa";
     return "";
   }
   // O livro das runas: a paisagem do reino (a runa 2.4 é a 4ª parada do reino 2)
@@ -94,6 +102,24 @@
     painel.classList.add("pt-livro");
     painel.insertBefore(div, painel.firstChild);
   }
+  // A gaveta do reino (computador) e o reino aberto na lista (celular): a mesma paisagem no alto
+  function vestirGavetas() {
+    document.querySelectorAll(".gv-gaveta[data-gv-bloco], .painel-ilha:not(.tile-reino)").forEach(function (painel) {
+      var ilha = painel.classList.contains("painel-ilha"), lista = painel.querySelector(".lista-runas"), m = ilha ? [0, "E"] : /^bloco(\d)$/.exec(painel.getAttribute("data-gv-bloco"));
+      if (!m || !C.reino || painel.querySelector(":scope > .pt-faixa") || !lista || lista.style.display === "none") return;
+      var div = document.createElement("div");
+      div.className = "pt-faixa pt-faixa-gaveta";
+      div.setAttribute("aria-hidden", "true");
+      div.innerHTML = C.reino(m[1], 0);
+      var estilo = getComputedStyle(painel);
+      painel.style.setProperty("--pt-lado", estilo.paddingLeft);
+      painel.style.setProperty("--pt-topo", estilo.paddingTop);
+      painel.classList.add("pt-gaveta");
+      painel.insertBefore(div, painel.firstChild);
+    });
+  }
+  if (typeof depoisDeRodar === "function") depoisDeRodar("aposRenderizarBlocos", vestirGavetas);
+  setTimeout(vestirGavetas, 0);
   function vestir(fundo) {
     var painel = fundo.querySelector(".painel-leitura");
     if (painel && fundo.id === "modal-overlay") return vestirLivro(painel);
@@ -110,7 +136,7 @@
     mudancas.forEach(function (m) {
       for (var i = 0; i < m.addedNodes.length; i++) {
         var no = m.addedNodes[i];
-        if (no.nodeType === 1 && no.id && /-overlay$/.test(no.id)) vestir(no);
+        if (no.nodeType === 1 && (/-overlay$/.test(no.id || "") || no.classList.contains("ex-overlay"))) vestir(no);
       }
     });
   }).observe(document.body, { childList: true });

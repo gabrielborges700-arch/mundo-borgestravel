@@ -1,0 +1,66 @@
+/* pintura-5-salas.css — DIÁRIO, ATLAS, CERTIFICADO, ÁLBUM, BESTIÁRIO, PAUSA E PROFESSOR (visual novo)
+   Os desenhos do alto vêm do js/ambiente/cenas-salas.js; quem os põe no lugar é o pintura.js.
+   Vem depois do pintura-4-livro.css. Tirar o <link> volta às janelas de antes. */
+
+@media print { .pt-faixa { display: none !important; } }
+.pt-janela .ex-topo { margin-top: 0.1rem; }
+@media (prefers-reduced-motion: no-preference) { .pt-faixa-janela .cn-brilho { animation: ptBrilha 2.6s ease-in-out infinite alternate; } }
+
+/* ---------- 1. Botões principais em ouro ---------- */
+#botao-gerar-certificado, #link-baixar-card, #modal-diario-overlay #botao-proximo-passo, #modal-atlas-overlay .atlas-ler, .ex-menu .ex-menu-item:first-child, .ex-bau .ex-corpo .btn-gotico:not(.ex-secundario) {
+  color: #35190a; text-shadow: 0 1px 0 rgba(255, 246, 214, 0.6); border: 1px solid #7b4a10; border-radius: 999px; min-height: 44px; font-weight: 700;
+  background: linear-gradient(180deg, #ffeeb4, #e9b64d 55%, #c98d2c); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 3px 0 #7b4a10, 0 8px 16px rgba(43, 22, 8, 0.26);
+}
+:is(#botao-gerar-certificado, #link-baixar-card, #modal-diario-overlay #botao-proximo-passo, #modal-atlas-overlay .atlas-ler, .ex-menu .ex-menu-item:first-child, .ex-bau .ex-corpo .btn-gotico:not(.ex-secundario))::after { display: none; }
+@media (hover: hover) { :is(#botao-gerar-certificado, #link-baixar-card, #modal-diario-overlay #botao-proximo-passo, #modal-atlas-overlay .atlas-ler, .ex-menu .ex-menu-item:first-child, .ex-bau .ex-corpo .btn-gotico:not(.ex-secundario)):hover { color: #35190a; border-color: #7b4a10; background: linear-gradient(180deg, #fff6d2, #f3c764 55%, #d79a35); } }
+#input-nome-certificado { min-height: 46px; padding: 0.6rem 0.9rem !important; font-size: 1.1rem; color: #2b1d10; background: #fffaec; border: 1px solid #b08a4e; border-radius: 10px; box-shadow: inset 0 2px 5px rgba(92, 52, 18, 0.16); }
+
+/* ---------- 2. Álbum: cartas de verdade ---------- */
+.ex-cartas { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 0.75rem; }
+.ex-album-reino { --cor-carta: color-mix(in srgb, var(--cor-reino, #7a1f1f) 66%, #1c1108); }
+.ex-album-ilha { --cor-carta: #3a1212; }
+.ex-album-reino-titulo { border-left: 0; padding: 0.35rem 0.8rem; border-radius: 8px; color: #fff3d4; background: linear-gradient(90deg, var(--cor-carta), color-mix(in srgb, var(--cor-carta) 55%, transparent)); }
+.ex-carta {
+  --aro: #b08a4e; min-height: 186px; padding: 0.4rem 0.45rem 0.55rem; gap: 0.3rem; border: 0; border-radius: 12px; color: #2b1d10;
+  background: radial-gradient(circle at 50% 58px, rgba(255, 244, 214, 0.34), transparent 52px) 0 0 / 100% 104px no-repeat, linear-gradient(160deg, color-mix(in srgb, var(--cor-carta) 78%, #fff), var(--cor-carta)) 0 0 / 100% 104px no-repeat, linear-gradient(180deg, #fff8e6, #f0dfb6);
+  box-shadow: inset 0 0 0 2px var(--aro), inset 0 0 0 5px #fff4d8, inset 0 0 0 6px rgba(92, 52, 18, 0.35), 0 4px 10px rgba(43, 22, 8, 0.28);
+}
+.ex-carta:hover, .ex-carta:focus-visible { box-shadow: inset 0 0 0 2px var(--aro), inset 0 0 0 5px #fff4d8, inset 0 0 0 6px rgba(92, 52, 18, 0.35), 0 12px 22px rgba(43, 22, 8, 0.36); }
+.ex-carta-num { margin: 0.3rem 0 0 0.35rem; padding: 0.05rem 0.42rem; border-radius: 999px; opacity: 1; color: #fff3d4; background: rgba(20, 10, 4, 0.5); }
+.ex-carta-icone { display: grid; place-items: center; height: 58px; font-size: 2.3rem; filter: drop-shadow(0 3px 3px rgba(20, 10, 4, 0.45)); }
+.ex-carta-nome { margin-top: 0.75rem; padding: 0 0.2rem; font-size: 0.82rem; }
+.ex-carta-raridade { padding: 0.12rem 0.6rem; border-radius: 999px; font-size: 0.6rem; color: #4a2f12; background: #ead2a0; }
+.ex-rara { --aro: #3f78b0; } .ex-rara .ex-carta-raridade { color: #fff; background: #2b5a8a; }
+.ex-lendaria { --aro: #d79a2c; } .ex-lendaria .ex-carta-raridade { color: #35190a; background: linear-gradient(180deg, #ffeeb4, #e9b64d); }
+.ex-lendaria { box-shadow: inset 0 0 0 3px #e0a63a, inset 0 0 0 5px #fff4d8, 0 0 0 2px rgba(255, 220, 130, 0.7), 0 4px 16px rgba(180, 120, 20, 0.5); }
+.ex-amaldicoada .ex-carta-raridade { color: #ffe3d6; background: #7a1414; }
+/* carta ainda fechada: o verso, com o losango do baralho */
+.ex-carta.ex-silhueta {
+  filter: none; opacity: 1; justify-content: center; color: #f3deb4; --aro: #a87f3c;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 220, 150, 0.16), transparent 62%), repeating-linear-gradient(45deg, rgba(255, 220, 150, 0.07) 0 1px, transparent 1px 11px), repeating-linear-gradient(-45deg, rgba(255, 220, 150, 0.07) 0 1px, transparent 1px 11px), linear-gradient(170deg, #4b2b1a, #2b170c);
+  box-shadow: inset 0 0 0 2px #6e4a20, inset 0 0 0 5px #2b170c, inset 0 0 0 6px rgba(214, 170, 90, 0.55), 0 3px 8px rgba(43, 22, 8, 0.25);
+}
+.ex-carta.ex-silhueta .ex-carta-num { position: absolute; top: 0.45rem; left: 0.45rem; margin: 0; }
+.ex-carta.ex-silhueta .ex-carta-icone { width: 50px; height: 50px; font-family: "Cinzel", serif; font-size: 1.5rem; font-weight: 700; color: #f0cf86; border: 1px solid rgba(214, 170, 90, 0.75); border-radius: 50%; background: rgba(20, 10, 4, 0.4); filter: none; }
+.ex-carta.ex-silhueta .ex-carta-nome { margin-top: 0.35rem; font-weight: 400; font-style: italic; }
+.ex-carta.ex-silhueta .ex-carta-raridade { display: none; }
+
+/* ---------- 3. Bestiário: a sombra do vilão na luz da tocha ---------- */
+.ex-fera { padding: 0.7rem 0.9rem 0.7rem 0.7rem; border: 1px solid #c4a066; border-radius: 12px; background: linear-gradient(180deg, #fffaec, #f4e5c0); box-shadow: 0 3px 8px rgba(43, 22, 8, 0.14); }
+.ex-fera-icone { display: grid; place-items: center; width: 78px; height: 78px; font-size: 2.7rem; border-radius: 50%; background: radial-gradient(circle at 50% 55%, #ffd58a, #c8783a 55%, #4a2412); border: 3px solid #b8892c; box-shadow: inset 0 0 0 2px rgba(255, 240, 200, 0.4), 0 3px 8px rgba(43, 22, 8, 0.35); }
+.ex-fera.ex-silhueta { filter: none; opacity: 1; border-style: solid; }
+.ex-fera.ex-silhueta .ex-fera-icone { filter: none; opacity: 1; background: radial-gradient(circle at 50% 60%, #6fc0a6, #1f5a56 58%, #0c2224); border-color: #7d8a80; color: transparent; text-shadow: 0 0 0 #06100f; }
+.ex-fera.ex-silhueta .ex-fera-reino { opacity: 1; }
+
+/* ---------- 4. Atlas: mar de verdade e moldura de latão ---------- */
+.atlas-mapa-moldura { padding: 6px; border: 2px solid #b8892c; border-radius: 12px; background: linear-gradient(180deg, #6b4120, #3b2010); box-shadow: 0 0 0 1px #4a2a10, 0 8px 20px rgba(43, 22, 8, 0.28); }
+.atlas-mapa { border-radius: 7px; background: #9cc4c4; box-shadow: inset 0 0 26px rgba(20, 60, 74, 0.4); }
+.atlas-mapa::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 7px; box-shadow: inset 0 0 34px rgba(16, 58, 72, 0.42); }
+
+/* ---------- 5. Pausa e Professor ---------- */
+.ex-menu .ex-menu-item { border-radius: 10px; min-height: 44px; }
+.ex-menu .ex-menu-item:first-child { justify-content: center; text-align: center; }
+.ex-chave[aria-pressed="true"]::after { padding: 0.1rem 0.5rem; border-radius: 999px; color: #20310f; background: #cfe59a; }
+.pf-runa { background: linear-gradient(180deg, #fffaec, #f6e8c5); border-color: #c4a066; }
+.pf-reino { border-radius: 8px; }
+.pf-reino[aria-pressed="true"] { background: linear-gradient(180deg, #8b1a1a, #5e1010); outline-color: #e9b64d; }
