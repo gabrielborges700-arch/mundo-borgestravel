@@ -86,6 +86,7 @@
     if (fundo.id === "modal-certificado-overlay") return "certificado";
     if (fundo.id === "modal-card-overlay") return "tesouro";
     if (fundo.id === "pf-overlay") return "aula";
+    if (fundo.id === "cl-aviso-overlay" && painel.classList.contains("ar-pergaminho")) return "arauto";
     if (/ex-album/.test(fundo.className)) return "album";
     if (/ex-bestiario/.test(fundo.className)) return "bestiario";
     if (/ex-menu/.test(fundo.className)) return "pausa";

@@ -150,9 +150,11 @@ function abrirModalDiario() {
     // Nome no matiz do reino escurecido (30% da cor + preto) — ver .diario-reino no CSS
     const corTexto = typeof misturarCorReino === "function"
       ? misturarCorReino(bloco.hex, "#000000", 0.3) : "#2a1f14";
+    // --lido enche a barrinha de cada reino (.diario-barra, em pintura-7-detalhes.css)
     return `<li style="margin-bottom:0.3rem; ${completo ? "opacity:0.85;" : ""}">
       <span class="diario-reino" style="--cor-reino:${bloco.hex}; --cor-reino-texto:${corTexto};">${bloco.title}</span>
       <span style="white-space:nowrap;">— ${lidasNoBloco}/${totalNoBloco} runas${completo ? " ✓" : ""}${missao}${boss}</span>
+      <span class="diario-barra" aria-hidden="true" style="--cor-reino:${bloco.hex}; --lido:${Math.round(100 * lidasNoBloco / totalNoBloco)}%;"></span>
     </li>`;
   }).join("");
 

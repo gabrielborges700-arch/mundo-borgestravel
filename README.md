@@ -14,8 +14,8 @@ linha que você quer mudar.
    CSS e os `<script>` do JS). **A ordem importa** (veja as regras de ouro).
 3. O progresso fica salvo **só no navegador** de quem joga (localStorage,
    chaves `borgestravel_...`). Não há servidor nem dado pessoal.
-4. O `?fr=42` no fim dos endereços obriga o navegador a baixar a versão
-   nova: a cada publicação grande ele sobe (`?fr=42`, `?fr=43`...). O 36
+4. O `?fr=43` no fim dos endereços obriga o navegador a baixar a versão
+   nova: a cada publicação grande ele sobe (`?fr=43`, `?fr=44`...). O 36
    chegou com as 12 runas de cálculo; o 37, com as Expansões do Reino; o
    38, com as perguntas delas no Grimório; o 39, com as obras delas no Atlas; o
    40, com os nomes de Gloucester e Nova York afastados no mapa; o 41, com
@@ -153,7 +153,7 @@ O visual vem em camadas, nesta ordem (a de baixo ganha da de cima):
 | 2. o redesign "pergaminho", vestido por cima | `pergaminho-1-cores-fontes.css`, `pergaminho-2-molduras.css`, `pergaminho-3-animacoes.css` |
 | 3. um arquivo por recurso | mesmo nome do JS: `obras.css`, `relogio.css`, `gaveta.css`... |
 | 4. `pecas-do-js.css` | os estilos que antes vinham escritos dentro do JavaScript (classes `js-...`) |
-| 5. por último, a pintura (o visual novo) | `pintura-1-mesa.css` ... `pintura-6-oficina.css` |
+| 5. por último, a pintura (o visual novo) | `pintura-1-mesa.css` ... `pintura-7-detalhes.css` |
 
 O visual novo ("mesa do engenheiro": mapa pintado sobre a mesa de madeira,
 barra de couro, faixas ilustradas no alto das janelas):
@@ -167,6 +167,9 @@ barra de couro, faixas ilustradas no alto das janelas):
 | Diário, Atlas, Álbum, Bestiário, pausa, certificado, Professor | `estilos/pintura-5-salas.css` e `js/ambiente/cenas-salas.js` |
 | Mesa de Projeto, Torre, Crônica e Guilda por dentro | `estilos/pintura-6-oficina.css` (a paisagem da prancha está em `js/dados/obras-catalogo.js`) |
 | certificado impresso (diploma) e card de conquistas | desenho em `js/nucleo/jogo-2-conquistas.js` (`arteCertificado`, `desenharCardConquista`); tamanhos do certificado no fim de `estilos/pintura-6-oficina.css` |
+| rosto de quem fala, conversa do Mago, medalha do resultado | `js/ambiente/retratos.js` e `estilos/pintura-7-detalhes.css` |
+| faixa do Arauto e desenhos vivos das simulações da Torre | `js/ambiente/cenas-oficio.js` (as contas ficam em `expansoes/torre-eras.js`); controles em `estilos/pintura-7-detalhes.css` |
+| mapas do Atlas | `imagens/atlas-mundo.svg` e `imagens/atlas-europa.svg` (os pontos das obras são postos pelo `leitura/atlas.js`) |
 | desenhos no lugar dos emojis | os desenhos em `js/ambiente/emblemas-1.js`, `-2.js` e `-3.js` (um por emoji); a troca em `js/ambiente/emblemas.js`; tamanho e borda em `estilos/emblemas.css` |
 | quem põe cada faixa em cada janela | `js/ambiente/pintura.js` |
 

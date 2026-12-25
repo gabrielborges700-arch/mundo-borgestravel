@@ -352,7 +352,7 @@ function decorarGaleriaComCadeados() {
     mini.appendChild(criarSvgCadeado(true));
     const texto = criarElemento("div", "prova-trancada-texto");
     const forte = criarElemento("strong", "font-display", "Certificado de Mestre Rúnico");
-    const linha = criarElemento("span", null, `🔒 Leia as ${totalRunas} runas (${lidas}/${totalRunas}) e vença os ${totalReinos} Julgamentos (${vencidos}/${totalReinos}) para destrancar`);
+    const linha = criarElemento("span", null, `Leia as ${totalRunas} runas (${lidas}/${totalRunas}) e vença os ${totalReinos} Julgamentos (${vencidos}/${totalReinos}) para destrancar`);
     texto.appendChild(forte);
     texto.appendChild(linha);
     cert.appendChild(mini);

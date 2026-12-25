@@ -309,8 +309,11 @@
       var x0 = 30, dx = 26, base = virar ? 150 : 30, prof = 105;
       var pts = ys.map(function (y, k) { return [x0 + k * dx, virar ? base - y * prof : base + y * prof]; });
       var s = '<svg class="torre-svg-sim" viewBox="0 0 320 175" role="img" aria-label="' + (virar ? "Arco" : "Corrente") + ' com ' + esc(CARGAS_CORRENTE[chave].nome.toLowerCase()) + '">';
-      s += '<path class="ts-apoio" d="M18 ' + base + ' H42 M278 ' + base + ' H302"/>';
-      s += '<polyline class="' + (virar ? "ts-arco" : "ts-corrente") + '" points="' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '"/>';
+      var cena = window.cenasTorre; // desenhos do js/ambiente/cenas-oficio.js (só enfeite)
+      if (cena) s += cena.fundoCorrente(virar);
+      else s += '<path class="ts-apoio" d="M18 ' + base + ' H42 M278 ' + base + ' H302"/>';
+      var linha = pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+      s += cena ? cena.camadas(virar, linha) : '<polyline class="' + (virar ? "ts-arco" : "ts-corrente") + '" points="' + linha + '"/>';
       pts.slice(1, -1).forEach(function (p, k) {
         var r = 2.5 + Math.sqrt(pesos[k]) * 2.6;
         var dy = virar ? -1 : 1;
@@ -350,6 +353,7 @@
       S.torres.map(function (t) { return '<option value="' + t.id + '">' + esc(t.nome) + '</option>'; }).join("") +
       '</select></label><label class="torre-campo">Força da onda: <output data-saida-onda="">800</output> kN' +
       '<input type="range" min="100" max="3000" step="50" value="800" data-onda=""></label></div>' +
+      '<div class="torre-sim-desenho"></div>' +
       '<div class="torre-sim-resultado" aria-live="polite"></div>';
     janela.trocar(html);
     var cont = janela.conteudo;
@@ -365,6 +369,7 @@
       else if (escorrega) texto += '<p class="torre-sim-ruim">🧱 A torre não tomba, mas os blocos de cima escorregam sobre os de baixo. Peças soltas não trabalham juntas: faltam as travas.</p>';
       else texto += '<p class="torre-sim-bom">🗼 A torre aguenta. Folga contra o tombamento: ' + numeroBR(r.fsTomb, 1) + ' vezes.' + (t.travada ? " Os blocos travados em cauda de andorinha não escorregam." : "") + '</p>';
       cont.querySelector(".torre-sim-resultado").innerHTML = texto;
+      if (window.cenasTorre) cont.querySelector(".torre-sim-desenho").innerHTML = window.cenasTorre.onda(t, f, r, S.altura);
     }
     cont.querySelector("[data-torre-tipo]").addEventListener("change", calcular);
     cont.querySelector("[data-onda]").addEventListener("input", calcular);
@@ -390,6 +395,7 @@
       campo("r", "Raio do tanque", 2, 20, 0.5, 6, "m") +
       campo("t", "Espessura da chapa", 5, 40, 1, 12, "mm") +
       '<button type="button" class="btn-gotico" data-boston="">🍯 Usar os números de Boston</button></div>' +
+      '<div class="torre-sim-desenho"></div>' +
       '<div class="torre-sim-resultado" aria-live="polite"></div>';
     janela.trocar(html);
     var cont = janela.conteudo;
@@ -410,6 +416,7 @@
         (razao > 1 ? "⚠️ Acima do limite de segurança do jogo (" + S.limite + " MPa): " + numeroBR(razao, 1) + " vezes. A chapa precisa ser mais grossa ou o tanque menor."
                    : "✓ Dentro do limite de segurança do jogo (" + S.limite + " MPa), usando " + Math.round(razao * 100) + "% dele.") + '</p>';
       cont.querySelector(".torre-sim-resultado").innerHTML = html2;
+      if (window.cenasTorre) cont.querySelector(".torre-sim-desenho").innerHTML = window.cenasTorre.tanque(fluido.id, h, r, t, razao);
     }
     cont.querySelectorAll("[data-tq]").forEach(function (inp) { inp.addEventListener("input", calcular); });
     cont.querySelector("[data-tq-fluido]").addEventListener("change", calcular);
