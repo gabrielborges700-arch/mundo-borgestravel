@@ -14,7 +14,7 @@
  */
 (function () {
   "use strict";
-  var PASTA = "imagens/mapa/", VERSAO = "?fr=46", raiz = document.documentElement;
+  var PASTA = "imagens/mapa/", VERSAO = "?fr=47", raiz = document.documentElement;
   // caixa de cada foto: x, y, largura e altura, contados do pé da figura
   var CAIXAS = {
     ovelha: [-15, -23, 37, 28], ovelha2: [-15, -23, 37, 28], ovelha3: [-15, -23, 37, 28], pastor: [-16, -44, 34, 50],

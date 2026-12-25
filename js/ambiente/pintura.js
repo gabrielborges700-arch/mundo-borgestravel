@@ -23,7 +23,7 @@
     var fundo = document.querySelector(".hero-principal .vitral-hero-fundo");
     if (!fundo || fundo.firstChild || !window.matchMedia || !matchMedia("(max-width: 767.98px)").matches) return;
     fundo.setAttribute("aria-hidden", "true");
-    fundo.innerHTML = C.abertura();
+    fundo.innerHTML = C.abertura("capa");
     document.body.classList.add("pt-capa");
   }
   capa();

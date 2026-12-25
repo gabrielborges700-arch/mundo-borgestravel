@@ -1,0 +1,36 @@
+/* =====================================================================
+   pintura-11-fotos.css — A ABERTURA E AS FAIXAS EM "QUASE FOTO"
+   Par do js/ambiente/cenas-fotos.js. A abertura tem três camadas do mesmo
+   tamanho: o céu (que cresce devagar em volta do sol), a cena com o castelo
+   e a vida por cima (pássaros, janelas acesas, brilho na água).
+   ===================================================================== */
+.cf-abertura { overflow: hidden; background: var(--cf-mini) 50% 100% / cover no-repeat; }
+.cf-abertura > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }
+.cf-abertura.cf-pronta > svg { opacity: 1; }
+.cf-ceu { transform-origin: var(--cf-sol); }
+.cf-janela { opacity: 0.55; }
+.cf-luz { opacity: 0.45; }
+.cf-janela, .cf-luz { mix-blend-mode: screen; }
+.cf-abertura .cn-brilho { opacity: 0.6; }
+.ex-abertura:has(.cf-abertura)::after { background-image: linear-gradient(180deg, rgba(14, 10, 40, 0.42), transparent 40%, transparent 74%, rgba(12, 6, 18, 0.62)); }
+
+/* no alto da página do celular: a letra por cima continua clara */
+.cf-capa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 10, 44, 0.5), rgba(20, 10, 44, 0.12) 45%, rgba(20, 8, 30, 0.55)); }
+
+.cf-reino { background: #2a1c12; }
+.cf-reino image { opacity: 0; }
+.cf-reino.cf-pronta image { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cf-abertura > svg { transition: opacity 0.7s ease; }
+  .cf-reino image { transition: opacity 0.45s ease; }
+  .cf-abertura.cf-pronta .cf-ceu { animation: cfCeu 46s ease-in-out infinite alternate; }
+  .ex-abertura .cf-pronta .cf-cena { animation: cfChega 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; transform-origin: 50% 66%; }
+  .cf-janela, .cf-luz { animation: cfJanela 4.6s ease-in-out infinite alternate; }
+  .cf-janela-1 { animation-duration: 6.3s; animation-delay: -2.1s; }
+  .cf-janela-2 { animation-duration: 3.7s; animation-delay: -1.2s; }
+}
+@keyframes cfCeu { from { transform: scale(1); } to { transform: scale(1.07); } }
+@keyframes cfChega { from { transform: scale(1.045); } to { transform: none; } }
+@keyframes cfJanela { from { opacity: 0.25; } to { opacity: 0.7; } }
+html.ex-menos-movimento .cf-abertura *, html.ex-menos-movimento .cf-reino * { animation: none !important; transition: none !important; }
