@@ -1,0 +1,127 @@
+/* =====================================================================
+   PINTURA 6: OFICINA E TORRE
+   Parte do "visual novo" (pintura-1 a pintura-6). Aqui moram:
+   1. A prancha da Mesa de Projeto pintada como paisagem
+   2. A Torre das Eras por dentro (vitral, lista de andares, cards)
+   3. A Crônica com a cor do reino de cada capítulo
+   Só aparência: nenhum cálculo, texto ou regra do jogo passa por aqui.
+   ===================================================================== */
+
+/* ---------- 1. Prancha da Mesa de Projeto ---------- */
+.ob-prancha {
+  padding: 0.5rem 0.55rem 0.4rem;
+  background: #f6ecd4;
+  border: 2px solid #8a6320; border-radius: 8px;
+  box-shadow: inset 0 0 0 3px #f6ecd4, inset 0 0 0 4px rgba(138, 99, 32, 0.55), 0 6px 16px rgba(43, 29, 16, 0.28);
+}
+.ob-cena-svg {
+  border-radius: 5px;
+  background: linear-gradient(180deg, #7fb2c4 0%, #b9d6d2 34%, #f3e2b4 58%, #efd9a2 100%);
+}
+/* o céu do desenho fica transparente para o degradê de trás aparecer */
+.ob-ceu { fill: transparent; }
+.ob-nuvens path { fill: #fffaf0; stroke: rgba(43, 29, 16, 0.35); stroke-width: 0.8; }
+.ob-colina { fill: #9db57c; stroke: rgba(43, 29, 16, 0.4); opacity: 1; }
+.ob-rio { fill: url(#obAgua) #4f93a8; stroke: #24505f; }
+.ob-onda { stroke: #d9eef0; opacity: 0.9; }
+.ob-margem { fill: url(#obSolo) #a98a57; }
+.ob-rocha { fill: url(#obPedra) #a79a86; }
+.ob-areia { fill: #e7cf93; }
+.ob-torre { fill: url(#obPedra) #b3a991; }
+.ob-torre-base { fill: #857b68; }
+.ob-ancora { fill: #8d7a5a; }
+.ob-figura circle { fill: #7a1f1f; }
+.ob-cotas text { stroke: #fff6df; stroke-width: 3.6px; font-size: 10.5px; font-weight: 700; }
+.ob-est-tempestade .ob-nuvens path { fill: #7d8894; }
+.ob-sol-halo { fill: #fff3c4; opacity: 0.45; }
+.ob-sol { fill: #ffe9a6; }
+.ob-serra { fill: #8fb0b4; }
+.ob-serra-neve { fill: #f4f3e6; opacity: 0.8; }
+.ob-morro { fill: #a9bd8c; }
+.ob-morro-perto { fill: #93ac70; }
+.ob-paisagem { transition: opacity 0.6s ease; }
+.ob-est-tempestade .ob-paisagem { opacity: 0.55; }
+.ob-est-tempestade .ob-sol, .ob-est-tempestade .ob-sol-halo { opacity: 0; }
+.ob-mar, .ob-cascata { fill: url(#obAgua) #4f93a8; stroke: #24505f; }
+
+/* ---------- 2. Torre das Eras por dentro ---------- */
+/* nicho de pedra escura: o vitral vira a única luz da parede */
+.torre-topo {
+  position: relative; gap: 1.1rem; margin: 0.9rem 0 1.1rem; padding: 1.1rem 1.2rem;
+  border-radius: 12px; border: 2px solid #8a6320;
+  background:
+    radial-gradient(60% 90% at 26% 42%, rgba(243, 210, 122, 0.34), rgba(243, 210, 122, 0) 70%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 34px),
+    linear-gradient(160deg, #3d3448, #221b2c 60%, #17111d);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.35), inset 0 0 34px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(43, 29, 16, 0.3);
+}
+.torre-vitral { width: 210px; filter: drop-shadow(0 0 14px rgba(243, 210, 122, 0.45)); }
+.torre-topo .torre-contagem { color: #f6e3ae; text-shadow: 0 1px 2px #000; line-height: 1.35; }
+.torre-vitral .tv-moldura { fill: #15101a; stroke: #d4af37; stroke-width: 5; }
+.torre-vitral .tv-vidro { fill: #34455c; stroke: #c9a14a; stroke-width: 2.4; }
+.torre-vitral .tv-rosacea { fill: #3b4a66; stroke: #d4af37; stroke-width: 3; }
+.torre-vitral .tv-raio { stroke: #d4af37; stroke-width: 2; opacity: 0.85; }
+.torre-vitral .tv-icone, .torre-vitral .tv-icone-grande { fill: #f1e4c3; font-family: var(--font-display); }
+.torre-vitral .tv-aceso { stroke: #ffe9a6; }
+.torre-vitral .tv-vidro-1.tv-aceso { fill: #c87a2f; }
+.torre-vitral .tv-vidro-2.tv-aceso { fill: #c43a34; }
+.torre-vitral .tv-vidro-3.tv-aceso { fill: #e0a92a; }
+.torre-vitral .tv-vidro-4.tv-aceso { fill: #6f8aa8; }
+.torre-vitral .tv-vidro-5.tv-aceso { fill: #2f86b4; }
+.torre-vitral .tv-vidro-6.tv-aceso { fill: #4f8a3c; }
+.torre-vitral .tv-vidro-7.tv-aceso { fill: #8a4fa3; }
+.torre-vitral .tv-vidro-8.tv-aceso { fill: #d06f22; }
+.torre-vitral .tv-rosacea.tv-aceso { fill: #f0c440; }
+
+/* andares empilhados como pedras da torre */
+.torre-lista { display: flex; flex-direction: column; gap: 0.5rem; }
+.torre-andar-item {
+  padding: 0.65rem 0.8rem; border: 1px solid rgba(138, 99, 32, 0.5); border-radius: 10px;
+  background: #fbf3de; box-shadow: 0 2px 5px rgba(43, 29, 16, 0.14);
+}
+.torre-andar-icone {
+  display: grid; place-items: center; width: 48px; height: 48px; font-size: 1.45rem;
+  border-radius: 50%; border: 2px solid #c9a14a;
+  background: radial-gradient(circle at 35% 28%, #6b5030, #2b1d10 75%);
+  box-shadow: 0 2px 5px rgba(43, 29, 16, 0.35), inset 0 1px 0 rgba(255, 235, 190, 0.25);
+}
+.torre-trancado { opacity: 1; background: rgba(232, 216, 178, 0.55); border-style: dashed; box-shadow: none; }
+.torre-trancado .torre-andar-icone { filter: grayscale(1); opacity: 0.6; font-size: 1.1rem; }
+.torre-trancado .torre-andar-texto strong { color: var(--tinta-suave); }
+.torre-botao-andar, .torre-botao-missao, .torre-acoes [data-comecar], .torre-acoes [data-proximo], .torre-botao-seguir {
+  color: #2b1d10 !important; border: 1px solid #7a5518 !important; border-radius: 999px !important;
+  background: linear-gradient(180deg, #f6dd8c, #d4af37 55%, #b8892c) !important;
+  box-shadow: 0 2px 0 #7a5518, 0 5px 12px rgba(43, 29, 16, 0.28), inset 0 1px 0 rgba(255, 248, 220, 0.75) !important;
+  text-shadow: none !important; padding: 0.5rem 1.1rem !important;
+}
+.torre-botao-card {
+  color: var(--tinta) !important; background: #fbf3de !important; text-shadow: none !important;
+  border: 1px solid rgba(138, 99, 32, 0.55) !important; border-left: 5px solid #b8892c !important; border-radius: 8px !important;
+  padding: 0.7rem 0.9rem !important; box-shadow: 0 2px 4px rgba(43, 29, 16, 0.14) !important; letter-spacing: 0 !important;
+}
+.torre-botao-card:hover { background: #fff9e8 !important; border-left-color: #8b1a1a !important; }
+
+/* simulações: controles de latão no lugar do azul do navegador */
+.torre-campo input[type="range"], .torre-radio input, .torre-virar input { accent-color: #b8892c; }
+.torre-campo input[type="range"] { height: 28px; cursor: pointer; }
+.torre-campo select { padding: 0.45rem 0.6rem; border: 1px solid #8a6320; border-radius: 8px; background: #fffaf0; color: var(--tinta); }
+.torre-svg-sim { border: 2px solid #8a6320; border-radius: 8px; box-shadow: inset 0 0 0 3px #fbf3df, 0 4px 12px rgba(43, 29, 16, 0.22); }
+
+/* ---------- 3. Crônica: a paisagem do reino abre cada capítulo ---------- */
+.pt-faixa-cronica {
+  height: clamp(110px, 20vh, 170px); margin: -1.25rem -2rem 1.1rem; overflow: hidden;
+  border-bottom: 3px solid #b8892c;
+}
+.pt-faixa-cronica svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 600px) { .pt-faixa-cronica { height: clamp(84px, 14vh, 112px); margin: -1rem -1.1rem 1rem; } }
+@media (max-height: 520px) { .pt-faixa-cronica { height: 64px; } }
+.cronica-topo {
+  background: linear-gradient(180deg, #4a2f1a, #2b1a0e); border-bottom-color: #8a6320;
+}
+.cronica-kicker { color: #f3d98f; }
+.cronica-kicker-sub { color: #e2cfa4; }
+.cronica-proximo {
+  color: #2b1d10 !important; border: 1px solid #7a5518 !important; border-radius: 999px !important; text-shadow: none !important;
+  background: linear-gradient(180deg, #f6dd8c, #d4af37 55%, #b8892c) !important;
+  box-shadow: 0 2px 0 #7a5518, 0 5px 12px rgba(43, 29, 16, 0.28), inset 0 1px 0 rgba(255, 248, 220, 0.75) !important;
+}

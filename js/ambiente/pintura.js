@@ -132,6 +132,20 @@
     painel.classList.add("pt-janela", "pt-janela-" + nome);
     painel.insertBefore(faixa(nome, "pt-faixa-janela"), painel.firstChild);
   }
+  // A Crônica: cada capítulo abre com a paisagem do reino dele (rola junto com o texto)
+  function vestirCronica() {
+    var texto = document.querySelector("#cronica-overlay .cronica-texto");
+    if (!texto || !C.reino || texto.querySelector(".pt-faixa") || typeof cronicaCapitulos === "undefined") return;
+    var capitulo = cronicaCapitulos[capituloCronicaAtual], m = capitulo && /^bloco(\d)$/.exec(capitulo.blocoId);
+    if (!m) return;
+    var div = document.createElement("div");
+    div.className = "pt-faixa pt-faixa-cronica";
+    div.setAttribute("aria-hidden", "true");
+    div.innerHTML = C.reino(m[1], 0);
+    texto.insertBefore(div, texto.firstChild);
+  }
+  if (typeof depoisDeRodar === "function") depoisDeRodar("mostrarCapituloCronica", vestirCronica);
+
   if (window.MutationObserver) new MutationObserver(function (mudancas) {
     mudancas.forEach(function (m) {
       for (var i = 0; i < m.addedNodes.length; i++) {

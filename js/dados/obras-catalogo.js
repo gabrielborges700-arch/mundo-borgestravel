@@ -58,6 +58,15 @@
   // Céu, nuvens, raio, vento e chuva (iguais em todas as pranchas)
   function ceu() {
     return '<rect class="ob-ceu" x="0" y="36" width="360" height="174"/>' +
+      // paisagem ao fundo: sol, serra azulada e morros (só pintura; as cores ficam em pintura-6-oficina.css)
+      '<defs><linearGradient id="obSolo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d9a55"/><stop offset=".07" stop-color="#6d8a48"/><stop offset=".07" stop-color="#8f6f43"/><stop offset=".14" stop-color="#a8864f"/><stop offset="1" stop-color="#7d6040"/></linearGradient>' +
+      '<linearGradient id="obAgua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb0bd"/><stop offset="1" stop-color="#2f6f86"/></linearGradient>' +
+      '<linearGradient id="obPedra" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfb29c"/><stop offset="1" stop-color="#85796a"/></linearGradient></defs>' +
+      '<g class="ob-paisagem"><circle class="ob-sol-halo" cx="306" cy="106" r="30"/><circle class="ob-sol" cx="306" cy="106" r="11"/>' +
+      '<path class="ob-serra" d="M0 134L26 112L44 124L78 92L104 116L128 102L160 128L196 108L226 126L262 100L290 120L322 98L360 122V210H0z"/>' +
+      '<path class="ob-serra-neve" d="M78 92l-10 9 6 1 4-3 5 4 7-1zM262 100l-10 7 6 1 4-2 5 3 6-1z"/>' +
+      '<path class="ob-morro" d="M0 142Q40 122 88 138T180 136T272 134T360 140V210H0z"/>' +
+      '<path class="ob-morro-perto" d="M0 156Q52 138 110 152T224 150T360 154V210H0z"/></g>' +
       '<g class="ob-nuvens"><path d="M44 74q6-12 18-8q6-12 20-4q12-2 10 10H48q-8 0-4 2z"/><path d="M250 64q6-12 18-8q6-12 20-4q12-2 10 10H254q-8 0-4 2z"/></g>' +
       '<g class="ob-raio"><path d="M186 46l-9 20h8l-8 22 18-28h-9l8-14z"/></g>' +
       '<g class="ob-vento"><path d="M14 104q20-6 40 0t36 0"/><path d="M270 98q20-6 40 0t36 0"/><path d="M130 86q14-5 28 0t28 0"/></g>' +

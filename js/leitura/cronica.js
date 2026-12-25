@@ -30,6 +30,8 @@
  * Estilos na seção 18b, "Crônica Fundadora", do tema-3-capa-cronica.css (classes .cronica-*).
  */
 
+anunciarFuncao("mostrarCapituloCronica"); // depois: pintura (a paisagem do reino no alto do capítulo)
+
 const CHAVE_CRONICA = "borgestravel_cronica";
 
 const CRONICA_TITULO = "O Império do Esqueleto Invisível";
