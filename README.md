@@ -14,10 +14,11 @@ linha que você quer mudar.
    CSS e os `<script>` do JS). **A ordem importa** (veja as regras de ouro).
 3. O progresso fica salvo **só no navegador** de quem joga (localStorage,
    chaves `borgestravel_...`). Não há servidor nem dado pessoal.
-4. O `?fr=38` no fim dos endereços obriga o navegador a baixar a versão
-   nova: a cada publicação grande ele sobe (`?fr=39`, `?fr=40`...). O 36
+4. O `?fr=40` no fim dos endereços obriga o navegador a baixar a versão
+   nova: a cada publicação grande ele sobe (`?fr=40`, `?fr=41`...). O 36
    chegou com as 12 runas de cálculo; o 37, com as Expansões do Reino; o
-   38, com as perguntas delas no Grimório.
+   38, com as perguntas delas no Grimório; o 39, com as obras delas no Atlas; o
+   40, com os nomes de Gloucester e Nova York afastados no mapa.
 
 ## Quer mudar...? É aqui.
 
@@ -60,7 +61,7 @@ linha que você quer mudar.
 | o Mago: saudação, curiosidades gerais e o lugar dele na tela | `leitura/oraculo.js` |
 | a tela da Crônica | `leitura/cronica.js` |
 | palavras difíceis sublinhadas (glossário) | `leitura/glossario.js` |
-| Atlas das Maravilhas | `leitura/atlas.js` |
+| Atlas das Maravilhas | `leitura/atlas.js` (as obras da Torre e da Guilda ficam em `dados/atlas-expansoes.js`, que carrega logo antes) |
 | "Entendeu esta runa?" (termômetro) | `leitura/termometro.js` |
 | Modo Professor (roteiros de aula) | `leitura/professor.js` |
 | leitura fácil (letra simples e mais espaço; botão "Aa" na runa e item 👓 no menu ⚙️) | `leitura/leitura-facil.js` e `estilos/leitura-facil.css` |
@@ -199,7 +200,7 @@ dar um apelido curto, como já se faz: `var el = criarSVG;`.
 | `borgestravel_runas_lidas` | runas já lidas | `nucleo/navegacao.js` |
 | `borgestravel_obras` | obras da Mesa de Projeto | `desafios/obras.js` |
 | `borgestravel_termometro` | respostas do "Entendeu?" | `leitura/termometro.js` |
-| `borgestravel_guilda` | melhores estrelas de cada caso da Guilda | `expansoes/guilda.js` |
+| `borgestravel_guilda` | melhores estrelas de cada caso da Guilda e os capítulos do Manual já abertos | `expansoes/guilda.js` |
 | `borgestravel_torre_eras` | andares vencidos e cards lidos da Torre | `expansoes/torre-eras.js` |
 | outras (`_som`, `_horizonte`, `_glossario`, `_bau`, `_leitura_facil`...) | preferências e lembretes pequenos | o arquivo do recurso |
 

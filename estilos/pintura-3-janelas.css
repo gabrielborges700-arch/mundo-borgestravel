@@ -1,0 +1,109 @@
+/* pintura-3-janelas.css — FAIXAS ILUSTRADAS, PORTAIS, GALERIA, JANELAS E RODAPÉ (visual novo)
+   Os desenhos vêm do js/ambiente/cenas-janelas.js; quem os põe no lugar é o pintura.js.
+   Vem depois do pintura-2-abertura.css. Tirar o <link> volta às janelas de antes. */
+
+/* ---------- 1. A faixa ---------- */
+.pt-faixa { position: relative; overflow: hidden; line-height: 0; pointer-events: none; }
+.pt-faixa .cn-faixa { display: block; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .pt-faixa .cn-balanca { transform-box: fill-box; transform-origin: 50% 0; animation: ptBalanca 6s ease-in-out infinite; }
+  .pt-faixa .cn-chama { transform-box: fill-box; transform-origin: 50% 100%; animation: ptChama 0.9s ease-in-out infinite alternate; }
+  .pt-faixa .cn-pedra-voo { animation: ptVoo 4.5s ease-in-out infinite alternate; }
+  .pt-faixa .cn-faisca { animation: ptFaisca 5s ease-in-out infinite alternate; }
+  .pt-faixa .cn-faisca-1 { animation-delay: -1.2s; } .pt-faixa .cn-faisca-2 { animation-delay: -2.4s; } .pt-faixa .cn-faisca-3 { animation-delay: -3.3s; } .pt-faixa .cn-faisca-4 { animation-delay: -4.1s; }
+}
+@keyframes ptBalanca { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
+@keyframes ptChama { from { transform: scale(1, 0.92) skewX(-3deg); } to { transform: scale(0.96, 1.08) skewX(3deg); } }
+@keyframes ptVoo { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
+@keyframes ptFaisca { from { opacity: 0.25; transform: translateY(5px); } to { opacity: 1; transform: translateY(-7px); } }
+
+/* ---------- 2. Janelas com faixa ---------- */
+.pt-janela { scrollbar-gutter: auto; }
+.pt-faixa-janela {
+  height: clamp(104px, 21vh, 186px); flex: none;
+  margin: calc(-1 * var(--pt-topo, 1.5rem)) calc(-1 * var(--pt-lado, 2rem)) 1rem;
+  border-bottom: 3px solid #c9a14a; box-shadow: 0 1px 0 #6e430f, 0 6px 14px rgba(43, 22, 8, 0.28);
+}
+.pt-janela .js-botao-fechar, .pt-janela .ob-fechar { z-index: 3; }
+.pt-janela > h2 { text-wrap: balance; }
+@media (max-width: 600px) { .pt-faixa-janela { height: clamp(88px, 16vh, 124px); margin-bottom: 0.8rem; } }
+@media (max-height: 520px) { .pt-faixa-janela { height: 72px; } }
+
+/* título que recebe o foco sozinho quando a tela troca não precisa de moldura de foco */
+.painel-leitura h2[tabindex="-1"]:focus, .painel-leitura h3[tabindex="-1"]:focus { outline: none !important; box-shadow: none !important; }
+
+/* ---------- 3. Alternativas: papel, e não tábua ---------- */
+.painel-leitura .js-coluna-opcoes { gap: 0.5rem; counter-reset: opcao; }
+.painel-leitura .btn-gotico.js-escolha-pergunta {
+  position: relative; counter-increment: opcao; padding: 0.7rem 0.9rem 0.7rem 3rem; min-height: 46px; text-align: left; text-transform: none; letter-spacing: 0; white-space: normal;
+  font-family: var(--font-body, "Alegreya", serif); font-size: 1rem; line-height: 1.3; color: #2b1d10; text-shadow: none;
+  background: linear-gradient(180deg, #fffaec, #f6e8c5); border: 1px solid #b08a4e; border-radius: 10px; box-shadow: 0 2px 0 rgba(140, 98, 57, 0.45), 0 4px 10px rgba(43, 22, 8, 0.12);
+}
+.painel-leitura .btn-gotico.js-escolha-pergunta::before {
+  content: counter(opcao, upper-alpha); position: absolute; left: 0.7rem; top: 50%; width: 1.65rem; height: 1.65rem; margin-top: -0.83rem; inset-inline-end: auto; bottom: auto; opacity: 1;
+  display: grid; place-items: center; border-radius: 50%; font-family: var(--font-unicase, "Cinzel", serif); font-weight: 700; font-size: 0.8rem; line-height: 1;
+  color: #6b2a10; background: #f3dda6; border: 1px solid #b08a4e; box-shadow: none; transform: none;
+}
+.painel-leitura .btn-gotico.js-escolha-pergunta::after { display: none; }
+@media (hover: hover) { .painel-leitura .btn-gotico.js-escolha-pergunta:hover { background: linear-gradient(180deg, #fff, #fbefcf); border-color: #8b1a1a; color: #2b1d10; transform: translateY(-1px); } }
+.painel-leitura .btn-gotico.js-escolha-pergunta[aria-pressed="true"] {
+  background: linear-gradient(180deg, #fff4d2, #f3d68f); border-color: #8b1a1a; box-shadow: 0 0 0 2px #8b1a1a, 0 4px 12px rgba(139, 26, 26, 0.22); color: #2b1d10;
+}
+.painel-leitura .btn-gotico.js-escolha-pergunta[aria-pressed="true"]::before { background: #8b1a1a; color: #fff1d0; border-color: #6a1010; }
+
+/* ---------- 4. Portais da Guilda e da Torre das Eras ---------- */
+.expansoes-grade:has(.pt-portal) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.4rem; }
+.expansao-portal.pt-portal {
+  flex-direction: column; gap: 0; padding: 0; overflow: hidden; border: 1px solid #c9a14a; border-radius: 14px;
+  background: linear-gradient(180deg, #4b2b16, #2c170b); box-shadow: 0 0 0 1px #160b05, 0 14px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 235, 190, 0.2);
+}
+.pt-faixa-portal { width: 100%; height: clamp(150px, 17vw, 206px); border-bottom: 2px solid #c9a14a; }
+.pt-portal .expansao-portal-icone { display: none; }
+.pt-portal .expansao-portal-corpo { padding: 1rem 1.25rem 1.25rem; gap: 0.45rem; width: 100%; }
+.pt-portal .expansao-portal-titulo { font-size: 1.45rem; }
+.pt-portal .expansao-portal-texto { font-size: 1rem; color: #f0deb4; }
+.pt-portal .expansao-portal-progresso { font-size: 0.9rem; }
+.pt-portal .expansao-portal-fita { position: absolute; z-index: 1; top: 0.8rem; left: 0.9rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pt-portal { transition: transform 0.25s ease, box-shadow 0.25s ease; } .pt-portal .cn-faixa { transition: transform 0.6s ease; }
+  .pt-portal:hover { transform: translateY(-4px); } .pt-portal:hover .cn-faixa { transform: scale(1.045); }
+}
+
+/* ---------- 5. Galeria: medalhas ---------- */
+#galeria-conquistas:has(.pt-faixa) { padding-top: 0; overflow: hidden; background: radial-gradient(120% 60% at 50% 18%, rgba(255, 190, 96, 0.2), transparent 70%), linear-gradient(180deg, #3a2010, #1d0f07); border: 1px solid #c9a14a; box-shadow: 0 0 0 1px #160b05, 0 16px 34px rgba(0, 0, 0, 0.45); border-radius: 14px; }
+.pt-faixa-galeria { height: clamp(130px, 16vw, 210px); margin: 0 -1rem 1rem; border-bottom: 2px solid #c9a14a; }
+#galeria-conquistas:has(.pt-faixa) > h2 { font-size: clamp(1.25rem, 2.4vw, 1.7rem) !important; background: none; border: 0; box-shadow: none; margin: 0 auto; padding: 0; color: #ffe7a8 !important; }
+#galeria-conquistas:has(.pt-faixa) > h2 + p { font-size: 1rem !important; opacity: 1 !important; color: #f0deb4; margin: 0.15rem 0 1.2rem !important; }
+#galeria-conquistas #grade-conquistas { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)) !important; gap: 1.1rem 0.6rem !important; }
+#grade-conquistas > .pt-medalha { background: none !important; border: 0 !important; box-shadow: none; padding: 0 !important; gap: 0.5rem !important; opacity: 1 !important; }
+#grade-conquistas > .pt-medalha::before { display: none; }
+#grade-conquistas > .pt-medalha > span:first-child {
+  display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; font-size: 1.75rem !important; opacity: 1;
+  background: radial-gradient(circle at 50% 40%, #33200f, #1c1007); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 220, 160, 0.14); border: 1px solid rgba(201, 161, 74, 0.42);
+}
+#grade-conquistas > .pt-medalha.selo-trancado > .selo-icone { color: transparent; text-shadow: 0 0 0 rgba(222, 190, 130, 0.62); filter: none !important; }
+#grade-conquistas > .pt-medalha > span:nth-child(2) { font-size: 0.8rem !important; line-height: 1.2 !important; color: #cbb68a !important; }
+#grade-conquistas > .pt-medalha-ganha > span:first-child {
+  background: radial-gradient(circle at 35% 28%, #fff6d2, #f0c75f 42%, #b9801f 78%, #7b4a10); border: 2px solid #ffe7a0;
+  box-shadow: 0 0 0 3px #7b4a10, 0 0 26px rgba(255, 200, 96, 0.55), 0 5px 10px rgba(0, 0, 0, 0.5);
+}
+#grade-conquistas > .pt-medalha-ganha > span:nth-child(2) { color: #fff1c9 !important; font-weight: 700; }
+#grade-conquistas > .pt-medalha .selo-cadeado { top: 44px; right: calc(50% - 36px); left: auto; }
+
+/* ---------- 6. Botão de ação: ouro nas ações principais das janelas ---------- */
+.pt-janela .btn-gotico[id^="confirmar-"], .pt-janela .btn-gotico[id^="comecar-"], .pt-portal .expansao-portal-botao, .pt-janela #ob-erguer {
+  color: #35190a; text-shadow: 0 1px 0 rgba(255, 246, 214, 0.6); border: 1px solid #7b4a10; border-radius: 999px; min-height: 46px; padding: 0.65rem 1.6rem; font-weight: 700;
+  background: linear-gradient(180deg, #ffeeb4, #e9b64d 55%, #c98d2c); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 3px 0 #7b4a10, 0 8px 16px rgba(43, 22, 8, 0.32);
+}
+.pt-janela .btn-gotico[id^="confirmar-"]::before, .pt-janela .btn-gotico[id^="confirmar-"]::after, .pt-janela .btn-gotico[id^="comecar-"]::before, .pt-janela .btn-gotico[id^="comecar-"]::after, .pt-portal .expansao-portal-botao::before, .pt-portal .expansao-portal-botao::after { display: none; }
+@media (hover: hover) { .pt-janela .btn-gotico[id^="confirmar-"]:hover, .pt-janela .btn-gotico[id^="comecar-"]:hover, .pt-portal .expansao-portal-botao:hover, .pt-janela #ob-erguer:hover:not(:disabled) { color: #35190a; background: linear-gradient(180deg, #fff6d2, #f3c764 55%, #d79a35); } }
+.pt-janela .btn-gotico[id^="confirmar-"]:active, .pt-janela .btn-gotico[id^="comecar-"]:active, .pt-portal .expansao-portal-botao:active { translate: 0 2px; }
+
+/* ---------- 7. Fim da página: o castelo ao anoitecer ---------- */
+.horizonte-reino { margin-top: 0; background: linear-gradient(180deg, rgba(23, 18, 58, 0) 0, #1d1a45 22%, #4d2f6b 52%, #b4576a 76%, #f0a35c 92%, #f6c37c); }
+.horizonte-cena { height: clamp(150px, 22vw, 250px); padding-top: clamp(40px, 6vw, 84px); box-sizing: content-box; }
+.horizonte-montanhas path:nth-child(1) { fill: #7c456c; opacity: 0.85; } .horizonte-montanhas path:nth-child(2) { fill: #4c2c58; opacity: 1; }
+.horizonte-reino .horizonte-legenda { position: relative; margin-top: -0.4rem; margin-bottom: 0; }
+.horizonte-reino::after { height: 1.4rem; background: linear-gradient(180deg, #2b1d10, #1a0e07); margin-top: -0.9rem; }
+body > footer { --pergaminho-escuro: #ecd9ae; color: #ecd9ae !important; background: linear-gradient(180deg, #1a0e07, #120904); font-size: 0.95rem !important; }
+body > footer a, body > footer button { color: #ffdf98 !important; }

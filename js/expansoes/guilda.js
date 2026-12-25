@@ -19,7 +19,7 @@
  *  (6 estrelas) e Perito-Mor (12 estrelas), cada uma com sua conquista.
  *
  * PARA TESTES: window.guildaPeritos = { abrir, abrirCaso, abrirManual,
- *  pontuar, estrelasDe, estado, DADOS }
+ *  pontuar, estrelasDe, estado, capituloLido, DADOS }
  */
 (function () {
   "use strict";
@@ -44,8 +44,11 @@
   function estado() {
     var e = EXP.lerEstado(CHAVE);
     if (!e.casos || typeof e.casos !== "object") e.casos = {};
+    if (!e.lidos || typeof e.lidos !== "object") e.lidos = {};
     return e;
   }
+  // capítulos do Manual já abertos (o Atlas das Maravilhas usa para marcar "você já leu")
+  function capituloLido(id) { return !!estado().lidos[id]; }
   function estrelasDe(id) {
     var c = estado().casos[id];
     return c ? limitarEntre(Number(c.estrelas) || 0, 0, 3) : 0;
@@ -177,6 +180,8 @@
     if (capId) {
       var cap = capitulo(capId);
       if (!cap) return;
+      var e = estado();
+      if (!e.lidos[capId]) { e.lidos[capId] = true; EXP.gravarEstado(CHAVE, e); }
       janela.trocar(
         '<button type="button" class="btn-gotico guilda-voltar" data-voltar="">← ' + (voltar ? "Voltar ao veredito" : "Voltar ao Manual") + '</button>' +
         '<h2 class="font-display guilda-titulo-pequeno">📖 Manual do Perito</h2>' + EXP.htmlCard(cap));
@@ -458,6 +463,6 @@
 
   window.guildaPeritos = {
     abrir: abrir, abrirCaso: abrirCaso, abrirManual: abrirManual, telaCasa: telaCasa,
-    pontuar: pontuar, estrelasDe: estrelasDe, totalEstrelas: totalEstrelas, estado: estado, DADOS: DADOS,
+    pontuar: pontuar, estrelasDe: estrelasDe, totalEstrelas: totalEstrelas, estado: estado, capituloLido: capituloLido, DADOS: DADOS,
   };
 })();
