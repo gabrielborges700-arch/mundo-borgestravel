@@ -118,6 +118,7 @@
     el("line", { x1: 0, y1: 0, x2: 0, y2: densa ? 3 : 4, stroke: TINTA, "stroke-width": densa ? 0.9 : 0.8, "stroke-opacity": 0.6 }, pt);
     return "url(#" + id + ")";
   }
+  var runaDaVez = null; // a runa que está montando a cena agora (para o cenário pintado)
   function palco(painel, vb, larguraVB, alturaVB, onde, antesDe) {
     var caixa = document.createElement("div");
     caixa.className = "sv-palco";
@@ -125,6 +126,7 @@
     caixa.style.aspectRatio = larguraVB + " / " + alturaVB;
     var svg = el("svg", { viewBox: vb || "0 0 " + larguraVB + " " + alturaVB, class: "sv-cena", focusable: "false", preserveAspectRatio: "xMidYMid meet" });
     caixa.appendChild(svg);
+    if (window.cenasRunas && runaDaVez) window.cenasRunas.pintar(svg, caixa, runaDaVez, chaveCena(runaDaVez)); // o cenário pintado, atrás de tudo
     if (onde && antesDe) onde.insertBefore(caixa, antesDe);
     else if (onde) onde.appendChild(caixa);
     return { caixa: caixa, svg: svg };
@@ -179,8 +181,9 @@
     var grad = el("linearGradient", { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
     el("stop", { offset: "0", "stop-color": "#cfdcd8" }, grad);
     el("stop", { offset: "1", "stop-color": "#f1e6c8" }, grad);
-    el("rect", { x: 0, y: 0, width: 600, height: 250, fill: "url(#" + gid + ")" }, svg);
-    el("path", { d: "M0 212q80-40 170-18t170 4t150-16t110 10V250H0z", class: "sv-morro" }, svg);
+    var pintou = !!window.cenasRunas && window.cenasRunas.pintar(svg, caixaAntiga, "0.3"); // o cenário pintado, no lugar do céu liso
+    if (!pintou) el("rect", { x: 0, y: 0, width: 600, height: 250, fill: "url(#" + gid + ")" }, svg);
+    if (!pintou) el("path", { d: "M0 212q80-40 170-18t170 4t150-16t110 10V250H0z", class: "sv-morro" }, svg);
     chao(svg, 222, 600);
     var rajadas = el("g", { class: "sv-rajadas" }, svg);
     var setasVento = [];
@@ -932,7 +935,7 @@
     var grad = el("linearGradient", { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
     var ceu1 = el("stop", { offset: "0" }, grad);
     var ceu2 = el("stop", { offset: "1" }, grad);
-    el("rect", { width: 600, height: 230, fill: "url(#" + gid + ")" }, svg);
+    el("rect", { width: 600, height: 230, fill: "url(#" + gid + ")", class: "sv-ceu-cidade" }, svg);
     var sol = el("circle", { cx: 520, cy: 46, r: 20, class: "sv-sol" }, svg);
     chao(svg, 200, 600);
     var cidade = el("g", { class: "sv-cidade" }, svg);
@@ -1051,7 +1054,9 @@
     var chave = chaveCena(runaId);
     var construtor = chave && CENAS[chave];
     if (!construtor || painel.classList.contains("sv-vivo")) return;
-    var atualizar = construtor(painel);
+    runaDaVez = runaId;
+    var atualizar;
+    try { atualizar = construtor(painel); } finally { runaDaVez = null; }
     if (!atualizar) return;
     legenda(painel, chave);
     painel.classList.add("sv-vivo", "sv-" + chave.replace(".", "-"));

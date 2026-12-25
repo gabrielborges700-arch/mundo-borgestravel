@@ -16,7 +16,7 @@
   var TINTA = p.TINTA, VERMELHO = p.VERMELHO, fmt = p.fmt, el = p.el, texto = p.texto,
       seta = p.seta, hachura = p.hachura, moldura = p.moldura, slider = p.slider, chave = p.chave,
       mostrar = p.mostrar, escolha = p.escolha, veredito = p.veredito, cumprir = p.cumprir,
-      aoMudar = p.aoMudar, chao = p.chao;
+      aoMudar = p.aoMudar, chao = p.chao, pintada = p.pintada;
 
   // =====================================================================
   // 5.1 — O guindaste de torre (contrapeso, tabela de carga e limitador)
@@ -94,6 +94,7 @@
 
     aoMudar(m, function () {
       var e = esq.valor(), d = dir.valor(), dt = Number(calor.value);
+      if (svg.style.setProperty) svg.style.setProperty("--calor", dt / 40); // só o clarão do sol no cenário
       var cresce = 50 * 0.012 * dt;                  // mm, para uma ponte de 50 m
       var presa = d !== "rolete", racha = presa && dt > 10;
       gCena.innerHTML = "";

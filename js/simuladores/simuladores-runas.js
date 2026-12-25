@@ -79,6 +79,7 @@
     palco.style.aspectRatio = (cfg.larg || 600) + " / " + (cfg.alt || 260);
     var svg = el("svg", { class: "sv-cena", viewBox: "0 0 " + (cfg.larg || 600) + " " + (cfg.alt || 260), focusable: "false" }, palco);
     el("defs", null, svg);
+    if (window.cenasRunas) window.cenasRunas.pintar(svg, palco, cfg.id); // o cenário pintado, atrás de tudo
     raiz.appendChild(palco);
     var legenda = criarElemento("p", "sv-legenda");
     legenda.setAttribute("aria-hidden", "true");
@@ -198,6 +199,9 @@
     m.raiz.addEventListener("click", agendar);
     fn();
   }
+  // Desenho pintado do cenas-runas.js (elefante, patinador, vitral...). Devolve false se ele não estiver
+  // na página: aí a runa usa o desenho simples de antes
+  function pintada(grupo) { return !!window.cenasRunas && window.cenasRunas.peca.apply(null, arguments); }
   function chao(svg, y, larg) {
     el("rect", { x: 0, y: y, width: larg, height: 300, class: "sv-chao" }, svg);
     el("line", { x1: 0, x2: larg, y1: y, y2: y, class: "sv-linha-chao" }, svg);
@@ -213,7 +217,7 @@
   }
   window.SIM_RUNAS = {
     registrar: registrar,
-    pecas: { TINTA: TINTA, CIANO: CIANO, VERMELHO: VERMELHO, n1: n1, limitar: limitar, fmt: fmt, el: el, attr: attr, texto: texto, seta: seta, hachura: hachura, moldura: moldura, slider: slider, chave: chave, mostrar: mostrar, escolha: escolha, veredito: veredito, cumprir: cumprir, aoMudar: aoMudar, chao: chao, novoId: novoId },
+    pecas: { TINTA: TINTA, CIANO: CIANO, VERMELHO: VERMELHO, n1: n1, limitar: limitar, fmt: fmt, el: el, attr: attr, texto: texto, seta: seta, hachura: hachura, moldura: moldura, slider: slider, chave: chave, mostrar: mostrar, escolha: escolha, veredito: veredito, cumprir: cumprir, aoMudar: aoMudar, chao: chao, novoId: novoId, pintada: pintada },
   };
   window.simuladoresRunas = { NOVOS: NOVOS };
 })();

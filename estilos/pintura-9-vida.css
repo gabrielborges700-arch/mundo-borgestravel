@@ -1,0 +1,77 @@
+/* pintura-9-vida.css — a vida miúda do mapa, a medalha da conquista e a
+   chegada das janelas (par do js/mapa/mapa-vida.js e do js/ambiente/medalha.js).
+   Tudo que se mexe usa só opacidade, posição, giro e tamanho, e para com
+   "Menos movimento" (do site ou do aparelho). */
+
+/* ---------- 1. A carta ---------- */
+.mv-vida { position: absolute; inset: 0; z-index: 1; pointer-events: none; display: block; }
+.mv-peca { position: absolute; display: block; line-height: 0; }
+.mv-peca > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mm-terreno .mm-arvore-chao { fill: rgba(28, 42, 16, 0.24); }
+.mm-terreno .mm-arvore-luz { fill: none; stroke: rgba(214, 230, 160, 0.75); stroke-width: 1.6; stroke-linecap: round; }
+.mv-balao { filter: drop-shadow(10px 46px 3px rgba(43, 29, 16, 0.22)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mv-balao { animation: mvBalao 38s ease-in-out infinite alternate; }
+  .mv-pescador { animation: mvBarco 5.5s ease-in-out infinite alternate; transform-origin: 50% 85%; }
+  .mv-gaivotas { animation: mvVoo 24s ease-in-out infinite alternate; }
+  .mv-aguias { animation: mvRonda 30s ease-in-out infinite alternate; }
+  .mv-pasta { transform-box: fill-box; transform-origin: 0 30%; animation: mvPasta 5s ease-in-out infinite; }
+  .mv-rebanho g:nth-child(3n) .mv-pasta { animation-delay: -2.1s; }
+  .mv-rebanho g:nth-child(3n+1) .mv-pasta { animation-delay: -3.6s; }
+  .mv-flamula { transform-box: fill-box; transform-origin: 0 50%; animation: mvPano 1.5s ease-in-out infinite alternate; }
+  .mv-fogo { transform-box: fill-box; transform-origin: 50% 100%; animation: mvFogo 0.8s ease-in-out infinite alternate; }
+  .mv-fumo { transform-box: fill-box; transform-origin: center; animation: mvFumo 5s ease-out infinite; }
+  .mv-fumo-2 { animation-delay: -1.7s; } .mv-fumo-3 { animation-delay: -3.4s; }
+}
+@keyframes mvBalao { 0% { translate: -26% 6%; rotate: -1.5deg; } 50% { translate: 8% -9%; rotate: 1.5deg; } 100% { translate: 34% 3%; rotate: -1deg; } }
+@keyframes mvBarco { from { rotate: -2deg; translate: 0 0; } to { rotate: 2deg; translate: 4% -3%; } }
+@keyframes mvVoo { from { translate: -30% 10%; } to { translate: 45% -30%; } }
+@keyframes mvRonda { 0% { translate: -30% 0; } 50% { translate: 10% -45%; } 100% { translate: 35% 5%; } }
+@keyframes mvPasta { 0%, 55%, 100% { rotate: 0deg; } 65%, 90% { rotate: 32deg; } }
+@keyframes mvPano { from { scale: 0.9 1; rotate: -4deg; } to { scale: 1.05 1; rotate: 5deg; } }
+@keyframes mvFogo { from { scale: 0.94 0.88; } to { scale: 1.04 1.12; } }
+@keyframes mvFumo { 0% { opacity: 0; translate: 0 6px; scale: 0.6; } 30% { opacity: 0.7; } 100% { opacity: 0; translate: 7px -14px; scale: 1.4; } }
+html.ex-menos-movimento .mv-vida *, html.ex-menos-movimento .mv-mata * { animation: none !important; }
+
+/* ---------- 2. A medalha da conquista ---------- */
+#pilha-toasts > .md-conquista {
+  position: relative; display: flex; align-items: center; gap: 0.35rem; margin: 3px;
+  width: min(21rem, calc(100vw - 2rem)); min-height: 5.4rem; box-sizing: border-box; padding: 0.55rem 1.1rem 0.55rem 5.9rem !important;
+  border: 2px solid #b8892c !important; border-radius: 12px !important; color: #3b2412 !important;
+  background: radial-gradient(9rem 7rem at 2.9rem 50%, rgba(255, 224, 138, 0.95), rgba(255, 224, 138, 0) 72%), linear-gradient(180deg, #fff8e4, #f1ddae) !important;
+  box-shadow: inset 0 0 0 3px #fff6dc, inset 0 0 0 4px rgba(138, 90, 43, 0.55), 0 0 0 3px #3a2010, 0 0 26px rgba(255, 205, 96, 0.55), 0 10px 24px rgba(20, 10, 3, 0.55) !important;
+}
+.md-medalha { position: absolute; left: 0.35rem; top: 50%; width: 5.4rem; height: 5.4rem; margin-top: -2.7rem; display: grid; place-items: center; }
+.md-medalha > svg { position: absolute; }
+.md-medalha > .md-disco { inset: -0.2rem; width: calc(100% + 0.4rem); height: calc(100% + 0.4rem); filter: drop-shadow(0 3px 3px rgba(43, 29, 16, 0.45)); }
+.md-medalha > .md-raios { inset: -1.3rem; width: calc(100% + 2.6rem); height: calc(100% + 2.6rem); fill: #ffd76a; opacity: 0.42; -webkit-mask: radial-gradient(circle, #000 35%, transparent 70%); mask: radial-gradient(circle, #000 35%, transparent 70%); }
+.md-icone { position: relative; font-size: 1.55rem; line-height: 1; margin-top: -0.2rem; color: #6b2a12; }
+.md-dizer { position: relative; display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; text-align: left; white-space: normal; }
+.md-rotulo { font-family: "Cinzel", serif; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8b1a1a; }
+.md-nome { font-size: 1.12rem; line-height: 1.2; font-weight: 700; color: #3b2412; }
+
+/* ---------- 3. As janelas chegam com luz ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .md-medalha > .md-disco { animation: mdCarimbo 0.6s 0.1s cubic-bezier(0.25, 1.5, 0.45, 1) both; }
+  .md-medalha > .md-icone { animation: mdCarimbo 0.6s 0.22s cubic-bezier(0.25, 1.5, 0.45, 1) both; }
+  .md-medalha > .md-raios { animation: mdRaios 14s linear infinite; }
+  .md-dizer { animation: mdEntra 0.45s 0.25s ease-out both; }
+
+  #modal-overlay::before, #modal-diario-overlay::before, #modal-missao-overlay::before, #modal-missao-boss-overlay::before,
+  #modal-certificado-overlay::before, #modal-card-overlay::before, #modal-sprint-overlay::before, #modal-torre-overlay::before, #modal-atlas-overlay::before {
+    content: ""; position: fixed; left: 50%; top: 42%; width: min(170vw, 1700px); height: 130vh; margin: -65vh 0 0 calc(min(170vw, 1700px) / -2);
+    background: radial-gradient(closest-side, rgba(255, 214, 130, 0.75), rgba(255, 186, 92, 0.5) 45%, rgba(255, 160, 60, 0.16) 72%, transparent);
+    pointer-events: none; opacity: 0; animation: mdClarao 0.75s ease-out;
+  }
+  #modal-overlay > .painel-leitura, #modal-diario-overlay > .painel-leitura, #modal-missao-overlay > .painel-leitura, #modal-missao-boss-overlay > .painel-leitura,
+  #modal-certificado-overlay > .painel-leitura, #modal-card-overlay > .painel-leitura, #modal-sprint-overlay > .painel-leitura, #modal-torre-overlay > .painel-leitura {
+    animation: mdDesenrola 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@keyframes mdCarimbo { from { opacity: 0; scale: 1.9; rotate: -24deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+@keyframes mdRaios { to { rotate: 360deg; } }
+@keyframes mdEntra { from { opacity: 0; translate: 14px 0; } }
+@keyframes mdClarao { 0% { opacity: 0; scale: 0.4; } 35% { opacity: 1; } 100% { opacity: 0; scale: 1.15; } }
+@keyframes mdDesenrola { from { opacity: 0; scale: 0.95 0.82; translate: 0 -22px; } }
+html.ex-menos-movimento .md-conquista *, html.ex-menos-movimento [id$="-overlay"]::before { animation: none !important; }

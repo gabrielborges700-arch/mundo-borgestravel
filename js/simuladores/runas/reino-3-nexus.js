@@ -17,7 +17,7 @@
   var TINTA = p.TINTA, CIANO = p.CIANO, VERMELHO = p.VERMELHO, limitar = p.limitar, fmt = p.fmt,
       el = p.el, texto = p.texto, seta = p.seta, moldura = p.moldura, slider = p.slider,
       chave = p.chave, mostrar = p.mostrar, escolha = p.escolha, veredito = p.veredito,
-      cumprir = p.cumprir, aoMudar = p.aoMudar, chao = p.chao;
+      cumprir = p.cumprir, aoMudar = p.aoMudar, chao = p.chao, pintada = p.pintada;
 
   // =====================================================================
   // 3.1 — O caminho das forças numa treliça (resolvida nó por nó)
@@ -165,6 +165,7 @@
     function pessoa(g, x, massa, olhaDir) {
       var s = 0.75 + massa / 160, base = 190;
       var c = el("g", { transform: "translate(" + x + " " + base + ") scale(" + s + ")" }, g);
+      if (pintada(c, "patinador", olhaDir)) return;
       el("rect", { x: -18, y: -12, width: 36, height: 6, rx: 3, fill: "#5a3a1c" }, c);
       el("circle", { cx: -11, cy: -3, r: 4, fill: "#3b2412" }, c); el("circle", { cx: 11, cy: -3, r: 4, fill: "#3b2412" }, c);
       el("path", { d: "M-6-12l3-26M6-12l-3-26", stroke: TINTA, "stroke-width": 5, "stroke-linecap": "round" }, c);

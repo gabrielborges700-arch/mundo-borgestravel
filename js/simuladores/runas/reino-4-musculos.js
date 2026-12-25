@@ -17,7 +17,7 @@
   var TINTA = p.TINTA, VERMELHO = p.VERMELHO, n1 = p.n1, limitar = p.limitar, fmt = p.fmt,
       el = p.el, texto = p.texto, seta = p.seta, moldura = p.moldura, slider = p.slider,
       mostrar = p.mostrar, escolha = p.escolha, veredito = p.veredito, cumprir = p.cumprir,
-      aoMudar = p.aoMudar, chao = p.chao;
+      aoMudar = p.aoMudar, chao = p.chao, pintada = p.pintada;
 
   // =====================================================================
   // 4.1 — Tensão: salto agulha × elefante (força dividida pela área)
@@ -61,7 +61,9 @@
       }
       if (marca) el("path", { d: "M" + (300 - largApoio / 2 - 6) + " 170q" + (largApoio / 2 + 6) + " 18 " + (largApoio + 12) + " 0", fill: "#7a4a24", stroke: TINTA, "stroke-width": 1.6 }, gCena);
       // quem pisa
-      if (q === "elefante") {
+      if (pintada(gCena, q)) {
+        // o elefante, o salto e o tênis pintados estão no cenas-runas.js
+      } else if (q === "elefante") {
         el("path", { d: "M190 150v-50q0-50 80-56q90-4 120 40l20 6v60h-24v-30h-20v30h-26v-30h-60v30h-26v-30h-20v30z", fill: "#9aa0a3", stroke: TINTA, "stroke-width": 2, "stroke-linejoin": "round" }, gCena);
         el("path", { d: "M410 70q30 10 28 60", fill: "none", stroke: TINTA, "stroke-width": 9, "stroke-linecap": "round" }, gCena);
         el("path", { d: "M410 70q30 10 28 60", fill: "none", stroke: "#9aa0a3", "stroke-width": 6, "stroke-linecap": "round" }, gCena);
@@ -109,6 +111,7 @@
       el("line", { x1: X - 90, x2: X + 90, y1: topo, y2: topo, stroke: "#b26a00", "stroke-width": 2, "stroke-dasharray": "6 4" }, gCena);
       texto(gCena, X + 96, topo + 5, "altura do desenho", { class: "sv-rotulo" });
       el("path", { d: "M" + (X - larg / 2) + " 240V" + (topo + desce) + "L" + X + " " + (topo + desce - 18) + "L" + (X + larg / 2) + " " + (topo + desce) + "V240z", fill: "#c9c4b6", stroke: TINTA, "stroke-width": 2 }, gCena);
+      el("path", { d: "M" + (X - larg / 2 + 3) + " 236V" + (topo + desce + 4) + "H" + (X + larg / 2 - 3) + "V236z", fill: "none", class: "cr-vidros" }, gCena);
       for (var y = 236; y > topo + desce + 4; y -= 10) el("line", { x1: X - larg / 2, x2: X + larg / 2, y1: y, y2: y, stroke: TINTA, "stroke-width": 0.7, opacity: 0.5 }, gCena);
       if (desce > 3) seta(gCena, X - 70, topo, X - 70, topo + desce, VERMELHO, 3);
       mostrar(m, [["Encolheu com o peso, no dia em que ficou pronto", Math.round(elastico * 100) + " cm"], ["Com " + a + (a === 1 ? " ano" : " anos") + " de retração e fluência", Math.round(total * 100) + " cm"],
@@ -240,6 +243,7 @@
       texto(gCena, 300, 240, "pilar", { class: "sv-rotulo sr-grande", "text-anchor": "middle" });
       // galpão com telhado
       el("rect", { x: 420, y: 140, width: 150, height: 70, fill: "#ecdfc2", stroke: TINTA, "stroke-width": 2 }, gCena);
+      pintada(gCena, "galpao");
       el("path", { d: "M410 142L495 " + (nt[0] === 0 ? 112 : 92) + "L580 142Z", fill: COR[t], stroke: TINTA, "stroke-width": 2 }, gCena);
       if (nt[0] < 2) el("path", { d: "M495 " + (nt[0] === 0 ? 112 : 92) + "v18", stroke: nt[0] === 0 ? VERMELHO : "#b26a00", "stroke-width": 3 }, gCena);
       texto(gCena, 495, 240, "telhado", { class: "sv-rotulo sr-grande", "text-anchor": "middle" });

@@ -352,21 +352,31 @@
     (document.body || document.documentElement).appendChild(svg);
   }
 
+  // Sombra no chão e risco de luz de cada árvore (só com o mapa-vida.js; o
+  // traço usa outras etiquetas para não mexer na alternância de cores do CSS)
+  function chaoArvore(x, y, s) {
+    return window.mapaVida ? '<ellipse class="mm-arvore-chao" cx="' + n1(x + 5 * s) + '" cy="' + n1(y + 4 * s) + '" rx="' + n1(14 * s) + '" ry="' + n1(3.4 * s) + '"/>' : "";
+  }
+  function luzArvore(pontos) {
+    return window.mapaVida ? '<polyline class="mm-arvore-luz" points="' + pontos.map(function (p) { return n1(p[0]) + "," + n1(p[1]); }).join(" ") + '"/>' : "";
+  }
   function arvores(lista) {
     return lista.map(function (a, i) {
       var x = a[0], y = a[1], s = a[2] || 1;
       if (i % 3 === 1) {
         // árvore redonda de gravura (copa com sombra hachurada à direita)
         var r = 11 * s;
-        return '<path class="mm-tronco" d="M' + x + " " + (y + 4 * s) + "v" + n1(-12 * s) + '"/>' +
+        return chaoArvore(x, y, s) + '<path class="mm-tronco" d="M' + x + " " + (y + 4 * s) + "v" + n1(-12 * s) + '"/>' +
           '<circle class="mm-arvore" cx="' + x + '" cy="' + n1(y - 14 * s) + '" r="' + n1(r) + '"/>' +
           '<path class="mm-arvore-sombra" d="M' + n1(x + r * 0.2) + " " + n1(y - 14 * s - r * 0.95) + "A" + n1(r) + " " + n1(r) + " 0 0 1 " + n1(x + r * 0.2) + " " + n1(y - 14 * s + r * 0.95) +
-          "A" + n1(r * 0.75) + " " + n1(r) + " 0 0 0 " + n1(x + r * 0.2) + " " + n1(y - 14 * s - r * 0.95) + 'z"/>';
+          "A" + n1(r * 0.75) + " " + n1(r) + " 0 0 0 " + n1(x + r * 0.2) + " " + n1(y - 14 * s - r * 0.95) + 'z"/>' +
+          luzArvore([[x - r * 0.62, y - 14 * s + r * 0.05], [x - r * 0.45, y - 14 * s - r * 0.42], [x - r * 0.08, y - 14 * s - r * 0.62]]);
       }
-      return '<path d="M' + x + " " + (y - 30 * s) + "l" + (-11 * s) + " " + (22 * s) + "h" + (22 * s) + "z" +
+      return chaoArvore(x, y, s) + '<path d="M' + x + " " + (y - 30 * s) + "l" + (-11 * s) + " " + (22 * s) + "h" + (22 * s) + "z" +
         "M" + x + " " + (y - 20 * s) + "l" + (-13 * s) + " " + (24 * s) + "h" + (26 * s) + 'z" class="mm-arvore"/>' +
         '<path d="M' + x + " " + (y - 20 * s) + "l" + n1(6.5 * s) + " " + n1(12 * s) + "M" + x + " " + (y - 12 * s) + "l" + n1(8 * s) + " " + n1(14 * s) + '" class="mm-arvore-risco"/>' +
-        '<path d="M' + x + " " + (y + 4 * s) + "v" + (-6 * s) + '" class="mm-tronco"/>';
+        '<path d="M' + x + " " + (y + 4 * s) + "v" + (-6 * s) + '" class="mm-tronco"/>' +
+        luzArvore([[x - 1.5 * s, y - 25 * s], [x - 6 * s, y - 14 * s]]) + luzArvore([[x - 4 * s, y - 10 * s], [x - 8 * s, y - 1 * s]]);
     }).join("");
   }
   function montanhas(lista) {
@@ -576,6 +586,7 @@
         '<path class="mm-rio" d="' + dRio + '"/>' +
         '<path class="mm-rio-brilho" d="' + dRio + '"/>' +
         // montanhas e florestas
+        (window.mapaVida ? window.mapaVida.capim() : "") +
         montanhas([[590, 104, 90, 48], [660, 116, 130, 74], [735, 134, 170, 100], [1165, 104, 110, 56], [1235, 126, 150, 88], [1445, 104, 120, 60], [900, 112, 120, 70],
                    [820, 162, 210, 124], [945, 140, 140, 84], [1330, 136, 170, 98],
                    [1516, 536, 100, 70], [1420, 560, 110, 70], [1486, 596, 150, 100], [1395, 612, 90, 52], [86, 440, 100, 64], [122, 486, 90, 50]]) +
@@ -609,6 +620,8 @@
         escala() +
         moldura() +
       "</svg>" +
+      // balão, barco, rebanho, acampamento... (js/mapa/mapa-vida.js, só enfeite)
+      (window.mapaVida ? window.mapaVida.carta() : "") +
       // nuvens que passam por cima da carta (só enfeite)
       '<span class="mm-nuvem mm-nuvem-1" aria-hidden="true"></span>' +
       '<span class="mm-nuvem mm-nuvem-2" aria-hidden="true"></span>';
@@ -844,15 +857,19 @@
     proximoQuadro(function () { trilhaAgendada = false; desenharTrilha(lista); });
   }
 
+  // Distância da lista até a beira esquerda da tela (a trilha é centralizada)
+  function posicaoNaTela(lista) { return lista.getBoundingClientRect().left; }
   function desenharTrilha(lista) {
     if (!lista.classList.contains("mm-trilha")) return;
     var paineis = Array.prototype.slice.call(lista.querySelectorAll(":scope > [data-bloco-id]"));
-    var pontos = [];
+    var pontos = [], quadros = [];
     paineis.forEach(function (painel) {
       var ilustra = painel.querySelector(".cabecalho-bloco > .mm-local");
       var pos = ilustra ? posicaoRelativa(ilustra, lista) : null;
       var posPainel = posicaoRelativa(painel, lista);
       if (!pos || !posPainel || !ilustra.offsetWidth) return;
+      var quadro = painel.querySelector(".cabecalho-bloco"), posQuadro = quadro && posicaoRelativa(quadro, lista);
+      if (posQuadro) quadros.push({ x: posQuadro.x, y: posQuadro.y, w: quadro.offsetWidth, h: quadro.offsetHeight });
       var entrada = [pos.x + ilustra.offsetWidth / 2, pos.y + ilustra.offsetHeight * (104 / 120)];
       var saida = painel.classList.contains("mm-aberto")
         ? [posPainel.x + painel.offsetWidth / 2, posPainel.y + painel.offsetHeight]
@@ -882,6 +899,7 @@
       html += '<path class="mm-trilha-leito" d="' + d + '"/>' +
         '<path class="' + (morta ? "mm-trilha-morta" : "mm-estrada-seg" + (acesa ? " mm-acesa" : "")) + '" d="' + d + '"/>';
     }
+    if (window.mapaVida) html = window.mapaVida.trilha(quadros, posicaoNaTela(lista)) + html;
     svg.innerHTML = html;
   }
 

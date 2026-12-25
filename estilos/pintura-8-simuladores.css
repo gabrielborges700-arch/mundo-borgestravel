@@ -1,0 +1,88 @@
+/* =====================================================================
+   pintura-8-simuladores.css — acabamento dos simuladores das runas (visual novo).
+   Par do js/ambiente/cenas-runas.js, que pinta o cenário atrás de cada desenho.
+   Aqui: chão pintado, letras com contorno claro (para ler em cima da paisagem),
+   peças com volume e os movimentos leves. Tirar este <link> não muda nenhuma conta.
+   ===================================================================== */
+.sv-pintada {
+  background: #efe0bb !important; border-color: rgba(59, 36, 18, 0.7);
+  box-shadow: 0 6px 18px rgba(43, 23, 16, 0.22), 0 0 0 1px rgba(227, 184, 74, 0.55);
+}
+/* o chão agora vem do cenário; a linha do chão fica, mais fina */
+.sv-pintada .sv-chao { fill: transparent; }
+.sv-pintada .sv-linha-chao { stroke-width: 1.4; stroke-opacity: 0.55; }
+
+/* letras: um contorno cor de papel em volta delas */
+.sv-pintada text:not(.sv-claro):not(.sv-ciano):not(.sv-vermelho) {
+  paint-order: stroke fill; stroke: rgba(255, 249, 232, 0.94); stroke-width: 4px; stroke-linejoin: round;
+}
+.sv-pintada .sr-grande { stroke-width: 5.5px !important; }
+.sv-pintada .sv-nota:not(.sv-claro), .sv-pintada .sv-cinza { fill: #3a2512; }
+
+/* volume: as cores lisas das peças viram degradês (os desenhos dos degradês estão no cenas-runas.js) */
+.sv-pintada .sv-cena > :not(.cr-cenario) [fill="#c9c4b6"], .sv-pintada .sv-cena > [fill="#c9c4b6"] { fill: url(#crConcreto); }
+.sv-pintada .sv-cena > :not(.cr-cenario) [fill="#a8a8a2"] { fill: url(#crConcretoFrio); }
+.sv-pintada .sv-cena > :not(.cr-cenario) [fill="#8d9aa8"] { fill: url(#crPainel); }
+.sv-pintada .sv-cena > :not(.cr-cenario) [fill="#d9c49a"], .sv-pintada .sv-pedra, .sv-pintada .sv-cena > :not(.cr-cenario) [fill="#b9a27a"], .sv-pintada .sv-cena > :not(.cr-cenario) [fill="#c9b48a"] { fill: url(#crPedra); }
+.sv-pintada .sv-cena > :not(.cr-cenario) [fill="#b07a43"], .sv-pintada .sv-madeira, .sv-pintada .sv-cena > :not(.cr-cenario) [fill="#c99a5e"] { fill: url(#crMadeira); }
+.sv-pintada .sv-cena > :not(.cr-cenario) [fill="#e3b84a"], .sv-pintada .sv-cena > [fill="#e3b84a"], .sv-pintada .sv-cena > :not(.cr-cenario) [fill="#c9a14a"] { fill: url(#crOuro); }
+.sv-pintada .sv-cena > :not(.cr-cenario) [fill="#6d6d6d"], .sv-pintada .sv-cena > :not(.cr-cenario) [fill="#4a4a4a"], .sv-pintada .sv-caixa-peso, .sv-pintada .sv-cena > :not(.cr-cenario) [fill="#7d858c"] { fill: url(#crFerro); }
+.sv-pintada .sv-aco, .sv-pintada .sv-cena > :not(.cr-cenario) [fill="#8f8a7f"] { fill: url(#crAco); }
+.sv-pintada .sv-cena > :not(.cr-cenario) [fill="#b5583a"] { fill: url(#crTijolo); }
+
+/* represa e água do castor; tanque; torre e prédio */
+.sv-pintada .sr-agua { fill: url(#crAgua); fill-opacity: 0.72; }
+.sv-pintada .sr-represa { fill: url(#crGravetos); }
+.sv-pintada .sr-galhos { stroke-opacity: 0.45; }
+.sv-pintada [fill="rgba(74,127,168,0.35)"] { fill: rgba(74, 127, 168, 0.08); }
+.sv-pintada [fill="#c47a3c"], .sv-pintada [fill="#b06a30"] { fill: url(#crCobre); }
+.sv-pintada .cr-vidros { fill: url(#crVidros); }
+.sv-pintada [fill="#a7beb6"], .sv-pintada [fill="#8fa8a0"] { fill: url(#crTorre); }
+.sv-pintada .cr-janelas-torre { stroke: #ffe39a; stroke-width: 3; stroke-dasharray: 5 3; }
+.sv-pintada .cr-porta-torre { fill: #4a3a2c; stroke: #ffe39a; stroke-width: 1.4; }
+.sv-pintada .sv-torre { fill: url(#crPedra); }
+/* a lousa da runa 0.9 e o céu da cidade (6.2, 6.4 e 6.5): cinza por cima só quando a estética cai */
+.sv-pintada .sv-fundo-ardosia { fill: transparent; }
+.sv-pintada .sv-ceu-cidade { opacity: 0; transition: opacity 0.6s ease; }
+.sv-pintada.sv-cinzento .sv-ceu-cidade { opacity: 0.78; }
+.sv-pintada .sv-sol { display: none; }
+
+/* a ponte do sol: o clarão cresce com o controle de calor */
+.cr-calor { opacity: calc(var(--calor, 0) * 0.95); transition: opacity 0.5s ease; }
+
+/* ---------- Movimentos: só opacidade e deslocamento, e só para quem não pediu "menos movimento" ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .cr-nuvens { animation: crDeriva 46s ease-in-out infinite alternate; }
+  .cr-aves { animation: crAves 30s ease-in-out infinite alternate; }
+  .cr-agua { animation: crAgua 5s ease-in-out infinite alternate; }
+  .cr-agua-2 { animation-duration: 6.5s; animation-direction: alternate-reverse; }
+  .cr-barco { animation: crBarco 7s ease-in-out infinite alternate; }
+  .cr-peixe { animation: crPeixe 16s ease-in-out infinite alternate; }
+  .cr-peixe-2 { animation-duration: 21s; animation-direction: alternate-reverse; }
+  .cr-fumo { animation: crFumo 5s ease-out infinite; }
+  .cr-fumo-2 { animation-delay: -2.5s; }
+  .cr-chama { transform-box: fill-box; transform-origin: 50% 100%; animation: crChama 0.8s ease-in-out infinite alternate; }
+  .cr-planta { transform-box: fill-box; transform-origin: 50% 100%; animation: crPlanta 5s ease-in-out infinite alternate; }
+  .cr-pano { transform-box: fill-box; transform-origin: 50% 0; animation: crPano 4.5s ease-in-out infinite alternate; }
+  .cr-neve { animation: crNeve 9s linear infinite alternate; }
+  .cr-neve-2 { animation-duration: 12s; animation-direction: alternate-reverse; }
+  .cr-chuva { animation: crChuva 0.7s linear infinite; }
+}
+@keyframes crDeriva { from { translate: -10px 0; } to { translate: 26px 0; } }
+@keyframes crAves { from { translate: -40px 6px; } to { translate: 60px -8px; } }
+@keyframes crAgua { from { translate: -6px 0; opacity: 0.35; } to { translate: 7px 0; opacity: 1; } }
+@keyframes crBarco { from { translate: -7px 0; rotate: -0.6deg; } to { translate: 8px 0; rotate: 0.6deg; } }
+@keyframes crPeixe { from { translate: -14px 2px; } to { translate: 34px -4px; } }
+@keyframes crFumo { from { translate: 0 0; opacity: 0.65; } to { translate: 9px -20px; opacity: 0; } }
+@keyframes crChama { from { scale: 0.92 0.9; } to { scale: 1.05 1.12; } }
+@keyframes crPlanta { from { rotate: -1.6deg; } to { rotate: 1.8deg; } }
+@keyframes crPano { from { scale: 1 0.97; } to { scale: 1 1.03; } }
+@keyframes crNeve { from { translate: -10px -8px; } to { translate: 12px 14px; } }
+@keyframes crChuva { from { translate: 14px -7px; opacity: 0.4; } to { translate: -14px 7px; opacity: 1; } }
+html.ex-menos-movimento .cr-cenario * { animation: none !important; }
+
+/* no celular o mostrador do Desvio cobria o pé da torre e a cantoneira cobria a legenda do desenho */
+@media (max-width: 600px) {
+  .sim-painel .sv-pintada.sv-caixa-cena > #leitura-desvio[style] { font-size: 0.68rem !important; padding: 2px 6px !important; bottom: 4px; }
+  .sv-pintada.sv-caixa-cena .sv-nota { transform: translate(14px, -8px); }
+}

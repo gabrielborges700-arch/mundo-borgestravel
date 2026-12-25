@@ -15,7 +15,7 @@
   var p = R.pecas;
   var TINTA = p.TINTA, VERMELHO = p.VERMELHO, n1 = p.n1, fmt = p.fmt, el = p.el, attr = p.attr,
       texto = p.texto, seta = p.seta, moldura = p.moldura, slider = p.slider, mostrar = p.mostrar,
-      veredito = p.veredito, cumprir = p.cumprir, aoMudar = p.aoMudar, chao = p.chao;
+      veredito = p.veredito, cumprir = p.cumprir, aoMudar = p.aoMudar, chao = p.chao, pintada = p.pintada;
 
   // =====================================================================
   // 6.1 — O pêndulo do Taipei 101 (amortecedor de massa)
@@ -37,6 +37,9 @@
     var TX = 300;
     el("rect", { x: TX - 34, y: 205, width: 68, height: 50, fill: "#8fa8a0", stroke: TINTA, "stroke-width": 1.8 }, torre);
     for (var k = 0; k < 6; k++) el("path", { d: "M" + (TX - 26) + " " + (205 - k * 26) + "l-6-26h64l-6 26z", fill: "#a7beb6", stroke: TINTA, "stroke-width": 1.6 }, torre);
+    for (var f = 0; f < 6; f++) el("path", { d: "M" + (TX - 25) + " " + (194 - f * 26) + "h50M" + (TX - 27) + " " + (187 - f * 26) + "h54", class: "cr-janelas-torre", fill: "none" }, torre);
+    el("path", { d: "M" + (TX - 24) + " 218h48M" + (TX - 24) + " 228h48", class: "cr-janelas-torre", fill: "none" }, torre);
+    el("path", { d: "M" + (TX - 8) + " 255v-16h16v16z", class: "cr-porta-torre", fill: "none" }, torre);
     el("rect", { x: TX - 12, y: 30, width: 24, height: 22, fill: "#8fa8a0", stroke: TINTA, "stroke-width": 1.6 }, torre);
     el("line", { x1: TX, y1: 30, x2: TX, y2: 8, stroke: TINTA, "stroke-width": 2 }, torre);
     var fio = el("line", { stroke: TINTA, "stroke-width": 1.6 }, esfera);

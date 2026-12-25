@@ -18,7 +18,7 @@
       fmt = p.fmt, el = p.el, attr = p.attr, texto = p.texto, seta = p.seta, hachura = p.hachura,
       moldura = p.moldura, slider = p.slider, chave = p.chave, mostrar = p.mostrar,
       veredito = p.veredito, cumprir = p.cumprir, aoMudar = p.aoMudar,
-      chao = p.chao, novoId = p.novoId;
+      chao = p.chao, novoId = p.novoId, pintada = p.pintada;
 
   // =====================================================================
   // 1.3 — Quadrado × Triângulo (por que toda treliça é feita de triângulos)
@@ -194,7 +194,10 @@
     // a cena: a torre de 10 andares, com os andares pré-fabricados em cinza e os moldados em concreto, e a chuva
     chao(svg, 150, 600);
     var gTorre = el("g", null, svg), gChuva = el("g", null, svg);
-    var guindaste = el("path", { d: "M430 150V30h120M430 40l20-10M520 30v34", fill: "none", stroke: TINTA, "stroke-width": 4, "stroke-linecap": "round" }, svg);
+    var guindaste = el("g", null, svg);
+    el("path", { d: "M430 150V30h120M430 40l20-10M520 30v34", fill: "none", stroke: TINTA, "stroke-width": 7, "stroke-linecap": "round" }, guindaste);
+    el("path", { d: "M430 150V30h120M430 40l20-10", fill: "none", stroke: "#e3b84a", "stroke-width": 4, "stroke-linecap": "round" }, guindaste);
+    el("path", { d: "M520 32v32", stroke: TINTA, "stroke-width": 1.6 }, guindaste);
     var peca = el("rect", { x: 506, y: 64, width: 28, height: 10, fill: "#6d7b8a", stroke: TINTA, "stroke-width": 1.4 }, svg);
 
     // corrida em HTML (legível no celular)
@@ -264,8 +267,10 @@
 
     var defs = svg.querySelector("defs");
     var idC = novoId("srconc");
-    var pc = el("pattern", { id: idC, width: 26, height: 26, patternUnits: "userSpaceOnUse" }, defs);
+    var pc = el("pattern", { id: idC, width: 26, height: 26, patternTransform: "rotate(24) scale(1.9 1.6)", patternUnits: "userSpaceOnUse" }, defs);
     el("rect", { width: 26, height: 26, fill: "#b4b4ad" }, pc);
+    // pedrinhas de tamanhos diferentes, como num concreto cortado
+    [[4, 15, 3.4, 2.4], [13, 4, 2.6, 2], [21, 21, 3, 2.2]].forEach(function (g) { el("ellipse", { cx: g[0], cy: g[1], rx: g[2], ry: g[3], fill: "#cbc7ba" }, pc); });
     el("circle", { cx: 6, cy: 7, r: 2.2, fill: "#94948c" }, pc);
     el("circle", { cx: 18, cy: 16, r: 3, fill: "#9c9c94" }, pc);
     el("rect", { x: 40, y: 50, width: 520, height: 170, rx: 6, fill: "url(#" + idC + ")", stroke: TINTA, "stroke-width": 2 }, svg);
@@ -276,7 +281,8 @@
     var gotas = el("g", null, svg);
     var gBact = el("g", null, svg);
     var pos = [[262, 70], [338, 92], [270, 140], [334, 168], [258, 196], [342, 60], [280, 108], [322, 132]];
-    var bolinhas = pos.map(function (p) { return el("ellipse", { cx: p[0], cy: p[1], rx: 6, ry: 3.6 }, gBact); });
+    var bolinhas = pos.map(function (p) { return el("ellipse", { cx: p[0], cy: p[1], rx: 9.5, ry: 6 }, gBact); });
+    var gRostos = el("g", null, svg);
 
     aoMudar(m, function () {
       var b = bact.ligado(), u = umid.ligado(), d = Number(tempo.value);
@@ -287,6 +293,8 @@
       bolinhas.forEach(function (e) {
         attr(e, { fill: !b ? "none" : ativa ? "#4f8a3b" : "#8a8a80", stroke: b ? TINTA : "none", "stroke-width": 1, opacity: b ? 1 : 0, class: ativa && d < 28 ? "sr-bacteria-viva" : "" });
       });
+      gRostos.innerHTML = "";
+      if (b) pos.forEach(function (p) { pintada(gRostos, "bacteria", p[0], p[1], ativa); });
       gotas.innerHTML = "";
       if (u) [[300, 42], [290, 30], [312, 34]].forEach(function (g) { el("path", { d: "M" + g[0] + " " + g[1] + "q-4 6 0 8q4-2 0-8z", fill: "#4a7fa8" }, gotas); });
       if (!b) veredito(m, "alerta", "Concreto comum: sem bactérias, a fissura continua aberta.");

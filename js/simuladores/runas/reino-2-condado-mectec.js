@@ -17,7 +17,7 @@
   var TINTA = p.TINTA, CIANO = p.CIANO, VERMELHO = p.VERMELHO, fmt = p.fmt, el = p.el,
       texto = p.texto, seta = p.seta, hachura = p.hachura, moldura = p.moldura, slider = p.slider,
       chave = p.chave, mostrar = p.mostrar, escolha = p.escolha, veredito = p.veredito,
-      cumprir = p.cumprir, aoMudar = p.aoMudar, chao = p.chao;
+      cumprir = p.cumprir, aoMudar = p.aoMudar, chao = p.chao, pintada = p.pintada;
 
   // =====================================================================
   // 2.2 — Os Cavalos de Magdeburgo (o ar empurra; a árvore vale um time)
@@ -83,7 +83,7 @@
       if (comArvore) {
         el("line", { x1: CX + folga + R, y1: yCorda, x2: 470, y2: 150, stroke: "#6b4626", "stroke-width": 2.4 }, gCena);
         el("rect", { x: 466, y: 100, width: 18, height: 105, fill: "#7a4a24", stroke: TINTA, "stroke-width": 1.8 }, gCena);
-        el("circle", { cx: 475, cy: 88, r: 40, fill: "#7d8f55", stroke: TINTA, "stroke-width": 1.8 }, gCena);
+        if (!pintada(gCena, "copa", 475, 92, 1.45)) el("circle", { cx: 475, cy: 88, r: 40, fill: "#7d8f55", stroke: TINTA, "stroke-width": 1.8 }, gCena);
       } else {
         el("line", { x1: CX + folga + R, y1: yCorda, x2: 432, y2: 186, stroke: "#6b4626", "stroke-width": 2.4 }, gCena);
         for (var j = 0; j < nVisiveis; j++) cavalo(gCena, 450 + j * 48, true);
@@ -211,10 +211,12 @@
       gCena.innerHTML = "";
       // abóbada e arcobotante (lado esquerdo)
       el("path", { d: "M40 " + Y0 + "V" + (Y0 - 150) + "q60-40 120 0V" + Y0, fill: "#ecdfc2", stroke: TINTA, "stroke-width": 2 }, gCena);
+      pintada(gCena, "catedral", Y0);
       el("path", { d: "M160 " + (Y0 - 130) + "Q" + (X0 - 40) + " " + (Y0 - 150) + " " + X0 + " " + (Y0 - HE * ESC), fill: "none", stroke: TINTA, "stroke-width": 16, "stroke-linecap": "round" }, gCena);
       el("path", { d: "M160 " + (Y0 - 130) + "Q" + (X0 - 40) + " " + (Y0 - 150) + " " + X0 + " " + (Y0 - HE * ESC), fill: "none", stroke: "#d9c49a", "stroke-width": 11, "stroke-linecap": "round" }, gCena);
       // contraforte
       el("rect", { x: X0, y: Y0 - H * ESC, width: B * ESC, height: H * ESC, fill: "#d9c49a", stroke: TINTA, "stroke-width": 2 }, gCena);
+      pintada(gCena, "juntas", X0, Y0 - H * ESC, B * ESC, H * ESC);
       el("rect", { x: X0 + B * ESC * 0.65, y: Y0 - H * ESC, width: B * ESC * 0.35, height: H * ESC, fill: hach }, gCena);
       // pináculo (cresce com o peso)
       if (P > 0) {
