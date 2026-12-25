@@ -152,7 +152,7 @@ O visual vem em camadas, nesta ordem (a de baixo ganha da de cima):
 | 2. o redesign "pergaminho", vestido por cima | `pergaminho-1-cores-fontes.css`, `pergaminho-2-molduras.css`, `pergaminho-3-animacoes.css` |
 | 3. um arquivo por recurso | mesmo nome do JS: `obras.css`, `relogio.css`, `gaveta.css`... |
 | 4. `pecas-do-js.css` | os estilos que antes vinham escritos dentro do JavaScript (classes `js-...`) |
-| 5. por último, a pintura (o visual novo) | `pintura-1-mesa.css` ... `pintura-5-salas.css` |
+| 5. por último, a pintura (o visual novo) | `pintura-1-mesa.css` ... `pintura-6-oficina.css` |
 
 O visual novo ("mesa do engenheiro": mapa pintado sobre a mesa de madeira,
 barra de couro, faixas ilustradas no alto das janelas):
@@ -164,6 +164,7 @@ barra de couro, faixas ilustradas no alto das janelas):
 | faixas das janelas de desafio, dos portais e da Guilda/Torre | `estilos/pintura-3-janelas.css` e os desenhos em `js/ambiente/cenas-janelas.js` |
 | o livro das runas e a gaveta dos reinos (uma paisagem por reino) | `estilos/pintura-4-livro.css` e `js/ambiente/cenas-reinos.js` |
 | Diário, Atlas, Álbum, Bestiário, pausa, certificado, Professor | `estilos/pintura-5-salas.css` e `js/ambiente/cenas-salas.js` |
+| Mesa de Projeto, Torre, Crônica e Guilda por dentro | `estilos/pintura-6-oficina.css` (a paisagem da prancha está em `js/dados/obras-catalogo.js`) |
 | quem põe cada faixa em cada janela | `js/ambiente/pintura.js` |
 
 As faixas são desenhos SVG originais, feitos no próprio código. Para voltar

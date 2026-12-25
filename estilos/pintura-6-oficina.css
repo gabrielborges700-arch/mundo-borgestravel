@@ -4,6 +4,7 @@
    1. A prancha da Mesa de Projeto pintada como paisagem
    2. A Torre das Eras por dentro (vitral, lista de andares, cards)
    3. A Crônica com a cor do reino de cada capítulo
+   4. A Guilda dos Peritos (brasão, casos, manual, croqui em papel quadriculado)
    Só aparência: nenhum cálculo, texto ou regra do jogo passa por aqui.
    ===================================================================== */
 
@@ -126,5 +127,61 @@
   box-shadow: 0 2px 0 #7a5518, 0 5px 12px rgba(43, 29, 16, 0.28), inset 0 1px 0 rgba(255, 248, 220, 0.75) !important;
 }
 
-/* ---------- 4. Tablet: as placas da esquerda alinham o texto como as outras ---------- */
+/* ---------- Tablet: as placas da esquerda alinham o texto como as outras ---------- */
 #lista-blocos.mm-trilha > .mm-no.mm-lado-dir:not(.mm-aberto) .cabecalho-identidade { text-align: left; }
+
+/* Mesa de Projeto: faixa mais baixa, para o desenho e o mostrador caberem juntos na tela */
+.pt-janela-obra > .pt-faixa-janela { height: clamp(64px, 10vh, 92px); }
+
+/* ---------- 4. Guilda dos Peritos por dentro ---------- */
+.guilda-brasao {
+  padding: 0.85rem 1.1rem; border: 2px solid #8a6320; border-radius: 12px; color: #f6e3ae;
+  background: radial-gradient(50% 120% at 8% 50%, rgba(243, 210, 122, 0.28), rgba(243, 210, 122, 0) 70%), linear-gradient(160deg, #24505a, #16323c 60%, #0f232b);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.25), 0 5px 14px rgba(43, 29, 16, 0.28);
+}
+.guilda-brasao strong { color: #fdf0cc; }
+.guilda-brasao-estrelas { color: #f3d27a; }
+.guilda-lista-casos { display: flex; flex-direction: column; gap: 0.5rem; }
+.guilda-caso-item {
+  padding: 0.65rem 0.8rem; border: 1px solid rgba(138, 99, 32, 0.5); border-radius: 10px;
+  background: #fbf3de; box-shadow: 0 2px 5px rgba(43, 29, 16, 0.14);
+}
+.guilda-caso-icone, .guilda-brasao-icone {
+  display: grid; place-items: center; flex: 0 0 auto; width: 48px; height: 48px; font-size: 1.45rem;
+  border-radius: 50%; border: 2px solid #c9a14a;
+  background: radial-gradient(circle at 35% 28%, #3d7480, #16323c 75%);
+  box-shadow: 0 2px 5px rgba(43, 29, 16, 0.35), inset 0 1px 0 rgba(255, 235, 190, 0.25);
+}
+.guilda-caso-item .guilda-estrelas { font-size: 1.1em; }
+.guilda-botao-caso, .guilda-avancar {
+  color: #2b1d10 !important; border: 1px solid #7a5518 !important; border-radius: 999px !important;
+  background: linear-gradient(180deg, #f6dd8c, #d4af37 55%, #b8892c) !important;
+  box-shadow: 0 2px 0 #7a5518, 0 5px 12px rgba(43, 29, 16, 0.28), inset 0 1px 0 rgba(255, 248, 220, 0.75) !important;
+  text-shadow: none !important; padding: 0.5rem 1.1rem !important;
+}
+.guilda-botao-capitulo, .guilda-botao-pista {
+  color: var(--tinta) !important; background: #fbf3de !important; text-shadow: none !important;
+  border: 1px solid rgba(138, 99, 32, 0.55) !important; border-left: 5px solid #2b6470 !important; border-radius: 8px !important;
+  padding: 0.7rem 0.9rem !important; box-shadow: 0 2px 4px rgba(43, 29, 16, 0.14) !important; letter-spacing: 0 !important;
+}
+.guilda-botao-capitulo:hover, .guilda-botao-pista:not(:disabled):hover { background: #fff9e8 !important; border-left-color: #8b1a1a !important; }
+@media (max-width: 480px) {
+  .guilda-caso-item { display: grid; grid-template-columns: 48px 1fr; }
+  .guilda-botao-caso { grid-column: 2; justify-self: end; }
+}
+/* o croqui numa folha quadriculada presa com alfinete */
+.guilda-figura {
+  position: relative; max-width: 540px; margin: 1.3rem auto 1rem; padding: 1.1rem 1rem 0.7rem; border: 1px solid #b49a6c; border-radius: 4px;
+  background:
+    repeating-linear-gradient(0deg, rgba(43, 100, 112, 0.13) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, rgba(43, 100, 112, 0.13) 0 1px, transparent 1px 16px), #fffaf0;
+  box-shadow: 0 6px 16px rgba(43, 29, 16, 0.26);
+}
+.guilda-figura::before {
+  content: ""; position: absolute; top: -8px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e2675c, #8b1a1a 65%, #5a0f0f); box-shadow: 0 3px 4px rgba(43, 29, 16, 0.45);
+}
+.guilda-croqui .gc-fundo { fill: transparent; stroke: none; }
+.guilda-croqui .gc-peca { fill: #dcc79c; }
+.guilda-croqui .gc-fissura { stroke: #8b1a1a; }
+@media print { .guilda-brasao { background: none; color: #000; } }

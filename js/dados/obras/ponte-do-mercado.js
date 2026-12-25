@@ -116,7 +116,7 @@
           '<path class="ob-trinca" d="M' + r1(x0 + lp / 2 - 3) + ' ' + YD + 'l5 ' + r1(hp / 2) + '-4 ' + r1(hp / 3) + ' 5 ' + r1(hp / 3) + '"/>' +
           (med && med.fraca ? '<path class="ob-pm-apoio-curto" d="M' + r1(x0 + lp - 4) + ' ' + (YD + hp + 2) + 'l4 6M' + r1(x0 + lp) + ' ' + (YD + hp + 2) + 'l-4 6"/>' : "") + bandeira(x0 + lp / 2, YD - 14) + "</g>" +
           '<g class="ob-pm-secao"><rect class="ob-pm-secao-caixa" x="300" y="48" width="52" height="30" rx="2"/>' + secao(n, Hv) + '<text class="ob-pm-secao-txt" x="326" y="86" text-anchor="middle">' + fmt(n) + " vigas · " + fmt(Hv, 1) + " m</text></g>" +
-          '<g class="ob-cotas"><path d="M' + XA + ' 200v-6M' + XB + ' 200v-6M' + XA + ' 197H' + XB + '"/><text x="180" y="208" text-anchor="middle">vão real 24,0 m · viga de ' + fmt(Lv, 1) + ' m</text></g>' +
+          '<g class="ob-cotas" transform="translate(0 -3.5)"><path d="M' + XA + ' 200v-6M' + XB + ' 200v-6M' + XA + ' 197H' + XB + '"/><text x="180" y="208" text-anchor="middle">vão real 24,0 m · viga de ' + fmt(Lv, 1) + ' m</text></g>' +
           '<g class="ob-carga ob-carga-feira">' + figuras(6, YD, 0) + '</g><g class="ob-carga ob-carga-carrocas">' + carrocas(2, YD, 0) + '</g><g class="ob-carga ob-carga-procissao">' + figuras(9, YD, 0) + '<path class="ob-pm-estandarte" d="M60 ' + (YD - 11) + 'v-16l10 3-10 3"/></g>' +
           '<g class="ob-andantes-planta">' + figuras(3, YD, 20) + "</g>";
         return s;
