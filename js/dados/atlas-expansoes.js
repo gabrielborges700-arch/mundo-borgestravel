@@ -43,7 +43,7 @@ window.ATLAS_EXPANSOES = {
   },
   lugares: [
     { juntar: "roma", obras: ["fidenas", "torresbernini"] },
-    { juntar: "pisa", nome: "Pisa e Florença", obras: ["florenca"] },
+    { juntar: "pisa", nome: "Pisa e Florença", rotulo: "direita", obras: ["florenca"] },
     { juntar: "londres", obras: ["saopaulo"] },
     { juntar: "paris", obras: ["meudon"] },
     { juntar: "brooklyn", nome: "Nova York, Boston e Hartford", rotulo: "direita", obras: ["boston", "hartford"] },

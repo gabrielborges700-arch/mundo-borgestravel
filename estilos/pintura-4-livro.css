@@ -1,0 +1,61 @@
+/* pintura-4-livro.css — O LIVRO DAS RUNAS (visual novo)
+   A paisagem do reino no alto da página (js/ambiente/cenas-reinos.js, posta pelo pintura.js),
+   os botões do livro e os mostradores dos simuladores.
+   Vem depois do pintura-3-janelas.css. Tirar o <link> volta ao livro de antes. */
+
+/* ---------- 1. A paisagem do reino ---------- */
+#modal-overlay > .pt-livro { padding-top: 0; }
+#modal-overlay .pt-faixa-livro {
+  height: clamp(96px, 17vh, 150px); margin: 0 -1.6rem 0.9rem -2.6rem;
+  border-bottom: 3px solid #c9a14a; box-shadow: 0 1px 0 #6e430f, 0 5px 12px rgba(43, 22, 8, 0.24);
+}
+@media (max-width: 600px) { #modal-overlay .pt-faixa-livro { height: clamp(78px, 13vh, 104px); margin: 0 -1.05rem 0.7rem -2.05rem; } }
+@media (max-height: 520px) { #modal-overlay .pt-faixa-livro { height: 60px; } }
+@media print { .pt-faixa-livro { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .pt-faixa-livro .cn-pas { transform-box: view-box; transform-origin: 0 -64px; animation: ptPas 26s linear infinite; }
+  .pt-faixa-livro .cn-gira { animation: ptBrilha 3.6s ease-in-out infinite alternate; }
+  .pt-faixa-livro .cn-brilho { animation: ptBrilha 2.6s ease-in-out infinite alternate; }
+  .pt-faixa-livro .cn-raio { animation: ptRaio 7s linear infinite; }
+}
+@keyframes ptPas { to { transform: rotate(360deg); } }
+@keyframes ptBrilha { from { opacity: 0.45; } to { opacity: 1; } }
+@keyframes ptRaio { 0%, 86%, 91%, 100% { opacity: 0.12; } 88%, 94% { opacity: 1; } }
+@media (max-width: 600px) { #modal-overlay > .painel-leitura.livro.pt-livro { padding-top: 0 !important; } }
+/* na página do simulador a paisagem encolhe: ali quem manda é a bancada */
+#modal-overlay > .pt-livro[data-pagina="simulador"] .pt-faixa-livro { height: clamp(70px, 11vh, 96px); }
+
+/* ---------- 2. Botões da página: latão e tinta, e não tábua escura ---------- */
+#modal-overlay > .pt-livro .btn-gotico:is(.js-botao-abaixo, .atlas-ver-no-mapa .btn-gotico, #botao-desafio-resolvido, .tm-botao, .js-botao-centralizado),
+#modal-overlay > .pt-livro #botao-forjar {
+  color: #3a2008 !important; text-shadow: 0 1px 0 rgba(255, 246, 214, 0.55);
+  background: linear-gradient(180deg, #f8dc8d, #dcab45 55%, #c48d2c) !important; border: 1px solid #7d5312; border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 225, 0.85), inset 0 -2px 0 rgba(110, 67, 15, 0.28), 0 2px 0 #7d5312, 0 5px 12px rgba(43, 22, 8, 0.22);
+}
+#modal-overlay > .pt-livro .btn-gotico:is(.js-botao-abaixo, .atlas-ver-no-mapa .btn-gotico, #botao-desafio-resolvido, .tm-botao, .js-botao-centralizado, #botao-forjar)::before,
+#modal-overlay > .pt-livro .btn-gotico:is(.js-botao-abaixo, .atlas-ver-no-mapa .btn-gotico, #botao-desafio-resolvido, .tm-botao, .js-botao-centralizado, #botao-forjar)::after { display: none; }
+#modal-overlay > .pt-livro .tm-botao { color: #4a2a0c !important; background: linear-gradient(180deg, #fffaec, #f1dfb4) !important; border-color: #a9803c; box-shadow: 0 2px 0 rgba(140, 98, 57, 0.5), 0 4px 10px rgba(43, 22, 8, 0.12); }
+@media (hover: hover) {
+  #modal-overlay > .pt-livro .btn-gotico:is(.js-botao-abaixo, .atlas-ver-no-mapa .btn-gotico, #botao-desafio-resolvido, .tm-botao, .js-botao-centralizado, #botao-forjar):hover { filter: brightness(1.06) saturate(1.06); transform: translateY(-1px); }
+}
+#modal-overlay > .pt-livro .tm-botao[aria-pressed="true"], #modal-overlay > .pt-livro .tm-botao.ativo, #modal-overlay > .pt-livro .tm-botao.tm-marcado { border-color: #8b1a1a; box-shadow: 0 0 0 2px #8b1a1a; }
+
+/* ---------- 3. Segredos: cada um no seu bilhete, com selo ---------- */
+#modal-overlay > .pt-livro[data-pagina="segredos"] > p:not(.js-texto-nota) {
+  padding: 0.85rem 1.05rem; margin: 0 0 0.8rem; border: 1px solid rgba(140, 98, 57, 0.42); border-left: 4px solid #b8892c; border-radius: 4px 12px 12px 4px;
+  background: linear-gradient(180deg, rgba(255, 251, 238, 0.85), rgba(248, 235, 202, 0.7)); box-shadow: 0 2px 8px rgba(43, 22, 8, 0.09);
+}
+
+/* ---------- 4. Simuladores: mostrador de latão em vez de barra preta ---------- */
+#modal-overlay .sim-painel { --ciano-mistico: #ffd98a; }
+#modal-overlay .sim-painel :is(.sim-mostrador, .sr-mostrador:not([hidden])) {
+  background: linear-gradient(180deg, #3c2614, #24150a) !important; border: 2px solid #c9a14a; border-radius: 10px;
+  box-shadow: 0 0 0 1px #5c3a10, inset 0 2px 10px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 226, 150, 0.12), 0 4px 10px rgba(43, 22, 8, 0.2);
+  color: #f6e7c4;
+}
+#modal-overlay .sim-painel .sr-mostrador b { color: #ffd98a; }
+#modal-overlay .sim-painel :is(#botoes-material, #icones-selo) > button[aria-pressed="true"] { background: linear-gradient(180deg, #7a1f1f, #5a1414) !important; border-color: #c9a14a !important; color: #fff3d6 !important; }
+/* com a paisagem em cima, o título não precisa mais desviar dos botões */
+#modal-overlay > .painel-leitura.pt-livro > h2 { margin-right: 0 !important; padding-right: 0 !important; max-width: none; text-wrap: balance; }
+#modal-overlay > .painel-leitura.pt-livro > h2::before { display: none; }
+@media (max-width: 600px) { #modal-overlay > .pt-livro #botao-desafio-resolvido { width: 100%; letter-spacing: 0.04em; padding-inline: 0.6rem; } }

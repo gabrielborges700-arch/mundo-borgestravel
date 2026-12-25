@@ -202,7 +202,7 @@
       var inicio = performance.now(), dur = Math.min(900, 300 + (para - de) * 20);
       el.classList.remove("vida-rolar"); void el.offsetWidth; el.classList.add("vida-rolar");
       (function passo(t) {
-        var p = Math.min(1, (t - inicio) / dur);
+        var p = Math.max(0, Math.min(1, (t - inicio) / dur)); // o relógio do quadro pode vir antes do início: sem o piso, o número saltava
         var n = Math.round(de + (para - de) * (1 - Math.pow(1 - p, 3)));
         nossoTexto = p < 1 ? final.replace(regex, function (todo, num) { return todo.replace(num, String(n)); }) : final;
         if (el.textContent !== nossoTexto) el.textContent = nossoTexto;
@@ -343,7 +343,7 @@
   function chatAbertoAgora() { try { return typeof chatAberto !== "undefined" && !!chatAberto; } catch (e) { return false; } }
   function mostrarDica() {
     if (dicasMostradas >= 3) return;
-    if (document.hidden || janelaAberta() || chatAbertoAgora() || document.querySelector(".vida-mago-dica") || !document.querySelector(".avatar-mago")) {
+    if (document.hidden || janelaAberta() || chatAbertoAgora() || document.querySelector(".vida-mago-dica, .ex-guia, .ex-abertura") || !document.querySelector(".avatar-mago")) {
       setTimeout(mostrarDica, 20000);
       return;
     }

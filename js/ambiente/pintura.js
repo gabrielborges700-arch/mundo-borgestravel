@@ -30,12 +30,18 @@
   window.addEventListener("resize", capa);
 
   // ---------- 2. Portais da Guilda e da Torre das Eras ----------
-  ["guilda", "torre"].forEach(function (id) {
-    var cartao = document.getElementById("portal-" + id);
-    if (!cartao || cartao.querySelector(".pt-faixa")) return;
-    cartao.insertBefore(faixa(id, "pt-faixa-portal"), cartao.firstChild);
-    cartao.classList.add("pt-portal");
-  });
+  // (nascem quando a página termina de carregar; por isso a segunda chamada no "load")
+  function portais() {
+    ["guilda", "torre"].forEach(function (id) {
+      var cartao = document.getElementById("portal-" + id);
+      if (!cartao || cartao.querySelector(".pt-faixa")) return;
+      cartao.insertBefore(faixa(id, "pt-faixa-portal"), cartao.firstChild);
+      cartao.classList.add("pt-portal");
+    });
+  }
+  portais();
+  document.addEventListener("DOMContentLoaded", function () { portais(); setTimeout(portais, 0); });
+  window.addEventListener("load", portais);
 
   // ---------- 3. Galeria: o baú no alto e as medalhas ----------
   function galeria() {
@@ -48,9 +54,23 @@
       medalha.classList.add("pt-medalha");
       if (!medalha.classList.contains("selo-trancado")) medalha.classList.add("pt-medalha-ganha");
     }
+    // Sprint e Torre do Desafio viram dois quadros com desenho (o botão é o mesmo)
+    [["Sprint", "sprint"], ["Torre", "infinita"]].forEach(function (par) {
+      var botoes = secao.querySelectorAll(".js-botao-extra");
+      for (var b = 0; b < botoes.length; b++) if (botoes[b].textContent.indexOf(par[0]) >= 0) {
+        botoes[b].insertBefore(faixa(par[1], "pt-faixa-botao"), botoes[b].firstChild);
+        botoes[b].classList.add("pt-quadro");
+      }
+    });
   }
   galeria();
   if (typeof depoisDeRodar === "function") depoisDeRodar("atualizarGaleriaConquistas", galeria);
+
+  // A barra dos Reinos (computador) desce quando o mapa sai da tela, para não cobrir a galeria
+  var mapa = document.getElementById("lista-blocos");
+  if (mapa && window.IntersectionObserver) new IntersectionObserver(function (vistos) {
+    document.body.classList.toggle("pt-longe-do-mapa", !vistos[vistos.length - 1].isIntersecting);
+  }, { rootMargin: "-90px 0px -120px 0px" }).observe(mapa);
 
   // ---------- 4. Janelas: quando uma abre, ganha a faixa dela ----------
   // (o id "modal-torre-overlay" serve a duas janelas: a Torre das Eras tem a classe torre-janela)
@@ -63,8 +83,20 @@
     if (fundo.id === "modal-obra-overlay") return "obra";
     return "";
   }
+  // O livro das runas: a paisagem do reino (a runa 2.4 é a 4ª parada do reino 2)
+  function vestirLivro(painel) {
+    var titulo = painel.querySelector("h2"), m = titulo && /(\d|E)\.(\d+)/.exec(titulo.textContent);
+    if (!m || !C.reino || painel.querySelector(".pt-faixa")) return;
+    var div = document.createElement("div");
+    div.className = "pt-faixa pt-faixa-livro";
+    div.setAttribute("aria-hidden", "true");
+    div.innerHTML = C.reino(m[1], parseInt(m[2], 10) - 1);
+    painel.classList.add("pt-livro");
+    painel.insertBefore(div, painel.firstChild);
+  }
   function vestir(fundo) {
     var painel = fundo.querySelector(".painel-leitura");
+    if (painel && fundo.id === "modal-overlay") return vestirLivro(painel);
     var nome = painel && nomeDaFaixa(fundo, painel);
     if (!nome || painel.querySelector(".pt-faixa")) return;
     // a faixa vai até a borda da janela: usa a mesma medida da margem de dentro dela

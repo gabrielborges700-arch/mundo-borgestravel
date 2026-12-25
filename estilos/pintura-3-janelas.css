@@ -81,7 +81,7 @@
   display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; font-size: 1.75rem !important; opacity: 1;
   background: radial-gradient(circle at 50% 40%, #33200f, #1c1007); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 220, 160, 0.14); border: 1px solid rgba(201, 161, 74, 0.42);
 }
-#grade-conquistas > .pt-medalha.selo-trancado > .selo-icone { color: transparent; text-shadow: 0 0 0 rgba(222, 190, 130, 0.62); filter: none !important; }
+#grade-conquistas > .pt-medalha.selo-trancado > .selo-icone { filter: grayscale(1) sepia(0.75) brightness(1.15) !important; opacity: 0.6; }
 #grade-conquistas > .pt-medalha > span:nth-child(2) { font-size: 0.8rem !important; line-height: 1.2 !important; color: #cbb68a !important; }
 #grade-conquistas > .pt-medalha-ganha > span:first-child {
   background: radial-gradient(circle at 35% 28%, #fff6d2, #f0c75f 42%, #b9801f 78%, #7b4a10); border: 2px solid #ffe7a0;
@@ -90,14 +90,28 @@
 #grade-conquistas > .pt-medalha-ganha > span:nth-child(2) { color: #fff1c9 !important; font-weight: 700; }
 #grade-conquistas > .pt-medalha .selo-cadeado { top: 44px; right: calc(50% - 36px); left: auto; }
 
-/* ---------- 6. Botão de ação: ouro nas ações principais das janelas ---------- */
-.pt-janela .btn-gotico[id^="confirmar-"], .pt-janela .btn-gotico[id^="comecar-"], .pt-portal .expansao-portal-botao, .pt-janela #ob-erguer {
+/* ---------- 6. Botão de ação: ouro nas ações principais ---------- */
+#confirmar-missao, #confirmar-missao-boss, #comecar-sprint, #comecar-torre, .painel-leitura #ob-erguer, .expansoes-reino .pt-portal .expansao-portal-botao {
   color: #35190a; text-shadow: 0 1px 0 rgba(255, 246, 214, 0.6); border: 1px solid #7b4a10; border-radius: 999px; min-height: 46px; padding: 0.65rem 1.6rem; font-weight: 700;
   background: linear-gradient(180deg, #ffeeb4, #e9b64d 55%, #c98d2c); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 3px 0 #7b4a10, 0 8px 16px rgba(43, 22, 8, 0.32);
 }
-.pt-janela .btn-gotico[id^="confirmar-"]::before, .pt-janela .btn-gotico[id^="confirmar-"]::after, .pt-janela .btn-gotico[id^="comecar-"]::before, .pt-janela .btn-gotico[id^="comecar-"]::after, .pt-portal .expansao-portal-botao::before, .pt-portal .expansao-portal-botao::after { display: none; }
-@media (hover: hover) { .pt-janela .btn-gotico[id^="confirmar-"]:hover, .pt-janela .btn-gotico[id^="comecar-"]:hover, .pt-portal .expansao-portal-botao:hover, .pt-janela #ob-erguer:hover:not(:disabled) { color: #35190a; background: linear-gradient(180deg, #fff6d2, #f3c764 55%, #d79a35); } }
-.pt-janela .btn-gotico[id^="confirmar-"]:active, .pt-janela .btn-gotico[id^="comecar-"]:active, .pt-portal .expansao-portal-botao:active { translate: 0 2px; }
+@media (hover: hover) {
+  #confirmar-missao:hover:not(:disabled), #confirmar-missao-boss:hover:not(:disabled), #comecar-sprint:hover:not(:disabled), #comecar-torre:hover:not(:disabled), .painel-leitura #ob-erguer:hover:not(:disabled), .expansoes-reino .pt-portal .expansao-portal-botao:hover:not(:disabled) { color: #35190a; border-color: #7b4a10; background: linear-gradient(180deg, #fff6d2, #f3c764 55%, #d79a35); }
+}
+#confirmar-missao:active:not(:disabled), #confirmar-missao-boss:active:not(:disabled), #comecar-sprint:active:not(:disabled), #comecar-torre:active:not(:disabled), .painel-leitura #ob-erguer:active:not(:disabled), .expansoes-reino .pt-portal .expansao-portal-botao:active:not(:disabled) { translate: 0 2px; }
+
+/* Sprint e Torre do Desafio: dois quadros lado a lado no fim da galeria */
+#galeria-conquistas:has(.pt-quadro) { text-align: center; }
+#galeria-conquistas > .btn-gotico.pt-quadro {
+  position: relative; display: inline-flex; flex-direction: column; vertical-align: top; width: min(100% - 0.5rem, 350px); margin: 1.1rem 0.5rem 0; padding: 0 0 0.85rem; gap: 0.75rem; align-items: center; overflow: hidden;
+  border: 1px solid #c9a14a; border-radius: 12px; background: linear-gradient(180deg, #5a3519, #2c170b); font-size: 0.86rem; color: #ffe9b4; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
+}
+.pt-faixa-botao { width: 100%; height: 124px; border-bottom: 2px solid #c9a14a; }
+.pt-quadro > .selo-cadeado-mini { position: absolute; top: 0.6rem; right: 0.6rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .pt-quadro .cn-faixa { transition: transform 0.6s ease; } .pt-quadro:hover .cn-faixa { transform: scale(1.05); } }
+
+/* Texto que cai direto na madeira da mesa (telas largas) precisa ser claro */
+@media (min-width: 1024px) { .expansoes-titulo { color: #ffe3a0; text-shadow: 0 2px 6px #000; } .expansoes-intro { color: #f0deb4; text-shadow: 0 1px 4px #000; } }
 
 /* ---------- 7. Fim da página: o castelo ao anoitecer ---------- */
 .horizonte-reino { margin-top: 0; background: linear-gradient(180deg, rgba(23, 18, 58, 0) 0, #1d1a45 22%, #4d2f6b 52%, #b4576a 76%, #f0a35c 92%, #f6c37c); }
@@ -107,3 +121,21 @@
 .horizonte-reino::after { height: 1.4rem; background: linear-gradient(180deg, #2b1d10, #1a0e07); margin-top: -0.9rem; }
 body > footer { --pergaminho-escuro: #ecd9ae; color: #ecd9ae !important; background: linear-gradient(180deg, #1a0e07, #120904); font-size: 0.95rem !important; }
 body > footer a, body > footer button { color: #ffdf98 !important; }
+body > footer { box-shadow: 0 140px 0 #120904; }
+
+/* ---------- 8. Acertos pequenos ---------- */
+/* "+10 PR" que voa: ganhou uma placa, para ser lido em cima do papel e do mapa */
+.mx-voo { padding: 0.2rem 0.85rem 0.25rem; border-radius: 999px; background: linear-gradient(180deg, #5a3519, #2c170b); border: 1px solid #f0c46c; box-shadow: 0 6px 16px rgba(20, 8, 2, 0.5); color: #ffe9a3; text-shadow: none; }
+.hud-dock { transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s; }
+@media (min-width: 701px) { body.pt-longe-do-mapa .hud-dock:not(:focus-within) { transform: translate(-50%, 140%); opacity: 0; visibility: hidden; } }
+@media (max-width: 700px) {
+  #oraculo-container > .avatar-mago { width: 50px !important; height: 50px !important; font-size: 1.3rem !important; }
+  body:has(.pt-janela) #oraculo-container { visibility: hidden; }
+  #galeria-conquistas #grade-conquistas { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .hud-dock { transition: none; } }
+/* Tablet: os ícones da Crônica e do Atlas tinham sumido do topo, e o aviso do alfinete cobria o nome do reino */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .hud-acoes .btn-gotico .icone-gravura { width: 1.35rem; height: 1.35rem; margin: 0; }
+}
+@media (max-width: 1023.98px) { #lista-blocos.mm-trilha .mm-pino b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
