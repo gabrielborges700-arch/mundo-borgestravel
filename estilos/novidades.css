@@ -324,6 +324,10 @@
   text-shadow: 0 0 3px var(--cor-pergaminho), 0 0 2px var(--cor-pergaminho), 0 0 1px var(--cor-pergaminho);
   pointer-events: none;
 }
+/* Nome ao lado do ponto, quando embaixo ele encostaria num vizinho
+   ("rotulo" em dados/atlas-expansoes.js) */
+.atlas-ponto-nome-esquerda { top: 50%; left: auto; right: 100%; translate: -4px -50%; }
+.atlas-ponto-nome-direita { top: 50%; left: 100%; translate: 9px -25%; }
 /* No celular: os nomes encostariam uns nos outros (o nome aparece na ficha),
    os pontos ficam um pouco menores e a janela do Atlas perde um pouco da
    margem interna, para o mapa ficar maior. (O !important vence a margem

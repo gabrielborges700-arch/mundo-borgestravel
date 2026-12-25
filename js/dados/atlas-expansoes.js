@@ -11,6 +11,9 @@
  * LUGARES: um lugar novo vira um ponto novo no mapa. "juntar" põe a obra num
  * ponto que já existe (obras muito perto dividem o ponto, como Paris e
  * Chartres); "nome", junto com "juntar", troca o nome desse ponto.
+ * "rotulo": "esquerda" ou "direita" tira o nome de baixo do ponto e põe ao
+ * lado, quando ele encostaria num ponto vizinho (Gloucester e Londres; o
+ * Rio Ohio e o nome comprido de Nova York).
  *
  * Precisa carregar ANTES do atlas.js. Tirar esta linha do index.html
  * devolve o Atlas exatamente como era.
@@ -43,9 +46,9 @@ window.ATLAS_EXPANSOES = {
     { juntar: "pisa", nome: "Pisa e Florença", obras: ["florenca"] },
     { juntar: "londres", obras: ["saopaulo"] },
     { juntar: "paris", obras: ["meudon"] },
-    { juntar: "brooklyn", nome: "Nova York, Boston e Hartford", obras: ["boston", "hartford"] },
+    { juntar: "brooklyn", nome: "Nova York, Boston e Hartford", rotulo: "direita", obras: ["boston", "hartford"] },
     { id: "eddystone", nome: "Eddystone", lat: 50.18, lon: -4.27, regiao: "europa", obras: ["eddystone"] },
-    { id: "gloucester", nome: "Gloucester", lat: 51.86, lon: -2.24, regiao: "europa", obras: ["gloucester"] },
+    { id: "gloucester", nome: "Gloucester", lat: 51.86, lon: -2.24, regiao: "europa", rotulo: "esquerda", obras: ["gloucester"] },
     { id: "silverbridge", nome: "Rio Ohio", lat: 38.84, lon: -82.14, regiao: "americas", obras: ["silverbridge"] }
   ]
 };

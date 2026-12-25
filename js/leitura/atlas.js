@@ -107,6 +107,7 @@
       if (!ponto) return;
       ponto.obras = ponto.obras.concat(l.obras);
       if (l.nome) ponto.nome = l.nome;
+      if (l.rotulo) ponto.rotulo = l.rotulo;
     });
   }
 
@@ -247,7 +248,7 @@
           '<span class="atlas-ponto-simbolo" aria-hidden="true">' + (temMaravilha ? "★" : "☠") + '</span>' +
           (l.obras.length > 1 ? '<span class="atlas-ponto-num" aria-hidden="true">' + l.obras.length + '</span>' : "") +
           (temMaravilha && temErro ? '<span class="atlas-ponto-caveira" aria-hidden="true">☠</span>' : "") +
-          '<span class="atlas-ponto-nome" aria-hidden="true">' + l.nome + '</span></button>';
+          '<span class="atlas-ponto-nome' + (l.rotulo ? " atlas-ponto-nome-" + l.rotulo : "") + '" aria-hidden="true">' + l.nome + '</span></button>';
       });
     }
     mapa.innerHTML = html;
