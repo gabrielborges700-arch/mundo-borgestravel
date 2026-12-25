@@ -1,5 +1,5 @@
 /* =====================================================================
-   pintura-11-fotos.css — A ABERTURA E AS FAIXAS EM "QUASE FOTO"
+   pintura-11-fotos.css — A ABERTURA E AS FAIXAS (REINOS E JANELAS) EM "QUASE FOTO"
    Par do js/ambiente/cenas-fotos.js. A abertura tem três camadas do mesmo
    tamanho: o céu (que cresce devagar em volta do sol), a cena com o castelo
    e a vida por cima (pássaros, janelas acesas, brilho na água).
@@ -21,16 +21,22 @@
 .cf-reino image { opacity: 0; }
 .cf-reino.cf-pronta image { opacity: 1; }
 
+.cf-facho { mix-blend-mode: soft-light; opacity: 0.8; }
+
 @media (prefers-reduced-motion: no-preference) {
   .cf-abertura > svg { transition: opacity 0.7s ease; }
   .cf-reino image { transition: opacity 0.45s ease; }
   .cf-abertura.cf-pronta .cf-ceu { animation: cfCeu 46s ease-in-out infinite alternate; }
   .ex-abertura .cf-pronta .cf-cena { animation: cfChega 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; transform-origin: 50% 66%; }
   .cf-janela, .cf-luz { animation: cfJanela 4.6s ease-in-out infinite alternate; }
+  .cf-facho { animation: cfFacho 9s ease-in-out infinite alternate; }
+  .cf-pisca { animation-name: cfPisca; }
   .cf-janela-1 { animation-duration: 6.3s; animation-delay: -2.1s; }
   .cf-janela-2 { animation-duration: 3.7s; animation-delay: -1.2s; }
 }
 @keyframes cfCeu { from { transform: scale(1); } to { transform: scale(1.07); } }
 @keyframes cfChega { from { transform: scale(1.045); } to { transform: none; } }
 @keyframes cfJanela { from { opacity: 0.25; } to { opacity: 0.7; } }
+@keyframes cfFacho { from { transform: rotate(-5deg); opacity: 0.5; } to { transform: rotate(7deg); opacity: 1; } }
+@keyframes cfPisca { 0%, 55% { opacity: 0.05; } 100% { opacity: 1; } }
 html.ex-menos-movimento .cf-abertura *, html.ex-menos-movimento .cf-reino * { animation: none !important; transition: none !important; }

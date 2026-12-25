@@ -1,21 +1,23 @@
 /* =====================================================================
- * cenas-fotos.js — a ABERTURA e as FAIXAS DOS REINOS em "quase foto".
+ * cenas-fotos.js — a ABERTURA, as FAIXAS DOS REINOS e as FAIXAS DAS JANELAS em
+ * "quase foto".
  *
- * O castelo e os oito reinos foram montados em 3D e fotografados; as imagens
- * ficam em imagens/abertura/ e imagens/reinos/. Este arquivo troca os dois
- * desenhos por elas e põe por cima só a vida: pássaros, brilho e faíscas.
+ * O castelo, os oito reinos e as 16 janelas foram montados em 3D e fotografados;
+ * as imagens ficam em imagens/abertura/, imagens/reinos/ e imagens/janelas/. Este
+ * arquivo troca os desenhos por elas e põe por cima só a vida: pássaros, chamas,
+ * brilho e faíscas.
  *
- * As medidas são as mesmas dos desenhos (abertura 1600 x 900; faixa 1500 x 200),
- * então nada muda de lugar. Se uma imagem não carregar, volta o desenho.
+ * As medidas são as mesmas dos desenhos (abertura 1600 x 900; reino 1500 x 200;
+ * janela 1200 x 300), então nada muda de lugar. Se uma imagem não carregar, volta o desenho.
  *
  * Par do estilos/pintura-11-fotos.css. Para tirar: apague a linha deste
- * arquivo no index.html, e os desenhos do cenas.js e do cenas-reinos.js voltam.
+ * arquivo no index.html, e os desenhos do cenas.js e do cenas-reinos.js voltam (e os das janelas também).
  * ===================================================================== */
 (function () {
   "use strict";
   var C = window.cenasReino;
   if (!C || !C.pecas || !C.reino) return;
-  var V = "?fr=47", n = C.pecas.n, desenho = { abertura: C.abertura, reino: C.reino };
+  var V = "?fr=48", n = C.pecas.n, desenho = { abertura: C.abertura, reino: C.reino, faixa: C.faixa };
 
   // ---------- A abertura: deitada (computador e tablet) e em pé (celular) ----------
   // mini = a própria foto em miniatura, que segura a tela enquanto a grande chega
@@ -103,6 +105,70 @@
     if (q.raio) s += '<path class="cn-raio" fill="none" stroke="#f6ffd6" stroke-width="2.2" stroke-linejoin="round" opacity=".9" d="M702-4l-16 26 12 6-22 24 13 6-25 32 9 3-20 32M676 52l-26 12 5 9-18 16M689 58l20 20-6 14"/>';
     return '<svg class="cn-faixa cn-reino cn-reino-' + numero + ' cf-reino" data-cf="' + k + '" viewBox="' + x + ' 0 860 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs>' + defs +
       '</defs><image href="' + end + '" width="1500" height="200" preserveAspectRatio="none"/>' + s + "</svg>";
+  };
+  // ---------- As faixas no alto das janelas (e dos portais, da galeria e dos quadros) ----------
+  // luzes = [x, y, raio, cor], que respiram devagar; faiscas = [cor, quantas, de y, altura, tamanho]
+  // agua = reflexos [de x, largura, de y, altura]; brilhos = estrelinhas que piscam [x, y, tamanho]
+  var AZUL = "#a9d2ff", BRASA = "#ff9a3c", VELA = "#ffc46a";
+  var JANELAS = {
+    guilda: { luzes: [[762, 76, 60, "#fff4cf"]], agua: [0, 690, 244, 52], brilhos: [[748, 52, 9]] },
+    torre: { luzes: [[62, 135, 90, "#ffe2b0"], [1117, 52, 56, "#e6ecff"], [488, 168, 22, VELA], [542, 226, 30, VELA], [660, 190, 26, VELA]], faiscas: ["#ffe1b0", 16, 40, 200, 1.1] },
+    tesouro: { luzes: [[600, 100, 150, "#ffd57a"]], faiscas: ["#ffe9a6", 20, 20, 250, 1.4], brilhos: [[560, 110, 11], [640, 96, 9], [690, 122, 8], [520, 128, 7], [92, 122, 8], [206, 66, 7], [905, 94, 8], [1106, 124, 7]] },
+    sprint: { luzes: [[600, 150, 170, "#ffb15e"], [146, 92, 54, BRASA], [384, 100, 58, BRASA], [262, 196, 44, BRASA], [90, 236, 38, BRASA], [330, 268, 34, BRASA], [812, 92, 58, BRASA], [1052, 104, 54, BRASA], [930, 200, 46, BRASA], [1120, 238, 38, BRASA]], faiscas: ["#ffd9a0", 26, 20, 260, 1.4] },
+    infinita: { luzes: [[800, 100, 120, "#fff1c8"], [616, 20, 22, VELA], [636, 100, 22, VELA], [566, 178, 24, VELA], [300, 120, 24, VELA], [280, 160, 20, VELA], [948, 122, 24, VELA], [928, 160, 20, VELA]], faiscas: ["#ffffff", 14, 10, 90, 1] },
+    julgamento: { luzes: [[600, 107, 120, "#ffe6a8"]], faiscas: ["#ffe9c0", 14, 30, 230, 1.1], brilhos: [[600, 22, 9], [482, 152, 7], [716, 152, 7]] },
+    supremo: { luzes: [[600, 107, 130, "#ffc070"], [150, 200, 92, BRASA], [318, 200, 92, BRASA], [882, 200, 92, BRASA], [1050, 200, 92, BRASA]], faiscas: ["#ffb060", 34, 60, 190, 1.5] },
+    obra: { luzes: [[120, 40, 260, "#ffe0a0"]] },
+    diario: { luzes: [[370, 178, 64, VELA], [828, 188, 58, VELA], [882, 218, 44, VELA], [648, 58, 48, "#dfe8ff"]], faiscas: ["#ffe2ac", 14, 60, 200, 1.1] },
+    atlas: { luzes: [[612, 98, 110, "#fff3cc"], [874, 52, 44, "#fff6d0"]], agua: [0, 1200, 200, 94], aves: [560, 60, 0.8], facho: [874, 52] },
+    certificado: { luzes: [[88, 48, 62, "#c9a6ff"], [196, 98, 74, "#ffe3a0"], [370, 52, 56, AZUL], [832, 52, 56, AZUL], [1008, 104, 74, "#ffe3a0"], [1114, 46, 56, "#ffa8d8"], [318, 246, 30, VELA], [890, 246, 30, VELA]], faiscas: ["#fff0c0", 26, 10, 200, 1.4] },
+    aula: { luzes: [[1085, 196, 50, VELA]], faiscas: ["#fff3d0", 14, 30, 200, 1] },
+    arauto: { luzes: [[600, 60, 130, "#fff2c4"]], brilhos: [[718, 74, 9]] },
+    album: { faiscas: ["#f3c8ff", 18, 20, 240, 1.2], brilhos: [[150, 70, 12], [300, 46, 9], [905, 52, 11], [1040, 96, 13], [220, 190, 9], [1120, 210, 9]] },
+    bestiario: { luzes: [[306, 128, 100, BRASA], [894, 128, 100, BRASA], [420, 154, 34, "#ffd23a"], [597, 130, 34, "#ff5a3a"], [776, 174, 34, "#5af0d8"]], faiscas: ["#ffb060", 22, 60, 170, 1.2] },
+    pausa: { luzes: [[600, 236, 96, BRASA], [440, 220, 74, "#ff9a50"], [818, 62, 64, "#dfe8ff"]], faiscas: ["#ffb566", 16, 150, 90, 1.2] }
+  };
+  // a foto só é buscada quando a faixa está chegando na tela (os portais ficam lá embaixo da página)
+  function quandoPerto(id, fazer) {
+    setTimeout(function () {
+      var faixa = document.querySelector('[data-cf="' + id + '"]');
+      if (!faixa) return;
+      if (!window.IntersectionObserver) return fazer(faixa);
+      var olho = new IntersectionObserver(function (vistas) {
+        if (!vistas.some(function (v) { return v.isIntersecting; })) return;
+        olho.disconnect();
+        fazer(faixa);
+      }, { rootMargin: "350px 0px" });
+      olho.observe(faixa);
+    }, 0);
+  }
+  C.faixa = function (nome) {
+    var q = JANELAS[nome];
+    if (!q) return desenho.faixa(nome);
+    var k = C.novoId(), r = C.pecas.sorteio(41), cores = [], defs = "", s = "", obra = nome === "obra", end = "imagens/janelas/" + nome + ".webp" + V;
+    quandoPerto(k, function (faixa) {
+      faixa.querySelector("image").setAttribute("href", end);
+      espera(k, [end], function () { return desenho.faixa(nome); });
+    });
+    if (q.facho) { // o facho do farol, que varre devagar
+      defs += '<linearGradient id="' + k + 'f" x1="1" x2="0"><stop offset="0" stop-color="#fff6cf" stop-opacity=".75"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></linearGradient>';
+      s += '<path class="cf-facho" style="transform-origin:' + q.facho[0] + "px " + q.facho[1] + 'px" fill="url(#' + k + 'f)" d="M' + q.facho[0] + " " + (q.facho[1] - 5) + "L" + (q.facho[0] - 520) + " " + (q.facho[1] - 44) + "v72L" + q.facho[0] + " " + (q.facho[1] + 5) + 'z"/>';
+    }
+    (q.luzes || []).forEach(function (l, j) {
+      var c = cores.indexOf(l[3]);
+      if (c < 0) { c = cores.push(l[3]) - 1; defs += halo(k + "l" + c, l[3]); }
+      s += '<circle class="cf-luz cf-janela-' + (j % 3) + '" cx="' + l[0] + '" cy="' + l[1] + '" r="' + l[2] + '" fill="url(#' + k + "l" + c + ')"/>';
+    });
+    if (q.agua) {
+      var o = ""; for (var i = 0; i < 54; i++) o += "M" + n(q.agua[0] + r() * q.agua[1]) + " " + n(q.agua[2] + r() * q.agua[3]) + "h" + n(6 + r() * 20);
+      s += '<path class="cn-brilho" fill="none" stroke="#f4f7ee" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round" d="' + o + '"/>';
+    }
+    if (q.aves) s += '<g transform="translate(' + q.aves[0] + " " + q.aves[1] + ") scale(" + q.aves[2] + ')"><g class="cn-aves" fill="none" stroke="#3d4a52" stroke-width="2.2" stroke-linecap="round"><path d="M0 26q8-9 15 0q7-9 16-1"/><path d="M38 8q6-7 12 0q6-7 13-1"/><path d="M-26 0q5-6 10 0q5-6 11-1"/></g></g>';
+    (q.brilhos || []).forEach(function (b, j) { var t = b[2], u = n(t * 0.14); s += '<path class="cf-luz cf-pisca cf-janela-' + (j % 3) + '" fill="#fff8dc" d="M' + b[0] + " " + (b[1] - t) + "l" + u + " " + n(t * 0.86) + " " + n(t * 0.86) + " " + u + " " + n(-t * 0.86) + " " + u + " -" + u + " " + n(t * 0.86) + " -" + u + " " + n(-t * 0.86) + " " + n(-t * 0.86) + " -" + u + " " + n(t * 0.86) + " -" + u + 'z"/>'; });
+    if (q.faiscas) s += '<g fill="' + q.faiscas[0] + '">' + faiscas(r, q.faiscas[1], 0, 1200, q.faiscas[2], q.faiscas[3], q.faiscas[4]) + "</g>";
+    // a prancheta aparece sempre inteira: a foto da mesa continua para os lados
+    return '<svg class="cn-faixa cn-faixa-' + nome + ' cf-reino" data-cf="' + k + '" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid ' + (obra ? "meet" : "slice") + '" aria-hidden="true" focusable="false"><defs>' + defs +
+      '</defs><image ' + (obra ? 'x="-900" width="3000"' : 'width="1200"') + ' height="300" preserveAspectRatio="none"/>' + s + "</svg>";
   };
 
 })();
