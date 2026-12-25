@@ -96,6 +96,20 @@
     { id: "taipei", nome: "Taipé", lat: 25.03, lon: 121.56, regiao: "africaAsia", obras: ["taipei"] }
   ];
 
+  // ---------- Obras das Expansões do Reino (js/dados/atlas-expansoes.js) ----------
+  // Sem aquele arquivo, o Atlas fica exatamente como era.
+  var EXTRA = window.ATLAS_EXPANSOES;
+  if (EXTRA) {
+    Object.keys(EXTRA.obras || {}).forEach(function (id) { if (!OBRAS[id]) OBRAS[id] = EXTRA.obras[id]; });
+    (EXTRA.lugares || []).forEach(function (l) {
+      if (!l.juntar) { LUGARES.push(l); return; }
+      var ponto = LUGARES.filter(function (x) { return x.id === l.juntar; })[0];
+      if (!ponto) return;
+      ponto.obras = ponto.obras.concat(l.obras);
+      if (l.nome) ponto.nome = l.nome;
+    });
+  }
+
   // ---------- Os recortes do mapa (oeste, leste, norte, sul em graus) ----------
   var VISTAS = {
     mundo: { nome: "🌍 Mundo", oeste: -180, leste: 180, norte: 84, sul: -58 },
@@ -112,6 +126,14 @@
       if (/^E\./.test(runa)) return typeof runaNegraFoiLida === "function" && runaNegraFoiLida(runa);
       return typeof obterRunasLidas === "function" && obterRunasLidas().indexOf(runa) >= 0;
     } catch (e) { return false; }
+  }
+  // Obra das expansões: "lida" quando a criança já abriu o card da Torre ou o capítulo do Manual
+  function obraLida(o) {
+    try {
+      if (o.torre) return !!(window.torreEras && window.torreEras.estado().lidos[o.torre.card]);
+      if (o.guilda) return !!(window.guildaPeritos && window.guildaPeritos.capituloLido(o.guilda));
+    } catch (e) { return false; }
+    return runaLida(o.runa);
   }
   function lugarDaObra(obraId) {
     for (var i = 0; i < LUGARES.length; i++) if (LUGARES[i].obras.indexOf(obraId) >= 0) return LUGARES[i];
@@ -152,13 +174,15 @@
       return '<button type="button" class="atlas-aba" data-vista="' + id + '" aria-pressed="false">' + VISTAS[id].nome + '</button>';
     }).join("");
 
-    var totalLidas = Object.keys(OBRAS).filter(function (id) { return runaLida(OBRAS[id].runa); }).length;
+    // a contagem é só das obras das runas (as das expansões têm o progresso delas)
+    var dasRunas = Object.keys(OBRAS).filter(function (id) { return OBRAS[id].runa; });
+    var totalLidas = dasRunas.filter(function (id) { return runaLida(OBRAS[id].runa); }).length;
 
     painel.innerHTML =
       '<button id="fechar-modal-atlas" aria-label="Fechar o Atlas" class="btn-gotico js-botao-fechar">✕</button>' +
       '<h2 id="atlas-titulo" class="font-display js-sem-margem-topo" tabindex="-1">🗺️ Atlas das Maravilhas</h2>' +
-      '<p class="atlas-intro">As obras de verdade que aparecem nas runas. <span class="atlas-legenda"><span class="atlas-leg-maravilha">★ maravilha</span> <span class="atlas-leg-erro">☠ erro famoso (Ilha)</span></span></p>' +
-      '<p class="atlas-contagem">Você já leu as runas de ' + totalLidas + ' de ' + Object.keys(OBRAS).length + ' obras.</p>' +
+      '<p class="atlas-intro">As obras de verdade que aparecem nas runas' + (EXTRA ? ", na Torre das Eras e na Guilda dos Peritos" : "") + '. <span class="atlas-legenda"><span class="atlas-leg-maravilha">★ maravilha</span> <span class="atlas-leg-erro">☠ erro famoso</span></span></p>' +
+      '<p class="atlas-contagem">Você já leu as runas de ' + totalLidas + ' de ' + dasRunas.length + ' obras.</p>' +
       '<div class="atlas-abas" role="group" aria-label="Escolha a região do mapa">' + abas + '</div>' +
       '<div class="atlas-mapa-moldura"><div class="atlas-mapa"></div></div>' +
       '<div class="atlas-ficha" aria-live="polite"><p class="atlas-ficha-vazia">Toque numa região e depois num ponto do mapa para ver a obra.</p></div>' +
@@ -215,7 +239,7 @@
         var obras = l.obras.map(function (id) { return OBRAS[id]; });
         var temMaravilha = obras.some(function (o) { return o.tipo === "maravilha"; });
         var temErro = obras.some(function (o) { return o.tipo === "erro"; });
-        var todasLidas = obras.every(function (o) { return runaLida(o.runa); });
+        var todasLidas = obras.every(obraLida);
         var classe = "atlas-ponto " + (temMaravilha ? "atlas-ponto-maravilha" : "atlas-ponto-erro") + (todasLidas ? " lido" : "");
         var rotulo = l.nome + ": " + obras.map(function (o) { return o.nome; }).join(", ") + (temErro ? " (tem erro famoso)" : "") + (todasLidas ? ", já lida" : "");
         html += '<button type="button" class="' + classe + '" data-lugar="' + l.id + '" style="left:' + pct((l.lon - vista.oeste) / largura * 100) +
@@ -252,14 +276,18 @@
     ficha.innerHTML = obraIds.map(function (id) {
       var o = OBRAS[id];
       if (!o) return "";
-      var lida = runaLida(o.runa);
+      var lida = obraLida(o);
       var erro = o.tipo === "erro";
+      var botao = o.torre
+        ? '<button type="button" class="btn-gotico atlas-ler" data-torre="' + o.torre.andar + '" data-card="' + o.torre.card + '">⏳ Ver no Andar ' + o.torre.andar + ' da Torre das Eras</button>'
+        : o.guilda
+          ? '<button type="button" class="btn-gotico atlas-ler" data-guilda="' + o.guilda + '">📖 Ler no Manual do Perito, ' + o.guilda + '</button>'
+          : '<button type="button" class="btn-gotico atlas-ler" data-runa="' + o.runa + '">' + (erro ? "☠ Ler a runa negra " : "📜 Ler a runa ") + o.runa + '</button>';
       return '<article class="atlas-obra ' + (erro ? "atlas-obra-erro" : "atlas-obra-maravilha") + '">' +
         '<h3 class="font-display">' + (erro ? "☠ " : "★ ") + o.nome + '</h3>' +
         '<p class="atlas-obra-onde">' + o.onde + ' · ' + o.quando + '</p>' +
         '<p class="atlas-obra-frase">' + o.frase + '</p>' +
-        '<button type="button" class="btn-gotico atlas-ler" data-runa="' + o.runa + '">' + (erro ? "☠ Ler a runa negra " : "📜 Ler a runa ") + o.runa + '</button>' +
-        (lida ? ' <span class="atlas-obra-lida">✓ você já leu</span>' : "") +
+        botao + (lida ? ' <span class="atlas-obra-lida">✓ você já leu</span>' : "") +
         '</article>';
     }).join("");
     ficha.onclick = function (evento) {
@@ -267,6 +295,16 @@
       if (!botao) return;
       var runa = botao.getAttribute("data-runa");
       fecharAtlas();
+      var andar = Number(botao.getAttribute("data-torre"));
+      if (andar && window.torreEras) {
+        // andar ainda trancado: abre a Torre no térreo (não se pula andar)
+        if (window.torreEras.andarAberto(andar)) window.torreEras.abrirCard(andar, botao.getAttribute("data-card"));
+        else window.torreEras.abrir();
+        return;
+      }
+      var cap = botao.getAttribute("data-guilda");
+      if (cap && window.guildaPeritos) { window.guildaPeritos.abrirManual(cap); return; }
+      if (!runa) return;
       if (/^E\./.test(runa)) { if (typeof abrirModalRunaNegra === "function") abrirModalRunaNegra(runa); }
       else if (typeof abrirModalRuna === "function") abrirModalRuna(runa);
     };
