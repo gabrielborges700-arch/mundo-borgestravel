@@ -130,6 +130,7 @@
     tela.setAttribute("aria-label", "Abertura do Mundo Borgestrável");
     var icone = (document.getElementById("brasao-avatar") || {}).textContent || "🪨";
     tela.innerHTML =
+      (window.cenasReino ? window.cenasReino.abertura() : "") + // a paisagem (cenas.js)
       '<div class="ex-abertura-rolo" aria-hidden="true"></div>' +
       '<div class="ex-abertura-miolo">' +
         '<span class="ex-abertura-selo" aria-hidden="true"><span></span></span>' +
@@ -137,7 +138,7 @@
         '<h2 class="ex-abertura-titulo font-display">Mundo Borgestrável</h2>' +
         '<p class="ex-abertura-sub">O Reino das Super Estruturas</p>' +
         '<div class="ex-abertura-acoes"></div>' +
-        '<p class="ex-abertura-dica">Toque em qualquer lugar para desenrolar o mapa</p>' +
+        '<p class="ex-abertura-dica">Toque em qualquer lugar para abrir o mapa</p>' +
       "</div>";
     tela.querySelector(".ex-abertura-selo span").textContent = icone;
     var acoes = tela.querySelector(".ex-abertura-acoes");

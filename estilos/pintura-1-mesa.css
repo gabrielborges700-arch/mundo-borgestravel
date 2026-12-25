@@ -1,0 +1,222 @@
+/* =====================================================================
+   pintura-1-mesa.css — A MESA DO ENGENHEIRO (visual novo, parte 1)
+   A ideia do site inteiro: um mapa pintado à aquarela, aberto em cima de
+   uma mesa de madeira escura. Este arquivo cuida da mesa, da carta, do
+   cabeçalho e da barra dos reinos. Vem depois de TODOS os outros estilos.
+   Tirar o <link> volta ao visual anterior.
+   Seções: 1. Tintas  2. Mesa  3. Carta  4. Lugares  5. Noite  6. Cabeçalho
+           7. Barra dos reinos  8. Página embaixo do mapa  9. Celular
+   ===================================================================== */
+
+/* ---------- 1. Tintas ---------- */
+:root {
+  --pt-mesa: url("../imagens/mesa-madeira.webp");
+  --pt-carta: url("../imagens/mapa-pintado.webp");
+  --pt-couro: linear-gradient(180deg, #3d2513 0%, #26160a 58%, #190d05 100%);
+  --pt-filete: linear-gradient(90deg, transparent, #8a6a2a 8%, #f0d58a 50%, #8a6a2a 92%, transparent);
+  --pt-luz-vela: rgba(255, 196, 104, 0.2);
+}
+
+/* ---------- 2. Mesa (computador) ---------- */
+@media (min-width: 1024px) {
+  html, body { background-color: #22130a; }
+  body.palco-largo .fundo-magico-fixo {
+    background-color: #22130a;
+    background-image:
+      radial-gradient(ellipse 70% 60% at 50% 38%, rgba(255, 190, 110, 0.17), transparent 70%),
+      var(--pt-mesa);
+    background-size: auto, 880px 880px;
+    background-repeat: no-repeat, repeat;
+  }
+  body.palco-largo .fundo-magico-fixo::before { display: none; }
+  body.palco-largo .fundo-magico-fixo::after {
+    background: radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(8, 3, 0, 0.62) 100%);
+  }
+  body.palco-largo .fundo-magico-fixo .ornamento-lua, body.palco-largo .fundo-magico-fixo > svg, body.palco-largo .fundo-magico-fixo > img { opacity: 0.12; }
+
+  body.palco-largo .mm-palco {
+    background: none; box-shadow: none; overflow: hidden;
+    margin-top: 0; padding: 0;
+  }
+  .mm-palco::before { background: none; }
+  .mm-palco::after { opacity: 0; }
+
+  /* ---------- 3. Carta pintada ---------- */
+  body.palco-largo .mm-palco > .mapa-reino-grid.mm-mapa {
+    width: min(97%, calc((max(520px, var(--palco-altura)) - 18px) * 1.6));
+    filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.55)) drop-shadow(0 18px 26px rgba(0, 0, 0, 0.62));
+  }
+  .mm-terreno { background: #ead9ae var(--pt-carta) center / 100% 100% no-repeat; border-radius: 3px; }
+  .mm-terreno .mm-mar, .mm-terreno .mm-ilha-terra { fill: transparent; }
+  .mm-terreno .mm-ilha-terra { stroke-width: 2.4; }
+  .mm-terreno .mm-envelhecido circle { opacity: 0.7; }
+  .mm-terreno .mm-vinco-claro { stroke: rgba(255, 251, 240, 0.34); }
+  .mm-terreno .mm-rumos { opacity: 0.55; }
+  .mm-terreno .mm-linha-agua { stroke: rgba(20, 62, 78, 0.55); stroke-width: 1.3; }
+  .mm-terreno .mm-costa { stroke: rgba(66, 40, 18, 0.8); stroke-width: 2.6; }
+  .mm-terreno .mm-onda-mar { stroke: rgba(240, 250, 246, 0.75); }
+  .mm-terreno .mm-rio-margem { stroke: rgba(50, 62, 54, 0.6); stroke-width: 17; }
+  .mm-terreno .mm-rio { stroke: #79b3bd; stroke-width: 13; }
+  .mm-terreno .mm-rio-brilho { stroke: rgba(255, 255, 255, 0.75); stroke-width: 2.2; }
+  .mm-terreno .mm-montanha { fill: #d9c7a4; stroke-width: 2; }
+  .mm-terreno .mm-montanha-sombra { fill: #6d5a5c; opacity: 0.55; }
+  .mm-terreno .mm-montanha-hachura { opacity: 0.55; }
+  .mm-terreno .mm-neve { fill: #fffdf6; }
+  .mm-terreno .mm-arvore { fill: #587a3a; stroke: rgba(33, 42, 16, 0.85); stroke-width: 1.8; }
+  .mm-terreno .mm-arvore:nth-of-type(3n) { fill: #6f8e42; }
+  .mm-terreno .mm-arvore-sombra { fill: rgba(20, 34, 10, 0.4); }
+  .mm-terreno .mm-estrada-leito { stroke: rgba(246, 230, 188, 0.85); stroke-width: 17; }
+  .mm-terreno .mm-estrada-seg { stroke: rgba(98, 58, 28, 0.85); }
+  .mm-terreno .mm-moldura-graus { stroke: #3a2110; }
+}
+.mm-montanha-sombra { fill: rgba(80, 58, 50, 0.35); }
+
+/* ---------- 6. Cabeçalho: uma peça só, de couro com filete de ouro ---------- */
+@media (min-width: 768px) {
+  body.palco-largo .barra-navegacao {
+    align-items: center; padding: 0.45rem 1rem 0.5rem; gap: 1rem;
+    background: var(--pt-couro);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 226, 160, 0.22);
+    pointer-events: auto;
+  }
+  body.palco-largo .barra-navegacao::after {
+    display: block; content: ""; position: absolute; left: 0; right: 0; top: auto; bottom: 0; height: 2px;
+    background: var(--pt-filete); box-shadow: 0 0 10px rgba(240, 200, 110, 0.45); pointer-events: none;
+  }
+  body.palco-largo .hud-brasao, body.palco-largo .hud-jogador { background: none; border: 0; box-shadow: none; padding: 0; }
+  body.palco-largo .hud-brasao { gap: 0.75rem; }
+  .hud-brasao-selo { width: 50px; height: 50px; }
+}
+
+@media (min-width: 1024px) {
+  /* enfeites de tinta (rosa, lua, Órion, dragão) eram do papel: em cima da madeira não fazem sentido */
+  body.palco-largo .fundo-magico-fixo, body.palco-largo .fundo-magico-fixo::before, body.palco-largo .fundo-magico-fixo::after { --ceu-dragao: none; }
+  body.palco-largo .vida-rosa, body.palco-largo .vida-serpente, body.palco-largo .vida-barco,
+  body.palco-largo .fundo-magico-fixo .lua, body.palco-largo .fundo-magico-fixo .estrela { display: none; }
+  body.palco-largo .vida-nuvem { display: none; }
+
+  /* ---------- 4. Lugares ---------- */
+  .mm-mapa .mm-nome {
+    font-size: clamp(0.86rem, 1.12vw, 1.12rem); padding: 0.42rem 0.4rem 0.78rem; border-width: 0 20px;
+    margin-top: -0.3rem; max-width: 215%; line-height: 1.05;
+    filter: drop-shadow(0 2px 1px rgba(43, 22, 8, 0.45)) drop-shadow(0 7px 8px rgba(43, 22, 8, 0.3));
+  }
+  .mm-mapa > [data-bloco-id="bloco6"] .mm-nome { left: -14%; }
+  .mm-mapa .mm-nome small { font-size: 0.56rem; margin-bottom: 0.12rem; }
+  .mm-mapa > .tile-reino .mm-ilustra { filter: drop-shadow(1px 2px 0 rgba(43, 22, 8, 0.35)) drop-shadow(7px 9px 7px rgba(43, 22, 8, 0.38)); }
+  .mm-mapa > .tile-reino.estado-nao-iniciado .mm-ilustra { filter: sepia(0.18) saturate(0.86) drop-shadow(7px 9px 7px rgba(43, 22, 8, 0.32)); }
+  .mm-nevoa i { background: radial-gradient(closest-side, rgba(255, 252, 244, 0.62), rgba(255, 252, 244, 0.22) 60%, transparent); }
+  .mm-mapa > .tile-reino .tile-estado {
+    background: linear-gradient(180deg, #43290f, #261508); border-color: #c9a14a; padding: 0.12rem 0.6rem;
+    box-shadow: 0 2px 5px rgba(43, 22, 8, 0.45);
+  }
+
+  /* ---------- 5. Noite: a página inteira escurece junto com a carta ---------- */
+  .rr-veu-carta { border-radius: 3px; }
+  /* a vela acesa perto do título: o véu da noite abre ali e o nome do mapa continua legível */
+  [data-hora-reino="noite"] .rr-veu-carta { -webkit-mask-image: radial-gradient(ellipse 27% 25% at 18% 10%, rgba(0, 0, 0, 0.22), #000); mask-image: radial-gradient(ellipse 27% 25% at 18% 10%, rgba(0, 0, 0, 0.22), #000); }
+  [data-clima-reino="vento"] .rr-veu-pagina::before, [data-clima-reino="neblina"] .rr-veu-pagina::before,
+  [data-clima-reino="chuva"] .rr-veu-pagina::before, [data-clima-reino="tempestade"] .rr-veu-pagina::before { display: none; }
+  [data-clima-reino="vento"] .rr-veu-carta::before { filter: brightness(3); opacity: 0.5; }
+  [data-hora-reino="amanhecer"] .rr-veu-carta { background-color: rgba(240, 150, 120, 0.2); }
+  [data-hora-reino="entardecer"] .rr-veu-carta { background: linear-gradient(250deg, rgba(255, 170, 60, 0.34), rgba(190, 80, 40, 0.24)); }
+  [data-hora-reino="noite"] .rr-veu-carta {
+    background:
+      radial-gradient(circle at 84% 12%, rgba(214, 226, 255, 0.34), transparent 24%),
+      linear-gradient(160deg, rgba(16, 26, 82, 0.62), rgba(10, 18, 60, 0.72));
+  }
+  [data-hora-reino="noite"] .rr-veu-pagina { background-color: rgba(6, 8, 34, 0.42); }
+  [data-hora-reino="noite"] .mm-mapa > .tile-reino .mm-ilustra { filter: brightness(0.86) saturate(0.85) drop-shadow(0 0 14px rgba(255, 200, 110, 0.35)) drop-shadow(6px 9px 8px rgba(4, 6, 30, 0.6)); }
+  [data-hora-reino="noite"] .mm-mapa > .tile-reino.estado-nao-iniciado .mm-ilustra { filter: brightness(0.74) saturate(0.6) drop-shadow(6px 9px 8px rgba(4, 6, 30, 0.6)); }
+  [data-hora-reino="noite"] .mm-nevoa i { background: radial-gradient(closest-side, rgba(170, 186, 226, 0.4), transparent); }
+}
+
+/* ---------- 7. Barra dos reinos: pedras lapidadas numa régua de couro ---------- */
+@media (min-width: 768px) {
+  .hud-dock { background: var(--pt-couro); border-color: rgba(201, 161, 74, 0.85); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 230, 170, 0.25), inset 0 0 0 3px rgba(0, 0, 0, 0.22); padding: 0.35rem 1rem; }
+}
+
+/* ---------- 4b. Julgamentos: selos de cera ao lado do contador do reino ---------- */
+@media (min-width: 1024px) {
+  .mm-mapa > .tile-reino > .btn-gotico.botao-julgamento-reino {
+    position: absolute; left: 50%; top: auto; bottom: -4px; transform: none; margin: 0 0 0 36px !important;
+    width: 34px !important; height: 34px; min-height: 0; max-width: none; padding: 0 !important; font-size: 0 !important;
+    border: 0 !important; border-radius: 47% 53% 50% 50% / 52% 48% 54% 46%; opacity: 1 !important; overflow: visible;
+    background: radial-gradient(circle at 34% 28%, #e2574c 0 8%, #b3261e 34%, #7a1212 72%, #560a0a 100%);
+    box-shadow: inset 0 0 0 3px rgba(80, 8, 8, 0.45), inset 0 2px 3px rgba(255, 190, 170, 0.45), 0 3px 5px rgba(43, 22, 8, 0.55);
+    transition: transform 0.18s ease;
+  }
+  .mm-mapa > .tile-reino > .btn-gotico.botao-julgamento-reino ~ .btn-gotico.botao-julgamento-reino { margin-left: 74px !important; }
+  .mm-mapa > .tile-reino > .btn-gotico.botao-julgamento-reino::before {
+    content: ""; position: absolute; inset: 7px; opacity: 1; border: 0; box-shadow: none; transform: none;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffe3b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z'/%3E%3C/svg%3E");
+  }
+  .mm-mapa > .tile-reino > .btn-gotico.botao-julgamento-reino::after { display: none; }
+  .mm-mapa > .tile-reino > .btn-gotico.selo-supremo::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffd98a' stroke='%23ffd98a' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-6 1-10z'/%3E%3C/svg%3E");
+  }
+  .mm-mapa > .tile-reino > .btn-gotico.selo-julgamento-feito, .mm-mapa > .tile-reino > .btn-gotico.selo-supremo-feito {
+    background: radial-gradient(circle at 34% 28%, #fff0bd 0 8%, #dcb04a 34%, #a57520 72%, #7a5312 100%);
+    box-shadow: inset 0 0 0 3px rgba(110, 70, 10, 0.4), inset 0 2px 3px rgba(255, 250, 220, 0.7), 0 3px 5px rgba(43, 22, 8, 0.55);
+  }
+  .mm-mapa > .tile-reino > .btn-gotico.selo-julgamento-feito::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a2c08' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l5 5L20 6'/%3E%3C/svg%3E");
+  }
+  .mm-mapa > .tile-reino > .btn-gotico.selo-supremo-feito::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234a2c08' stroke='%234a2c08' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M3 18h18M3 7l4 5 5-8 5 8 4-5-2 9H5z'/%3E%3C/svg%3E");
+  }
+  .mm-mapa > .tile-reino > .btn-gotico.botao-julgamento-reino:hover { transform: scale(1.14); }
+  .mm-mapa > .tile-reino > .btn-gotico.botao-julgamento-reino:focus-visible { outline: 3px solid #fff1c9; outline-offset: 2px; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .mm-mapa > .tile-reino > .btn-gotico.selo-julgamento, .mm-mapa > .tile-reino > .btn-gotico.selo-supremo { animation: ptSeloChama 2.4s ease-in-out infinite; }
+}
+@keyframes ptSeloChama { 0%, 100% { filter: drop-shadow(0 0 1px rgba(255, 214, 120, 0.4)); } 50% { filter: drop-shadow(0 0 8px rgba(255, 206, 96, 1)); } }
+
+/* ---------- 9. Celular: capa ilustrada, trilha pintada e selos ---------- */
+@media (max-width: 767.98px) {
+  body.palco-ativo.pt-capa .hero-principal, body.palco-ativo.pt-capa .hero-principal.hero-compacto {
+    display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 0; text-align: center;
+    margin: 0; padding: 1.15rem 0.9rem 0.95rem; border: 0; border-radius: 0; overflow: hidden; background: #3f2a63;
+    box-shadow: 0 6px 16px rgba(43, 22, 8, 0.45), inset 0 -3px 0 #c9a14a;
+  }
+  .pt-capa .hero-principal::before, .pt-capa .hero-principal::after, .pt-capa .hero-emblema-container { display: none !important; }
+  body.palco-ativo.pt-capa .vitral-hero-fundo { opacity: 1; background: none; inset: 0; filter: none; }
+  .pt-capa .vitral-hero-fundo::before, .pt-capa .vitral-hero-fundo::after { display: none; }
+  .pt-capa .vitral-hero-fundo .cn-abertura { inset: auto -4% -34px; width: 108%; height: calc(100% + 34px); }
+  .pt-capa .hero-principal > :not(.vitral-hero-fundo) { position: relative; z-index: 2; }
+  .pt-capa .hero-titulo { width: 100%; margin: 0 0 148px; }
+  .pt-capa .hero-titulo-linha1 {
+    font-family: var(--font-unicase, "Cinzel", serif); font-weight: 700; font-size: clamp(1.7rem, 8.4vw, 2.5rem) !important; line-height: 1.05; letter-spacing: 0;
+    background: linear-gradient(180deg, #fffbe8 8%, #ffe6a3 50%, #eab552 88%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    text-shadow: none; filter: drop-shadow(0 1px 0 rgba(58, 22, 30, 0.9)) drop-shadow(0 3px 10px rgba(20, 8, 30, 0.7));
+  }
+  body.palco-ativo.pt-capa .hero-principal .hero-titulo-linha2 { display: block; margin-top: 0.25rem; font-size: 0.66rem; letter-spacing: 0.24em; color: #ffeccb; -webkit-text-fill-color: #ffeccb; background: none; text-shadow: 0 1px 6px rgba(20, 8, 30, 0.95); }
+  body.palco-ativo.pt-capa .hero-acoes { width: 100%; flex-wrap: nowrap; justify-content: center; gap: 0.5rem; }
+  body.palco-ativo.pt-capa .hero-acoes .btn-gotico { flex: 1 1 0; min-width: 0; padding: 0.6rem 0.4rem; letter-spacing: 0.03em; white-space: nowrap; }
+  .pt-capa .hero-principal .mx-missao { margin-top: 0.6rem; }
+
+  /* a trilha corre por um campo pintado à aquarela */
+  #lista-blocos.mm-trilha > .mm-no > .botao-julgamento-reino { min-height: 40px; }
+}
+@media (max-width: 1023.98px) {
+  #lista-blocos.mm-trilha { isolation: isolate; }
+  #lista-blocos.mm-trilha::before {
+    content: ""; position: absolute; z-index: -1; top: -1.2rem; bottom: -1.5rem; left: calc(50% - 50vw); width: 100vw; pointer-events: none;
+    background: url("../imagens/trilha-pintada.webp") 50% 0 / max(100%, 560px) auto repeat-y;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 70px, #000 calc(100% - 90px), transparent); mask-image: linear-gradient(180deg, transparent, #000 70px, #000 calc(100% - 90px), transparent);
+  }
+  [data-hora-reino="entardecer"] #lista-blocos.mm-trilha::before { background-image: linear-gradient(rgba(214, 120, 50, 0.24), rgba(190, 80, 40, 0.24)), url("../imagens/trilha-pintada.webp"); }
+  [data-hora-reino="noite"] #lista-blocos.mm-trilha::before { background-image: linear-gradient(rgba(16, 24, 76, 0.66), rgba(12, 20, 64, 0.7)), url("../imagens/trilha-pintada.webp"); }
+  #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) .cabecalho-identidade { background: linear-gradient(180deg, #fffaea, #f8ecca); border-color: rgba(59, 36, 18, 0.5); border-radius: 10px; box-shadow: 0 2px 0 rgba(59, 36, 18, 0.28), 0 8px 18px rgba(43, 22, 8, 0.3); }
+  .mm-trilha .mm-ilustra { filter: drop-shadow(1px 2px 0 rgba(43, 22, 8, 0.3)) drop-shadow(4px 7px 6px rgba(43, 22, 8, 0.35)); }
+  .mm-trilha-leito { stroke: rgba(250, 236, 200, 0.92); stroke-width: 15; }
+
+  /* Julgamentos: duas fitas pequenas, na cor do lacre, no lugar dos dois tijolos */
+  #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) > .btn-gotico.botao-julgamento-reino {
+    padding: 0.5rem 0.8rem; font-size: 0.68rem !important; line-height: 1.2; letter-spacing: 0.05em; border-radius: 999px; opacity: 1 !important; text-wrap: balance;
+    background: linear-gradient(180deg, #a92a22, #701212); border: 1px solid #f0c46c !important; color: #fff1d0; box-shadow: 0 5px 12px rgba(43, 22, 8, 0.35), inset 0 1px 0 rgba(255, 210, 180, 0.35);
+  }
+  #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) > .btn-gotico.selo-julgamento-feito, #lista-blocos.mm-trilha > .mm-no:not(.mm-aberto) > .btn-gotico.selo-supremo-feito { background: linear-gradient(180deg, #f3dc9c, #cfa04a); color: #3a2208; border-color: #8a6018 !important; text-shadow: none; }
+  #lista-blocos.mm-trilha > .mm-no > .btn-gotico.botao-julgamento-reino::before, #lista-blocos.mm-trilha > .mm-no > .btn-gotico.botao-julgamento-reino::after { display: none; }
+}

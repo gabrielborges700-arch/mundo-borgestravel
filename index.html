@@ -108,6 +108,10 @@
   <link rel="stylesheet" href="estilos/torre-eras.css?fr=38">
   <!-- Estilos que saíram de dentro do JavaScript (classes js-...). Fica por último de propósito. -->
   <link rel="stylesheet" href="estilos/pecas-do-js.css?fr=38">
+  <!-- PINTURA (visual novo): a carta pintada sobre a mesa de madeira, a abertura ilustrada e as janelas. Vem depois de tudo.
+       Tirar estas linhas (e a do js/ambiente/pintura.js) volta ao visual anterior -->
+  <link rel="stylesheet" href="estilos/pintura-1-mesa.css?fr=38">
+  <link rel="stylesheet" href="estilos/pintura-2-abertura.css?fr=38">
 </head>
 <body>
   <!-- Etapa 1 (velocidade): já abre com o layout final (o palco.js confirma depois). Sem isso a capa grande aparece e o mapa "pula" -->
@@ -202,6 +206,9 @@
   <script src="js/dados/reino-6-grande-alianca.js?fr=38"></script>
   <script src="js/dados/ilha-amaldicoada.js?fr=38"></script>
   <script src="js/dados/cronica-fundadora.js?fr=38"></script>
+  <!-- CENAS PINTADAS (visual novo): os desenhos grandes da abertura, dos portais e das janelas. Antes de quem usa -->
+  <script src="js/ambiente/cenas.js?fr=38"></script>
+  <script src="js/ambiente/cenas-janelas.js?fr=38"></script>
   <script src="js/ambiente/brasoes.js?fr=38"></script>
   <script src="js/ambiente/efeitos.js?fr=38"></script>
   <script src="js/simuladores/simuladores.js?fr=38"></script>
@@ -300,6 +307,8 @@
   <script src="js/leitura/leitura-facil.js?fr=38"></script>
   <!-- Etapa 3: ícones de gravura na moldura (POR ÚLTIMO: troca depois que tudo foi montado) -->
   <script src="js/ambiente/icones.js?fr=38"></script>
+  <!-- VISUAL NOVO: põe as cenas do cenas.js no alto da página, nos portais e nas janelas (par dos pintura-*.css) -->
+  <script src="js/ambiente/pintura.js?fr=38"></script>
 
 </body>
 </html>

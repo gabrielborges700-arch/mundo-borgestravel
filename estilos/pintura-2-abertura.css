@@ -1,0 +1,82 @@
+/* =====================================================================
+   pintura-2-abertura.css — A ABERTURA ILUSTRADA (visual novo, parte 2)
+   A paisagem vem do cenas.js (cenasReino.abertura). Aqui ficam o lugar de
+   cada coisa, as letras e o movimento. Sem o cenas.js, a abertura continua
+   com o céu em degradê e as mesmas letras.
+   ===================================================================== */
+.ex-abertura {
+  padding: 0; align-items: stretch; background: linear-gradient(180deg, #1d1a45, #84426f 45%, #f3a659 75%, #2b1834);
+  color: #fff1d0; overflow: hidden;
+}
+.ex-abertura::after { z-index: 1; background-size: 180px, auto; mix-blend-mode: normal; opacity: 1; background-image: linear-gradient(180deg, rgba(16, 10, 40, 0.45), transparent 42%, transparent 66%, rgba(12, 6, 18, 0.72)); }
+.ex-abertura-rolo { display: none; }
+.cn-abertura { position: absolute; inset: -2.5%; width: 105%; height: 105%; display: block; }
+.ex-abertura-miolo {
+  z-index: 2; width: 100%; max-width: none; padding: clamp(1.2rem, 5.5vh, 3.6rem) 1.2rem clamp(1rem, 4vh, 2.2rem);
+  display: flex; flex-direction: column; align-items: center;
+}
+.ex-abertura-selo {
+  width: clamp(58px, 9vh, 84px); height: clamp(58px, 9vh, 84px); font-size: clamp(1.5rem, 4vh, 2.1rem);
+  border-width: 2px; box-shadow: 0 0 0 4px rgba(30, 14, 34, 0.75), 0 0 0 5px rgba(240, 213, 138, 0.6), 0 0 44px rgba(255, 206, 120, 0.6);
+}
+.ex-abertura-kicker { margin: 0.9rem 0 0.15rem; color: #ffd98f; font-size: clamp(0.72rem, 1.8vh, 0.95rem); letter-spacing: 0.42em; text-indent: 0.42em; text-shadow: 0 1px 6px rgba(20, 8, 30, 0.8); }
+.ex-abertura-titulo {
+  font-size: clamp(2.7rem, min(11vh, 8.2vw), 6.6rem); line-height: 0.98; letter-spacing: 0.01em; padding: 0.05em 0.1em 0.08em;
+  background: linear-gradient(180deg, #fffbe8 8%, #ffe6a3 46%, #e6ab45 74%, #fff0bf 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(58, 22, 30, 0.85)) drop-shadow(0 6px 22px rgba(20, 8, 30, 0.65));
+}
+.ex-abertura-sub {
+  display: flex; align-items: center; gap: 0.9em; margin: 0.35rem 0 0; font-size: clamp(0.78rem, 2vh, 1.1rem); letter-spacing: 0.26em; color: #ffeccb; text-shadow: 0 1px 8px rgba(20, 8, 30, 0.9);
+}
+.ex-abertura-sub::before, .ex-abertura-sub::after { content: ""; width: clamp(24px, 7vw, 110px); height: 1px; background: linear-gradient(90deg, transparent, #ffd98f); }
+.ex-abertura-sub::after { transform: scaleX(-1); }
+.ex-abertura-acoes { margin-top: auto; gap: 0.8rem; }
+.ex-abertura .ex-abertura-botao {
+  font-size: clamp(0.92rem, 2vh, 1.08rem); padding: 0.95rem 2rem; border-radius: 999px; color: #3a1c08; text-shadow: 0 1px 0 rgba(255, 246, 214, 0.6);
+  background: linear-gradient(180deg, #ffefb9, #eebd55 48%, #cf8f2f); border: 1px solid #fff0c0;
+  box-shadow: 0 0 0 3px rgba(43, 18, 36, 0.55), 0 12px 30px rgba(15, 5, 20, 0.6), inset 0 -3px 6px rgba(120, 62, 10, 0.35);
+}
+.ex-abertura .ex-abertura-botao::before, .ex-abertura .ex-abertura-botao::after { display: none; }
+.ex-abertura .ex-abertura-botao:hover { filter: brightness(1.07); transform: translateY(-2px); }
+.ex-abertura .ex-abertura-botao:focus-visible { outline: 3px solid #fff7dc; outline-offset: 5px; }
+.ex-abertura .ex-abertura-botao.ex-secundario { color: #ffeccb; background: rgba(40, 18, 44, 0.72); border-color: rgba(255, 217, 143, 0.75); text-shadow: none; box-shadow: 0 10px 26px rgba(15, 5, 20, 0.5); }
+.ex-abertura-dica { margin: 0.9rem 0 0; color: #f7dfb8; opacity: 0.95; text-shadow: 0 1px 6px rgba(10, 4, 14, 0.9); }
+.cn-faisca { opacity: 0.7; }
+
+@media (max-width: 600px) {
+  .ex-abertura-selo { width: 52px; height: 52px; font-size: 1.4rem; }
+  .ex-abertura-kicker { margin-top: 0.7rem; font-size: 0.72rem; letter-spacing: 0.3em; text-indent: 0.3em; }
+  .ex-abertura-titulo { font-size: clamp(2.2rem, 12.4vw, 4rem); }
+  .ex-abertura-sub { letter-spacing: 0.1em; font-size: clamp(0.72rem, 3.5vw, 0.95rem); white-space: nowrap; gap: 0.6em; }
+  .ex-abertura .ex-abertura-botao { white-space: nowrap; padding: 0.95rem 1.2rem; }
+  .ex-abertura-acoes { flex-direction: column; align-items: stretch; width: min(100%, 320px); gap: 0.6rem; }
+}
+
+/* ---------- Movimento ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .cn-nuvens { animation: cnDeriva 60s ease-in-out infinite alternate; }
+  .cn-aves { animation: cnAves 24s linear infinite; }
+  .cn-brilho { animation: cnBrilho 3.6s ease-in-out infinite alternate; }
+  .cn-barco { animation: cnBarco 34s ease-in-out infinite alternate; }
+  .cn-carga { animation: cnCarga 7s ease-in-out infinite alternate; }
+  .cn-bandeira { animation: cnBandeira 1.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0 50%; }
+  .cn-faisca { animation: cnFaisca 7s ease-in-out infinite; }
+  .cn-faisca-1 { animation-duration: 9s; animation-delay: -3s; } .cn-faisca-2 { animation-duration: 11s; animation-delay: -7s; }
+  .cn-faisca-3 { animation-duration: 8s; animation-delay: -5s; } .cn-faisca-4 { animation-duration: 10s; animation-delay: -1s; }
+  .cn-estrelas { animation: cnBrilho 4s ease-in-out infinite alternate; }
+  /* as camadas chegam em profundidade e, ao entrar, a câmera avança para dentro do reino */
+  .ex-abertura .cn-p3, .ex-abertura .cn-p4 { animation: cnChega 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .ex-abertura .cn-p5 { animation: cnChega 2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .ex-abertura.ex-desenrolando { animation: cnSai 0.9s ease-in forwards; }
+  .ex-abertura.ex-desenrolando .cn-abertura { transform: scale(1.35); transform-origin: 50% 62%; transition: transform 0.9s cubic-bezier(0.5, 0, 0.8, 0.4); }
+  .ex-abertura.ex-desenrolando .ex-abertura-miolo { opacity: 0; transition: opacity 0.35s ease; animation: none; }
+}
+@keyframes cnDeriva { from { transform: translateX(-30px); } to { transform: translateX(46px); } }
+@keyframes cnAves { from { transform: translate(-60px, 24px); } to { transform: translate(190px, -46px); } }
+@keyframes cnBrilho { from { opacity: 0.45; } to { opacity: 0.95; } }
+@keyframes cnBarco { from { transform: translateX(-30px); } to { transform: translateX(90px); } }
+@keyframes cnCarga { from { transform: translateY(0); } to { transform: translateY(16px); } }
+@keyframes cnBandeira { from { transform: skewY(-6deg) scaleX(0.92); } to { transform: skewY(5deg) scaleX(1.04); } }
+@keyframes cnFaisca { 0%, 100% { opacity: 0.1; transform: translateY(10px); } 50% { opacity: 0.95; transform: translateY(-16px); } }
+@keyframes cnChega { from { transform: translateY(70px); } to { transform: none; } }
+@keyframes cnSai { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }

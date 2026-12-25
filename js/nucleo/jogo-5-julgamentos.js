@@ -40,6 +40,9 @@ function aposRenderizarBlocos() {
     botao.className = "btn-gotico botao-julgamento-reino"; // a 2ª classe marca o botão pra remoção acima
     botao.style.cssText = "margin-top:0.75rem; width:100%; font-size:0.75rem;";
     botao.textContent = missaoFeita ? "✅ Julgamento superado" : "🎯 Julgamento do Reino liberado!";
+    // no mapa do computador o botão vira um selo de cera (pintura-1-mesa.css); a dica diz o que ele é
+    botao.classList.add(missaoFeita ? "selo-julgamento-feito" : "selo-julgamento");
+    botao.title = missaoFeita ? "Julgamento do Reino superado (clique para rever)" : "Julgamento do Reino liberado!";
     if (missaoFeita) botao.style.opacity = "0.6";
 
     botao.addEventListener("click", (evento) => {
@@ -55,6 +58,8 @@ function aposRenderizarBlocos() {
       const botaoBoss = criarElemento("button", "btn-gotico botao-julgamento-reino");
       botaoBoss.style.cssText = "margin-top:0.5rem; width:100%; font-size:0.75rem; border-color:#c0392b;";
       botaoBoss.textContent = bossFeito ? "👑 Julgamento Supremo superado" : "🔥 Julgamento Supremo (desafio extra)";
+      botaoBoss.classList.add(bossFeito ? "selo-supremo-feito" : "selo-supremo");
+      botaoBoss.title = bossFeito ? "Julgamento Supremo superado (clique para rever)" : "Julgamento Supremo (desafio extra)";
       if (bossFeito) botaoBoss.style.opacity = "0.6";
 
       botaoBoss.addEventListener("click", (evento) => {
