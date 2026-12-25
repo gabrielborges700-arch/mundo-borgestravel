@@ -242,7 +242,9 @@
   .certificado-borda { position: absolute; left: 9vw; right: 9vw; top: 24vw; width: auto; padding: 0; border: 0; background: none; color: #2b1d10; font-size: 1.75vw; line-height: 1.35; text-align: center; }
   .certificado-borda p { margin: 0; font-size: 1.75vw; }
   .certificado-borda h1 { margin: 0 0 1.4vw; font-family: var(--font-display); font-size: 4.1vw; line-height: 1.1; color: #7a1f1f; }
-  .certificado-borda h2 { margin: 1.1vw 0 4.6vw; font-family: "MedievalSharp", var(--font-display); font-weight: 400; font-size: 4vw; line-height: 1.1; color: #6b4a10; overflow-wrap: anywhere; }
+  .certificado-borda h2 { display: flex; align-items: center; justify-content: center; height: 5vw; margin: 0.6vw 0 4.5vw; font-family: "MedievalSharp", var(--font-display); font-weight: 400; font-size: 4vw; line-height: 1.1; color: #6b4a10; overflow-wrap: anywhere; }
+  .certificado-borda h2.nome-longo { font-size: 2.9vw; }
+  .certificado-borda h2.nome-muito-longo { font-size: 2vw; }
   .certificado-borda .certificado-feito strong { display: inline-block; margin-top: 0.4vw; font-size: 2.6vw; color: #3e5a2b; }
   .certificado-borda .certificado-data { margin-top: 3.2vw; font-style: italic; }
   .certificado-borda .certificado-assina { margin-top: 0.6vw; }

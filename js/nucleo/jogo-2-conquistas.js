@@ -336,6 +336,8 @@ function abrirModalCertificado() {
       </div>
     `;
     certEl.querySelector("h2").textContent = nome; // texto puro: o nome digitado nunca vira HTML
+    certEl.querySelector("h2").classList.toggle("nome-longo", nome.length > 34); // letra menor para caber numa linha
+    certEl.querySelector("h2").classList.toggle("nome-muito-longo", nome.length > 52);
 
     document.body.classList.add("modo-impressao-certificado");
     window.print();
