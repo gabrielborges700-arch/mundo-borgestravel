@@ -486,6 +486,9 @@ function desenharCardConquista(canvas, nome, nivel, estado) {
   const moldura = (margem, cor, grossura) => { ctx.strokeStyle = cor; ctx.lineWidth = grossura; ctx.strokeRect(margem, margem, largura - 2 * margem, altura - 2 * margem); };
   const texto = (oQue, y, cor, fonte, x = meio, maximo) => { ctx.fillStyle = cor; ctx.font = fonte; ctx.fillText(oQue, x, y, maximo); };
 
+  // o desenho próprio do reino (emblemas.js) ou, sem ele, o próprio emoji
+  const desenho = (emoji, x, y, tamanho, cor) => { if (!(window.emblemas && window.emblemas.noCanvas(ctx, emoji, x, y, tamanho))) texto(emoji, y + tamanho * .36, cor, `${Math.round(tamanho)}px serif`, x); };
+
   // couro, moldura de latão, pergaminho e a paisagem no alto
   const couro = ctx.createLinearGradient(0, 0, largura, altura);
   couro.addColorStop(0, "#4a2a18"); couro.addColorStop(1, "#22130a");
@@ -522,7 +525,8 @@ function desenharCardConquista(canvas, nome, nivel, estado) {
     ctx.fillStyle = "#2b1d10"; ctx.beginPath(); ctx.arc(m.x, 420, 38, 0, 7); ctx.fill();
     ctx.lineWidth = 7; ctx.strokeStyle = "#b9a274"; ctx.beginPath(); ctx.arc(m.x, 420, 38, 0, 7); ctx.stroke();
     ctx.strokeStyle = "#d4a017"; ctx.beginPath(); ctx.arc(m.x, 420, 38, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, m.parte)); ctx.stroke();
-    texto(m.icone, 432, "#fdf0cc", "32px serif", m.x);
+    ctx.fillStyle = "#f1e4c3"; ctx.beginPath(); ctx.arc(m.x, 420, 31, 0, 7); ctx.fill();
+    desenho(m.icone, m.x, 420, 40, "#2b1d10");
     texto(m.numero, 487, "#2b1d10", "20px Cinzel, serif", m.x); // números em Cinzel: na Alegreya o zero parece um "o"
     texto(m.rotulo, 508, "#5a4228", "italic 16px Alegreya, serif", m.x);
   });
@@ -541,7 +545,7 @@ function desenharCardConquista(canvas, nome, nivel, estado) {
     ouro.addColorStop(0, "#fff0b8"); ouro.addColorStop(.6, "#dcb440"); ouro.addColorStop(1, "#a87a1e");
     ctx.fillStyle = ouro; ctx.beginPath(); ctx.arc(x, y, raio, 0, 7); ctx.fill();
     ctx.strokeStyle = "#7a5518"; ctx.lineWidth = 2; ctx.stroke();
-    texto(def.icone, y + raio * .36, "#2b1d10", `${Math.round(raio * 1.02)}px serif`, x);
+    desenho(def.icone, x, y, raio * 1.3, "#2b1d10");
   });
 
   texto("mundoborgestravel", altura - 42, "#5a4228", "italic 16px Alegreya, serif"); // marca-d'água em tinta suave

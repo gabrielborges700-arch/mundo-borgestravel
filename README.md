@@ -14,12 +14,13 @@ linha que você quer mudar.
    CSS e os `<script>` do JS). **A ordem importa** (veja as regras de ouro).
 3. O progresso fica salvo **só no navegador** de quem joga (localStorage,
    chaves `borgestravel_...`). Não há servidor nem dado pessoal.
-4. O `?fr=41` no fim dos endereços obriga o navegador a baixar a versão
-   nova: a cada publicação grande ele sobe (`?fr=41`, `?fr=42`...). O 36
+4. O `?fr=42` no fim dos endereços obriga o navegador a baixar a versão
+   nova: a cada publicação grande ele sobe (`?fr=42`, `?fr=43`...). O 36
    chegou com as 12 runas de cálculo; o 37, com as Expansões do Reino; o
    38, com as perguntas delas no Grimório; o 39, com as obras delas no Atlas; o
    40, com os nomes de Gloucester e Nova York afastados no mapa; o 41, com
-   o visual novo (a "mesa do engenheiro", camada 5 do CSS).
+   o visual novo (a "mesa do engenheiro", camada 5 do CSS); o 42, com os
+   desenhos próprios no lugar dos emojis e a pintura das salas de dentro.
 
 ## Quer mudar...? É aqui.
 
@@ -166,7 +167,13 @@ barra de couro, faixas ilustradas no alto das janelas):
 | Diário, Atlas, Álbum, Bestiário, pausa, certificado, Professor | `estilos/pintura-5-salas.css` e `js/ambiente/cenas-salas.js` |
 | Mesa de Projeto, Torre, Crônica e Guilda por dentro | `estilos/pintura-6-oficina.css` (a paisagem da prancha está em `js/dados/obras-catalogo.js`) |
 | certificado impresso (diploma) e card de conquistas | desenho em `js/nucleo/jogo-2-conquistas.js` (`arteCertificado`, `desenharCardConquista`); tamanhos do certificado no fim de `estilos/pintura-6-oficina.css` |
+| desenhos no lugar dos emojis | os desenhos em `js/ambiente/emblemas-1.js`, `-2.js` e `-3.js` (um por emoji); a troca em `js/ambiente/emblemas.js`; tamanho e borda em `estilos/emblemas.css` |
 | quem põe cada faixa em cada janela | `js/ambiente/pintura.js` |
+
+Nos textos, **continue escrevendo o emoji normal** (🌉, 📜...): na tela o
+`emblemas.js` põe o desenho do reino no lugar. Emoji que ainda não tem desenho
+aparece como emoji mesmo, sem quebrar nada. Para criar um, copie uma linha
+de `emblemas-3.js`: a explicação do formato está no topo de `emblemas-1.js`.
 
 As faixas são desenhos SVG originais, feitos no próprio código. Para voltar
 ao visual antigo, desfaça a publicação dele no GitHub ("Revert").

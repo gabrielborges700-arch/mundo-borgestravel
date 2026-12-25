@@ -1,0 +1,24 @@
+/* emblemas.css — Os desenhos próprios no lugar dos emojis (par do emblemas.js).
+   O contorno é a tinta do mapa; em fundo escuro ganha uma borda clara de papel recortado. */
+
+emblema-reino { display: inline; font-style: normal; white-space: nowrap; margin: 0 0.12em; }
+emblema-texto { display: none; }
+emblema-reino > svg {
+  display: inline-block;
+  width: 1.3em; height: 1.3em;
+  vertical-align: -0.28em;
+  overflow: visible;
+  stroke: var(--emblema-traco, #3b2413);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.emblemas-moldes { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* A borda de papel aparece sozinha quando o texto em volta é claro (fundo escuro):
+   a conta olha a claridade da cor do texto. Navegador antigo ignora e fica sem a borda. */
+.emblema-halo { stroke: none; }
+@supports (color: oklch(from red l c h / calc(l * 2))) {
+  .emblema-halo { stroke: oklch(from currentColor 0.94 0.035 85 / calc((l - 0.62) * 100)); stroke-width: 4.4; }
+}
+/* o botão do Mago é escuro e não herda texto claro: pede a borda de papel */
+.avatar-mago.flutuando { color: #f1e4c3; }

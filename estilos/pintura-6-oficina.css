@@ -249,3 +249,6 @@
   .certificado-borda .certificado-data { margin-top: 3.2vw; font-style: italic; }
   .certificado-borda .certificado-assina { margin-top: 0.6vw; }
 }
+
+/* Grimório do Mago: aberto, ele ocupa o canto do botão, então o rabinho do balão só cobria o "Enviar" */
+#oraculo-container .gm-balao::after { display: none; }
