@@ -130,8 +130,11 @@
 /* ---------- Tablet: as placas da esquerda alinham o texto como as outras ---------- */
 #lista-blocos.mm-trilha > .mm-no.mm-lado-dir:not(.mm-aberto) .cabecalho-identidade { text-align: left; }
 
-/* Mesa de Projeto: faixa mais baixa, para o desenho e o mostrador caberem juntos na tela */
-.pt-janela-obra > .pt-faixa-janela { height: clamp(64px, 10vh, 92px); }
+/* Mesa de Projeto: faixa mais baixa, para o desenho e o mostrador caberem juntos na tela.
+   A prancheta aparece sempre inteira; em faixa larga a mesa continua para os lados. */
+.pt-janela-obra > .pt-faixa-janela { height: clamp(84px, 15vh, 140px); }
+@media (max-width: 600px) { .pt-janela-obra > .pt-faixa-janela { height: 24vw; } }
+.pt-janela-obra > .pt-faixa-janela .cn-faixa { overflow: visible; }
 
 /* ---------- 4. Guilda dos Peritos por dentro ---------- */
 .guilda-brasao {
