@@ -50,7 +50,7 @@
     s.setAttribute("aria-labelledby", "expansoes-titulo");
     s.innerHTML =
       '<h2 id="expansoes-titulo" class="font-display expansoes-titulo">Expansões do Reino</h2>' +
-      '<p class="expansoes-intro">Duas aventuras novas para quem já leu algumas runas: investigar obras machucadas e subir pela história da engenharia.</p>' +
+      '<p class="expansoes-intro">Três aventuras para quem já leu algumas runas: montar pontes que ficam de pé, investigar obras machucadas e subir pela história da engenharia.</p>' +
       '<div class="expansoes-grade"></div>';
     var galeria = document.getElementById("galeria-conquistas");
     if (galeria && galeria.parentNode === main) main.insertBefore(s, galeria);
