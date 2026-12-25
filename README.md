@@ -165,6 +165,7 @@ barra de couro, faixas ilustradas no alto das janelas):
 | o livro das runas e a gaveta dos reinos (uma paisagem por reino) | `estilos/pintura-4-livro.css` e `js/ambiente/cenas-reinos.js` |
 | Diário, Atlas, Álbum, Bestiário, pausa, certificado, Professor | `estilos/pintura-5-salas.css` e `js/ambiente/cenas-salas.js` |
 | Mesa de Projeto, Torre, Crônica e Guilda por dentro | `estilos/pintura-6-oficina.css` (a paisagem da prancha está em `js/dados/obras-catalogo.js`) |
+| certificado impresso (diploma) e card de conquistas | desenho em `js/nucleo/jogo-2-conquistas.js` (`arteCertificado`, `desenharCardConquista`); tamanhos do certificado no fim de `estilos/pintura-6-oficina.css` |
 | quem põe cada faixa em cada janela | `js/ambiente/pintura.js` |
 
 As faixas são desenhos SVG originais, feitos no próprio código. Para voltar
