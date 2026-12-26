@@ -65,6 +65,7 @@ body.te8-aberta :is(.som-controles, #oraculo-container, #botao-topo, .vida-poeir
 
 /* a placa: no celular e no tablet, dentro do arco; no computador, ao lado da torre */
 .te8-placa { position: absolute; left: 15%; right: 12%; bottom: 12.4%; display: block; padding: 0.35rem 0.7rem 0.42rem; border-radius: 10px; border: 1.5px solid rgba(214, 175, 92, 0.7); background: rgba(26, 15, 7, 0.86); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45); }
+.te8-placa { transition: opacity 0.18s; } .te8-sob .te8-placa { opacity: 0; } /* passando por baixo do alto da tela */
 .te8-placa :is(small, b, i) { display: block; font-style: normal; }
 .te8-placa small { font-size: 0.86rem; line-height: 1.25; color: #ecd6a0; }
 .te8-placa b { font-family: var(--font-display, serif); font-size: 1.04rem; line-height: 1.2; color: #fff4d6; text-wrap: balance; }

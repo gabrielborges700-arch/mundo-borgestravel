@@ -155,11 +155,17 @@
       if (p < 1) requestAnimationFrame(passo); else { s.viagem = null; if (fim) fim(); }
     });
   }
+  function livrarTexto() { // a placa que passa por baixo do alto da tela ou do "Ver em lista" some, para um texto não cair em cima do outro
+    var fim = s.raiz.querySelector(".te8-sair").getBoundingClientRect().bottom + 6, l = s.raiz.querySelector(".te8-lista").getBoundingClientRect(), sob = {}, n, r;
+    for (n in s.andares) { r = s.andares[n].querySelector(".te8-placa").getBoundingClientRect(); sob[n] = r.top < fim || (r.right > l.left - 6 && r.left < l.right && r.bottom > l.top - 6 && r.top < l.bottom); }
+    for (n in sob) s.andares[n].classList.toggle("te8-sob", sob[n]);
+  }
   function profundidade() { // a paisagem de cada arco anda um pouco menos que a pedra
     if (!s || s.quadro) return;
     s.quadro = requestAnimationFrame(function () {
       if (!s) return;
       s.quadro = 0;
+      livrarTexto();
       if (parado()) return;
       var alto = s.rolagem.clientHeight, y = s.rolagem.scrollTop;
       for (var n in s.andares) {

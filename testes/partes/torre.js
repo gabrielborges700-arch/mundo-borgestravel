@@ -34,6 +34,19 @@ module.exports = async function ({ navegador, url, tamanhos, falhou, abrir }) {
       // andares encostados, sem fresta, do 1 para cima
       for (let n = 1; n < 8; n++) { const a = li(n).getBoundingClientRect(), b = li(n + 1).getBoundingClientRect(); if (Math.abs(b.bottom - a.top) > 1) p.push("fresta entre os andares " + n + " e " + (n + 1) + ": " + (a.top - b.bottom)); }
       const placas = andares().filter((l) => { const r = l.querySelector(".te8-placa").getBoundingClientRect(); return r.left < 0 || r.right > innerWidth + 1 || r.width < 90; }); if (placas.length) p.push("placa fora da tela: " + placas[0].textContent);
+      // em nenhum ponto da subida um texto de placa aparece por baixo do alto da tela ou do "Ver em lista"
+      { const rol = q(".te8-rolagem"), volta = rol.scrollTop, passo = Math.max(60, Math.round(rol.scrollHeight / 70)); let vistas = new Set(), pior = "";
+        const quadros = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const texto = (e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
+        rol.dispatchEvent(new WheelEvent("wheel"));
+        for (let y = rol.scrollHeight; y >= -passo && !pior; y -= passo) {
+          rol.scrollTop = Math.max(0, y); await quadros();
+          const fixos = [q(".te8-sair").getBoundingClientRect(), texto(q(".te8-topo h2")), texto(q(".te8-placar")), q(".te8-lista").getBoundingClientRect()];
+          andares().forEach((l, i) => { const r = l.querySelector(".te8-placa").getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+            if (!l.classList.contains("te8-sob")) { vistas.add(i + 1); if (fixos.some((f) => r.left < f.right && r.right > f.left && r.top < f.bottom && r.bottom > f.top)) pior = "placa do andar " + (i + 1) + " por baixo dos botões do alto ou da lista"; } });
+        }
+        if (pior) p.push(pior); if (vistas.size !== 8) p.push("placa que nunca aparece: só vi " + [...vistas]);
+        rol.scrollTop = volta; await quadros(); }
       // 2. só o primeiro está aberto; a grade não deixa passar
       if (andares().map((l) => l.classList.contains("te8-trancado")).join() !== "false,true,true,true,true,true,true,true") p.push("grades erradas para quem chega");
       li(2).querySelector("button").click(); await espera(120);
