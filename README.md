@@ -159,7 +159,8 @@ cada expansão. Nenhuma delas tranca o jogo principal.
 | A primeira ponte: a história que abre o jogo para quem nunca entrou (consertar a ponte do moinho); `?primeiraponte` mostra de novo | `expansoes/primeira-ponte.js` |
 | a conta da treliça (força em cada barra, esmagar, esticar e flambar) | `expansoes/oficina-conta.js` |
 | o desenho da ponte, dos carros e das forças (vermelho puxa, azul empurra) | `expansoes/oficina-desenho.js` |
-| os 12 desafios da Oficina: vão, carga, moedas e dicas | `dados/oficina-niveis.js` |
+| o capítulo 2 da Oficina, as torres ao vento: os dois lados do vento, a sapata que arranca, a queda e a conta do equilíbrio | `expansoes/oficina-torres.js`; tirar a linha do `index.html` deixa só as pontes |
+| os 12 desafios de ponte e os 6 de torre da Oficina: medidas, carga, vento, moedas e dicas | `dados/oficina-niveis.js` |
 | o Treino do Dia: cinco perguntas, pontos e datas de revisão (1, 3, 7, 14 e 30 dias) | `expansoes/treino.js` (visual em `estilos/treino.css`) |
 | as figuras e as contas das perguntas do Treino | `dados/treino-figuras.js` |
 

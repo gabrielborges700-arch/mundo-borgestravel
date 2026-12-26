@@ -15,6 +15,9 @@
  * melhor (menor custo aprovado), barras (o último desenho) } }, livre: [...] }.
  * O save antigo do jogo não muda. Nada fica trancado.
  *
+ * O capítulo 2 (torres ao vento, desafios 101 a 106) usa esta mesma bancada; o que
+ * só as torres têm está em oficina-torres.js (TR). Sem ele, ficam só as pontes.
+ *
  * Precisa de: oficina-niveis.js, oficina-conta.js, oficina-desenho.js, expansoes.js.
  * O visual fica em estilos/oficina-pontes.css.
  */
@@ -23,6 +26,7 @@
   if (typeof window.oficinaConta === "undefined" || typeof window.oficinaDesenho === "undefined" || typeof window.expansoesReino === "undefined") return;
 
   var C = window.oficinaConta, D = window.oficinaDesenho, X = window.expansoesReino;
+  var TR = window.oficinaTorres || null, TORRES = TR ? OFICINA_TORRES : [];
   var CHAVE = "borgestravel_oficina";
   var MOEDA = "🪙";
   var j = null; // o jogo aberto (tudo o que muda fica aqui)
@@ -39,12 +43,12 @@
   function progresso() { var p = X.lerEstado(CHAVE); if (!p.niveis || typeof p.niveis !== "object") p.niveis = {}; return p; }
   function doNivel(p, id) { return p.niveis[id] || (p.niveis[id] = {}); }
   function estrelasDe(id) { var q = progresso().niveis[id]; return q && q.estrelas || 0; }
-  function resumo() {
+  function resumo(lista) { // sem lista: as doze pontes
     var feitos = 0, soma = 0, ouros = 0;
-    OFICINA_NIVEIS.forEach(function (n) { var e = estrelasDe(n.id); if (e) feitos++; if (e === 3) ouros++; soma += e; });
-    return { feitos: feitos, estrelas: soma, ouros: ouros, total: OFICINA_NIVEIS.length };
+    (lista || OFICINA_NIVEIS).forEach(function (n) { var e = estrelasDe(n.id); if (e) feitos++; if (e === 3) ouros++; soma += e; });
+    return { feitos: feitos, estrelas: soma, ouros: ouros, total: (lista || OFICINA_NIVEIS).length };
   }
-  function proximoNivel() { return OFICINA_NIVEIS.find(function (n) { return !estrelasDe(n.id); }) || null; }
+  function proximoNivel() { return OFICINA_NIVEIS.concat(TORRES).find(function (n) { return !estrelasDe(n.id); }) || null; }
   function guardarDesenho() {
     if (j.historia) return;
     var p = progresso();
@@ -62,8 +66,12 @@
   }
 
   // =============== O modelo: do desenho para nós e barras ===============
-  function dentro(nivel, x, y) { return x >= 0 && x <= nivel.vao && y <= nivel.alto && y >= -nivel.baixo; }
+  function dentro(nivel, x, y) {
+    if (nivel.torre && y === 0) return nivel.bases.indexOf(x) >= 0;
+    return x >= 0 && x <= nivel.vao && y <= nivel.alto && y >= -nivel.baixo;
+  }
   function modelo(nivel, desenho) {
+    if (nivel.torre) return TR.modelo(nivel, desenho);
     var nos = [], onde = {}, lista = [];
     function no(x, y) {
       var k = x + "," + y;
@@ -84,6 +92,7 @@
   function tipoCarga(nivel) { return nivel.livre ? j.cargaLivre : nivel.carga; }
   function custo(nivel, desenho) { var m = modelo(nivel, desenho); return C.custo(m.nos, m.barras); }
   function avaliar(nivel, desenho, qual) { // usado pelo jogo e pelos testes
+    if (nivel.torre) return TR.avaliar(nivel, desenho);
     var m = modelo(nivel, desenho), t = C.travessia(m.nos, m.barras, OFICINA_CARGAS[qual || nivel.carga], 0, nivel.vao, 0.25);
     var c = C.custo(m.nos, m.barras), cabe = nivel.livre || c <= nivel.orcamento;
     t.modelo = m; t.custo = c; t.cabe = cabe;
@@ -125,20 +134,23 @@
   function mostrarEscolha() {
     pararQuadros();
     j.nivel = null;
-    var r = resumo(), prox = proximoNivel();
+    var r = resumo(OFICINA_NIVEIS.concat(TORRES)), prox = proximoNivel();
     var t = el("div", "of-escolha");
     t.innerHTML = '<header class="of-topo"><button type="button" class="of-botao of-sair" aria-label="Sair da Oficina"><span aria-hidden="true">‹</span> Sair</button>' +
-      '<div class="of-titulo"><h2 class="font-display" tabindex="-1">Oficina das Pontes</h2><p>Monte a treliça, teste com a carroça e veja a força em cada barra.</p></div>' +
+      '<div class="of-titulo"><h2 class="font-display" tabindex="-1">Oficina das Pontes</h2><p>Monte a treliça, teste e veja a força em cada barra.</p></div>' +
       '<span class="of-placar" title="Estrelas ganhas">★ ' + r.estrelas + "<small> de " + 3 * r.total + "</small></span></header><div class=\"of-grade\"></div>";
     var grade = t.querySelector(".of-grade");
-    OFICINA_NIVEIS.concat([OFICINA_LIVRE]).forEach(function (n) {
+    function capitulo(titulo, texto) { if (!TORRES.length) return; var c = el("div", "of-capitulo", '<h3 class="font-display">' + titulo + "</h3><p>" + texto + "</p>"); grade.appendChild(c); }
+    capitulo("Capítulo 1: Pontes", "A carga anda e cada barra trabalha na sua hora.");
+    OFICINA_NIVEIS.concat([OFICINA_LIVRE], TORRES).forEach(function (n) {
+      if (n === TORRES[0]) capitulo("Capítulo 2: Torres ao vento", "O peso fica parado no alto, e o vento sopra dos dois lados.");
       var e = n.livre ? 0 : estrelasDe(n.id), b = el("button", "of-cartao" + (prox && prox.id === n.id ? " of-proximo" : "") + (e ? " of-feito" : ""));
       b.type = "button";
       b.setAttribute("data-nivel", n.id);
-      b.innerHTML = '<img alt="" loading="lazy" width="320" height="200" src="' + D.PASTA + "mini-" + (n.livre ? "livre" : "n" + n.id) + '.webp"><span class="of-cartao-num font-display">' + (n.livre ? "✦" : n.id) + '</span>' +
+      b.innerHTML = '<img alt="" loading="lazy" width="320" height="200" src="' + D.PASTA + "mini-" + (n.livre ? "livre" : (n.torre ? "t" : "n") + n.id) + '.webp"><span class="of-cartao-num font-display">' + (n.livre ? "✦" : n.num || n.id) + '</span>' +
         '<span class="of-cartao-texto"><strong class="font-display"></strong><small></small>' + (n.livre ? "" : estrelasHTML(e)) + "</span>";
       b.querySelector("strong").textContent = n.nome;
-      b.querySelector("small").textContent = n.livre ? "Sem orçamento, todos os materiais" : n.vao + " m · " + OFICINA_CARGAS[n.carga].nome.toLowerCase().replace("o grande sino da catedral", "o grande sino");
+      b.querySelector("small").textContent = n.livre ? "Sem orçamento, todos os materiais" : n.torre ? n.prontas[n.prontas.length - 1][3] + " m de altura · " + toneladas(TR.pesoDe(n)) + " no alto" : n.vao + " m · " + OFICINA_CARGAS[n.carga].nome.toLowerCase().replace("o grande sino da catedral", "o grande sino");
       if (prox && prox.id === n.id) b.setAttribute("aria-describedby", "of-aqui");
       b.addEventListener("click", function () { som("papel"); entrarNoNivel(n.id); });
       grade.appendChild(b);
@@ -152,12 +164,12 @@
 
   // =============== 3. A bancada ===============
   function entrarNoNivel(id) {
-    var n = OFICINA_NIVEIS.concat([OFICINA_LIVRE]).find(function (q) { return q.id === id; });
+    var n = OFICINA_NIVEIS.concat([OFICINA_LIVRE], TORRES).find(function (q) { return q.id === id; });
     if (!n) return mostrarEscolha();
     pararQuadros();
     var p = progresso(), salvo = j.historia ? [] : n.livre ? p.livre : (p.niveis[id] || {}).barras;
     j.nivel = n; j.barras = abrirDesenho(salvo, n); j.passado = []; j.mat = n.materiais[0]; j.apagar = false; j.inicio = null; j.mira = null; j.escolhida = null;
-    j.modo = "montar"; j.dica = 0; j.fantasma = null; j.teste = null; j.cursor = [0, 0]; j.teclado = false; j.fala = ""; j.ajuda = !n.livre && id === 1 && !estrelasDe(1) && !j.historia;
+    j.modo = "montar"; j.dica = 0; j.fantasma = null; j.teste = null; j.cursor = [n.torre ? n.bases[0] : 0, 0]; j.teclado = false; j.fala = ""; j.ajuda = !n.livre && id === 1 && !estrelasDe(1) && !j.historia;
     montarTela(n);
     var im = j.foto, esta = j, faltam = 2;
     j.raiz.classList.add("of-carregando");
@@ -169,12 +181,12 @@
     }
     im.onload = function () { chegou(); };
     im.onerror = function () { im.onerror = null; im.src = D.paisagem(n); }; // sem a foto, uma paisagem simples
-    im.src = D.PASTA + "n" + (n.livre ? 12 : n.id) + ".webp";
+    im.src = D.PASTA + (n.foto || "n" + (n.livre ? 12 : n.id)) + ".webp";
     D.carregar(chegou);
   }
 
   function montarTela(n) {
-    var t = el("div", "of-bancada"), q = OFICINA_CARGAS[tipoCarga(n)];
+    var t = el("div", "of-bancada"), q = n.torre ? { total: TR.pesoDe(n), nome: "vento de " + toneladas(TR.ventoDe(n)) } : OFICINA_CARGAS[tipoCarga(n)];
     t.innerHTML = '<img class="of-foto" alt=""><canvas class="of-tela" tabindex="0" role="application"></canvas>' +
       '<header class="of-topo"><button type="button" class="of-botao of-voltar"><span aria-hidden="true">‹</span> Desafios</button>' +
       '<div class="of-titulo"><h2 class="font-display"></h2><p class="of-missao" aria-live="polite"></p></div>' +
@@ -184,7 +196,7 @@
       '<div class="of-ferramentas" role="group" aria-label="Ferramentas"></div>' +
       '<div class="of-custo"><span class="of-custo-num"></span><span class="of-barra"><i></i></span></div>' +
       '<button type="button" class="of-testar font-display">Testar</button></footer><div class="of-folha" hidden></div>';
-    t.querySelector("h2").textContent = n.livre ? n.nome : n.id + ". " + n.nome;
+    t.querySelector("h2").textContent = n.livre ? n.nome : (n.num || n.id) + ". " + n.nome;
     t.querySelector(".of-tela").setAttribute("aria-label", "Bancada de montagem. Setas movem o ponto, Enter marca o começo e o fim da barra, Delete apaga, T testa.");
     j.foto = t.querySelector(".of-foto"); j.tela = t.querySelector(".of-tela"); j.ctx = j.tela.getContext("2d");
     j.missao = t.querySelector(".of-missao"); j.ficha = t.querySelector(".of-ficha"); j.mesa = t.querySelector(".of-mesa"); j.folha = t.querySelector(".of-folha"); j.topo = t.querySelector(".of-topo");
@@ -199,7 +211,7 @@
       Object.keys(OFICINA_CARGAS).forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = OFICINA_CARGAS[k].nome + " (" + toneladas(OFICINA_CARGAS[k].total) + ")"; o.selected = k === j.cargaLivre; s.appendChild(o); });
       s.addEventListener("change", function () { j.cargaLivre = s.value; if (j.modo !== "montar") voltarAMontar(); pedirQuadro(); });
       alvo.appendChild(s);
-    } else alvo.innerHTML = '<img alt="" src="' + D.PASTA + "carga-" + n.carga + '.webp"><b>' + toneladas(q.total) + "</b><small>" + escaparHTML(q.nome) + "</small>";
+    } else alvo.innerHTML = '<img alt="" src="' + D.PASTA + "carga-" + (n.objeto || n.carga) + '.webp"><b>' + toneladas(q.total) + "</b><small>" + escaparHTML(q.nome) + "</small>";
 
     var caixa = t.querySelector(".of-materiais");
     n.materiais.forEach(function (m) {
@@ -272,13 +284,15 @@
   }
   function temNo(x, y) {
     var n = j.nivel;
-    if (y === 0 && x % 2 === 0 && x >= 0 && x <= n.vao) return true;
+    if (n.torre) { if (TR.pontos(n).some(function (a) { return a[0] === x && a[1] === y; })) return true; }
+    else if (y === 0 && x % 2 === 0 && x >= 0 && x <= n.vao) return true;
     if ((n.ancoras || []).some(function (a) { return a[0] === x && a[1] === y; })) return true;
     return j.barras.some(function (b) { return (b.x1 === x && b.y1 === y) || (b.x2 === x && b.y2 === y); });
   }
   function todosNos() {
     var v = {}, n = j.nivel;
-    for (var x = 0; x <= n.vao; x += 2) v[x + ",0"] = [x, 0];
+    if (n.torre) TR.pontos(n).forEach(function (a) { v[a] = a; });
+    else for (var x = 0; x <= n.vao; x += 2) v[x + ",0"] = [x, 0];
     (n.ancoras || []).forEach(function (a) { v[a] = a; });
     j.barras.forEach(function (b) { v[[b.x1, b.y1]] = [b.x1, b.y1]; v[[b.x2, b.y2]] = [b.x2, b.y2]; });
     return Object.keys(v).map(function (k) { return v[k]; });
@@ -288,9 +302,15 @@
   function impedimento(p, q, mat) {
     var L = Math.hypot(p[0] - q[0], p[1] - q[1]), M = C.MATERIAIS[mat];
     if (!L) return "nada";
+    if (j.nivel.torre) {
+      if ([p, q].some(function (k) { return k[1] === 0 && !dentro(j.nivel, k[0], 0); })) return "No chão, só dá para apoiar nas sapatas de pedra.";
+      if (p[1] === 0 && q[1] === 0) return "As sapatas já estão firmes no chão, não precisam de barra entre elas.";
+      if (TR.jaLigado(j.nivel, p, q)) return "A peça pronta já liga esses pontos.";
+      if (TR.meioDaPronta(j.nivel, p) || TR.meioDaPronta(j.nivel, q)) return "Aqui não há chapa de ferro. Ligue nas pontas da peça pronta.";
+    }
     if (!dentro(j.nivel, q[0], q[1])) return "Fora da área de montagem.";
     if (L > M.maximo + 1e-9) return M.nome + " só vai até " + n1(M.maximo) + " m nesta oficina. Essa teria " + n1(L) + " m.";
-    if (p[1] === 0 && q[1] === 0 && p[0] >= 0 && p[0] <= j.nivel.vao) return "O piso já liga esses pontos.";
+    if (!j.nivel.torre && p[1] === 0 && q[1] === 0 && p[0] >= 0 && p[0] <= j.nivel.vao) return "O piso já liga esses pontos.";
     if (!temNo(p[0], p[1]) && !temNo(q[0], q[1])) return "Comece ou termine num ponto que já existe, senão a barra fica solta no ar.";
     return "";
   }
@@ -314,7 +334,7 @@
     var pos = 0;
     for (var i = 1; i < cortes.length; i++) {
       var a = cortes[i - 1], b = cortes[i], nova = { x1: a[0], y1: a[1], x2: b[0], y2: b[1], mat: mat };
-      if (a[1] === 0 && b[1] === 0) continue;
+      if (j.nivel.torre ? TR.jaLigado(j.nivel, a, b) : a[1] === 0 && b[1] === 0) continue;
       var velha = j.barras.findIndex(function (v) { return mesma(v, nova); });
       if (velha >= 0) { if (j.barras[velha].mat !== mat) { j.barras[velha].mat = mat; pos++; } continue; }
       j.barras.push(nova); pos++;
@@ -443,7 +463,8 @@
       ev.preventDefault(); j.teclado = true;
       j.cursor = [limitarEntre(c[0] + d[0], 0, j.nivel.vao), limitarEntre(c[1] + d[1], -j.nivel.baixo, j.nivel.alto)];
       j.mira = j.cursor;
-      j.missao.textContent = "Ponto a " + j.cursor[0] + " m da margem, " + (j.cursor[1] < 0 ? -j.cursor[1] + " m abaixo do piso" : j.cursor[1] ? j.cursor[1] + " m acima do piso" : "no piso") + (temNo(j.cursor[0], j.cursor[1]) ? " (já existe)" : "") + ".";
+      if (j.nivel.torre) j.missao.textContent = "Ponto a " + j.cursor[0] + " m da esquerda, " + (j.cursor[1] ? "a " + j.cursor[1] + " m do chão" : "no chão") + (temNo(j.cursor[0], j.cursor[1]) ? " (já existe)" : "") + ".";
+      else j.missao.textContent = "Ponto a " + j.cursor[0] + " m da margem, " + (j.cursor[1] < 0 ? -j.cursor[1] + " m abaixo do piso" : j.cursor[1] ? j.cursor[1] + " m acima do piso" : "no piso") + (temNo(j.cursor[0], j.cursor[1]) ? " (já existe)" : "") + ".";
       pedirQuadro();
     } else if (ev.key === "Enter" || ev.key === " ") {
       ev.preventDefault(); j.teclado = true;
@@ -505,11 +526,12 @@
     filmar(j.historia && !j.ajuda && !j.barras.length ? -0.6 : 9);
     var x = comecarPintura(), n = j.nivel, c = j.cam, m = modelo(n, j.barras), P = function (k) { return D.ponto(c, k[0], k[1], 0); };
     m.barras.forEach(function (b) { if (b.doDesenho != null && b.doDesenho === j.escolhida) b.realce = "#ffe08a"; if (j.numeros && j.pior) b.cor = 0; });
-    D.pintar(x, c, { nos: m.nos, barras: m.barras, fixos: n.ancoras, veiculo: j.historia ? { tipo: tipoCarga(n), x: -0.6, alturaEm: function () { return 0; }, cavalo: { x: -0.6, y: 0, fase: 0.15 } } : null });
+    D.pintar(x, c, { nos: m.nos, barras: m.barras, fixos: n.ancoras, nivel: n, agora: agora, veiculo: j.historia ? { tipo: tipoCarga(n), x: -0.6, alturaEm: function () { return 0; }, cavalo: { x: -0.6, y: 0, fase: 0.15 } } : null });
     if (j.historia && !j.ajuda) return false; // a história ainda não pediu nada: sem malha nem anéis
     // a malha: um pontinho por metro; quem está ao alcance da barra fica mais claro
     var ini = j.inicio, M = C.MATERIAIS[j.mat];
     if (!j.apagar) for (var gx = 0; gx <= n.vao; gx++) for (var gy = -n.baixo; gy <= n.alto; gy++) {
+      if (n.torre && (!dentro(n, gx, gy) || TR.meioDaPronta(n, [gx, gy]))) continue;
       var alcanca = ini && Math.hypot(gx - ini[0], gy - ini[1]) <= M.maximo + 1e-9 && !(gx === ini[0] && gy === ini[1]);
       if (ini && !alcanca) continue;
       bolinha(x, P([gx, gy]), alcanca ? Math.max(2.6, 0.055 * c.u) : Math.max(1.7, 0.035 * c.u), alcanca ? "rgba(255,240,196,0.95)" : "rgba(255,246,220,0.72)", alcanca ? "rgba(60,36,14,0.55)" : null);
@@ -563,6 +585,12 @@
     if (!n.livre && custo(n, j.barras) > n.orcamento) { atualizarPainel(); som("erro"); return; }
     limparEscolha(); fecharFolha();
     j.numeros = false; j.ajuda = false; j.raiz.querySelector(".of-testar").classList.remove("of-chama");
+    if (n.torre) {
+      j.modo = "testar"; j.apagar = false; j.resultado = avaliar(n, j.barras); j.teste = TR.iniciar(n, j.resultado);
+      falar("Primeiro só o peso: " + toneladas(TR.pesoDe(n)) + ".");
+      som("reino"); atualizarPainel(); pedirQuadro();
+      return;
+    }
     var r = avaliar(n, j.barras, tipoCarga(n)), Q = carga(n), recuo = Math.max.apply(null, Q.eixos.map(function (e) { return e[0]; }));
     j.modo = "testar"; j.apagar = false;
     j.resultado = r;
@@ -623,6 +651,11 @@
 
   function passoDoTeste(dt) {
     var t = j.teste, m = t.m, s;
+    if (t.torre) {
+      TR.passo(t, dt, { nivel: j.nivel, resultado: j.resultado, parado: parado, falar: falar, som: som, deformada: deformada, colorir: colorir, quebrar: quebrar, arrancar: arrancar, lascar: lascar, terminar: terminar });
+      pintarTeste(t, dt);
+      return j.modo === "testar" || (t.etapa === "caindo" && t.tempo <= 5);
+    }
     t.tempo += dt;
     if (t.etapa === "anda") {
       var devagar = t.quebras ? 0.35 : 1, dx = t.vel * dt * devagar;
@@ -656,10 +689,15 @@
     return j.modo === "testar" || (t.etapa === "caindo" && t.tempo <= 7);
   }
 
-  function pintarTeste(t) {
+  function pintarTeste(t, dt) {
     filmar(j.barras.length ? 9 : t.x);
     var x = comecarPintura(), sac = t.treme ? t.treme : 0;
     if (sac && !parado()) { x.translate((Math.random() - 0.5) * sac, (Math.random() - 0.5) * sac); t.treme = sac * 0.86 < 0.4 ? 0 : sac * 0.86; }
+    if (t.torre) {
+      D.pintar(x, j.cam, { nos: t.vis || t.m.nos, barras: t.m.barras, soltas: t.soltas, lascas: t.lascas, pingos: t.pingos, nivel: j.nivel, teste: t, agora: j.antes || 0 });
+      TR.porCima(x, j.cam, j.nivel, t, dt || 0, parado(), j.w);
+      return;
+    }
     var alt = alturaDoPiso(t), v = null;
     if (t.etapa !== "balanca") {
       v = { tipo: t.tipo, x: t.x, alturaEm: alt, solto: t.solto, cavalo: t.cavalo || { x: t.x, y: (alt(t.x - 0.7) + alt(t.x - 2)) / 2, fase: t.fase } };
@@ -762,37 +800,39 @@
     j.modo = "fim";
     atualizarPainel();
     if (j.historia) { if (ganhou) { som("conquista"); premiar(n, r); } j.historia.fim(ganhou); return; }
-    var titulo, texto, dica = "";
+    var titulo, texto, dica = "", torre = !!n.torre, especial = torre && !ganhou ? TR.resultado(n, r, t, j.barras.length, toneladas) : null, coisa = torre ? "torre" : "ponte";
     if (ganhou) {
       var folga = r.max.uso;
-      titulo = n.livre ? "A ponte aguentou!" : ["", "Ponte aprovada!", "Boa ponte, e econômica!", "Obra de mestre!"][r.estrelas];
+      titulo = n.livre ? "A ponte aguentou!" : ["", torre ? "Torre aprovada!" : "Ponte aprovada!", "Boa " + coisa + ", e econômica!", "Obra de mestre!"][r.estrelas];
       texto = n.livre ? "A barra mais exigida trabalhou a " + Math.round(100 * folga) + "% do que aguenta." : n.licao;
       if (!n.livre && r.estrelas < 3) dica = "Custou " + r.custo + ". Com até " + (r.estrelas === 1 ? n.prata + " são duas estrelas e com até " + n.ouro + ", três." : n.ouro + " são três estrelas.");
       premiar(n, r);
+    } else if (especial) { titulo = especial[0]; texto = especial[1]; dica = especial[2];
     } else if (r.mecanismo) {
       titulo = "Faltou triângulo";
       texto = j.barras.length ? "A ponte se mexeu sem nenhuma barra resistir: há um quadro sem diagonal ou um ponto do piso sem apoio. Isso se chama mecanismo." : "O piso são tábuas emendadas com dobradiças: sozinho, ele cai. As barras é que seguram os pontos do meio.";
       dica = "Procure quadrados sem diagonal e pontos do piso sem barra.";
     } else {
       var f = t.primeira || { modo: r.max.modo, mat: r.max.barra >= 0 ? r.modelo.barras[r.max.barra].mat : "madeira", N: r.max.N, Rd: r.max.Rd, L: r.modelo.barras[r.max.barra].L };
-      var nome = f.mat === "piso" ? "viga do piso" : "barra de " + C.MATERIAIS[f.mat].nome.toLowerCase();
+      if (torre && t.primeira && r.pior[f.barra] && r.pior[f.barra].uso > f.uso) { f.N = r.pior[f.barra].N; f.Rd = r.pior[f.barra].Rd; f.modo = r.pior[f.barra].modo; } // a força com a ventania inteira
+      var nome = f.mat === "mastro" ? "peça do mastro" : f.mat === "piso" ? (torre ? "viga pronta" : "viga do piso") : "barra de " + C.MATERIAIS[f.mat].nome.toLowerCase();
       var q = comparar(f.N, f.Rd);
       if (f.modo === "flambagem") { titulo = "Entortou!"; texto = "A " + nome + " de " + n1(f.L, 1) + " m foi empurrada com " + q[0] + ". Comprida assim, ela entorta com " + q[1] + ". É a flambagem."; dica = "Encurte a barra, divida-a com um triângulo ou use um material mais rígido."; }
-      else if (f.N > 0) { titulo = "Esticou e partiu"; texto = "A " + nome + " foi puxada com " + q[0] + ", e só aguenta " + q[1] + "."; dica = "Aumente a altura da treliça ou divida a força com mais uma barra."; }
-      else { titulo = "Esmagou"; texto = "A " + nome + " foi empurrada com " + q[0] + ", e só aguenta " + q[1] + "."; dica = "Aumente a altura da treliça ou use um material mais forte nesse lugar."; }
-      if (t.etapa !== "caindo") dica = "A ponte ainda ficou de pé, mas com uma barra partida ninguém a liberaria. " + dica;
+      else if (f.N > 0) { titulo = "Esticou e partiu"; texto = "A " + nome + " foi puxada com " + q[0] + ", e só aguenta " + q[1] + "."; dica = torre ? "Afaste os pés ou divida a força com mais uma barra." : "Aumente a altura da treliça ou divida a força com mais uma barra."; }
+      else { titulo = "Esmagou"; texto = "A " + nome + " foi empurrada com " + q[0] + ", e só aguenta " + q[1] + "."; dica = torre ? "Afaste os pés ou use um material mais forte nesse lugar." : "Aumente a altura da treliça ou use um material mais forte nesse lugar."; }
+      if (t.etapa !== "caindo") dica = "A " + coisa + " ainda ficou de pé, mas com uma barra partida ninguém a liberaria. " + dica;
     }
     som(ganhou ? "conquista" : "erro");
-    falar(ganhou ? "A carga chegou do outro lado." : titulo + ".");
+    falar(ganhou ? (torre ? "Aguentou o peso e o vento dos dois lados." : "A carga chegou do outro lado.") : titulo + (/[!.]$/.test(titulo) ? "" : "."));
     var caixa = el("div", "of-resultado" + (ganhou ? " of-ganhou" : ""));
     caixa.setAttribute("role", "status");
     caixa.innerHTML = (ganhou && !n.livre ? estrelasHTML(r.estrelas) : "") + '<h3 class="font-display"></h3><p></p>' + (dica ? "<p class=\"of-res-dica\"></p>" : "") + '<div class="of-res-botoes"></div>';
     caixa.querySelector("h3").textContent = titulo;
     caixa.querySelector("p").textContent = texto;
     if (dica) caixa.querySelector(".of-res-dica").textContent = dica;
-    var bs = caixa.querySelector(".of-res-botoes"), seg = OFICINA_NIVEIS.find(function (q) { return q.id === n.id + 1; });
+    var bs = caixa.querySelector(".of-res-botoes"), seg = (torre ? TORRES : OFICINA_NIVEIS).find(function (q) { return q.id === n.id + 1; });
     if (ganhou && !n.livre) bs.appendChild(criarBotao(seg ? "Próximo desafio" : "Ver os desafios", function () { som("papel"); if (seg) entrarNoNivel(seg.id); else mostrarEscolha(); }, "of-principal"));
-    else bs.appendChild(criarBotao("Mexer na ponte", function () { som("clique"); voltarAMontar(); }, "of-principal"));
+    else bs.appendChild(criarBotao("Mexer na " + coisa, function () { som("clique"); voltarAMontar(); }, "of-principal"));
     if (!r.mecanismo) bs.appendChild(criarBotao("Ver a conta", function () { som("papel"); verConta(); }));
     if (ganhou && !n.livre) { if (r.estrelas < 3) bs.appendChild(criarBotao("Economizar mais", function () { som("clique"); voltarAMontar(); })); }
     if (n.runa && !n.livre) bs.appendChild(criarBotao("📖 Runa " + n.runa, function () { var id = n.runa; fechar(); if (typeof abrirModalRuna === "function") abrirModalRuna(id); }, "of-runa"));
@@ -804,8 +844,14 @@
     q.estrelas = Math.max(antes, r.estrelas);
     q.melhor = q.melhor ? Math.min(q.melhor, r.custo) : r.custo;
     X.gravarEstado(CHAVE, p);
-    if (!antes) X.darXP(20, "Ponte aprovada!", "🌉");
+    if (!antes) X.darXP(20, n.torre ? "Torre aprovada!" : "Ponte aprovada!", n.torre ? "🏗️" : "🌉");
     if (antes < 3 && r.estrelas === 3) X.darXP(10, "Três estrelas!", "⭐");
+    if (n.torre) {
+      X.darConquista("oficina_torre");
+      if (resumo(TORRES).feitos === TORRES.length) X.darConquista("oficina_torres");
+      X.atualizarPortal("oficina");
+      return;
+    }
     var s = resumo();
     X.darConquista("oficina_primeira");
     if (s.feitos === s.total) X.darConquista("oficina_todas");
@@ -825,22 +871,23 @@
   function kN(v) { return n1(Math.abs(v), 1) + " kN"; }
   function contaHTML(n, r, Q) {
     var m = r.modelo, x = r.max.x, i = r.max.barra, b = m.barras[i], M = C.MATERIAIS[b.mat], N = r.max.N, A = m.nos[b.a], B = m.nos[b.b];
-    var rodas = C.rodasEm(Q, x), F = C.cargas(m.nos, m.barras, rodas), s = C.resolver(m.nos, m.barras, F);
+    var caso = n.torre && r.casos[r.max.caso], F = caso ? caso.F : C.cargas(m.nos, m.barras, C.rodasEm(Q, x)), s = caso ? caso.s : C.resolver(m.nos, m.barras, F);
     var total = F.reduce(function (q, f) { return q - f[1]; }, 0), ap = [];
     m.nos.forEach(function (p, k) { if (s.reacoes[k]) ap.push({ x: p.x, y: p.y, R: s.reacoes[k], dois: !!(p.fx && p.fy) }); });
     var usado = ap.filter(function (a) { return Math.abs(a.R[0]) > 0.05 || Math.abs(a.R[1]) > 0.05; });
-    var nome = b.mat === "piso" ? "a viga do piso entre " + A.x + " e " + B.x + " m" : "a barra " + b.numero + " (" + M.nome.toLowerCase() + ", " + n1(b.L, 2) + " m)";
-    var h = '<h3 class="font-display">A conta desta ponte</h3>' +
-      "<p>A pior hora foi com o focinho do cavalo a <b>" + n1(x, 1) + " m</b> da margem. Quem mais trabalhou foi " + nome + ", <b>" + (N > 0 ? "puxada" : "empurrada") + " com " + kN(N) + "</b> (" + toneladas(N) + ").</p>";
+    var nome = b.mat === "mastro" ? "a peça do mastro entre " + A.y + " e " + B.y + " m de altura" : b.mat === "piso" ? "a viga " + (n.torre ? "pronta" : "do piso") + " entre " + A.x + " e " + B.x + " m" : "a barra " + b.numero + " (" + M.nome.toLowerCase() + ", " + n1(b.L, 2) + " m)";
+    var h = '<h3 class="font-display">A conta desta ' + (n.torre ? "torre" : "ponte") + "</h3>" +
+      "<p>A pior hora foi " + (n.torre ? TR.vez(r.max.caso) : "com o focinho do cavalo a <b>" + n1(x, 1) + " m</b> da margem") + ". Quem mais trabalhou foi " + nome + ", <b>" + (N > 0 ? "puxada" : "empurrada") + " com " + kN(N) + "</b> (" + toneladas(N) + ").</p>";
     h += "<h4>1. Quanto essa barra aguenta</h4>" + '<p class="of-formula">Material: A × f = ' + String(M.A).replace(".", ",") + " m² × " + numeroBR(M.f, 0) + " kN/m² = <b>" + kN(M.A * M.f) + "</b></p>";
     if (N < 0) {
       var e = C.euler(M, b.L);
       h += '<p class="of-formula">Entortar (Euler): π² × E × I ÷ L² = 9,87 × ' + numeroBR(M.E * M.I, 1) + " ÷ " + n1(b.L, 2) + "² = <b>" + kN(e) + "</b></p><p>Vale o menor dos dois: <b>" + kN(Math.min(e, M.A * M.f)) + "</b>" + (e < M.A * M.f ? ". Quem manda aqui é a flambagem." : ". Aqui ela esmaga antes de entortar.") + "</p>";
     }
     h += '<p class="of-formula">Uso = ' + kN(N) + " ÷ " + kN(r.max.Rd) + " = <b>" + Math.round(100 * r.max.uso) + "%</b>" + (r.max.uso > 1 ? ": passou de 100%, partiu." : ".") + "</p>";
-    h += "<h4>2. O equilíbrio de fora</h4><p>Cada treliça segura metade do peso: <b>" + kN(total) + "</b> para baixo, contando a madeira e o piso. Os apoios devolvem o mesmo para cima:</p>" +
+    if (n.torre) h += TR.equilibrio(n, r);
+    else h += "<h4>2. O equilíbrio de fora</h4><p>Cada treliça segura metade do peso: <b>" + kN(total) + "</b> para baixo, contando a madeira e o piso. Os apoios devolvem o mesmo para cima:</p>" +
       '<p class="of-formula">' + usado.filter(function (a) { return Math.abs(a.R[1]) > 0.05; }).map(function (a) { return (a.R[1] < 0 ? "−" : "") + n1(Math.abs(a.R[1]), 1); }).join(" + ").replace(/\+ −/g, "− ") + " = " + kN(usado.reduce(function (q, a) { return q + a.R[1]; }, 0)) + "</p>";
-    if (usado.length === 2 && Math.abs(usado[0].y) < 1e-9 && Math.abs(usado[1].y) < 1e-9) {
+    if (!n.torre && usado.length === 2 && Math.abs(usado[0].y) < 1e-9 && Math.abs(usado[1].y) < 1e-9) {
       var mom = F.reduce(function (q, f, k) { return q - f[1] * m.nos[k].x; }, 0);
       h += '<p class="of-formula">Girando em torno da margem esquerda: R × ' + n.vao + " m = soma de (peso × distância) = " + numeroBR(mom, 1) + " kN·m, então R = <b>" + kN(mom / n.vao) + "</b></p>";
     }
@@ -853,22 +900,23 @@
         var O = m.nos[q.a === no ? q.b : q.a], c = (O.x - m.nos[no].x) / q.L, d = (O.y - m.nos[no].y) / q.L;
         if (Math.abs(s.N[k] * c) >= 0.05) sx.push(s.N[k] * c); if (Math.abs(s.N[k] * d) >= 0.05) sy.push(s.N[k] * d);
       });
-      if (Math.abs(F[no][1]) >= 0.05) sy.push(F[no][1]);
+      if (Math.abs(F[no][0]) >= 0.05) sx.push(F[no][0]); if (Math.abs(F[no][1]) >= 0.05) sy.push(F[no][1]);
       var soma = function (l) { return l.map(function (v, k) { return (v < 0 ? (k ? " − " : "−") : k ? " + " : "") + n1(Math.abs(v), 1); }).join("") + " = " + n1(Math.abs(l.reduce(function (a, v) { return a + v; }, 0)) < 0.05 ? 0 : l.reduce(function (a, v) { return a + v; }, 0), 1); };
-      h += "<h4>3. O equilíbrio de um nó</h4><p>No nó a " + m.nos[no].x + " m da margem e " + (m.nos[no].y < 0 ? -m.nos[no].y + " m abaixo" : m.nos[no].y + " m acima") + " do piso, tudo se anula. É assim que se acha a força de cada barra:</p>" +
+      h += "<h4>3. O equilíbrio de um nó</h4><p>No nó a " + (n.torre ? m.nos[no].x + " m da esquerda e " + m.nos[no].y + " m do chão" : m.nos[no].x + " m da margem e " + (m.nos[no].y < 0 ? -m.nos[no].y + " m abaixo" : m.nos[no].y + " m acima") + " do piso") + ", " + (n.torre ? "com " + (r.max.caso === "peso" ? "o peso" : "o peso e o vento") + ", " : "") + "tudo se anula. É assim que se acha a força de cada barra:</p>" +
         '<p class="of-formula">Na horizontal: ' + soma(sx) + "</p>" + '<p class="of-formula">Na vertical: ' + soma(sy) + "</p>";
     }
     h += "<details><summary>A maior força em cada barra</summary><div class=\"of-tabela\"><table><thead><tr><th>Barra</th><th>Material</th><th>Tamanho</th><th>Força</th><th>Aguenta</th><th>Uso</th></tr></thead><tbody>" +
       m.barras.map(function (q, k) {
         var p = r.pior[k];
-        return '<tr class="' + (k === i ? "of-pior" : "") + '"><td>' + (q.mat === "piso" ? "piso " + m.nos[q.a].x + "–" + m.nos[q.b].x : q.numero) + "</td><td>" + (q.mat === "piso" ? "viga" : C.MATERIAIS[q.mat].nome.toLowerCase()) + "</td><td>" + n1(q.L, 2) + " m</td><td class=\"" + (p.N > 0 ? "of-puxa" : p.N < 0 ? "of-empurra" : "") + '">' + (p.N ? (p.N > 0 ? "puxa " : "empurra ") + n1(Math.abs(p.N), 1) : "sem força") + "</td><td>" + (p.N ? n1(p.Rd, 1) : "") + "</td><td>" + (p.N ? Math.round(100 * p.uso) + "%" : "0%") + "</td></tr>";
+        return '<tr class="' + (k === i ? "of-pior" : "") + '"><td>' + (q.mat === "mastro" ? "mastro " + m.nos[q.a].y + "–" + m.nos[q.b].y : q.mat === "piso" ? (n.torre ? "viga " : "piso ") + m.nos[q.a].x + "–" + m.nos[q.b].x : q.numero) + "</td><td>" + (q.mat === "piso" || q.mat === "mastro" ? "peça pronta" : C.MATERIAIS[q.mat].nome.toLowerCase()) + "</td><td>" + n1(q.L, 2) + " m</td><td class=\"" + (p.N > 0 ? "of-puxa" : p.N < 0 ? "of-empurra" : "") + '">' + (p.N ? (p.N > 0 ? "puxa " : "empurra ") + n1(Math.abs(p.N), 1) : "sem força") + "</td><td>" + (p.N ? n1(p.Rd, 1) : "") + "</td><td>" + (p.N ? Math.round(100 * p.uso) + "%" : "0%") + "</td></tr>";
       }).join("") + "</tbody></table></div><p><small>Forças em kN. 10 kN são mais ou menos 1 tonelada.</small></p></details>";
-    h += "<details><summary>O que esta conta simplifica</summary><p>A ponte é calculada como treliça plana: barras retas, nós que giram livres e o peso chegando pelos nós. A deformação aparece uns " + EXAGERO + " vezes maior do que é, para dar para ver. O limite do material já tem um desconto de segurança, mas a carga entra com o valor real. Numa obra de verdade a carga também é aumentada (cerca de 1,5 vez), e ainda se conferem vento, freada, vibração, ligações, fundação e a flexão do piso.</p></details>";
+    if (n.torre) h += "<details><summary>O que esta conta simplifica</summary><p>" + TR.SIMPLIFICA + " A deformação aparece uns " + EXAGERO + " vezes maior do que é.</p></details>";
+    else h += "<details><summary>O que esta conta simplifica</summary><p>A ponte é calculada como treliça plana: barras retas, nós que giram livres e o peso chegando pelos nós. A deformação aparece uns " + EXAGERO + " vezes maior do que é, para dar para ver. O limite do material já tem um desconto de segurança, mas a carga entra com o valor real. Numa obra de verdade a carga também é aumentada (cerca de 1,5 vez), e ainda se conferem vento, freada, vibração, ligações, fundação e a flexão do piso.</p></details>";
     return h;
   }
   function verConta() {
     var caixa = el("div", "of-conta");
-    caixa.innerHTML = '<button type="button" class="of-conta-x" aria-label="Fechar a conta">✕</button>' + contaHTML(j.nivel, j.resultado, carga(j.nivel));
+    caixa.innerHTML = '<button type="button" class="of-conta-x" aria-label="Fechar a conta">✕</button>' + contaHTML(j.nivel, j.resultado, j.nivel.torre ? null : carga(j.nivel));
     caixa.querySelector(".of-conta-x").addEventListener("click", function () { som("clique"); voltarAMontar(); j.numeros = false; pedirQuadro(); });
     // atrás da folha, a ponte inteira com o número de cada barra
     j.modo = "montar"; j.teste = null;
@@ -883,12 +931,15 @@
     { id: "oficina_primeira", nome: "Primeira Ponte", desc: "Aprove uma ponte na Oficina das Pontes.", icone: "🌉", condicao: null },
     { id: "oficina_todas", nome: "Mestre das Treliças", desc: "Aprove os 12 desafios da Oficina das Pontes.", icone: "🏗️", condicao: null },
     { id: "oficina_ouro", nome: "Ponte de Ouro", desc: "Ganhe três estrelas em todos os desafios da Oficina.", icone: "🏅", condicao: null }
-  ]);
+  ].concat(TR ? [
+    { id: "oficina_torre", nome: "Contra o Vento", desc: "Aprove uma torre no capítulo 2 da Oficina.", icone: "🏗️", condicao: null },
+    { id: "oficina_torres", nome: "Senhor das Torres", desc: "Aprove as seis torres da Oficina.", icone: "🏰", condicao: null }
+  ] : []));
   X.adicionarPortal({
     id: "oficina", icone: "🌉", titulo: "Oficina das Pontes",
-    texto: "Monte pontes de treliça, mande a carroça atravessar e veja a força de verdade em cada barra. Se faltar triângulo, ela cai.",
+    texto: "Monte pontes de treliça, mande a carroça atravessar e veja a força de verdade em cada barra. Se faltar triângulo, ela cai." + (TR ? " No capítulo 2, torres contra a ventania." : ""),
     rotuloBotao: "Entrar na Oficina", abrir: function () { abrir(); },
-    progresso: function () { var r = resumo(); return r.feitos ? r.feitos + " de " + r.total + " pontes aprovadas · " + r.estrelas + " estrelas" : "12 desafios e uma bancada livre"; }
+    progresso: function () { var r = resumo(), q = resumo(TORRES); return r.feitos || q.feitos ? r.feitos + " de " + r.total + " pontes" + (q.feitos ? " e " + q.feitos + " de " + q.total + " torres aprovadas · " : " aprovadas · ") + (r.estrelas + q.estrelas) + " estrelas" : TR ? "12 pontes, 6 torres e uma bancada livre" : "12 desafios e uma bancada livre"; }
   });
 
   window.oficinaPontes = {

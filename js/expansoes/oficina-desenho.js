@@ -21,6 +21,7 @@
   var AZUL = "40,138,255", VERMELHO = "232,48,34";
   var PECAS = ["cavalo", "feno", "pedra", "sino", "torre", "roda", "rodona", "tiras", "no", "ancora", "tabuas"];
   var fotos = {};
+  if (typeof OFICINA_TORRES !== "undefined") PECAS = PECAS.concat(["mirante", "tanque", "sinao", "bloco", "sapata"]); // peças do capítulo 2 (oficina-torres.js)
 
   function carregar(aoFim) {
     var falta = 0;
@@ -32,14 +33,14 @@
       im.onerror = function () { fotos[n] = reserva(n); if (!--falta) fim(); };
       im.src = PASTA + "pecas/" + n + ".webp";
     });
-    function fim() { escurecer("tiras", 0.52); escurecer("roda", 0.45); escurecer("rodona", 0.45); aoFim(); }
+    function fim() { escurecer("tiras", 0.52); escurecer("roda", 0.45); escurecer("rodona", 0.45); escurecer("sapata", 0.45); aoFim(); }
     if (!falta) fim();
   }
 
   // Se uma imagem não chegar (internet ruim), entra um desenho simples no lugar e o jogo continua
   function lona(w, h) { var t = document.createElement("canvas"); t.width = w; t.height = h; return t; }
   function reserva(n) {
-    var t = lona.apply(null, { cavalo: [2640, 270], tiras: [1000, 300], tabuas: [400, 500], torre: [800, 720], roda: [160, 160], rodona: [200, 200], no: [72, 72], ancora: [110, 110] }[n] || [740, 360]), x = t.getContext("2d"), w = t.width, h = t.height, i;
+    var t = lona.apply(null, { cavalo: [2640, 270], tiras: [1000, 300], tabuas: [400, 500], torre: [800, 720], roda: [160, 160], rodona: [200, 200], no: [72, 72], ancora: [110, 110], mirante: [360, 360], tanque: [400, 420], sinao: [360, 360], bloco: [260, 260], sapata: [150, 90] }[n] || [740, 360]), x = t.getContext("2d"), w = t.width, h = t.height, i;
     function caixa(cor, a, b, c, d) { x.fillStyle = cor; x.fillRect(a, b, c, d); }
     if (n === "tiras") { caixa("#96602f", 0, 18, w, 40); caixa("#9fb2c4", 0, 88, w, 32); caixa("#cfd6dc", 0, 152, w, 16); caixa("#6f4524", 0, 196, w, 52); }
     else if (n === "tabuas") { caixa("#8d5c30", 0, 0, w, h); for (i = 0; i < 8; i++) caixa("#5c3a1c", i * 50, 0, 4, h); }
@@ -47,7 +48,11 @@
     else if (n === "roda" || n === "rodona") {
       x.strokeStyle = "#5c3a1c"; x.lineWidth = w * 0.09; x.beginPath(); x.arc(w / 2, h / 2, w * 0.44, 0, 7); x.stroke(); x.lineWidth = w * 0.05;
       for (i = 0; i < 4; i++) { x.beginPath(); x.moveTo(w / 2 + w * 0.42 * Math.cos(i * 0.785), h / 2 + w * 0.42 * Math.sin(i * 0.785)); x.lineTo(w / 2 - w * 0.42 * Math.cos(i * 0.785), h / 2 - w * 0.42 * Math.sin(i * 0.785)); x.stroke(); }
-    } else if (n === "cavalo") for (i = 0; i < 8; i++) {
+    } else if (n === "mirante" || n === "sinao") { caixa("#6f4524", 50, h - 24, w - 100, 18); caixa("#7d5230", 65, 100, 16, h - 124); caixa("#7d5230", w - 81, 100, 16, h - 124); caixa(n === "sinao" ? "#c79a3a" : "#7d5230", w / 2 - 60, 150, 120, n === "sinao" ? 130 : 16); x.fillStyle = "#a5482c"; x.beginPath(); x.moveTo(20, 110); x.lineTo(w / 2, 14); x.lineTo(w - 20, 110); x.fill(); }
+    else if (n === "tanque") { caixa("#8a5d35", 50, 160, 300, 236); caixa("#4c5660", 48, 190, 304, 9); caixa("#4c5660", 48, 290, 304, 9); x.fillStyle = "#7c6650"; x.beginPath(); x.moveTo(24, 162); x.lineTo(200, 60); x.lineTo(376, 162); x.fill(); }
+    else if (n === "bloco") { caixa("#b9b1a0", 42, h - 121, 176, 115); x.strokeStyle = "#8d6d38"; x.lineWidth = 6; x.beginPath(); x.moveTo(80, h - 121); x.lineTo(130, 40); x.lineTo(180, h - 121); x.stroke(); }
+    else if (n === "sapata") { caixa("#9a9384", 12, 50, 126, 34); caixa("#aba392", 32, 24, 86, 26); }
+    else if (n === "cavalo") for (i = 0; i < 8; i++) {
       var o = i * 330, z = Math.sin(i * 0.785) * 16;
       caixa("#7a4526", o + 70, 105, 170, 62); caixa("#7a4526", o + 222, 50, 34, 90); caixa("#7a4526", o + 236, 46, 72, 32);
       caixa("#5f341b", o + 82 + z, 160, 20, 100); caixa("#5f341b", o + 112 - z, 160, 20, 100); caixa("#5f341b", o + 188 + z, 160, 20, 100); caixa("#5f341b", o + 216 - z, 160, 20, 100);
@@ -55,9 +60,9 @@
     return t;
   }
   function paisagem(nivel) {
-    var t = lona(FOTO[0], FOTO[1]), x = t.getContext("2d"), c = lente(nivel.vao), e = 800 - nivel.vao / 2 * c.K, d = 1600 - e, agua = CHAO + (nivel.fundo || 5) * c.K, g = x.createLinearGradient(0, 0, 0, c.hor);
+    var t = lona(FOTO[0], FOTO[1]), x = t.getContext("2d"), c = lente(nivel), e = 800 - nivel.vao / 2 * c.K, d = 1600 - e, agua = CHAO + (nivel.fundo || 5) * c.K, g = x.createLinearGradient(0, 0, 0, c.hor);
     g.addColorStop(0, "#3f77a8"); g.addColorStop(1, "#dfe6da"); x.fillStyle = g; x.fillRect(0, 0, 1600, c.hor);
-    x.fillStyle = "#54773a"; x.fillRect(0, c.hor, 1600, 1360); x.fillStyle = "#2d5a68"; x.fillRect(e, c.hor, d - e, 1360);
+    x.fillStyle = "#54773a"; x.fillRect(0, c.hor, 1600, 1360); if (nivel.torre) return t.toDataURL("image/jpeg", 0.8); x.fillStyle = "#2d5a68"; x.fillRect(e, c.hor, d - e, 1360);
     x.fillStyle = "#6b5138"; x.fillRect(0, CHAO + 30, e, 1360); x.fillRect(d, CHAO + 30, 1600 - d, 1360); x.fillStyle = "#234953"; x.fillRect(e, agua, d - e, 1360);
     return t.toDataURL("image/jpeg", 0.8);
   }
@@ -73,20 +78,22 @@
   }
 
   // ---------- Câmera ----------
-  function lente(vao) {
+  function lente(nivel) {
+    var vao = nivel.vao, o = nivel.lente;
+    if (o) return { K: o.K, D: o.D, hor: 1080 - o.olho * o.K, chao: 1080, vao: vao }; // torres: chão mais embaixo, câmera mais longe
     var K = 1600 / (1.9 * vao + 4);
-    return { K: K, D: 7 + 3.325 * vao, hor: CHAO - (1.3 + 0.1 * vao) * K, vao: vao };
+    return { K: K, D: 7 + 3.325 * vao, hor: CHAO - (1.3 + 0.1 * vao) * K, chao: CHAO, vao: vao };
   }
   // Enquadra a ponte na área livre (sem painéis) e nunca deixa a foto faltar
   function enquadrar(nivel, largura, altura, livre) {
-    var c = lente(nivel.vao), w = livre.dir - livre.esq, h = livre.baixo - livre.cima;
-    var cima = Math.max(nivel.alto + 0.9, 3.4), baixo = Math.max(nivel.baixo, 0.8) + 0.9;
+    var c = lente(nivel), w = livre.dir - livre.esq, h = livre.baixo - livre.cima;
+    var cima = nivel.torre ? nivel.topo + 0.35 : Math.max(nivel.alto + 0.9, 3.4), baixo = Math.max(nivel.baixo, 0.8) + 0.9;
     // a foto cobre a tela até a mesa de ferramentas: no celular em pé sobra uma tira, que fica atrás da mesa
     var fim = livre.tudo ? altura : Math.min(altura, livre.baixo + 34), cobre = Math.max(largura / FOTO[0], fim / FOTO[1]);
     var cabe = Math.min(w / ((nivel.vao + 1.7) * c.K), h / ((cima + baixo) * c.K));
     var s = Math.max(cobre, Math.min(cabe, 1.45));
     var ox = (livre.esq + livre.dir) / 2 - s * 800;
-    var oy = (livre.cima + livre.baixo) / 2 - s * (CHAO - (cima - baixo) / 2 * c.K);
+    var oy = (livre.cima + livre.baixo) / 2 - s * (c.chao - (cima - baixo) / 2 * c.K);
     c.s = s;
     c.ox = Math.min(0, Math.max(largura - s * FOTO[0], ox));
     c.oy = Math.min(0, Math.max(fim - s * FOTO[1], oy));
@@ -95,13 +102,13 @@
   }
   function ponto(c, x, y, d) {
     var k = c.D / (c.D + (d || 0));
-    return [c.ox + c.s * (800 + (x - c.vao / 2) * c.K * k), c.oy + c.s * (c.hor + (CHAO - y * c.K - c.hor) * k), k];
+    return [c.ox + c.s * (800 + (x - c.vao / 2) * c.K * k), c.oy + c.s * (c.hor + (c.chao - y * c.K - c.hor) * k), k];
   }
-  function metros(c, px, py) { return [(((px - c.ox) / c.s) - 800) / c.K + c.vao / 2, (CHAO - (py - c.oy) / c.s) / c.K]; }
+  function metros(c, px, py) { return [(((px - c.ox) / c.s) - 800) / c.K + c.vao / 2, (c.chao - (py - c.oy) / c.s) / c.K]; }
 
   // ---------- Barras ----------
   // onde está cada material na folha de tiras (200 px por metro) e a grossura na tela, em metros
-  var TIRAS = { madeira: [38, 40, 0.2], aco: [104, 32, 0.16], cabo: [160, 16, 0.075], piso: [222, 52, 0.26] };
+  var TIRAS = { madeira: [38, 40, 0.2], aco: [104, 32, 0.16], cabo: [160, 16, 0.075], piso: [222, 52, 0.26], mastro: [222, 52, 0.3] };
   function tira(ctx, mat, x0, L, u, desvio, escura) {
     var t = TIRAS[mat], im = fotos[escura ? "tiras~" : "tiras"], g = Math.max(t[2] * u, mat === "cabo" ? 2.6 : 5.5), pos = 0, sx = desvio || 0;
     while (pos < L - 1e-6) {
@@ -229,21 +236,25 @@
   //      soltas: [{x1,y1,x2,y2,mat,L,alfa}], veiculo, fixos: [[x, y]], numeros, pingos, lascas }
   function pintar(ctx, c, q) {
     var pos = function (n, d) { return ponto(c, q.nos[n].x, q.nos[n].y, d); };
-    // 1. treliça de trás, mais escura
-    q.barras.forEach(function (b, i) { if (!b.fora && b.mat !== "piso") barra(ctx, pos(b.a, FUNDO_TRELICA), pos(b.b, FUNDO_TRELICA), b.L, { mat: b.mat, n: i, alfa: b.alfa, curva: b.curva, escura: true }); });
+    var T = q.nivel && q.nivel.torre ? window.oficinaTorres : null, um = T && T.planos(q.nivel) === 1;
+    if (T) T.atras(ctx, c, q.nivel, q.teste);
+    // 1. treliça de trás, mais escura (o mastro é um só: não tem outra atrás)
+    if (!um) q.barras.forEach(function (b, i) { if (!b.fora && b.mat !== "piso") barra(ctx, pos(b.a, FUNDO_TRELICA), pos(b.b, FUNDO_TRELICA), b.L, { mat: b.mat, n: i, alfa: b.alfa, curva: b.curva, escura: true }); });
     // 2. tabuleiro
     q.barras.forEach(function (b, i) { if (!b.fora && b.mat === "piso") tabuas(ctx, c, [q.nos[b.a].x, q.nos[b.a].y], [q.nos[b.b].x, q.nos[b.b].y], i); });
     (q.soltas || []).forEach(function (b, i) { if (b.mat === "piso" && b.alfa > 0) { ctx.save(); ctx.globalAlpha *= b.alfa; tabuas(ctx, c, [b.x1, b.y1], [b.x2, b.y2], i); ctx.restore(); } });
     // 3. carroça e cavalo, entre as duas treliças
     if (q.veiculo) { carroca(ctx, c, q.veiculo); if (q.veiculo.cavalo) cavalo(ctx, c, q.veiculo.cavalo); }
+    if (T) T.meio(ctx, c, q.nivel, q.teste, q.agora || 0);
     // 4. viga do piso e treliça da frente
     [true, false].forEach(function (piso) {
       q.barras.forEach(function (b, i) {
-        if (b.fora || (b.mat === "piso") !== piso) return;
+        if (b.fora || (b.mat === "piso" || b.mat === "mastro") !== piso) return;
         barra(ctx, pos(b.a, 0), pos(b.b, 0), b.L, { mat: b.mat, n: i, cor: b.cor, curva: b.curva, realce: b.realce, alfa: b.alfa });
       });
     });
     (q.soltas || []).forEach(function (b, i) { if (b.alfa > 0) barra(ctx, ponto(c, b.x1, b.y1, 0), ponto(c, b.x2, b.y2, 0), b.L, { mat: b.mat, n: i, alfa: b.alfa }); });
+    if (T) T.frente(ctx, c, q.nivel, q.teste);
     // 5. chapas dos nós
     var t = Math.max(11, 0.36 * c.u), usado = {};
     q.barras.forEach(function (b) { if (!b.fora) usado[b.a] = usado[b.b] = 1; });
@@ -251,7 +262,7 @@
     (q.fixos || []).forEach(function (f) { var p = ponto(c, f[0], f[1], 0); recorte(ctx, "ancora", p[0], p[1], t * 1.7, t * 1.7); });
     // 6. números das barras (na folha da conta)
     if (q.numeros) q.barras.forEach(function (b, i) {
-      if (b.fora || b.mat === "piso") return;
+      if (b.fora || !b.numero) return;
       var p = mistura(pos(b.a, 0), pos(b.b, 0), 0.5); etiqueta(ctx, String(b.numero || i + 1), p[0], p[1], 12);
     });
     // 7. lascas e pingos
@@ -276,6 +287,8 @@
 
   window.oficinaDesenho = {
     PASTA: PASTA, FOTO: FOTO, VEICULO: VEICULO, FUNDO_TRELICA: FUNDO_TRELICA,
-    carregar: carregar, paisagem: paisagem, enquadrar: enquadrar, ponto: ponto, metros: metros, pintar: pintar, barra: barra, etiqueta: etiqueta, pronto: function () { return PECAS.every(function (n) { return fotos[n]; }); }
+    carregar: carregar, paisagem: paisagem, enquadrar: enquadrar, ponto: ponto, metros: metros, pintar: pintar, barra: barra, etiqueta: etiqueta,
+    peca: function (ctx, nome, x, y, w, h) { if (fotos[nome]) ctx.drawImage(fotos[nome], x, y, w, h); },
+    tamanho: function (nome) { var i = fotos[nome]; return i ? [i.width, i.height] : null; }, pronto: function () { return PECAS.every(function (n) { return fotos[n]; }); }
   };
 })();

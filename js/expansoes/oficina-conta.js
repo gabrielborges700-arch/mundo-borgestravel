@@ -34,7 +34,9 @@
     // cabo de aço com 2 cm² de metal; tensão de cálculo 600 MPa; E = 160 GPa
     cabo: { nome: "Cabo", A: 2e-4, I: 0, E: 160e6, f: 600e3, peso: 0.016, preco: 6, maximo: 12, soPuxa: true, secao: "cabo com 2 cm² de aço" },
     // viga do tabuleiro (já vem pronta): 15 x 15 cm, bem mais forte que as barras
-    piso: { nome: "Piso", A: 0.0225, I: 4.219e-5, E: 10e6, f: 10e3, peso: 0.16, preco: 0, maximo: 99, secao: "viga de 15 × 15 cm" }
+    piso: { nome: "Piso", A: 0.0225, I: 4.219e-5, E: 10e6, f: 10e3, peso: 0.16, preco: 0, maximo: 99, secao: "viga de 15 × 15 cm" },
+    // mastro das torres (também já vem pronto): a mesma peça, em pé e sem tábuas em cima
+    mastro: { nome: "Mastro", A: 0.0225, I: 4.219e-5, E: 10e6, f: 10e3, peso: 0.16, preco: 0, maximo: 99, secao: "peça de 15 × 15 cm" }
   };
   var CARGA_PISO = 0.8; // kN/m de tábuas e guarda-corpo, por treliça
 
@@ -76,7 +78,7 @@
       var graus = nos.map(function () { return 0; });
       barras.forEach(function (b, i) { if (vale[i]) { graus[b.a]++; graus[b.b]++; } });
       barras.forEach(function (b, i) {
-        if (!vale[i] || b.mat === "piso") return;
+        if (!vale[i] || b.mat === "piso" || b.mat === "mastro") return;
         [b.a, b.b].forEach(function (n) { if (vale[i] && graus[n] === 1 && !nos[n].fx && !nos[n].fy) { vale[i] = false; mudou = true; } });
       });
     }

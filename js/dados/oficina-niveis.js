@@ -88,6 +88,62 @@ var OFICINA_LIVRE = { id: 13, livre: true, vao: 16, alto: 6, baixo: 5, fundo: 8,
   nome: "Bancada livre", missao: "Sem orçamento e com todos os materiais. Invente a sua ponte e escolha quem atravessa.",
   dica: "Experimente uma ponte famosa: arco por baixo, treliça por cima ou tudo misturado.", licao: "", runa: "6.4" };
 
+/*
+ * CAPÍTULO 2: TORRES AO VENTO (jornada de 26/12/2026, pacote J15)
+ *
+ * Mesma bancada, outra pergunta: em vez de uma carroça que atravessa, algo no
+ * alto (o objeto) que pesa e pega vento dos dois lados. Os números são da torre
+ * inteira; ela tem duas treliças e cada uma leva metade (menos o mastro, que é um só).
+ *   bases    = sapatas de pedra no chão, os únicos apoios (x em metros)
+ *   prontas  = peças que já vêm no lugar [x1, y1, x2, y2, material]
+ *   pesos    = [x, y, kN]        vento = [x, y, kN] empurrando de lado
+ *   segura   = quanto cada sapata resiste a ser arrancada do chão (kN)
+ *   topo     = altura do desenho com o objeto, para a câmera enquadrar
+ *   lente    = K, D e altura do olho com que a foto foi feita (render-3d/torres3d.py)
+ *   planos   = 1 quando a peça é uma só (o mastro); brisa = nunca há vento zero
+ * Vento de cerca de 1 kN em cada metro quadrado do objeto: ventania de tempestade.
+ * Os ids começam em 101 para não se misturar com o progresso das pontes.
+ */
+var OFICINA_LENTES = { A: { K: 62, D: 27, olho: 2.4 }, B: { K: 42, D: 40, olho: 3.2 }, C: { K: 54, D: 31, olho: 2.7 } };
+var OFICINA_TORRES = [
+  { id: 101, torre: true, num: 1, foto: "t1", lente: OFICINA_LENTES.A, vao: 6, alto: 6, baixo: 0, topo: 7.7, objeto: "mirante", bases: [2, 4], segura: 4, materiais: ["madeira"],
+    prontas: [[2, 4, 4, 4, "piso"]], pesos: [[2, 4, 20], [4, 4, 20]], vento: [[2, 4, 4], [4, 4, 4]],
+    nome: "O mirante do vigia", missao: "Erga o mirante a 4 m do chão. Quatro postes seguram o peso, mas o vento empurra de lado.",
+    dica: "Suba um poste de cada sapata. Depois feche o quadro com uma barra de canto a canto.",
+    licao: "Poste em pé segura peso, não segura vento. A barra inclinada fecha o triângulo e trava o quadro: é o contraventamento.", runa: "1.3",
+    orcamento: 200, prata: 155, ouro: 130, gabarito: "2,0 2,4 m; 4,0 4,4 m; 2,0 4,4 m" },
+  { id: 102, torre: true, num: 2, foto: "t1", lente: OFICINA_LENTES.A, vao: 6, alto: 6, baixo: 0, topo: 10.1, objeto: "tanque", bases: [2, 4], segura: 4, materiais: ["madeira"],
+    prontas: [[2, 6, 4, 6, "piso"]], pesos: [[2, 6, 100], [4, 6, 100]], vento: [[2, 6, 5], [4, 6, 5]],
+    nome: "A caixa-d'água cheia", missao: "Vinte toneladas de água a 6 m do chão. Barra de madeira só vai até 4,5 m: os postes terão emenda.",
+    dica: "Emende os postes bem no meio, a 3 m. Ligue as emendas e ponha uma diagonal em cada andar.",
+    licao: "Travar o poste no meio corta o comprimento que entorta pela metade. Pela conta da flambagem, ele fica quatro vezes mais difícil de entortar.", runa: "4.3",
+    orcamento: 340, prata: 260, ouro: 225, gabarito: "2,0 2,3 m; 2,3 2,6 m; 4,0 4,3 m; 4,3 4,6 m; 2,3 4,3 m; 2,0 4,3 m; 4,3 2,6 m" },
+  { id: 103, torre: true, num: 3, foto: "t3", lente: OFICINA_LENTES.A, vao: 8, alto: 6, baixo: 0, topo: 10.1, objeto: "tanque", bases: [1, 3, 5, 7], segura: 4, materiais: ["madeira"],
+    prontas: [[3, 6, 5, 6, "piso"]], pesos: [[3, 6, 10], [5, 6, 10]], vento: [[3, 6, 5], [5, 6, 5]],
+    nome: "A caixa vazia", missao: "A mesma caixa, o mesmo vento, mas hoje ela está vazia. Será que ficou mais fácil?",
+    dica: "Leve, a torre tomba. Afaste os pés: use as sapatas de fora.",
+    licao: "O peso ajudava a segurar a torre no chão. Vazia, o vento quer arrancar o pé de trás. Com os pés mais afastados, a mesma ventania puxa muito menos.", runa: "6.9",
+    orcamento: 360, prata: 285, ouro: 245, gabarito: "3,0 3,3 m; 3,3 3,6 m; 7,0 6,3 m; 6,3 5,6 m; 3,3 6,3 m; 3,0 6,3 m; 3,3 5,6 m" },
+  { id: 104, torre: true, num: 4, foto: "t4", lente: OFICINA_LENTES.C, vao: 12, alto: 10, baixo: 0, topo: 10.9, objeto: "estandarte", bases: [0, 3, 6, 9, 12], segura: 10, materiais: ["cabo"],
+    prontas: [[6, 0, 6, 5, "mastro"], [6, 5, 6, 10, "mastro"]], pesos: [[6, 10, 1.5]], vento: [[6, 5, 1], [6, 10, 5]], planos: 1, brisa: true,
+    nome: "O mastro do estandarte", missao: "O mastro de 10 m já está de pé, emendado no meio. Só há cabos para segurar a bandeira gigante.",
+    dica: "Cabo só puxa: cada altura precisa de um cabo de cada lado. Os do topo pedem as sapatas mais longe.",
+    licao: "Cabo que segura mastro se chama estai. Com vento da esquerda trabalha um, com vento da direita trabalha o outro. Quanto mais longe ele prende, menos força faz.", runa: "3.1",
+    orcamento: 300, prata: 240, ouro: 220, gabarito: "0,0 6,10 c; 12,0 6,10 c; 3,0 6,5 c; 9,0 6,5 c" },
+  { id: 105, torre: true, num: 5, foto: "t5", lente: OFICINA_LENTES.A, vao: 8, alto: 9, baixo: 0, topo: 9.5, objeto: "bloco", bases: [0, 2, 4], segura: 40, materiais: ["madeira", "aco", "cabo"],
+    prontas: [[2, 6, 4, 6, "piso"], [4, 6, 6, 6, "piso"], [6, 6, 8, 6, "piso"]], pesos: [[8, 6, 40]], vento: [[2, 6, 4], [8, 6, 4]],
+    nome: "O guindaste da pedreira", missao: "Quatro toneladas de pedra na ponta do braço, a 4 m do pé da frente. O braço já veio pronto.",
+    dica: "Suba um ponto acima do pé da frente e pendure nele o braço com cabos. Atrás, afaste o pé para ele não ser arrancado.",
+    licao: "Peso longe do apoio vira momento: quanto mais longe, mais ele gira. O pé da frente é empurrado, o de trás é puxado, e pés afastados dividem melhor.", runa: "5.1",
+    orcamento: 480, prata: 365, ouro: 315, gabarito: "0,0 2,3 m; 2,3 2,6 m; 4,0 4,3 m; 4,3 4,6 m; 2,3 4,3 m; 4,0 2,3 m; 4,3 2,6 m; 2,6 4,8 c; 4,6 4,8 m; 4,8 8,6 c; 4,8 6,6 c" },
+  { id: 106, torre: true, num: 6, foto: "t6", lente: OFICINA_LENTES.B, vao: 10, alto: 12, baixo: 0, topo: 15.6, objeto: "sinao", bases: [1, 3, 5, 7, 9], segura: 4, materiais: ["madeira", "aco", "cabo"],
+    prontas: [[4, 12, 6, 12, "piso"]], pesos: [[4, 12, 70], [6, 12, 70]], vento: [[4, 12, 8], [6, 12, 8]],
+    nome: "A torre do sino", missao: "O grande sino a 12 m do chão, com ventania dos dois lados. É o exame final das torres.",
+    dica: "Quatro andares de 3 m, mais larga embaixo, com uma diagonal em cada andar.",
+    licao: "Peso, vento, flambagem e base larga, tudo na mesma torre. É por isso que torres de verdade abrem as pernas e são cheias de X.", runa: "2.7",
+    orcamento: 850, prata: 620, ouro: 480, gabarito: "3,0 4,3 m; 4,3 4,6 m; 4,6 4,9 m; 4,9 4,12 m; 7,0 6,3 m; 6,3 6,6 m; 6,6 6,9 m; 6,9 6,12 m; 4,3 6,3 m; 3,0 6,3 m; 4,6 6,6 m; 4,3 6,6 m; 4,9 6,9 m; 4,6 6,9 m; 4,9 6,12 m" }
+];
+
 /* Desenrola o gabarito: "x1,y1 x2,y2 m; ..." (com espelho, a outra metade é refletida) */
 function oficinaGabarito(nivel) {
   var MAT = { m: "madeira", a: "aco", c: "cabo" }, vistas = {}, lista = [];
@@ -104,4 +160,4 @@ function oficinaGabarito(nivel) {
   if (nivel.espelho) partes.forEach(function (p) { por(nivel.vao - p[0], p[1], nivel.vao - p[2], p[3], p[4]); });
   return lista;
 }
-if (typeof module !== "undefined" && module.exports) module.exports = { niveis: OFICINA_NIVEIS, cargas: OFICINA_CARGAS, livre: OFICINA_LIVRE, gabarito: oficinaGabarito };
+if (typeof module !== "undefined" && module.exports) module.exports = { niveis: OFICINA_NIVEIS, cargas: OFICINA_CARGAS, livre: OFICINA_LIVRE, torres: OFICINA_TORRES, gabarito: oficinaGabarito };

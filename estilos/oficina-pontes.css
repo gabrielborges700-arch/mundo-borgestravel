@@ -182,3 +182,9 @@ html.ex-menos-movimento .of-cena, html.ex-menos-movimento .of-cena * { animation
   .of-historia .of-agir { flex: 1 1 100%; }
 }
 @media (max-height: 520px) and (min-width: 560px) { .of-historia .of-mesa { flex-wrap: nowrap; min-height: 0; } .of-historia .of-fala { min-height: 0; font-size: 0.98rem; } .of-historia .of-agir { flex: none; } .of-historia .of-mago { width: 50px; height: 50px; } }
+
+/* Capítulos na escolha do desafio (pontes e torres ao vento) */
+.of-capitulo { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.9rem; padding: 0 0.2rem 0.35rem; border-bottom: 1px solid rgba(214, 175, 92, 0.45); }
+.of-capitulo h3 { margin: 0; font-size: 1.3rem; color: #ffd873; }
+.of-capitulo p { margin: 0; color: #e8d9b5; font-size: 0.98rem; }
+.of-cartao + .of-capitulo { margin-top: 1.2rem; }
