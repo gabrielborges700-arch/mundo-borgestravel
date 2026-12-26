@@ -16,7 +16,7 @@
 (function () {
   "use strict";
   if (typeof document === "undefined" || !document.body.animate) return;
-  var NUVEM = "imagens/mapa/nuvem.webp?fr=49", voando = null;
+  var NUVEM = "imagens/mapa/nuvem.webp?fr=50", voando = null;
   // [x, y, tamanho, atraso, espelhada]: onde cada nuvem termina, em % da tela
   var NUVENS = [[18, 26, 1.0, 0, 0], [82, 22, 1.1, 40, 1], [50, 84, 1.3, 70, 0], [8, 72, 1.1, 110, 1], [94, 70, 1.05, 90, 0], [50, 14, 1.15, 140, 1], [50, 50, 1.5, 190, 0]];
   function parado() { return menosMovimento() || document.documentElement.classList.contains("ex-menos-movimento"); }

@@ -12,7 +12,7 @@
  */
 (function () {
   "use strict";
-  var EXP = window.expansoesReino, CHAVE = "borgestravel_guilda", V = "?fr=49", C = "imagens/cenas/", LA = 960, AL = 540, fotos = {};
+  var EXP = window.expansoesReino, CHAVE = "borgestravel_guilda", V = "?fr=50", C = "imagens/cenas/", LA = 960, AL = 540, fotos = {};
   if (!EXP) return;
   var IMG = { reboco: "t-reboco", tijolo: "t-tijolo", concreto: "t-concreto", aco: "t-aco", viga: "t-viga", solo: "solo-corte", oficina: "oficina", patio: "patio", bancada: "bancada", mar: "mar" };
   var USA = { "P.1": "oficina concreto aco", "P.3": "reboco", "P.4": "patio solo tijolo concreto viga", "P.5": "patio mar concreto", "P.6": "reboco tijolo solo viga concreto", "P.7": "oficina aco viga", "P.8": "bancada aco" };

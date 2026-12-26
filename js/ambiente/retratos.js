@@ -84,7 +84,7 @@
     "Duende": "duende", "Ogro": "ogro", "Aranha": "aranha", "Bruxa": "bruxa" };
   function comFoto(desenho, arquivo, x, y, w, h) {
     if (!arquivo) return desenho;
-    return '<g display="none">' + desenho + '</g><image class="rt-foto" href="imagens/retratos/' + arquivo + '.webp?fr=49" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMid slice" onerror="this.previousSibling.removeAttribute(\'display\');this.remove()"/>';
+    return '<g display="none">' + desenho + '</g><image class="rt-foto" href="imagens/retratos/' + arquivo + '.webp?fr=50" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMid slice" onerror="this.previousSibling.removeAttribute(\'display\');this.remove()"/>';
   }
   function medalhao(nome) {
     var chave = quem(nome), k = C.novoId(), dentro = "", fundo = ["#8a2a2a", "#2a0a10"];
@@ -132,7 +132,7 @@
     var img = document.createElement("img");
     img.alt = ""; img.width = 1080; img.height = 360; img.decoding = "async"; img.className = "rt-estudio-foto";
     img.setAttribute("onerror", "window.retratosReino&&retratosReino.semFoto(this)");
-    img.src = "imagens/retratos/estudio.webp?fr=49";
+    img.src = "imagens/retratos/estudio.webp?fr=50";
     return img.outerHTML;
   }
   function semFoto(img) { if (img.parentNode) img.outerHTML = estudioDesenhado(); }

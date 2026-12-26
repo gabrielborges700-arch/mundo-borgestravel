@@ -14,7 +14,7 @@
 (function () {
   "use strict";
   if (!window.mapaReal || !window.relogioReino) return;
-  var PASTA = "imagens/mapa/", VERSAO = "?fr=49", raiz = document.documentElement, situacao = "nada"; // nada, baixando, pronta, falhou
+  var PASTA = "imagens/mapa/", VERSAO = "?fr=50", raiz = document.documentElement, situacao = "nada"; // nada, baixando, pronta, falhou
   var grande = window.matchMedia("(min-width: 1024px)");
   function noite() { return raiz.getAttribute("data-hora-reino") === "noite"; }
 

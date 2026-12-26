@@ -21,7 +21,7 @@
   "use strict";
   var X = window.expansoesReino;
   if (!X || typeof reinosDados === "undefined" || typeof document === "undefined") return;
-  var P = "imagens/salao/", V = ".webp?fr=49", s = null;
+  var P = "imagens/salao/", V = ".webp?fr=50", s = null;
 
   // onde cada luz cai na foto: esquerda, topo, largura e altura, em % (saída do exporta_salao.py)
   var LUGAR = [[0.0, 0.67, 85.79, 99.33], [0.0, 0.0, 98.32, 100.0], [0.16, 0.0, 98.42, 100.0], [1.68, 0.0, 96.58, 100.0], [1.53, 0.0, 98.32, 100.0], [3.32, 0.25, 96.68, 99.75], [2.89, 0.08, 97.11, 99.92]];

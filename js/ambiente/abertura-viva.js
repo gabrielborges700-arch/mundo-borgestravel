@@ -148,7 +148,7 @@
 
   // a abertura é criada pelo jogo-extra.js, que na saída pergunta aqui pelas nuvens
   window.aberturaSaida = function (trocar) { return !!(window.vooReino && window.vooReino.atravessar && window.vooReino.atravessar(trocar)); };
-  function reparar(tela) { new Image().src = "imagens/mapa/nuvem.webp?fr=49"; animar(tela); }
+  function reparar(tela) { new Image().src = "imagens/mapa/nuvem.webp?fr=50"; animar(tela); }
   var vigia = new MutationObserver(function (lista) {
     lista.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.classList && n.classList.contains("ex-abertura")) { vigia.disconnect(); reparar(n); } }); });
   });

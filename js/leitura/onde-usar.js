@@ -12,7 +12,7 @@
  */
 (function () {
   "use strict";
-  var PASTA = "imagens/uso/", V = "?fr=49";
+  var PASTA = "imagens/uso/", V = "?fr=50";
 
   function estrelas(n) { return n ? "★★★☆☆☆".substr(3 - n, 3) : ""; }
 

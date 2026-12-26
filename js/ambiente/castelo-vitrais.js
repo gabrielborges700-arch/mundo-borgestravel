@@ -9,7 +9,7 @@
  */
 (function () {
   "use strict";
-  var V = "?fr=49", P = "imagens/castelo/";
+  var V = "?fr=50", P = "imagens/castelo/";
   // onde cada luz cai na foto: esquerda, topo, largura e altura, em %
   var LUGAR = {
     bloco0: [34.7, 49.06, 5.6, 50.94],

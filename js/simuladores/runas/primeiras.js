@@ -20,7 +20,7 @@
   var p = R.pecas;
   var TINTA = p.TINTA, n1 = p.n1, fmt = p.fmt, el = p.el, texto = p.texto, moldura = p.moldura, slider = p.slider, chave = p.chave,
       mostrar = p.mostrar, veredito = p.veredito, cumprir = p.cumprir, aoMudar = p.aoMudar, seta = p.seta;
-  var PASTA = "imagens/", VERSAO = "?fr=49", ESTICA = "#d32f2f", APERTA = "#0b5fa5"; // vermelho puxa, azul empurra
+  var PASTA = "imagens/", VERSAO = "?fr=50", ESTICA = "#d32f2f", APERTA = "#0b5fa5"; // vermelho puxa, azul empurra
 
   function rotulo(pai, x, y, t, at) { at = at || {}; at.class = at.class || "sv-texto sp-letra"; at["text-anchor"] = at["text-anchor"] || "middle"; return texto(pai, x, y, t, at); }
   // plaquinha escura com letra clara; a largura acompanha o texto

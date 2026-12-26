@@ -160,7 +160,7 @@
     DADOS.casos.forEach(function (c) {
       var n = estrelasDe(c.id);
       html += '<li class="guilda-caso-item">' +
-        '<img class="guilda-caso-foto" src="imagens/pericia/' + c.id + '-p.webp?fr=49" alt="" width="640" height="400" loading="lazy" onerror="this.remove()">' +
+        '<img class="guilda-caso-foto" src="imagens/pericia/' + c.id + '-p.webp?fr=50" alt="" width="640" height="400" loading="lazy" onerror="this.remove()">' +
         '<span class="guilda-caso-icone" aria-hidden="true">' + c.icone + '</span>' +
         '<span class="guilda-caso-texto"><strong>Caso ' + c.numero + ': ' + esc(c.nome) + '</strong><br>' +
         '<span class="guilda-caso-lugar">' + esc(c.lugar) + '</span><br>' +
@@ -198,7 +198,7 @@
       '<ul class="guilda-lista-manual">';
     DADOS.manual.forEach(function (cap) {
       html += '<li><button type="button" class="btn-gotico guilda-botao-capitulo" data-cap="' + cap.id + '">' +
-        (window.manualVivo ? '<img class="guilda-cap-foto" src="imagens/manual/' + cap.id.replace(".", "").toLowerCase() + '.webp?fr=49" alt="" width="640" height="360" loading="lazy" onerror="this.remove()">' : '') +
+        (window.manualVivo ? '<img class="guilda-cap-foto" src="imagens/manual/' + cap.id.replace(".", "").toLowerCase() + '.webp?fr=50" alt="" width="640" height="360" loading="lazy" onerror="this.remove()">' : '') +
         '<span class="guilda-cap-nome">' + cap.icone + ' ' + cap.id + ' · ' + esc(cap.titulo) + '</span>' +
         (window.manualVivo && manualVivo.feito(cap.id) ? '<span class="guilda-cap-feito">Missão cumprida</span>' : '') + '</button></li>';
     });

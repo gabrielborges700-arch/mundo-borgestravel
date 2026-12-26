@@ -150,7 +150,7 @@
   }
   // ---------- As maquetes (imagens/atlas/obras/<id>.webp e, para a estante, <id>-p.webp) ----------
   // Sem a foto, a ficha e a estante continuam valendo só com o texto.
-  var FOTOS = "imagens/atlas/obras/", V = "?fr=49";
+  var FOTOS = "imagens/atlas/obras/", V = "?fr=50";
   // o que a maquete mostra, quando não é a obra inteira do lado de fora
   var MAQUETE = {
     cristo: "O esqueleto de concreto do Cristo Redentor durante a obra, com os braços em treliça",

@@ -16,7 +16,7 @@
   "use strict";
   if (typeof iniciarSprint !== "function" || typeof iniciarTorre !== "function") return;
   var antigo = { sprint: iniciarSprint, torre: iniciarTorre, abrirSprint: abrirModalSprint, abrirTorre: abrirModalTorre };
-  var V = "?fr=49", P = "imagens/provas/", O = "imagens/oficina/pecas/", fotos = {};
+  var V = "?fr=50", P = "imagens/provas/", O = "imagens/oficina/pecas/", fotos = {};
   var LISTA = {
     sprint: { vale: P + "vale.webp", noite: P + "vale-fim.webp", vao: P + "vao.webp", cavalo: O + "cavalo.webp", feno: O + "feno.webp", roda: O + "roda.webp" },
     torre: { andar1: P + "andar1.webp", andar2: P + "andar2.webp", coroa: P + "coroa.webp", terra: "imagens/torre/terra-p.webp", nuvem: "imagens/mapa/nuvem.webp", heroi: "imagens/trilhas/heroi.webp" }

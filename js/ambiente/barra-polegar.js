@@ -66,7 +66,7 @@
       var dica = p ? (p.querySelector(".expansao-portal-progresso") || {}).textContent : j.dica();
       var b = botaoSimples("", function () { if (b.classList.contains("bp-trancado")) { j.abrir(); return; } fecharGaveta(function () { if (p) p.querySelector("button").click(); else j.abrir(); }); }, "bp-jogo");
       var foto = new Image();
-      foto.src = j.foto + "?fr=49"; foto.alt = ""; foto.loading = "lazy";
+      foto.src = j.foto + "?fr=50"; foto.alt = ""; foto.loading = "lazy";
       foto.onerror = function () { foto.remove(); };
       b.appendChild(foto);
       b.appendChild(criarElemento("strong", "font-display", j.nome));

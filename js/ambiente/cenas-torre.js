@@ -12,7 +12,7 @@
   "use strict";
   var C = window.cenasReino, antes = window.cenasTorre;
   if (!C || !antes || !C.novoId) return;
-  var V = "?fr=49";
+  var V = "?fr=50";
   function n(v) { return Math.round(v * 10) / 10; }
   function u(id) { return "url(#" + id + ")"; }
   var CONJUNTO = {
@@ -128,7 +128,7 @@
   // Duas fotos do mesmo vitral, apagado e aceso: a acesa só aparece nos vidros das relíquias já ganhas.
   // Quando a foto chega, o quadro ganha a classe tv-com-foto e os vidros desenhados saem de cena; sem ela, tudo fica como era.
   function vitral(acesos, completo) {
-    var k = C.novoId(), corte = "", i, img = function (nome, mais) { return '<image href="imagens/torre/vitral-' + nome + '.webp?fr=49" x="0" y="0" width="220" height="300" preserveAspectRatio="none"' + mais + "/>"; };
+    var k = C.novoId(), corte = "", i, img = function (nome, mais) { return '<image href="imagens/torre/vitral-' + nome + '.webp?fr=50" x="0" y="0" width="220" height="300" preserveAspectRatio="none"' + mais + "/>"; };
     for (i = 0; i < acesos.length; i++) if (acesos[i]) corte += '<rect x="' + (i % 2 ? 112.6 : 20.6) + '" y="' + (120.6 + (3 - Math.floor(i / 2)) * 43) + '" width="86.800" height="39.800"/>';
     if (completo) corte = '<rect width="220" height="300"/>';
     return img("apagado", ' class="tv-foto" onload="this.ownerSVGElement.classList.add(\'tv-com-foto\')"') +

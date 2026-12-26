@@ -20,7 +20,7 @@
 (function () {
   "use strict";
   if (typeof depoisDeRodar !== "function" || typeof abrirModalDiario !== "function") return;
-  var V = "?fr=49", P = "imagens/diario/";
+  var V = "?fr=50", P = "imagens/diario/";
 
   function plural(n, um, varios) { return n + " " + (n === 1 ? um : varios); }
   function semReino() { return typeof montarPoolSprint === "function" && montarPoolSprint().length === 0; }

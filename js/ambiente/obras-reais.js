@@ -9,7 +9,7 @@
    ========================================================= */
 (function () {
   "use strict";
-  var NS = "http://www.w3.org/2000/svg", PASTA = "imagens/cenas/", VERSAO = "?fr=49";
+  var NS = "http://www.w3.org/2000/svg", PASTA = "imagens/cenas/", VERSAO = "?fr=50";
   var LUGAR = { bloco0: "torre", bloco1: "celeiro", bloco2: "mercado", bloco3: "tendoes", bloco4: "sino", bloco5: "mirante", bloco6: "cidadela" };
   // cor que o desenho usa em cada material -> nome do material aqui
   var PAREDE = { "#cdbb8c": "pedra", "#c9734f": "tijolo", "#c8a877": "taipa", "#a8733d": "tabua" };

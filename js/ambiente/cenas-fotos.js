@@ -17,7 +17,7 @@
   "use strict";
   var C = window.cenasReino;
   if (!C || !C.pecas || !C.reino) return;
-  var V = "?fr=49", n = C.pecas.n, desenho = { abertura: C.abertura, reino: C.reino, faixa: C.faixa };
+  var V = "?fr=50", n = C.pecas.n, desenho = { abertura: C.abertura, reino: C.reino, faixa: C.faixa };
 
   // ---------- A abertura: deitada (computador e tablet) e em pé (celular) ----------
   // mini = a própria foto em miniatura, que segura a tela enquanto a grande chega

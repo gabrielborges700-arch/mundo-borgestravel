@@ -21,7 +21,7 @@
   "use strict";
   var X = window.expansoesReino, T = window.torreEras;
   if (!X || !T || typeof document === "undefined") return;
-  var P = "imagens/torre/", V = ".webp?fr=49", A = T.DADOS.andares, N = A.length, s = null;
+  var P = "imagens/torre/", V = ".webp?fr=50", A = T.DADOS.andares, N = A.length, s = null;
   var FOCO = [52, 34, 40, 62, 42, 58, 62, 48]; // altura do que importa em cada foto, em %, para a faixa da janela
   var VIDROS = ["#f0b040", "#e2452e", "#35b7b7", "#ee6b24", "#f2cf3c", "#9a5ad0", "#3fae5a", "#3a93d8"];
 
@@ -83,11 +83,11 @@
     s = { raiz: raiz, leve: leve, andares: {}, viu: v, tempos: [], quadro: 0, quemAbriu: document.activeElement, piso: atual(v) };
     var p = leve ? "-p" : "";
     raiz.innerHTML = '<div class="te8-rolagem" tabindex="-1"><div class="te8-mundo"><div class="te8-ceu" aria-hidden="true"><div class="te8-estrelas"></div>' +
-      [[8, 12, 34, 0], [26, 62, 46, -30], [43, -8, 40, -55], [58, 55, 38, -12], [71, 4, 30, -70], [84, 66, 26, -44]].map(function (n) { return '<img class="te8-nuvem" alt="" src="imagens/mapa/nuvem.webp?fr=49" style="bottom:' + n[0] + "%;left:" + n[1] + "%;width:" + n[2] + "%;animation-delay:" + n[3] + 's">'; }).join("") + "</div>" +
-      '<div class="te8-chao">' + foto("terra", "te8-terra") + '<div class="te8-fala"><img alt="" src="imagens/retratos/mago.webp?fr=49"><p><strong>Mago Aurelius:</strong> “Cada arco desta torre se abre para um momento real em que a engenharia aprendeu na marra. Comece por baixo: cada missão vencida ergue a grade de cima.”<small>' + escaparHTML(T.DADOS.aviso) + "</small></p></div></div>" +
+      [[8, 12, 34, 0], [26, 62, 46, -30], [43, -8, 40, -55], [58, 55, 38, -12], [71, 4, 30, -70], [84, 66, 26, -44]].map(function (n) { return '<img class="te8-nuvem" alt="" src="imagens/mapa/nuvem.webp?fr=50" style="bottom:' + n[0] + "%;left:" + n[1] + "%;width:" + n[2] + "%;animation-delay:" + n[3] + 's">'; }).join("") + "</div>" +
+      '<div class="te8-chao">' + foto("terra", "te8-terra") + '<div class="te8-fala"><img alt="" src="imagens/retratos/mago.webp?fr=50"><p><strong>Mago Aurelius:</strong> “Cada arco desta torre se abre para um momento real em que a engenharia aprendeu na marra. Comece por baixo: cada missão vencida ergue a grade de cima.”<small>' + escaparHTML(T.DADOS.aviso) + "</small></p></div></div>" +
       foto("base" + p, "te8-base") + '<ol class="te8-andares"></ol>' +
       '<div class="te8-alto">' + foto("topo" + p, "te8-telhado") + '<svg class="te8-rosacea" viewBox="0 0 100 100" aria-hidden="true"></svg></div>' +
-      '<div class="te8-elevador" aria-hidden="true"><i class="te8-corda"></i>' + foto("cesto" + p, "te8-cesto") + '<img class="te8-heroi" alt="" src="imagens/trilhas/heroi.webp?fr=49"></div></div></div>' +
+      '<div class="te8-elevador" aria-hidden="true"><i class="te8-corda"></i>' + foto("cesto" + p, "te8-cesto") + '<img class="te8-heroi" alt="" src="imagens/trilhas/heroi.webp?fr=50"></div></div></div>' +
       '<header class="te8-topo"><button type="button" class="te8-sair"><span aria-hidden="true">‹</span> Sair</button><h2>A Torre das Eras</h2><p class="te8-placar"></p></header>' +
       '<button type="button" class="te8-lista">Ver em lista</button><div class="te8-festa" aria-live="polite"></div>';
     document.body.appendChild(raiz); document.body.classList.add("te8-aberta");

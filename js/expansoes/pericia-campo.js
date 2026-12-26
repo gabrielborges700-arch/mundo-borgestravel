@@ -42,7 +42,7 @@
   var AUMENTO = 2.1;
   var esc = escaparHTML, s = null;
 
-  function imagem(caso, resto) { return "imagens/pericia/" + caso + (resto || "") + ".webp?fr=49"; }
+  function imagem(caso, resto) { return "imagens/pericia/" + caso + (resto || "") + ".webp?fr=50"; }
   function tem(id) { return !!LUGAR[id]; }
   function parado() { return document.documentElement.classList.contains("ex-menos-movimento") || (typeof menosMovimento === "function" && menosMovimento()); }
   function toque(tipo) { if (typeof somTocar === "function") somTocar(tipo); }

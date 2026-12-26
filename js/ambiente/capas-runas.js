@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   if (typeof CAPAS_RUNAS === "undefined") return;
-  var PASTA = "imagens/capas/", V = "?fr=49";
+  var PASTA = "imagens/capas/", V = "?fr=50";
 
   function foto(id, mini, pronta) {
     var img = document.createElement("img");

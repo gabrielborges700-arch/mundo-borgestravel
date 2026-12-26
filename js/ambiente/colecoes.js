@@ -12,7 +12,7 @@
  */
 (function () {
   "use strict";
-  var V = "?fr=49";
+  var V = "?fr=50";
   var FIGURA = { bloco0: "duende", bloco1: "bruxa", bloco2: "ogro", bloco3: "aranha", bloco4: "gargula", bloco5: "troll", bloco6: "dragao" };
 
   function foto(src, classe, w, h, dono, marca) {
