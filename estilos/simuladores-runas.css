@@ -39,6 +39,10 @@
 }
 .sr-missao.sr-cumprida { border-style: solid; background: #fff2c9; box-shadow: inset 4px 0 0 var(--cor-latao); }
 .sr-missao-ok { display: block; margin-top: 0.25rem; font-weight: 700; color: #6b4e0f; }
+.sr-missao-respostas { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.5rem; }
+.sr-missao-respostas button { min-height: 44px; padding: 0.4rem 0.9rem; border-radius: var(--canto-md); border: 1px solid var(--cor-latao); background: #fffaf0; color: var(--cor-tinta-madeira); font: inherit; font-weight: 700; cursor: pointer; }
+.sr-missao-respostas button:is(:hover, :focus-visible) { background: #fff2c9; }
+.sr-missao-respostas .sr-certa { background: #e6c25a; }
 .sr-nota { margin: 0; font-size: var(--letra-xs); font-style: italic; color: var(--cor-tinta-suave); line-height: 1.45; }
 
 /* peças de desenho próprias */
