@@ -34,4 +34,17 @@ html.ex-menos-movimento .uso-carta img { transition: none; }
 .uso-proxima:hover:not(:disabled) { background: linear-gradient(180deg, #ffe7a4, #e4b552 55%, #cd9633); }
 .livro-proxima:disabled:has(+ .uso-proxima) { display: none; }
 .livro-proxima:disabled + .uso-proxima { display: inline-flex; }
+/* virar a página é o caminho principal: fica dourado e com nome também no celular;
+   o convite para o Atlas é um passeio à parte e fica mais discreto */
+.livro-proxima:not(:disabled) { color: #3a2008; background: linear-gradient(180deg, #f8dc8d, #dcab45 55%, #c48d2c); border-color: #7d5312; }
+.livro-proxima:hover:not(:disabled) { background: linear-gradient(180deg, #ffe7a4, #e4b552 55%, #cd9633); }
+@media (max-width: 600px) {
+  .livro-proxima span { display: inline; }
+  .livro-virar.livro-proxima { padding: 0.55rem 0.95rem; }
+}
+#modal-overlay > .painel-leitura .atlas-ver-no-mapa .btn-gotico {
+  background: rgba(255, 250, 235, 0.65) !important; color: #5a2b16 !important; border: 1.5px solid #a9803a !important;
+  box-shadow: none !important; text-shadow: none !important; font-size: 0.86rem !important; padding: 0.55rem 1.1rem !important; min-height: 44px; border-radius: 999px !important;
+}
+#modal-overlay > .painel-leitura .atlas-ver-no-mapa .btn-gotico:hover { background: #fff6dc !important; }
 @media print { .uso-caixa, .uso-proxima { display: none !important; } }
