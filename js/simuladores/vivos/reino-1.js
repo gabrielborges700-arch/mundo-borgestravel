@@ -107,7 +107,7 @@
       missao: "com 10 andares, faça a pré-fabricada ficar pronta em até 40 dias.",
       estrelas: ["ache um prédio em que as duas equipes terminam empatadas", "faça a obra moldada no local ganhar da pré-fabricada"],
       nota: "Os ritmos são <b>deste modelo</b>: 6 dias de trabalho por andar moldado no local, 1 dia por andar pré-fabricado depois da fábrica. " +
-        "Dia de chuva para as duas equipes no canteiro, mas não para a fábrica, que é coberta. Numa obra de verdade, a fundação costuma andar enquanto a fábrica trabalha.",
+        "Dia de chuva para as duas equipes no canteiro, mas não para a fábrica, que é coberta. Depois de pronto, o prédio recebe uma família a cada 5 dias. Numa obra de verdade, a fundação costuma andar enquanto a fábrica trabalha.",
     });
     var and = m.slider({ id: "sr15-andares", rotulo: "Andares do prédio", nome: "Número de andares do prédio", min: 2, max: 12, valor: 10, texto: function (v) { return v + " andares"; } });
     var chuva = m.slider({ id: "sr15-chuva", rotulo: "Dias de chuva por mês", nome: "Dias de chuva por mês", min: 0, max: 15, valor: 3, texto: function (v) { return v + (v === 1 ? " dia" : " dias"); } });
@@ -129,8 +129,9 @@
       var A = +and.value, c = +chuva.value, f = +fab.value, d = +dia.value, freia = 1 / (1 - c / 30);
       return { A: A, c: c, f: f, d: d, dl: 6 * freia, dp: freia, tl: A * 6 * freia, tp: f + A * freia };
     }
+    function mora(n) { return n ? ", " + n + (n === 1 ? " família" : " famílias") : ""; }
     function chove(o, d) { return o.c > 0 && (Math.floor(d) * 7 + 3) % 30 < o.c; }
-    function predio(k, x, W, feitos, A, pre, cor) {
+    function predio(k, x, W, feitos, A, pre, cor, fam) { // fam: quantos andares já têm morador
       var hA = Math.min(18.5, 196 / A), n = Math.floor(feitos + 1e-6), resto = feitos - n;
       T.sombra(k + "so", x + W / 2, CH + 3, W * 0.62, 8);
       T.bloco(k + "f", x - 6, CH - 5, W + 12, 9, "concretofrio");
@@ -155,6 +156,7 @@
         }
       }
       if (!pre && feitos < A - 0.01 && feitos > 0) { var ya = CH - 5 - Math.min(A, n + 1) * hA; T.cam(k + "and", "M" + (x - 12) + " " + CH + "V" + n1(ya) + "M" + (x - 3) + " " + CH + "V" + n1(ya), { stroke: "#8a5a2b", "stroke-width": 2, fill: "none" }); }
+      for (i = 0; i < fam; i++) for (j = 0; j < 2; j++) { var xj = x + W * (j ? 0.62 : 0.18), yj = CH - 5 - (i + 1) * hA + hA * 0.28; T.ret(k + "lz" + i + "_" + j, xj, yj, W * 0.2, hA * 0.52, { fill: (i + j) % 3 ? "#ffd772" : "#ffe9ae", stroke: "#4a2f1b", "stroke-width": 1.2 }); if ((i * 3 + j) % 2) T.cir(k + "mo" + i + "_" + j, xj + W * 0.1, yj + hA * 0.3, hA * 0.15, { fill: "#4a2f1b" }); }
       if (feitos >= A) { var yt = CH - 5 - A * hA; T.lin(k + "m", x + W / 2, yt, x + W / 2, yt - 26, "#3b2412", 2); T.cam(k + "b", "M" + (x + W / 2) + " " + n1(yt - 26) + "l22 6l-22 7z", { fill: cor }); }
       return CH - 5 - n * hA;
     }
@@ -166,7 +168,7 @@
         if (Math.floor(s.d) !== o.d) { dia.value = Math.floor(s.d); avisa(); }
       }
       var d = tocando ? s.d : m.suave(s, "ds", o.d, dt, 0.1); if (tocando) s.ds = s.d;
-      var fe = lim(d / o.dl, 0, o.A), fd = lim((d - o.f) / o.dp, 0, o.A), molha = chove(o, d) && (tocando || par || true);
+      var fa = Math.floor(lim((d - o.tl) / 5, 0, o.A)), fb = Math.floor(lim((d - o.tp) / 5, 0, o.A)), fe = lim(d / o.dl, 0, o.A), fd = lim((d - o.f) / o.dp, 0, o.A), molha = chove(o, d) && (tocando || par || true);
       m.suave(s, "ch", o.c / 15, dt); m.suave(s, "mo", o.c ? (molha ? 0.45 : 0) + o.c / 15 * 0.55 : 0, dt, 0.12);
       if (cinza) cinza.setAttribute("opacity", n1(lim(s.mo * 0.95, 0, 1) * 10) / 10);
       if (tocando) { if (Math.floor(fe) > ultE && ultE >= 0) m.som("pedra"); if (Math.floor(fd) > ultD && ultD >= 0) { m.som("ferro"); pos.jogar({ x: 465, y: CH - 5 - Math.floor(fd) * Math.min(18.5, 196 / o.A), n: 8, lx: 110, vy: -14, abre: 1.4, g: 30, vida: 0.7, r: 4, incha: 6, cor: "#e6dcc8", op: 0.6 }); } }
@@ -174,7 +176,7 @@
       T.ini();
       // guindaste atrás da obra pré-fabricada
       T.img("gu", "guindaste", 300, 14, 330, 262, { opacity: d >= o.f - 0.5 ? 1 : 0.42 });
-      predio("a", 62, 118, fe, o.A, false, "#c75b12"); predio("b", 410, 112, fd, o.A, true, "#0b6fa5");
+      predio("a", 62, 118, fe, o.A, false, "#c75b12", fa); predio("b", 410, 112, fd, o.A, true, "#0b6fa5", fb);
       // a fábrica no meio: a pilha de peças cresce, depois vai embora
       var pr = lim(d / o.f, 0, 1), feitas = Math.floor(o.A * pr + 1e-6), usadas = Math.floor(fd), qtd = Math.max(0, feitas - usadas);
       T.forma("fg", "M238 262V214L262 200V214L286 200V214L310 200V262Z", "tijolo"); T.ret("fp", 262, 234, 24, 28, { fill: "#4a2f1b", stroke: "#24140a" }); T.ret("fc", 243, 182, 11, 34, { class: "pv-m pv-tijolo" });
@@ -186,8 +188,8 @@
       T2.ini();
       T2.ret("cf", 262, 10, 76, 56, { class: "pv-folha", rx: 4 }); T2.ret("cv", 262, 10, 76, 15, { fill: "#8b1a1a", rx: 3 });
       T2.txt("c1", 300, 22, "DIA", { "text-anchor": "middle", class: "pv-t pv-mini pv-claro" }); T2.txt("c2", 300, 55, String(Math.floor(d + 1e-6)), { "text-anchor": "middle", class: "pv-t pv-g" });
-      T2.txt("n1", 121, 288, "No local: " + (fe >= o.A ? "pronta" : Math.floor(fe) + " de " + o.A), { "text-anchor": "middle" });
-      T2.txt("n2", 466, 288, "Pré-fabricada: " + (fd >= o.A ? "pronta" : d < o.f ? "fábrica " + Math.round(pr * 100) + "%" : Math.floor(fd) + " de " + o.A), { "text-anchor": "middle" });
+      T2.txt("n1", 121, 288, "No local: " + (fe >= o.A ? "pronta" + mora(fa) : Math.floor(fe) + " de " + o.A), { "text-anchor": "middle" });
+      T2.txt("n2", 466, 288, "Pré-fabricada: " + (fd >= o.A ? "pronta" + mora(fb) : d < o.f ? "fábrica " + Math.round(pr * 100) + "%" : Math.floor(fd) + " de " + o.A), { "text-anchor": "middle" });
       T2.fim();
     });
     m.aoMudar(function () {

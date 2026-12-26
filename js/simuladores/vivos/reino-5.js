@@ -164,7 +164,7 @@
     });
     var calor = m.slider({ id: "sr53-calor", rotulo: "Mudança de temperatura desde a obra", nome: "Mudança de temperatura da ponte, em graus", min: -30, max: 40, valor: 10, texto: function (v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) + " °C"; } });
     var comp = m.slider({ id: "sr53-comp", rotulo: "Comprimento da ponte", nome: "Comprimento da ponte, em metros", min: 20, max: 200, passo: 10, valor: 50, texto: function (v) { return v + " m"; } });
-    var folga = m.slider({ id: "sr53-folga", rotulo: "Folga deixada na junta", nome: "Folga deixada na junta, em milímetros", min: 0, max: 100, passo: 5, valor: 15, texto: function (v) { return v + " mm"; } });
+    var folga = m.slider({ id: "sr53-folga", rotulo: "Folga deixada na junta", nome: "Folga deixada na junta, em milímetros", min: 0, max: 100, passo: 5, valor: 25, texto: function (v) { return v + " mm"; } });
     var esq = m.escolha({ id: "sr53-esq", nome: "Apoio da esquerda", valor: "articulado", opcoes: [["engaste", "Esquerda: engaste"], ["articulado", "Esquerda: articulado"]] });
     var dir = m.escolha({ id: "sr53-dir", nome: "Apoio da direita", valor: "articulado", opcoes: [["articulado", "Direita: articulado"], ["rolete", "Direita: rolete"]] });
     var T = m.tela(), pos = m.particulas(), rec = m.recorte("M470 222m-86 0a86 86 0 1 0 172 0a86 86 0 1 0-172 0"), TL = m.tela(rec.url), T2 = m.tela(), s = { cx: -120 }, viuQ = {}, viuF = {}, era = "";

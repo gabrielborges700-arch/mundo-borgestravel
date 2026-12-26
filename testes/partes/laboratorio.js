@@ -68,7 +68,7 @@ module.exports = async function ({ navegador, url, tamanhos, falhou, abrir }) {
         "1.1": [() => { poe("input[type=range]", 60); toca(/Madeira/); }, () => toca(/Concreto/)],
         "2.1": [() => poe("#slider-medicao", 74), () => poe("#slider-medicao", 76)],
         "3.4": [() => { poe("#slider-rigidez", 10); poe("#slider-extensao", 6); }, () => { poe("#slider-rigidez", 6); poe("#slider-extensao", 10); }],
-        "4.4": [() => toca(/botao-ciclo/, 24), () => { poe("#slider-estresse", 25); toca(/botao-ciclo/, 30); }],
+        "4.4": [() => toca(/botao-ciclo/, 25), () => { poe("#slider-estresse", 25); toca(/botao-ciclo/, 30); }],
         "5.2": [() => poe("#slider-vao", 8), () => poe("#slider-carga-p", 10)],
         "6.2": [() => poe("#slider-estetica", 80), () => poe("#slider-estetica", 70)],
       };

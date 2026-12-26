@@ -206,8 +206,8 @@
       T.ini();
       T.sombra("so", CX, 278, 130, 9);
       T.bloco("ba", CX - 106, 258, 212, 20, "ferro"); T.bloco("c1", CX - 90, 36, 16, 224, "aco"); T.bloco("c2", CX + 74, 36, 16, 224, "aco"); T.bloco("tp", CX - 104, 20, 208, 20, "ferro");
-      var h0 = 116, d = P ? s.d : -s.d, aba = (o.quebrou ? s.r * (P ? 20 : -26) : 0), yb = 236, yt = yb - h0 - d - aba; // topo da barra
-      if (!P && o.quebrou) yt = yb - h0 * (1 - 0.32 * s.r);
+      var h0 = 116, d = P ? s.d : -s.d, passa = o.quebrou ? Math.max(0, s.f - o.lim) : 0, aba = (o.quebrou ? s.r * (P ? 20 + passa * 0.26 : -26) : 0), yb = 236, yt = yb - h0 - d - aba; // topo da barra
+      if (!P && o.quebrou) yt = yb - h0 * (1 - (0.32 + lim(passa / 120, 0, 1) * 0.36) * s.r); // quem continua apertando moe o que sobrou
       T.ret("ha", CX - 9, 40, 18, yt - 40 - 14, { class: "pv-m pv-latao" }); T.ret("ha~", CX - 9, 40, 18, yt - 40 - 14, { fill: "url(#pvLuzH)" });
       T.bloco("tr", CX - 92, yt - 30 + tr, 184, 14, "aco");
       T.bloco("g1", CX - 27, yt - 16 + tr, 54, 20, "ferro"); T.bloco("g2", CX - 27, yb - 4, 54, 24, "ferro");
@@ -363,6 +363,7 @@
     var alt = m.slider({ id: "sr25-altura", rotulo: "Altura de onde cai", nome: "Altura de onde o saco é solto, em centímetros", min: 0, max: 50, valor: 0, texto: function (v) { return v + " cm"; } });
     var peso = m.slider({ id: "sr25-peso", rotulo: "Peso do saco", nome: "Massa do saco, em quilos", min: 5, max: 60, passo: 5, valor: 20, texto: function (v) { return v + " kg"; } });
     var esp = m.slider({ id: "sr25-tabua", rotulo: "Grossura da tábua", nome: "Grossura da tábua, em centímetros", min: 2, max: 6, passo: 0.5, valor: 3, texto: function (v) { return fmt(v, 1) + " cm"; } });
+    alt.addEventListener("input", function () { if (+alt.value > 0 && jeito.valor() !== "soltar") document.getElementById("sr25-jeito-soltar").click(); }); // levantar o saco já é querer soltar
     m.acao({ id: "sr25-soltar", rotulo: "Soltar de novo" }, function () { if (jeito.valor() !== "soltar") document.getElementById("sr25-jeito-soltar").click(); else recomeca(); });
     var T = m.tela(), pos = m.particulas(), T2 = m.tela(), s = { fase: "fim" }, TY = 176, X0 = 92, X1 = 508;
     function conta() {

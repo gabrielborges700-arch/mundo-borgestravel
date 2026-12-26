@@ -1,7 +1,7 @@
 /**
  * testes/partes/simuladores.js — todos os simuladores (jornada de 26/12)
  * 1) Todo controle à vista tem de mudar o desenho: cada um vai do começo ao fim do curso,
- *    a cena é fotografada em cinco pontos e as fotos são comparadas.
+ *    e a forma, o lugar ou a cor das peças da cena têm de mudar (mudar só um número escrito não vale).
  * 2) Toda missão e toda estrela tem solução: a receita de cada uma está em RECEITAS.
  * Só um simulador: SIM=2.4 SO=simuladores TAM=computador node testes/testar.js
  */
@@ -55,6 +55,14 @@ const RECEITAS = {
   "E.6": ["spe6-lastro=0 spe6-rajada=30 spe6-casco-largo spe6-rajada=50", "spe6-casco-estreito spe6-lastro=220 spe6-rajada=34", "spe6-fechar spe6-lastro=200 spe6-rajada=60"],
   "E.7": ["ponte-rocha ponte-boa ponte-caixa ponte-testar", "ponte-rasa ponte-testar ponte-topo ponte-testar ponte-rocha ponte-flamba ponte-testar", "ponte-junta ponte-testar ponte-boa ponte-lamina ponte-testar ponte-bamba ponte-testar"],
 };
+// Controles que só trabalham depois de outro: o que apertar antes de medir.
+const PREPARA = {
+  "1.3": { "sr13-barras": "sr13-forma-hexagono", "sr13-corda": "sr13-barras=1" },
+  "1.8": { "rc18-lado": "rc18-mat-madeira", "rc18-esp-14": "rc18-mat-alvenaria rc18-esp-19", "rc18-esp-19": "rc18-mat-alvenaria", "rc18-fpk": "rc18-mat-alvenaria" },
+  "4.7": { "rc47-n": "rc47-modo-pilar", "rc47-e": "rc47-modo-pilar" },
+  "5.5": { "sp55-ritmo": "sp55-pula" },
+  "E.5": { "spe5-terra": "spe5-obra-pausas spe5-andares=8", "spe5-onde-baixo": "spe5-obra-pausas spe5-andares=8 spe5-terra=120", "spe5-onde-alto": "spe5-obra-pausas spe5-andares=8 spe5-terra=120 spe5-onde-baixo" },
+};
 module.exports = async function ({ navegador, url, tamanhos, falhou, abrir }) {
   const so = process.env.SIM ? process.env.SIM.split(",") : null;
   const faz = async (id, receitas) => { // dentro da página
@@ -82,11 +90,43 @@ module.exports = async function ({ navegador, url, tamanhos, falhou, abrir }) {
     }
     return ruins;
   };
+  const mede = async (id, preparos) => { // dentro da página: cada controle, do começo ao fim do curso
+    const quadro = () => new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0))), ruins = [];
+    const abre = async () => { fecharModalRuna(); (id[0] === "E" ? abrirModalRunaNegra : abrirModalRuna)(id); livroRuna.irPara("simulador"); await quadro(); await quadro(); return document.querySelector("#modal-overlay .sim-painel"); };
+    let P = await abre(); const cena = () => Array.from(P.querySelectorAll("svg")).map((g) => [g.getBoundingClientRect(), g]).sort((a, b) => b[0].width * b[0].height - a[0].width * a[0].height).map((x) => x[1])[0]; if (!cena()) return ruins;
+    const retrato = () => Array.from(cena().querySelectorAll("path,rect,circle,ellipse,line,image,use,polygon,polyline")).filter((e) => !e.closest("defs,clipPath,mask") && e.checkVisibility({ opacityProperty: true }) && +getComputedStyle(e).opacity > 0.03).map((e) => {
+      const b = e.getBoundingClientRect(), c = getComputedStyle(e); return { c: [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)], d: (e.getAttribute("d") || "").length, t: [e.tagName, e.getAttribute("href") || "", c.fill, c.stroke, Math.round(c.opacity * 8)].join() };
+    });
+    const mudou = (a, b) => { // quantas peças andaram 3 px ou mais, trocaram de cor, nasceram ou sumiram
+      let n = Math.abs(a.length - b.length); for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i].t !== b[i].t || Math.max(...a[i].c.map((v, k) => Math.abs(v - b[i].c[k]))) >= 3) n++; return n;
+    };
+    const assenta = async () => { for (let i = 0; i < 4; i++) await quadro(); };
+    const ids = Array.from(P.querySelectorAll("input[type=range],button[aria-pressed]")).map((e) => e.id).filter(Boolean);
+    for (const k of ids) {
+      P = await abre(); const e = P.querySelector("#" + CSS.escape(k)); if (!e) continue;
+      for (const t of ((preparos || {})[k] || "").split(" ").filter(Boolean)) { const [q, v] = t.split("="), x = P.querySelector("#" + CSS.escape(q)); if (v === undefined) x.click(); else { x.value = v; x.dispatchEvent(new Event("input", { bubbles: true })); } await assenta(); }
+      if (!e.offsetParent || e.disabled) { ruins.push(id + ": " + k + " está escondido; diga em PREPARA como chegar nele"); continue; }
+      cena().scrollIntoView({ block: "center" }); await assenta();
+      if (e.type === "range") {
+        const f = []; let antes = null; for (let i = 0; i <= 4; i++) { const s = +e.step || 1; e.value = +e.min + Math.round((e.max - e.min) * i / 4 / s) * s; if (e.value === antes) continue; antes = e.value; e.dispatchEvent(new Event("input", { bubbles: true })); await assenta(); f.push(retrato()); }
+        const n = f.slice(1).map((x, i) => mudou(f[i], x)), parados = n.filter((x) => !x).length;
+        if (parados === n.length) ruins.push(id + ": " + k + " não muda nada no desenho"); else if (parados > 1) ruins.push(id + ": " + k + " fica parado em " + parados + " dos " + n.length + " trechos (" + n + ")");
+      } else if (e.getAttribute("aria-pressed") !== "true" || !e.closest(".sr-escolha")) { const a = retrato(); e.click(); await assenta(); if (!mudou(a, retrato())) ruins.push(id + ": " + k + " não muda nada no desenho"); }
+    }
+    return ruins;
+  };
   for (const [nome, viewport] of tamanhos) {
-    const { pagina, erros } = await abrir(navegador, url, viewport);
-    await pagina.emulateMedia({ reducedMotion: "reduce" });
-    for (const id of Object.keys(RECEITAS)) if (!so || so.includes(id)) (await pagina.evaluate(`(${faz})(${JSON.stringify(id)}, ${JSON.stringify(RECEITAS[id])})`)).forEach((x) => falhou("simuladores " + nome, x));
-    erros.forEach((e) => falhou("simuladores " + nome, e));
-    await pagina.context().close();
+    let todas = null; const fila = [], paginas = [];
+    await Promise.all([0, 1, 2].map(async () => { // três páginas dividem o trabalho
+      const { pagina, erros } = await abrir(navegador, url, viewport); paginas.push([pagina, erros]);
+      await pagina.emulateMedia({ reducedMotion: "reduce" });
+      if (!todas) { todas = await pagina.evaluate(() => reinosDados.flatMap((b) => b.subtemas).map((x) => x.id).concat(["E.1", "E.2", "E.3", "E.4", "E.5", "E.6", "E.7"])); if (!fila.length) fila.push(...todas.filter((id) => !so || so.includes(id))); }
+      while (fila.length) {
+        const id = fila.shift(), conta = (lista) => lista.forEach((x) => falhou("simuladores " + nome, x));
+        if (RECEITAS[id] && !process.env.SOMEDE) conta(await pagina.evaluate(`(${faz})(${JSON.stringify(id)}, ${JSON.stringify(RECEITAS[id])})`));
+        if (!process.env.SORECEITA) conta(await pagina.evaluate(`(${mede})(${JSON.stringify(id)}, ${JSON.stringify(PREPARA[id] || null)})`));
+      }
+    }));
+    for (const [pagina, erros] of paginas) { erros.forEach((e) => falhou("simuladores " + nome, e)); await pagina.context().close(); }
   }
 };

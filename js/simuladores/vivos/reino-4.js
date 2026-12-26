@@ -114,7 +114,7 @@
       var CH = 268, k = 238 / 828, h0 = s.H * k, dy = s.t * 72, w = Math.max(18, h0 * 0.36), cx = 128;
       T.ini();
       T.sombra("so", cx, CH + 1, w * 0.9 + 20, 6);
-      T.img("cs", "casa", cx + w / 2 + 14, CH - 9, 13, 9); T.img("ar", "arvore", cx - w / 2 - 22, CH - 11, 9, 11);
+      T.img("cs", "casa", cx + w / 2 + 14, CH - 9, 13, 9); m.suave(s, "ar", 10 + o.a * 0.75, dt, 0.12); T.img("ar", "arvore", cx - w / 2 - 14 - s.ar * 0.86, CH - s.ar, s.ar * 0.86, s.ar); // a árvore cresce com os anos
       T.img("pr", "predio-2", cx - w / 2, CH - h0 + dy, w, h0 - dy);
       T.ret("ft", cx - w / 2 - 3, CH - h0, w + 6, 2, { fill: "#c62828" }); T.lin("f1", cx - w / 2 - 34, CH - h0, cx + w / 2 + 34, CH - h0, "#c62828", 2, { "stroke-dasharray": "6 4" }); T.lin("f2", cx - w / 2 - 34, CH - h0 + dy, cx + w / 2 + 34, CH - h0 + dy, "#0b6f7a", 2);
       var bx = cx + w / 2 + 24; if (dy > 5) T.seta("fs", bx, CH - h0, bx, CH - h0 + dy, "#c62828", Math.min(5, dy * 0.3));

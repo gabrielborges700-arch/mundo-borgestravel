@@ -470,7 +470,7 @@
     var pts = [], k, y;
     for (k = 0; k <= 16; k++) { y = yt + k * (yb - yt) / 16; pts.push(d1(XC18 - meia + desvio(y)) + " " + d1(y)); }
     for (k = 16; k >= 0; k--) { y = yt + k * (yb - yt) / 16; pts.push(d1(XC18 + meia + desvio(y)) + " " + d1(y)); }
-    K.el("path", { d: "M" + pts.join("L") + "Z", class: M.classe }, g);
+    K.el("path", { d: "M" + pts.join("L") + "Z", class: M.classe, style: v.mat === "alvenaria" ? corBloco18(v.fpk) : "" }, g);
     if (v.N > 0) K.el("path", { d: "M" + pts.join("L") + "Z", fill: dobra ? K.cores.VERMELHO : LARANJA, opacity: d1(0.55 * Math.min(1, uso) * 10) / 10 }, g);
     // na parede, as fiadas de blocos (uma a cada 20 cm)
     if (v.mat === "alvenaria") {
@@ -509,12 +509,14 @@
       // bloco de 39 cm × t, com paredes de 2,5 cm e dois furos
       var L = 39 * 2, T = v.t * 2, xb = SX18 - L / 2, yb = SY18 - T / 2, p = 5, furo = (L - 3 * p) / 2;
       K.el("path", { d: retangulo(xb, yb, L, T) + retangulo(xb + p, yb + p, furo, T - 2 * p) + retangulo(xb + 2 * p + furo, yb + p, furo, T - 2 * p),
-        "fill-rule": "evenodd", class: "sv-pedra" }, g);
-      legenda = ["bloco " + v.t + " × 39 cm", "visto de cima"];
+        "fill-rule": "evenodd", class: "sv-pedra", style: corBloco18(v.fpk) }, g);
+      legenda = ["bloco " + v.t + " × 39 cm", v.fpk >= 8 ? "denso e forte" : v.fpk <= 3 ? "poroso e fraco" : "visto de cima"];
     }
     K.texto(g, SX18, 212, legenda[0], { class: "sv-texto sv-numero", "text-anchor": "middle" });
     K.texto(g, SX18, 228, legenda[1], { class: "sv-texto sv-numero", "text-anchor": "middle" });
   }
+  // bloco mais resistente é mais denso, com menos poros: aqui ele aparece mais escuro
+  function corBloco18(fpk) { var k = Math.max(0, Math.min(1, (fpk - 2) / 10)), q = function (a, b) { return Math.round(a + (b - a) * k); }; return "fill:rgb(" + q(226, 104) + "," + q(214, 106) + "," + q(190, 110) + ")"; }
   function retangulo(x, y, w, h) { return "M" + d1(x) + " " + d1(y) + "h" + d1(w) + "v" + d1(h) + "h" + d1(-w) + "Z"; }
 
   // O gráfico: o fator da norma conforme a altura (de 2 a 6 m), para esta
