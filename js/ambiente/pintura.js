@@ -29,17 +29,20 @@
   capa();
   window.addEventListener("resize", capa);
 
-  // ---------- 2. Portais da Oficina das Pontes, da Guilda e da Torre das Eras ----------
+  // ---------- 2. Portais da Oficina das Pontes, do Treino, da Guilda e da Torre das Eras ----------
   // (nascem quando a página termina de carregar; por isso a segunda chamada no "load")
   function portais() {
-    var oficina = document.getElementById("portal-oficina"); // a Oficina tem foto própria: uma cena do jogo
-    if (oficina && !oficina.querySelector(".pt-faixa")) {
+    // a Oficina e o Treino têm foto própria
+    [["oficina", "imagens/oficina/portal.webp", 960, 400], ["treino", "imagens/janelas/treino.webp", 2000, 500]].forEach(function (p) {
+      var cartao = document.getElementById("portal-" + p[0]);
+      if (!cartao || cartao.querySelector(".pt-faixa")) return;
       var quadro = document.createElement("div"), foto = document.createElement("img");
       quadro.className = "pt-faixa pt-faixa-portal"; quadro.setAttribute("aria-hidden", "true");
-      foto.className = "cn-faixa"; foto.alt = ""; foto.loading = "lazy"; foto.width = 960; foto.height = 400; foto.onerror = function () { quadro.remove(); oficina.classList.remove("pt-portal"); };
-      foto.src = "imagens/oficina/portal.webp"; quadro.appendChild(foto);
-      oficina.insertBefore(quadro, oficina.firstChild); oficina.classList.add("pt-portal");
-    }
+      foto.className = "cn-faixa"; foto.alt = ""; foto.loading = "lazy"; foto.width = p[2]; foto.height = p[3];
+      foto.onerror = function () { quadro.remove(); cartao.classList.remove("pt-portal"); };
+      foto.src = p[1]; quadro.appendChild(foto);
+      cartao.insertBefore(quadro, cartao.firstChild); cartao.classList.add("pt-portal");
+    });
     ["guilda", "torre"].forEach(function (id) {
       var cartao = document.getElementById("portal-" + id);
       if (!cartao || cartao.querySelector(".pt-faixa")) return;

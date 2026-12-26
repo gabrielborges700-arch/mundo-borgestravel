@@ -1,0 +1,118 @@
+/* treino.css — O TREINO DO DIA (par: js/expansoes/treino.js)
+ * Uma folha com a figura de um lado e a pergunta do outro; no celular, uma embaixo da outra. */
+
+/* ---------- 1. A janela ---------- */
+#modal-treino-overlay .tr-janela { max-width: 1040px; padding: 1rem 1.4rem 1.3rem; }
+.tr-topo { display: flex; align-items: center; gap: 1rem; padding-right: 3rem; margin-bottom: 0.7rem; }
+.tr-nome { margin: 0; font-family: var(--font-display); font-size: var(--letra-lg); color: #5a2a10; }
+.tr-marcas { display: flex; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.tr-marcas li { width: 1.05rem; height: 1.05rem; border-radius: 50%; background: rgba(90, 52, 19, 0.18); box-shadow: inset 0 1px 3px rgba(60, 30, 8, 0.45); position: relative; }
+.tr-marcas .tr-agora { background: #fff3cf; box-shadow: 0 0 0 3px #b98a35; }
+.tr-marcas .tr-ok { background: radial-gradient(circle at 35% 30%, #9fd98f, #2f7a3a 70%); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
+.tr-marcas .tr-rever { background: radial-gradient(circle at 35% 30%, #f3b98c, #a8512a 70%); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
+.tr-marcas .tr-ok::after, .tr-marcas .tr-rever::after { position: absolute; inset: 0; display: grid; place-items: center; font: 700 0.72rem/1 var(--font-body); color: #fff; }
+.tr-marcas .tr-ok::after { content: "✓"; }
+.tr-marcas .tr-rever::after { content: "↻"; }
+
+/* ---------- 2. A figura e a pergunta ---------- */
+.tr-corpo { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 1.3rem; align-items: start; }
+.tr-quadro { border-radius: 10px; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #fbf1d6, #ecd9ac 85%); border: 1px solid rgba(110, 70, 25, 0.55); box-shadow: inset 0 0 30px rgba(130, 85, 30, 0.22), 0 2px 8px rgba(60, 30, 8, 0.28); }
+.tr-svg { display: block; width: 100%; height: auto; font-family: var(--font-body), serif; font-weight: 700; }
+.tr-foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tr-de-ler { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+.tr-de-ler .tr-quadro { height: clamp(90px, 17vh, 150px); }
+.tr-tema { margin: 0; font-size: var(--letra-sm); font-weight: 700; color: #8a4b16; }
+.tr-lado h2.tr-pergunta { margin: 0.15rem 0 0.75rem; padding: 0; font-family: var(--font-body); font-size: clamp(1.15rem, 1.65vw, 1.4rem); line-height: 1.3; font-weight: 700; color: #2e1a08; text-align: left; letter-spacing: 0; text-transform: none; }
+
+/* ---------- 3. As respostas ---------- */
+.tr-opcoes { display: grid; gap: 0.5rem; }
+.tr-opcao { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 3rem; padding: 0.5rem 0.8rem; text-align: left; cursor: pointer;
+  font: 600 1.08rem/1.3 var(--font-body); color: #2e1a08; background: linear-gradient(#fffaf0, #f6e8c8); border: 1.5px solid #b08a4a; border-radius: 9px; box-shadow: 0 2px 0 #b08a4a; transition: transform 0.12s, box-shadow 0.12s, background 0.2s; }
+.tr-opcao:hover:not(:disabled) { background: linear-gradient(#fffdf6, #fbeec9); transform: translateY(-1px); box-shadow: 0 3px 0 #b08a4a; }
+.tr-opcao:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 #b08a4a; }
+.tr-opcao:focus-visible { outline: 3px solid #b3621c; outline-offset: 2px; }
+.tr-tecla { flex: none; display: grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 6px; background: #5a3413; color: #ffe3a0; font-size: 0.95rem; line-height: 1; }
+.tr-opcao:disabled { cursor: default; color: #2e1a08; opacity: 0.55; box-shadow: none; }
+.tr-opcao.tr-certa { opacity: 1; background: linear-gradient(#eefadf, #cfe9b8); border-color: #2f7a3a; box-shadow: 0 0 0 2px rgba(47, 122, 58, 0.35); }
+.tr-opcao.tr-errada { opacity: 1; background: linear-gradient(#fdeee2, #f6d2bb); border-color: #a8512a; }
+.tr-selo { margin-left: auto; padding: 0.1rem 0.55rem; border-radius: 99px; font-size: 0.85rem; font-weight: 700; color: #fff; background: #2f7a3a; }
+.tr-errada .tr-selo { background: #a8512a; }
+.tr-desenhos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tr-desenhos .tr-opcao { flex-direction: column; gap: 0.3rem; padding: 0.5rem; position: relative; }
+.tr-mini { width: 100%; height: auto; display: block; }
+.tr-desenhos .tr-selo { margin: 0; }
+
+/* ---------- 4. A explicação ---------- */
+.tr-volta { margin-top: 0; }
+.tr-respondida .tr-volta { margin-top: 0.8rem; animation: tr-surgir 0.35s ease-out both; }
+.tr-porque { margin: 0 0 0.45rem; font-size: 1.05rem; line-height: 1.42; color: #2e1a08; }
+.tr-porque strong { color: #a8512a; }
+.tr-acertou .tr-porque strong { color: #246130; }
+.tr-conta { margin: 0 0 0.7rem; padding: 0.5rem 0.8rem; list-style: none; background: rgba(255, 252, 240, 0.7); border-left: 3px solid #b98a35; border-radius: 0 8px 8px 0; font-size: 1rem; line-height: 1.45; }
+.tr-botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.tr-botoes .btn-gotico { min-height: 44px; }
+.tr-reler { min-height: 44px; padding: 0.5rem 0.2rem; border: 0; background: none; font: 600 1rem/1.25 var(--font-body); color: #7a3a10; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+.tr-reler:focus-visible { outline: 3px solid #b3621c; outline-offset: 2px; }
+@media (min-width: 768px) { .tr-respondida .tr-opcao { min-height: 2.5rem; padding-block: 0.3rem; } .tr-respondida .tr-opcoes { gap: 0.35rem; } }
+
+/* ---------- 5. O que se mexe na figura ---------- */
+.tr-gira { transform: rotate(var(--ate)); }
+.tr-anda { transform: translate(var(--dx), var(--dy)); }
+.tr-vivo .tr-gira { animation: tr-girar 0.9s cubic-bezier(0.5, 0, 0.7, 1) 0.15s backwards; }
+.tr-vivo .tr-anda { animation: tr-andar 0.9s cubic-bezier(0.5, 0, 0.7, 1) 0.15s backwards; }
+.tr-vivo .tr-cai { animation: tr-cair 0.3s ease-in backwards; }
+.tr-vivo .tr-sobe { animation: tr-subir 0.5s ease-out 0.1s backwards; }
+.tr-vivo .tr-surge { animation: tr-surgir-so 0.5s ease-out 0.35s backwards; }
+.tr-vivo .tr-empurra { animation: tr-empurrar 0.35s ease-in-out 3; }
+.tr-pisca { animation: tr-piscar 1.4s ease-in-out infinite; }
+@keyframes tr-girar { from { transform: rotate(0deg); } }
+@keyframes tr-andar { from { transform: none; } }
+@keyframes tr-cair { from { transform: translateY(-70px); opacity: 0; } }
+@keyframes tr-subir { from { transform: translateY(40px); opacity: 0; } }
+@keyframes tr-surgir { from { opacity: 0; transform: translateY(8px); } }
+@keyframes tr-surgir-so { from { opacity: 0; } }
+@keyframes tr-empurrar { 50% { transform: translateX(8px); } }
+@keyframes tr-piscar { 50% { opacity: 0.35; } }
+.tr-placa text { paint-order: stroke; stroke: rgba(40, 32, 24, 0.75); stroke-width: 3.5px; }
+
+/* ---------- 6. O resultado ---------- */
+.tr-fim { text-align: center; }
+.tr-fim-foto { display: block; width: calc(100% + 2.8rem); max-width: none; height: clamp(110px, 24vh, 210px); object-fit: cover; margin: -1rem -1.4rem 0.9rem; border-radius: 10px 10px 0 0; }
+.tr-fim h2 { margin: 0 0 0.5rem; padding: 0; font-size: clamp(1.7rem, 3.4vw, 2.3rem); color: #5a2a10; }
+.tr-fim .tr-marcas { justify-content: center; }
+.tr-fim .tr-marcas li { width: 1.7rem; height: 1.7rem; }
+.tr-fim .tr-marcas li::after { font-size: 1.05rem; }
+.tr-placar { margin: 0.6rem 0 0.8rem; font-size: 1.15rem; }
+.tr-semana { display: flex; justify-content: center; gap: clamp(0.35rem, 1.4vw, 0.9rem); margin: 0 0 0.6rem; padding: 0; list-style: none; }
+.tr-semana li { display: grid; justify-items: center; gap: 0.25rem; font-size: 0.92rem; color: #6a4a25; }
+.tr-semana i { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 2px dashed rgba(110, 70, 25, 0.45); }
+.tr-semana .tr-feito i { border: 2px solid #8a5a16; background: radial-gradient(circle at 35% 28%, #fff0b8, #e0a93a 55%, #9a6416); box-shadow: 0 2px 5px rgba(60, 30, 8, 0.45); }
+.tr-semana .tr-hoje { font-weight: 700; color: #2e1a08; }
+.tr-seq, .tr-amanha { margin: 0.2rem auto; max-width: 34rem; font-size: 1.05rem; line-height: 1.4; }
+.tr-fim .tr-botoes { justify-content: center; margin-top: 1rem; }
+
+/* ---------- 7. O botão no alto e o ponto de "falta treinar" ---------- */
+.tr-hud { position: relative; }
+.tr-hud.tr-falta::after { content: ""; position: absolute; top: -4px; right: -4px; width: 12px; height: 12px; border-radius: 50%; background: #e8542c; border: 2px solid #2a1709; }
+
+/* ---------- 8. Celular ---------- */
+@media (max-width: 767.98px) {
+  #modal-treino-overlay .tr-janela { padding: 0.8rem 0.8rem 1rem; }
+  .tr-topo { gap: 0.7rem; margin-bottom: 0.5rem; }
+  .tr-nome { font-size: 1.05rem; }
+  .tr-corpo { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .tr-de-ler .tr-quadro { height: 84px; }
+  .tr-lado h2.tr-pergunta { margin-bottom: 0.55rem; font-size: 1.16rem; }
+  .tr-opcoes { gap: 0.4rem; }
+  .tr-opcao { padding: 0.4rem 0.65rem; min-height: 2.9rem; }
+  .tr-tecla { display: none; }
+  .tr-desenhos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tr-respondida .tr-opcao:disabled:not(.tr-certa):not(.tr-errada) { display: none; }
+  .tr-fim-foto { width: calc(100% + 1.6rem); margin: -0.8rem -0.8rem 0.7rem; }
+  .tr-semana i { width: 1.8rem; height: 1.8rem; }
+}
+@media (max-height: 520px) and (orientation: landscape) { .tr-corpo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .tr-pisca, .tr-respondida .tr-volta { animation: none; } }
+html.ex-menos-movimento .tr-pisca, html.ex-menos-movimento .tr-respondida .tr-volta { animation: none; }
+/* o aviso de conquista sobe, para não tampar os botões do resultado */
+@media (max-width: 767.98px) { body:has(#modal-treino-overlay) #pilha-toasts { bottom: auto !important; top: calc(.6rem + env(safe-area-inset-top, 0px)); } }

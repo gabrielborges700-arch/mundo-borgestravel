@@ -78,4 +78,7 @@ html:not(.bp-ativa) .bp-ver-selos { display: none; }
   .bp-veterano body.palco-ativo.pt-capa .hero-principal, .bp-veterano body.palco-ativo.pt-capa .hero-principal.hero-compacto { padding: 0.85rem 0.9rem 0.8rem; }
   .bp-veterano .pt-capa .hero-titulo, .bp-veterano body.pt-capa .hero-titulo { margin-bottom: 74px; }
   .bp-veterano body.pt-capa .hero-titulo-linha1 { font-size: clamp(1.45rem, 7vw, 2rem) !important; }
+  /* ponto em "Jogos" enquanto o Treino do Dia não foi feito */
+  .bp-item[data-bp="jogos"] { position: relative; }
+  .tr-treino-falta .bp-item[data-bp="jogos"]::after { content: ""; position: absolute; top: 7px; left: calc(50% + 11px); width: 11px; height: 11px; border-radius: 50%; background: #e8542c; border: 2px solid #2a1709; }
 }

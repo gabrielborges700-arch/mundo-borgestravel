@@ -50,7 +50,7 @@
     s.setAttribute("aria-labelledby", "expansoes-titulo");
     s.innerHTML =
       '<h2 id="expansoes-titulo" class="font-display expansoes-titulo">Expansões do Reino</h2>' +
-      '<p class="expansoes-intro">Três aventuras para quem já leu algumas runas: montar pontes que ficam de pé, investigar obras machucadas e subir pela história da engenharia.</p>' +
+      '<p class="expansoes-intro">Quatro aventuras fora das runas: treinar um pouco por dia, montar pontes que ficam de pé, investigar obras machucadas e subir pela história da engenharia.</p>' +
       '<div class="expansoes-grade"></div>';
     var galeria = document.getElementById("galeria-conquistas");
     if (galeria && galeria.parentNode === main) main.insertBefore(s, galeria);
@@ -199,6 +199,7 @@
   }
 
   // ---------- Poder Rúnico e conquistas ----------
+  // sem texto, não aparece aviso (a janela já mostra o ganho)
   function darXP(quantidade, texto, icone) {
     if (!(quantidade > 0) || typeof obterEstadoJogo !== "function" || typeof salvarEstadoJogo !== "function") return;
     try {
@@ -206,7 +207,7 @@
       jogo.xp += quantidade;
       salvarEstadoJogo(jogo);
       if (typeof atualizarBarraXP === "function") atualizarBarraXP();
-      if (typeof mostrarToast === "function") mostrarToast(texto + " +" + quantidade + " PR", icone || "✨");
+      if (texto && typeof mostrarToast === "function") mostrarToast(texto + " +" + quantidade + " PR", icone || "✨");
       if (typeof somTocar === "function") somTocar("xp");
     } catch (e) { /* o XP é bônus: o progresso da expansão continua salvo */ }
   }
