@@ -5,7 +5,7 @@
 #modal-overlay .pt-faixa-livro.cr-pronta > svg { visibility: hidden; }
 #modal-overlay > .pt-livro:not([data-pagina="simulador"]) .pt-faixa-livro { height: auto; aspect-ratio: 1280 / 262; max-height: 26vh; }
 #modal-overlay .cr-legenda { margin: -0.35rem 0 0.8rem; font-size: 0.95rem; line-height: 1.35; font-style: italic; color: #6b4a22; text-wrap: balance; }
-#modal-overlay > .pt-livro[data-pagina="simulador"] .cr-legenda { display: none; }
+#modal-overlay > .pt-livro[data-pagina]:not([data-pagina="historia"]) > .cr-legenda { display: none; }
 @media (max-width: 600px) {
   #modal-overlay > .pt-livro:not([data-pagina="simulador"]) .pt-faixa-livro { aspect-ratio: 1280 / 400; }
   #modal-overlay .pt-faixa-livro .cr-foto { object-position: var(--cr-foco, 50%) 60%; }

@@ -135,6 +135,7 @@ Grimório) ao `runasCalculo.registrar` e precisa carregar **antes** do
 | a profundidade da abertura, que acompanha o mouse ou o celular | `ambiente/abertura-viva.js` (visual em `estilos/abertura-viva.css`) |
 | a foto do experimento de cada runa, no livro e na lista | `ambiente/capas-runas.js` (visual em `estilos/capas-runas.css`; fotos em `imagens/capas/`) |
 | a frase embaixo de cada foto | `dados/capas-runas.js` |
+| o simulador da runa em tela grande (desenho sempre à vista) | `leitura/laboratorio.js` (visual em `estilos/laboratorio.css`) |
 | o kit comum: salvar, "menos movimento", avisos, montar HTML/SVG, números e datas | `nucleo/base.js` |
 
 ### Expansões do Reino — pasta `js/expansoes/`
