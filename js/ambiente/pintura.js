@@ -38,7 +38,7 @@
       if (!cartao || cartao.querySelector(".pt-faixa")) return;
       var quadro = document.createElement("div"), foto = document.createElement("img");
       quadro.className = "pt-faixa pt-faixa-portal"; quadro.setAttribute("aria-hidden", "true");
-      foto.className = "cn-faixa"; foto.alt = ""; foto.loading = "lazy"; foto.width = p[2]; foto.height = p[3];
+      foto.className = "cn-faixa"; foto.alt = ""; foto.loading = "lazy"; foto.fetchPriority = "low"; foto.width = p[2]; foto.height = p[3];
       foto.onerror = function () { quadro.remove(); cartao.classList.remove("pt-portal"); };
       foto.src = p[1]; quadro.appendChild(foto);
       cartao.insertBefore(quadro, cartao.firstChild); cartao.classList.add("pt-portal");

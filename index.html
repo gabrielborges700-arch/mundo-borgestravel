@@ -39,6 +39,71 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&amp;family=Cinzel:wght@400;700&amp;family=MedievalSharp&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&amp;family=Cinzel:wght@400;700&amp;family=MedievalSharp&amp;display=swap"></noscript>
+  <!-- As duas fotos do castelo vêm na frente de tudo (em pé no celular, deitada no resto) -->
+  <link rel="preload" as="image" fetchpriority="high" href="imagens/abertura/ceu-alta.webp?fr=49" media="(max-aspect-ratio: 649/1000)">
+  <link rel="preload" as="image" fetchpriority="high" href="imagens/abertura/cena-alta.webp?fr=49" media="(max-aspect-ratio: 649/1000)">
+  <link rel="preload" as="image" fetchpriority="high" href="imagens/abertura/ceu-larga.webp?fr=49" media="(min-aspect-ratio: 65/100)">
+  <link rel="preload" as="image" fetchpriority="high" href="imagens/abertura/cena-larga.webp?fr=49" media="(min-aspect-ratio: 65/100)">
+  <!-- Cortina de carregamento: o castelo da abertura aparece logo, enquanto o resto chega (o script está no começo do body) -->
+  <style>
+    #cortina { position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; background: #2a1636 50% 100% / cover no-repeat; color: #ffeccb; text-align: center; pointer-events: none; animation: cortinaFim 0s 30s forwards; }
+    #cortina.saindo { opacity: 0; transition: opacity 0.45s ease; }
+    #cortina svg { position: absolute; left: -2.5%; top: -2.5%; width: 105%; height: 105%; opacity: 0; transition: opacity 0.6s ease; }
+    #cortina svg.chegou { opacity: 1; }
+    #cortina::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 10, 40, 0.42), transparent 40%, transparent 74%, rgba(12, 6, 18, 0.62)); }
+    #cortina .letras { position: absolute; z-index: 1; left: 0; right: 0; top: calc(clamp(1.2rem, 5.5vh, 3.6rem) + clamp(58px, 9vh, 84px) + 0.9rem + 1.6em); font-family: Cinzel, Georgia, serif; }
+    #cortina b { display: block; font-size: clamp(2.7rem, min(11vh, 8.2vw), 6.6rem); line-height: 0.98; font-weight: 700; color: #ffe6a3; text-shadow: 0 2px 0 rgba(58, 22, 30, 0.85), 0 6px 22px rgba(20, 8, 30, 0.65); }
+    #cortina .barra { position: absolute; z-index: 1; left: 50%; bottom: 9vh; width: min(70%, 320px); height: 8px; margin-left: calc(min(70%, 320px) / -2); border-radius: 9px; border: 1px solid rgba(255, 217, 143, 0.8); background: rgba(30, 12, 34, 0.7); overflow: hidden; }
+    #cortina .barra i { display: block; height: 100%; width: 6%; background: linear-gradient(180deg, #fff0bf, #e6ab45); transition: width 0.3s ease; }
+    #cortina small { position: absolute; z-index: 1; left: 0; right: 0; padding: 0 1.2rem; line-height: 1.25; bottom: calc(9vh + 18px); font: italic 1.05rem Alegreya, Georgia, serif; text-shadow: 0 1px 6px rgba(10, 4, 14, 0.9); }
+    @media (max-width: 600px) { #cortina b { font-size: clamp(2.2rem, 12.4vw, 4rem); } #cortina .letras { top: calc(clamp(1.2rem, 5.5vh, 3.6rem) + 52px + 0.7rem + 1.5em); } }
+    @media print { #cortina { display: none; } }
+    @keyframes cortinaFim { to { visibility: hidden; } }
+  </style>
+</head>
+<body>
+  <!-- Etapa 1 (velocidade): já abre com o layout final (o palco.js confirma depois). Sem isso a capa grande aparece e o mapa "pula" -->
+  <script>document.body.classList.add("palco-ativo");if(window.matchMedia&&matchMedia("(min-width: 768px)").matches)document.body.classList.add("palco-largo");</script>
+
+  <!-- Cortina de carregamento: usa as mesmas fotos e o mesmo enquadramento da tela de abertura (cenas-fotos.js), por
+       isso uma vira a outra sem pulo. A barra anda com os arquivos que já chegaram. Some sozinha; se algo falhar, o CSS
+       a esconde em 30 s. Tirar este script e o <style> da cortina devolve o carregamento antigo -->
+  <script>
+    (function () {
+      var L = window.innerWidth, A = window.innerHeight, emPe = L / A < 0.65, nome = emPe ? "alta" : "larga", V = ".webp?fr=49";
+      var f = emPe ? [1100, 1950, 595] : [1600, 900, 345], alt = Math.min(f[1], f[0] * A / L);
+      var cima = Math.min(f[1] - alt, Math.round(f[2] - alt * (emPe ? (A < 720 ? 0.4 : 0.345) : 0.375)));
+      var mini = emPe ? "data:image/webp;base64,UklGRkIBAABXRUJQVlA4IDYBAAAwBwCdASocADIAPrVGoUqnI6MhsBQMAOAWiUAWdnQwV/3wleOaTyPV6ZgmePYTjz3Pcfx/56L+QcBYyqs/HerxycAA/vWX/6/tQdGOP4uC3mQoOOZ0ZQIVfqQvVmy/1P4ZSbzhn/1TRbuOzYERmcpK2NSfdrxRbRe0lI1pE5bopHVJ8VdpP0OEU2LilqBsqzaT8/Bcbj2aTsWP+aTAIfEPMb992PZvQ6G4yOONkNh1WkVxqIRyTFIO3fiHL1VgNl0xdT0MmPTzN1JUDV2tvSwJHfXpEjarJyVtwhoH0z5SLh8uB/A+wWBnAKyxmvt00sPcqjDPsReko78LLgkrzX53RYpiqxXu5HwgU1O8lhidXMWF2rwis9XC3jTHlp3BamuxOygYJibzgnmWXSVnmfC4atiLWAAA" : "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAADwBACdASocABAAPrVInkmnJCKhMAgA4BaJbACdMoRwIszA26+rdsaFDnHn+Va/SBAA/uzCalLeksGDqM5oFJN/lhYEtiP3V/Disn9/XiaTCQqT1qTYbFCtW3RuPY7LrQ71vZcUvhGXqbULrLYEvUtjz89qDRU22th8ifBrXDjlHwcV6e7H86laHScjNFGQXFwvdHtRgrrZ2ENcqCVAkeyFtzeV3oQj8yCaywAA";
+      function foto(q, y) { return '<image href="imagens/abertura/' + q + "-" + nome + V + '" y="' + y + '" width="' + f[0] + '" height="' + f[1] + '" preserveAspectRatio="none"/>'; }
+      var c = document.createElement("div"), total = 139, relogio;
+      c.id = "cortina"; c.setAttribute("aria-hidden", "true"); c.style.backgroundImage = "url(" + mini + ")";
+      c.innerHTML = '<svg viewBox="0 ' + cima + " " + f[0] + " " + alt + '" preserveAspectRatio="xMidYMid slice">' + foto("ceu", Math.min(0, cima)) + foto("cena", 0) + "</svg>" +
+        '<div class="letras"><b>Mundo Borgestrável</b></div><small>Abrindo o reino…</small><div class="barra"><i></i></div>';
+      document.body.appendChild(c);
+      var barra = c.querySelector("i"), quadro = c.querySelector("svg"), fotos = quadro.querySelectorAll("image"), faltam = fotos.length;
+      for (var i = 0; i < fotos.length; i++) fotos[i].addEventListener("load", function () { if (--faltam === 0) quadro.classList.add("chegou"); });
+      frase = c.querySelector("small"), inicio = Date.now(), vez = 0;
+      // enquanto espera, uma lição curta por vez
+      var LICOES = ["Triângulo de barras não muda de forma. Quadrado, sem uma diagonal, deita.", "O concreto aguenta aperto. Quem segura o puxão é o aço.", "Um arco de pedra só fica de pé sozinho quando entra a última pedra.", "Viga com o dobro da altura entorta oito vezes menos."];
+      var primeira = Math.floor(Math.random() * LICOES.length);
+      relogio = setInterval(function () {
+        barra.style.width = Math.min(100, 6 + 94 * document.scripts.length / total) + "%";
+        var v = Math.floor((Date.now() - inicio + 2600) / 4200); // a primeira lição entra com 1,6 s
+        if (v !== vez) { vez = v; frase.textContent = LICOES[(primeira + v) % LICOES.length]; }
+      }, 150);
+      function sair() { if (!c) return; var d = c; c = null; clearInterval(relogio); d.classList.add("saindo"); setTimeout(function () { d.remove(); }, 500); }
+      document.addEventListener("DOMContentLoaded", function () {
+        var limite = Date.now() + 2500;
+        setTimeout(function espia() {
+          var tela = document.querySelector(".ex-abertura");
+          if (!tela || tela.querySelector(".cf-pronta") || Date.now() > limite) sair(); else setTimeout(espia, 60);
+        }, 60);
+      });
+    })();
+  </script>
+
+  <!-- ===================== VISUAL ===================== -->
+  <!-- Os estilos ficam aqui, e não no <head>, para a cortina aparecer antes deles. A ORDEM IMPORTA -->
   <!-- Etapa 4 da auditoria: a régua única (tamanhos de letra, cantos, cores, sombras). Vem antes de tudo -->
   <link rel="stylesheet" href="estilos/regua.css?fr=49">
   <!-- Tema visual base: 8 partes seguidas (a lista e o porquê da ordem estão no tema-1-base.css) -->
@@ -161,10 +226,6 @@
   <link rel="stylesheet" href="estilos/foto-retoques.css?fr=49">
   <!-- Desenhos próprios no lugar dos emojis (par dos js/ambiente/emblemas*.js). Tirar esta linha e os quatro scripts desfaz -->
   <link rel="stylesheet" href="estilos/emblemas.css?fr=49">
-</head>
-<body>
-  <!-- Etapa 1 (velocidade): já abre com o layout final (o palco.js confirma depois). Sem isso a capa grande aparece e o mapa "pula" -->
-  <script>document.body.classList.add("palco-ativo");if(window.matchMedia&&matchMedia("(min-width: 768px)").matches)document.body.classList.add("palco-largo");</script>
 
   <!-- Link de acessibilidade: pula direto pro conteúdo principal -->
   <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo</a>

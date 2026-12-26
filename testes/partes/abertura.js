@@ -32,6 +32,22 @@ module.exports = async function ({ navegador, url, tamanhos, falhou }) {
       achados.concat(erros).forEach((e) => falhou(nome + " / abertura", caso + ": " + e));
       await ctx.close();
     }
-    console.log("• " + nome + ": abertura, saída pelas nuvens e planos de reserva conferidos");
+    // a cortina: aparece antes dos arquivos do jogo, a barra chega ao fim e ela some sem deixar sobra
+    {
+      const ctx = await navegador.newContext({ viewport }), pagina = await ctx.newPage();
+      let soltar; const preso = new Promise((r) => { soltar = r; });
+      await pagina.route(/estilos\/regua\.css|nucleo\/base\.js/, async (r) => { await preso; await r.continue(); });
+      const ida = pagina.goto(url, { waitUntil: "load" });
+      const cedo = await pagina.waitForSelector("#cortina svg.chegou", { timeout: 8000 }).then(() => true, () => false);
+      if (!cedo) falhou(nome + " / cortina", "o castelo não apareceu enquanto os arquivos chegavam");
+      await pagina.waitForTimeout(1900);
+      if (cedo && /Abrindo/.test(await pagina.textContent("#cortina small"))) falhou(nome + " / cortina", "a lição não trocou");
+      soltar(); await ida;
+      if (!(await pagina.waitForFunction(() => !document.getElementById("cortina"), null, { timeout: 9000 }).then(() => true, () => false))) falhou(nome + " / cortina", "a cortina ficou na tela");
+      const conta = await pagina.evaluate(() => [Number((document.documentElement.innerHTML.match(/total = (\d+), relogio/) || [])[1]), document.scripts.length]);
+      if (Math.abs(conta[0] - conta[1]) > 3) falhou(nome + " / cortina", "a barra conta " + conta[0] + " scripts e a página tem " + conta[1] + ": acertar o total no index.html");
+      await ctx.close();
+    }
+    console.log("• " + nome + ": cortina de carregamento, abertura, saída pelas nuvens e planos de reserva conferidos");
   }
 };
