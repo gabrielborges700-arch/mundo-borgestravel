@@ -201,7 +201,7 @@ async function abrir(navegador, url, viewport) {
     }
     await missao("2.4", [["#sr24-empurrao", 80], ["#sr24-angulo", 0], ["#sr24-pinaculo", 100]]);
     await missao("3.3", [["#sr33-mat-concreto", "clique"], ["#sr33-forma-barco", "clique"], ["#sr33-parede", 1]]);
-    await missao("3.6", [["#sr36-moedas-esq", 3], ["#sr36-dist-esq", 5], ["#sr36-moedas-dir", 1], ["#sr36-dist-dir", 15]]);
+    await missao("3.6", [["#sr36-viga", 8], ["#sr36-apoio", 30], ["#sr36-peso", 980]]);
     await missao("4.2", [["#sr42-altura", 828], ["#sr42-anos", 30]]);
     await missao("5.1", [["#sr51-dist", 40], ["#sr51-carga", 3]]);
     await missao("5.3", [["#sr53-dir-rolete", "clique"], ["#sr53-calor", 40]]);

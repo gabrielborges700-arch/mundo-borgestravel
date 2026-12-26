@@ -164,7 +164,7 @@
     xs.forEach(function (x) {
       K.el("circle", { cx: d1(geo.px(x)), cy: YD - 7, r: 7, fill: "#3b3b3b", stroke: TINTA, "stroke-width": 1.4 }, g);
     });
-    K.texto(g, d1((r1 + r3) / 2), 72, "3 × 150 kN", { class: "sv-valor rc-halo", "text-anchor": "middle" });
+    K.texto(g, d1(Math.max(64, Math.min(536, (r1 + r3) / 2))), 72, "3 × 150 kN", { class: "sv-valor rc-halo", "text-anchor": "middle" });
   }
 
   // A linha de influência (positivo para baixo), os valores dela e a
@@ -375,7 +375,7 @@
       K.texto(g, d1(geo.px(L * 0.5) < XB ? geo.XA + 74 : geo.XC - 74), YV + 42, "sem o apoio B, desceria assim", { class: "sv-texto sv-numero rc-halo", "text-anchor": "middle" });
       var comp = 14 + 26 * Math.min(1, r.RB / 400);
       K.seta(g, d1(XB), YV + 26 + comp, d1(XB), YV + 12, CIANO, 4);
-      K.texto(g, d1(XB + 10), YV + 30 + comp, "R_B = " + n(r.RB, 0) + " kN", { class: "sv-valor rc-halo" });
+      K.texto(g, d1(XB + 12), YV + 14 + comp, "R_B = " + n(r.RB, 0) + " kN", { class: "sv-valor rc-halo" });
       return;
     }
     var M1 = v.q * v.L1 * v.L1 / 8, M2 = v.q * v.L2 * v.L2 / 8;

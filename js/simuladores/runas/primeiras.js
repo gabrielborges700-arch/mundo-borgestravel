@@ -175,8 +175,24 @@
       DIAS.forEach(function (d, i) { var ls = anotadas.filter(function (a) { return a.dia === i; }); if (ls.length) h += "<p><b>Dia " + (i + 1) + ".</b> " + ls.map(function (a) { return a.t + "."; }).join(" ") + "</p>"; });
       livro.innerHTML = h; livro.hidden = fechado;
     }
+    // a folha do diário aparece na cena e vai se enchendo com o que foi escolhido
+    function folha(d) {
+      gL.innerHTML = ""; if (!escolhidas.length) return;
+      var linhas = [];
+      escolhidas.forEach(function (id, i) {
+        var l = "", t = d.notas.filter(function (z) { return z[0] === id; })[0][1];
+        ("• " + t.replace(/(\d) (mm?|barras)\b/g, "$1\u00a0$2")).split(" ").forEach(function (w) { if ((l + " " + w).length > 33) { linhas.push([l, i]); l = "   " + w; } else l += (l ? " " : "") + w; }); linhas.push([l, i]);
+      });
+      var H = 44 + linhas.length * 19, g = el("g", { class: escolhidas.length < 2 ? "p0-entra" : "", transform: "translate(14 12) rotate(-1.6)" }, gL);
+      el("rect", { x: 4, y: 5, width: 290, height: H, rx: 3, fill: "#1a0f06", opacity: 0.35 }, g);
+      el("rect", { x: 0, y: 0, width: 290, height: H, rx: 3, fill: "#fbf1d8", stroke: "#7a5a2c", "stroke-width": 1.4 }, g);
+      el("path", { d: "M24 0V" + H, stroke: "#c8553d", "stroke-width": 1, opacity: 0.6 }, g);
+      for (var k = 0; k < linhas.length + 1; k++) el("path", { d: "M0 " + (30 + k * 19) + "H290", stroke: "#8fb0c4", "stroke-width": 0.8, opacity: 0.7 }, g);
+      el("text", { x: 32, y: 23, "font-size": 15, "font-weight": 700, fill: "#5a2c12" }, g).textContent = "Diário, dia " + (dia + 1);
+      linhas.forEach(function (q, j) { var tx = el("text", { x: 32, y: 45 + j * 19, "font-size": 15.5, "font-style": "italic", fill: "#1f2f57", "xml:space": "preserve" }, g); tx.textContent = q[0]; });
+    }
     function novoDia() {
-      var d = DIAS[dia]; escolhidas = [];
+      var d = DIAS[dia]; escolhidas = []; gL.innerHTML = "";
       chuva.style.display = d.chuva ? "" : "none";
       cena(dia + 1, d.nome);
       quadro.innerHTML = "<p class=\"p0-pergunta\">" + d.cena + " O que você escreve?</p>";
@@ -191,7 +207,7 @@
           var j = escolhidas.indexOf(n[0]);
           if (j >= 0) escolhidas.splice(j, 1); else { if (escolhidas.length === 2) return; escolhidas.push(n[0]); }
           quadro.querySelectorAll(".p0-linha").forEach(function (x) { var on = escolhidas.indexOf(x.dataset.nota) >= 0; x.setAttribute("aria-pressed", on ? "true" : "false"); x.disabled = !on && escolhidas.length === 2; });
-          pronto.disabled = escolhidas.length !== 2;
+          pronto.disabled = escolhidas.length !== 2; folha(d);
         });
         b.dataset.nota = n[0]; b.setAttribute("aria-pressed", "false"); quadro.appendChild(b);
       });

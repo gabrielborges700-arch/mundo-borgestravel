@@ -124,9 +124,9 @@
       T.fim();
       Tb.ini(); if (barco >= 0.62) navio(Tb); Tb.fim();
       if (s.bate && !par && Math.random() < 0.3 && res !== "passou") pos.jogar({ x: 300, y: YA - 60, n: 2, lx: 120, vy: -40, abre: 3, g: 200, vida: 0.7, r: 2.4, cor: ["#8a6a3a", "#c9b28a"], op: 0.9 }); pos.passo(dt);
-      T2.ini(); T2.ret("q", 12, 10, 178, 60, { class: "pv-folha", rx: 3 }); T2.txt("q1", 20, 27, "barriga " + fmt(o.bar, o.bar < 10 ? 1 : 0) + " mm", { class: "pv-t " + (passa ? "pv-perigo" : "pv-bom") }); T2.txt("q2", 182, 27, "limite " + fmt(o.lim, 0), { class: "pv-t pv-mini", "text-anchor": "end" });
-      T2.ret("q3", 20, 36, 162, 12, { fill: "rgba(74,51,32,.18)", rx: 2 }); T2.ret("q4", 20, 36, lim(o.bar / o.lim / 2, 0.005, 1) * 162, 12, { fill: passa ? "#c62828" : "#3f8f5a", rx: 2 }); T2.lin("q5", 101, 32, 101, 52, "#2b1a0c", 2); T2.txt("q6", 101, 64, "aqui é o limite", { class: "pv-t pv-mini", "text-anchor": "middle" });
-      T2.cota("ct", X1, 288, X1 + (X2 - X1) / (o.n + 1), 288, "vão " + fmt(o.l, o.l % 1 ? 1 : 0) + " m"); T2.fim();
+      T2.ini(); T2.ret("q", 12, 10, 178, 60, { class: "pv-folha", rx: 3 }); T2.txt("q1", 20, 27, "barriga " + fmt(o.bar, o.bar < 10 ? 1 : 0) + " mm", { class: "pv-t " + (passa ? "pv-perigo" : "pv-bom") }); 
+      T2.ret("q3", 20, 36, 162, 12, { fill: "rgba(74,51,32,.18)", rx: 2 }); T2.ret("q4", 20, 36, lim(o.bar / o.lim / 2, 0.005, 1) * 162, 12, { fill: passa ? "#c62828" : "#3f8f5a", rx: 2 }); T2.lin("q5", 101, 32, 101, 52, "#2b1a0c", 2); T2.txt("q6", 101, 64, "limite: " + fmt(o.lim, 0) + " mm", { class: "pv-t pv-mini", "text-anchor": "middle" });
+      T2.cota("ct", X1, 288, X1 + (X2 - X1) / (o.n + 1), 288); T2.txt("cv", X1 + (X2 - X1) / (o.n + 1) / 2, 281, fmt(o.l, o.l % 1 ? 1 : 0) + " m", { class: "pv-t", "text-anchor": "middle" }); T2.fim();
     });
     var ch0 = "";
     function fala() {

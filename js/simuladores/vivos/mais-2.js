@@ -57,7 +57,7 @@
       T.fim(); pos.passo(dt);
       T2.ini(); T2.ret("q", 432, 156, 156, 112, { class: "pv-folha", rx: 3 });
       var mx = Math.max(o.W, 2 * o.ro, 0.6) * 1.05, B = function (k, y, nome, v, cor) { T2.txt(k + "t", 441, y, nome, { class: "pv-t pv-mini" }); T2.ret(k + "f", 441, y + 5, 138, 12, { fill: "rgba(74,51,32,.18)", rx: 2 }); T2.ret(k + "b", 441, y + 5, Math.max(1, 138 * v / mx), 12, { fill: cor, rx: 2 }); T2.txt(k + "v", 575, y, fmt(v, 2) + " t", { "text-anchor": "end", class: "pv-t pv-mini" }); };
-      B("p", 174, "Peso total", o.W, V.PESO); B("m", 207, "A água empurra", o.desloca, "#0b6fa5"); B("c", 240, "O máximo que ela pode", (o.barco ? 2 : o.v) * o.ro, "#6fa9b8"); T2.fim();
+      B("p", 174, "Peso total", o.W, V.PESO); B("m", 207, "A água empurra", o.desloca, "#0b6fa5"); B("c", 240, "Máximo possível", (o.barco ? 2 : o.v) * o.ro, "#6fa9b8"); T2.fim();
     });
     var ch0 = "";
     function fala() {

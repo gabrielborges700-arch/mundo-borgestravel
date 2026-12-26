@@ -50,7 +50,7 @@
       // ---------- a medição de UMA pedra ----------
       var ex = 4.4, RX = 96, RY = 226, fim = RX + s.a * ex, le = RX + o.le * ex;
       T2.ini();
-      T2.txt("st", 300, 22, o.cabe ? "Encaixou!" : o.erro > 0 ? "Sobraram " + o.erro + " mm: não entra" : "Faltam " + -o.erro + " mm: fica solta", { "text-anchor": "middle", class: "pv-t pv-g " + (o.cabe ? "pv-bom" : "pv-perigo") });
+      T2.txt("st", 300, 30, o.cabe ? "Encaixou!" : o.erro > 0 ? "Sobraram " + o.erro + " mm: não entra" : "Faltam " + -o.erro + " mm: fica solta", { "text-anchor": "middle", class: "pv-t pv-g " + (o.cabe ? "pv-bom" : "pv-perigo") });
       T2.bloco("pd", RX, RY - 54, s.a * ex, 54, "pedra", { rx: 2 });
       if (o.i === "paq") {
         T2.forma("pq", "M" + (RX - 16) + " " + RY + "h480v22h-480z", "aco"); T2.forma("pq1", "M" + (RX - 16) + " " + (RY + 20) + "V" + (RY - 66) + "h10l6 12v56z", "aco");

@@ -188,8 +188,8 @@
       T2.ini();
       T2.ret("cf", 262, 10, 76, 56, { class: "pv-folha", rx: 4 }); T2.ret("cv", 262, 10, 76, 15, { fill: "#8b1a1a", rx: 3 });
       T2.txt("c1", 300, 22, "DIA", { "text-anchor": "middle", class: "pv-t pv-mini pv-claro" }); T2.txt("c2", 300, 55, String(Math.floor(d + 1e-6)), { "text-anchor": "middle", class: "pv-t pv-g" });
-      T2.txt("n1", 121, 288, "No local: " + (fe >= o.A ? "pronta" + mora(fa) : Math.floor(fe) + " de " + o.A), { "text-anchor": "middle" });
-      T2.txt("n2", 466, 288, "Pré-fabricada: " + (fd >= o.A ? "pronta" + mora(fb) : d < o.f ? "fábrica " + Math.round(pr * 100) + "%" : Math.floor(fd) + " de " + o.A), { "text-anchor": "middle" });
+      T2.txt("n1", 8, 288, "No local: " + (fe >= o.A ? "pronta" + mora(fa) : Math.floor(fe) + " de " + o.A));
+      T2.txt("n2", 592, 288, "Fábrica: " + (fd >= o.A ? "pronta" + mora(fb) : d < o.f ? "moldando " + Math.round(pr * 100) + "%" : Math.floor(fd) + " de " + o.A), { "text-anchor": "end" });
       T2.fim();
     });
     m.aoMudar(function () {

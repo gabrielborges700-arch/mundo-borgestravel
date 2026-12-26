@@ -63,7 +63,7 @@
       T2.ret("ba", 440, 52, 26, 210, { fill: "rgba(90,66,40,.16)", stroke: "#4a3320" }); T2.ret("bc", 441, s.lp, 24, 261 - s.lp, { fill: o.r > 1 ? "#c62828" : "#3f8a4a" });
       T2.lin("li", 432, Y(o.c.L), 474, Y(o.c.L), "#c62828", 2.6, { "stroke-dasharray": "5 3" });
       T2.txt("lt", 478, Y(o.c.L) + 4, o.c.nome.replace(/^. /, "").split(" ")[0] + " aguenta " + fmt(o.c.L, o.c.L < 1 ? 1 : 0), { class: "pv-t pv-mini pv-perigo" });
-      var yv = lim(s.lp, 66, 256); if (Math.abs(yv - Y(o.c.L)) < 20) yv = Y(o.c.L) + (yv >= Y(o.c.L) ? 21 : -14);
+      var yv = lim(s.lp, 66, 256); if (Math.abs(yv - Y(o.c.L)) < 27) yv = Y(o.c.L) + (yv >= Y(o.c.L) ? 28 : -18);
       T2.txt("vt", 478, yv, fmt(o.p, o.p < 0.1 ? 3 : o.p < 10 ? 2 : 0) + " kg", { class: "pv-t pv-g" });
       T2.txt("fu", 500, 281, o.r > 1 ? "afundou" : "não afundou", { "text-anchor": "middle", class: "pv-t " + (o.r > 1 ? "pv-perigo" : "pv-bom") });
       T2.fim();

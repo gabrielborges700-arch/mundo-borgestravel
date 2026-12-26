@@ -100,18 +100,18 @@
   // as cotas e as legendas
   function desenhar37(K, tela, M, v, r) {
     var TINTA = K.cores.TINTA, g = tela.g;
-    var X0 = 44, L0 = 360, CY = 98, H2 = 17;
+    var X0 = 44, L0 = 100 + 24 * v.Lm, CY = 98, H2 = 5 + 5 * Math.sqrt(v.Acm); // o comprimento e a grossura acompanham os controles
     g.innerHTML = "";
     K.el("rect", { x: 14, y: 34, width: 30, height: 128, fill: tela.hach }, g);
     K.el("line", { x1: X0, y1: 34, x2: X0, y2: 162, stroke: TINTA, "stroke-width": 2.4 }, g);
     K.el("rect", { x: X0, y: CY - H2, width: L0, height: 2 * H2, class: "sv-tracejado" }, g);
     var b = barra37(K, g, M, r, X0, L0, CY, H2);
     // garra e força
-    K.el("rect", { x: d1(b.fim), y: CY - 22, width: 16, height: 44, rx: 2, fill: "#4a4a4a", stroke: TINTA, "stroke-width": 1.6 }, g);
+    K.el("rect", { x: d1(b.fim), y: d1(CY - H2 - 5), width: 16, height: d1(2 * H2 + 10), rx: 2, fill: "#4a4a4a", stroke: TINTA, "stroke-width": 1.6 }, g);
     if (v.Pk > 0) {
       var lenA = 16 + Math.min(v.Pk, 100) * 0.42;
-      K.seta(g, b.fim + 18, CY, b.fim + 18 + lenA, CY, LARANJA, 4);
-      K.texto(g, d1(b.fim + 20), CY + 26, "P = " + n(v.Pk) + " kN", { class: "sv-valor" });
+      K.seta(g, b.fim + 18, CY, b.fim + 18 + lenA, CY, LARANJA, 4 + v.Pk / 25);
+      K.texto(g, d1(b.fim + 20), CY + 34, "P = " + n(v.Pk) + " kN", { class: "sv-valor" });
     }
     // cotas: o esticão (em cima) e o comprimento (embaixo)
     if (!r.quebrou && r.delta > 0) {
@@ -130,9 +130,9 @@
   // devagar, para caber. Devolve onde a barra termina (fim) e o esticão (s).
   function barra37(K, g, M, r, X0, L0, CY, H2) {
     var TINTA = K.cores.TINTA, passou = r.passou, quebrou = r.quebrou;
-    var dVis = passou && M.jeito === "escoa" ? Math.max(r.delta, 4) : r.delta;
-    var s = quebrou ? 30 : 110 * (1 - Math.exp(-dVis / 1.5));
-    var hh = H2 - Math.min(14, M.nu * s * 0.45) / 2;
+    var dVis = passou && M.jeito === "escoa" ? Math.max(r.delta, 2) : r.delta;
+    var usa = r.sigma / M.lim, s = quebrou ? 22 + 60 * (1 - Math.exp(-(usa - 1) / 6)) : 110 * (1 - Math.exp(-dVis / 1.5));
+    var hh = H2 * (1 - Math.min(0.4, M.nu * s * 0.012));
     var fim = X0 + L0 + s, meio = (X0 + fim) / 2;
     var tinta = { fill: M.cor, stroke: TINTA, "stroke-width": 1.6, "stroke-linejoin": "round" };
     if (quebrou) {
@@ -142,21 +142,22 @@
         for (var i = 0; i <= 5; i++) pts.push(d1(xc + (i % 2 ? 5 : -4)) + " " + d1(CY - hh + 2 * hh * i / 5));
         return pts;
       };
-      var esq = zig(meio - 14), dir = zig(meio + 14);
+      var esq = zig(meio - s / 2), dir = zig(meio + s / 2);
       K.el("path", Object.assign({ d: "M" + X0 + " " + d1(CY - hh) + "L" + esq.join("L") + "L" + X0 + " " + d1(CY + hh) + "Z" }, tinta), g);
       K.el("path", Object.assign({ d: "M" + d1(fim) + " " + d1(CY - hh) + "L" + dir.join("L") + "L" + d1(fim) + " " + d1(CY + hh) + "Z" }, tinta), g);
     } else if (passou) {
       // escoou: a barra afina no meio (estricção), como na runa 2.3
-      var ap = 7;
+      var ap = hh * Math.min(0.75, 0.2 + (usa - 1) * 0.35);
       K.el("path", Object.assign({ d: "M" + X0 + " " + d1(CY - hh) + "H" + d1(meio - 40) + "Q" + d1(meio) + " " + d1(CY - hh + ap) + " " + d1(meio + 40) + " " + d1(CY - hh) +
         "H" + d1(fim) + "V" + d1(CY + hh) + "H" + d1(meio + 40) + "Q" + d1(meio) + " " + d1(CY + hh - ap) + " " + d1(meio - 40) + " " + d1(CY + hh) + "H" + X0 + "Z" }, tinta), g);
     } else {
       K.el("rect", Object.assign({ x: X0, y: d1(CY - hh), width: d1(L0 + s), height: d1(2 * hh), rx: 2 }, tinta), g);
     }
+    if (!quebrou && usa > 0) K.el("rect", { x: X0, y: d1(CY - hh), width: d1(L0 + s), height: d1(2 * hh), rx: 2, fill: "#d62828", opacity: Math.round(Math.min(0.55, usa * 0.45) * 100) / 100 }, g); // esquenta a cor perto do limite
     if (M.jeito === "rompe" && !quebrou) {
       // veios da madeira
       [-0.45, 0.1, 0.55].forEach(function (k) {
-        K.el("path", { d: "M" + (X0 + 10) + " " + d1(CY + k * hh) + "q90 -4 180 0t" + d1(L0 + s - 200) + " 0", fill: "none", stroke: "#8a5a2b", "stroke-width": 1, opacity: 0.55 }, g);
+        K.el("path", { d: "M" + (X0 + 10) + " " + d1(CY + k * hh) + "q" + d1((L0 + s) / 4) + " -4 " + d1((L0 + s) / 2) + " 0t" + d1((L0 + s) / 2 - 20) + " 0", fill: "none", stroke: "#8a5a2b", "stroke-width": 1, opacity: 0.55 }, g);
       });
     }
     return { fim: fim, s: s };
@@ -209,6 +210,7 @@
   // ---------- 4.7 — A Forma Que Aguenta ----------
   var MADEIRA_E = 14.5;      // GPa (madeira de construção, perto de uma C30)
   var MADEIRA_LIM = 12;      // MPa que ela aguenta com segurança (deste modelo)
+  var MADEIRA_QUEBRA = 42;   // MPa em que a tábua parte no desenho (deste modelo: 3,5 vezes o seguro)
   var CONCRETO_TRACAO = 2.9; // MPa: o concreto puxado racha (o mesmo da runa 3.7)
 
   // Roteiro: montar47 (controles, botão Girar e a memória de cada modo) →
@@ -254,7 +256,7 @@
         "O botão Girar troca b com h, como virar a tábua de lado.",
       missao: "a tábua de 20 × 5 cm, deitada, é reprovada. Sem trocar a madeira nem a carga, faça a viga passar. Quantas vezes o I aumentou?",
       nota: "As fórmulas são as de verdade (I = b·h³ ÷ 12, Navier e a flecha P·L³ ÷ 48·E·I). A madeira deste modelo tem E = 14,5 GPa e aguenta com segurança 12 MPa, " +
-        "perto de uma madeira de construção; a flecha máxima de L ÷ 200 é a da norma de madeira. O desenho exagera a flecha.",
+        "perto de uma madeira de construção; a flecha máxima de L ÷ 200 é a da norma de madeira. Ela parte com 42 MPa <b>neste modelo</b>. O desenho exagera a flecha.",
     });
     var cm = function (v) { return n(v) + " cm"; };
     var tela = { m: m, secoes: { viga: [20, 5], pilar: [20, 30] }, modoAntes: "viga", viuReprovar: false };
@@ -326,7 +328,7 @@
       // o terço central (na direção da carga) e o ponto onde a carga cai
       K.el("rect", { x: d1(SX - w / 6), y: d1(SY - hp / 2), width: d1(w / 3), height: d1(hp), fill: "#4f8a3b", opacity: 0.35 }, g);
       K.el("circle", { cx: d1(SX + Number(tela.exc.value) * ESC), cy: SY, r: 5, fill: LARANJA, stroke: TINTA, "stroke-width": 1.4 }, g);
-      K.texto(g, SX, 246, "h = " + H + " cm (na direção da carga) · b = " + B + " cm", { "text-anchor": "middle" });
+      K.texto(g, SX, 246, "h = " + H + " cm · b = " + B + " cm", { "text-anchor": "middle" });
     }
   }
 
@@ -364,19 +366,30 @@
     K.texto(g, DX, d1(base + 34), "tracejado: o limite", { "text-anchor": "middle", class: "sv-texto sv-numero" });
 
     // a viga vista de lado, com a flecha exagerada
-    var X1 = 368, X2 = 584, YV = 120, esp = Math.max(3, Math.min(36, H * 1.1));
-    var amp = r.Pk > 0 ? 42 * (1 - Math.exp(-r.flecha / 12)) : 0, XM = (X1 + X2) / 2;
+    // o comprimento acompanha o vão, a carga é uma caixa de ferro que cresce com P e, passando muito do limite, a tábua parte
+    var XM = 476, meio = 42 + 66 * (r.Lm - 1) / 7, X1 = XM - meio, X2 = XM + meio, YV = 120, esp = Math.max(3, Math.min(36, H * 1.1));
+    var amp = r.Pk > 0 ? Math.min(meio * 0.62, 42) * (1 - Math.exp(-r.flecha / (4 + r.Lm * 5))) : 0, partiu = r.sigMPa > MADEIRA_QUEBRA;
     K.el("line", { x1: X1, y1: YV, x2: X2, y2: YV, class: "sv-tracejado" }, g);
-    K.el("path", { d: "M" + X1 + " " + YV + "Q" + XM + " " + d1(YV + 2 * amp) + " " + X2 + " " + YV + "V" + d1(YV + esp) + "Q" + XM + " " + d1(YV + esp + 2 * amp) + " " + X1 + " " + d1(YV + esp) + "Z",
-      class: "sv-madeira" }, g);
+    if (partiu) {
+      amp = Math.min(meio * 0.7, 48);
+      [[X1, XM - 5], [X2, XM + 5]].forEach(function (p) {
+        var f = p[1] > p[0] ? 1 : -1;
+        K.el("path", { d: "M" + d1(p[0]) + " " + YV + "L" + d1(p[1]) + " " + d1(YV + amp) + "l" + (4 * f) + " " + d1(esp * 0.35) + "l" + (-7 * f) + " " + d1(esp * 0.3) + "l" + (3 * f) + " " + d1(esp * 0.35) + "L" + d1(p[0]) + " " + d1(YV + esp) + "Z", class: "sv-madeira" }, g);
+      });
+    } else {
+      K.el("path", { d: "M" + d1(X1) + " " + YV + "Q" + XM + " " + d1(YV + 2 * amp) + " " + d1(X2) + " " + YV + "V" + d1(YV + esp) + "Q" + XM + " " + d1(YV + esp + 2 * amp) + " " + d1(X1) + " " + d1(YV + esp) + "Z",
+        class: "sv-madeira" }, g);
+    }
     K.apoio(g, X1, d1(YV + esp), false);
     K.apoio(g, X2, d1(YV + esp), true);
     if (r.Pk > 0) {
-      K.seta(g, XM, d1(YV + amp - 26 - Math.min(r.Pk, 20) * 1.6), XM, d1(YV + amp - 2), LARANJA, 4);
+      var cx = 10 + 8 * Math.sqrt(r.Pk);
+      K.el("rect", { x: d1(XM - cx / 2), y: d1(YV + amp - cx * 0.8), width: d1(cx), height: d1(cx * 0.8), rx: 2, class: "sv-aco" }, g);
+      K.seta(g, XM, d1(YV + amp - cx * 0.8 - 20), XM, d1(YV + amp - cx * 0.8 - 2), LARANJA, 4);
       K.texto(g, XM, 26, "P = " + curto(r.Pk) + " kN", { class: "sv-valor", "text-anchor": "middle" });
     }
-    K.texto(g, XM, 212, "flecha " + s3(r.flecha) + " mm (até " + s3(r.flechaLim) + ")", { "text-anchor": "middle" });
-    K.cota(g, X1, 226, X2, 226);
+    K.texto(g, XM, 212, partiu ? "a tábua partiu" : "flecha " + s3(r.flecha) + " mm (até " + s3(r.flechaLim) + ")", { "text-anchor": "middle" });
+    K.cota(g, d1(X1), 226, d1(X2), 226);
     K.texto(g, XM, 246, "L = " + n(r.Lm, 1) + " m", { "text-anchor": "middle" });
   }
 
@@ -409,6 +422,7 @@
   function julgarViga47(K, tela, sec, r) {
     var m = tela.m;
     if (r.Pk === 0) K.veredito(m, "neutro", "Sem carga, a viga nem enverga. Ponha peso no meio do vão.");
+    else if (r.sigMPa > MADEIRA_QUEBRA) K.veredito(m, "perigo", "A tábua partiu: " + s3(r.sigMPa) + " MPa, bem acima dos " + MADEIRA_LIM + " MPa que ela aguenta com segurança.");
     else if (!r.okT && !r.okF) K.veredito(m, "perigo", "Reprovada duas vezes: a tensão (" + s3(r.sigMPa) + " MPa) passou de " + MADEIRA_LIM + " MPa e a flecha (" + s3(r.flecha) + " mm) passou de L ÷ 200.");
     else if (!r.okT) K.veredito(m, "perigo", "Reprovada na tensão: " + s3(r.sigMPa) + " MPa é mais do que os " + MADEIRA_LIM + " MPa que esta madeira aguenta com segurança.");
     else if (!r.okF) K.veredito(m, "alerta", "Aguenta, mas enverga demais: a flecha (" + s3(r.flecha) + " mm) passou de L ÷ 200. O piso balançaria e o forro racharia.");
@@ -434,17 +448,24 @@
   function desenharPilar47(K, tela, sec, r) {
     var TINTA = K.cores.TINTA, CIANO = K.cores.CIANO, VERMELHO = K.cores.VERMELHO, g = tela.g;
     var N = r.N, e = r.e, lado = r.lado, oposto = r.oposto, tracao = r.tracao;
-    var XC = 455, PW = sec.H * 2.6, TOP = 44, BASE = 176, YD = 206;
+    var XC = 455, PW = sec.H * 2.6, TOP = 62, BASE = 176, YD = 206;
     var xl = XC - PW / 2, xr = XC + PW / 2, xe = XC + e * 2.6;
     K.el("rect", { x: d1(xl), y: TOP, width: d1(PW), height: BASE - TOP, class: "sv-pedra" }, g);
+    // o pilar pintado pela tensão de cada fatia: azul espremido, vermelho esticado
+    for (var k = 0; k < 10 && N > 0; k++) {
+      var tn = oposto + (lado - oposto) * (k + 0.5) / 10;
+      K.el("rect", { x: d1(xl + PW * k / 10), y: TOP, width: d1(PW / 10 + 0.3), height: BASE - TOP, fill: tn >= 0 ? CIANO : VERMELHO, opacity: Math.round(Math.min(0.75, Math.abs(tn) / (tn >= 0 ? 24 : 8)) * 100) / 100 }, g);
+    }
     K.el("line", { x1: XC, y1: TOP - 8, x2: XC, y2: BASE + 6, stroke: TINTA, "stroke-width": 1.2, "stroke-dasharray": "6 4", opacity: 0.7 }, g);
     if (xe > xr - 2) {
       // carga fora do pilar: ela chega por um consolo
       K.el("path", { d: "M" + d1(xr) + " " + TOP + "H" + d1(xe + 9) + "V" + (TOP + 10) + "L" + d1(xr) + " " + (TOP + 26) + "Z", class: "sv-pedra" }, g);
     }
     if (N > 0) {
-      K.seta(g, d1(xe), 6, d1(xe), TOP - 2, LARANJA, 4);
-      K.texto(g, d1(xe + (e > 0 ? 8 : -8)), 18, "N = " + n(N) + " kN", { class: "sv-valor", "text-anchor": e > 0 ? "start" : "end" });
+      var cN = 8 + 1.55 * Math.sqrt(N), hN = cN * 0.72;
+      K.el("rect", { x: d1(xe - cN / 2), y: d1(TOP - hN), width: d1(cN), height: d1(hN), rx: 2, class: "sv-aco" }, g);
+      K.seta(g, d1(xe), d1(TOP - hN - 18), d1(xe), d1(TOP - hN - 2), LARANJA, 4);
+      K.texto(g, d1(xe + (e > 0 ? 28 : -28)), 26, "N = " + n(N) + " kN", { class: "sv-valor", "text-anchor": e > 0 ? "start" : "end" });
     }
     if (e > 0) {
       K.cota(g, XC, TOP + 40, d1(xe), TOP + 40);
@@ -453,7 +474,7 @@
     // a base: terço central (verde), ponto da carga e o diagrama de tensões
     K.el("line", { x1: d1(xl - 8), y1: YD, x2: d1(xr + 8), y2: YD, stroke: TINTA, "stroke-width": 1.6 }, g);
     K.el("rect", { x: d1(XC - PW / 6), y: YD - 3, width: d1(PW / 3), height: 6, fill: "#4f8a3b", opacity: 0.85 }, g);
-    var kd = function (v) { return 28 * (1 - Math.exp(-Math.abs(v) / 5)); };
+    var kd = function (v) { return 30 * (1 - Math.exp(-Math.abs(v) / 11)); };
     if (N > 0) {
       if (!tracao) {
         K.el("path", { d: "M" + d1(xl) + " " + YD + "H" + d1(xr) + "V" + d1(YD + kd(lado)) + "L" + d1(xl) + " " + d1(YD + kd(oposto)) + "Z", fill: CIANO, opacity: 0.5, stroke: CIANO, "stroke-width": 1.2 }, g);
