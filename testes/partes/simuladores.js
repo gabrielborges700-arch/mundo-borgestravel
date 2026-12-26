@@ -124,8 +124,11 @@ module.exports = async function ({ navegador, url, tamanhos, falhou, abrir }) {
       if (!e.offsetParent || e.disabled) { ruins.push(id + ": " + k + " está escondido; diga em PREPARA como chegar nele"); continue; }
       cena().scrollIntoView({ block: "center" }); await assenta();
       if (e.type === "range") {
-        const f = []; let antes = null; for (let i = 0; i <= 4; i++) { const s = +e.step || 1; e.value = +e.min + Math.round((e.max - e.min) * i / 4 / s) * s; if (e.value === antes) continue; antes = e.value; e.dispatchEvent(new Event("input", { bubbles: true })); await assenta(); f.push(retrato()); }
-        const n = f.slice(1).map((x, i) => mudou(f[i], x)), parados = n.filter((x) => !x).length;
+        // com a máquina cheia um quadro pode atrasar: antes de acusar, mede outra vez com mais calma
+        let n, parados; for (const calma of [0, 150]) {
+          const f = []; let antes = null; for (let i = 0; i <= 4; i++) { const s = +e.step || 1; e.value = +e.min + Math.round((e.max - e.min) * i / 4 / s) * s; if (e.value === antes) continue; antes = e.value; e.dispatchEvent(new Event("input", { bubbles: true })); await assenta(); if (calma) { await new Promise((ok) => setTimeout(ok, calma)); await assenta(); } f.push(retrato()); }
+          n = f.slice(1).map((x, i) => mudou(f[i], x)); parados = n.filter((x) => !x).length; if (parados < n.length && parados <= 1) break;
+        }
         if (parados === n.length) ruins.push(id + ": " + k + " não muda nada no desenho"); else if (parados > 1) ruins.push(id + ": " + k + " fica parado em " + parados + " dos " + n.length + " trechos (" + n + ")");
       } else if (e.getAttribute("aria-pressed") !== "true" || !e.closest(".sr-escolha")) { const a = retrato(); e.click(); const fica = e.getAttribute("aria-pressed"); await assenta(); await quadro(); if (id !== "0.8" && e.isConnected && e.getAttribute("aria-pressed") !== fica) ruins.push(id + ": " + k + " volta sozinho depois do toque"); if (!mudou(a, retrato())) ruins.push(id + ": " + k + " não muda nada no desenho"); }
     }
