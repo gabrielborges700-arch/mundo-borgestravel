@@ -1,5 +1,6 @@
 /**
- * vivos/mais-1.js — os que tinham poucos controles, refeitos (1.3 e 2.6)
+ * vivos/mais-1.js — os que tinham poucos controles, refeitos (1.2, 1.3 e 2.6)
+ * 1.2 De que lado vai o aço, na viga e na marquise ·
  * 1.3 As armações de pinos que tombam ou travam · 2.6 A mesa que treme, com três torres.
  */
 (function () {
@@ -183,5 +184,80 @@
     m.aoMudar(function () { var c = [ritmo.value, forca.value, amort.ligado(), tipo.valor()].join(); if (c !== chAntes) { chAntes = c; TT.forEach(function (o) { if (o.caiu) zera(o); }); } fala(); });
   }
 
-  V.registrar({ "1.3": simArmacao, "2.6": simMesa });
+  // =====================================================================
+  // 1.2 — De que lado vai o aço: a viga e a marquise, com a seção à vista
+  // Momento: viga de 4 m, q·L²÷8; marquise de 2 m, q·L²÷2 (dão o mesmo, 2q).
+  // Trinca: 2,5 MPa · b·h²÷6. Quebra: As · 500 MPa · 0,9d, com d = h − 4 cm.
+  // =====================================================================
+  function simArmadura(painel) {
+    var m = V.cena(painel, {
+      id: "1.2", alt: 300, fundo: ["obra", 0, 300],
+      prancha: ["XL", "Do aço que mora do lado que estica"],
+      intro: "O concreto aguenta muito aperto e pouquíssimo puxão. Por isso o aço vai do lado que <b>estica</b>. Na viga apoiada nas duas pontas, estica embaixo. " +
+        "E na marquise, presa numa ponta só? Empilhe tijolos e veja onde a trinca nasce. No canto, a peça cortada mostra as barras lá dentro.",
+      missao: "faça a viga e a marquise segurarem 18 kN por metro, uma de cada vez.",
+      estrelas: ["segure 40 kN por metro na marquise", "faça a peça quebrar de repente mesmo com o aço do lado certo: barra de menos numa peça alta"],
+      nota: "Vale para a peça <b>deste modelo</b>: 20 cm de largura, barras de 10 mm, concreto que trinca com 2,5 MPa e aço que escoa com 500 MPa, sem os coeficientes de segurança da norma. " +
+        "O quanto a peça verga está aumentado. O lado que estica é de verdade: numa marquise de verdade, aço só embaixo não segura nada. E a norma exige um mínimo de aço justamente para a peça avisar antes de cair.",
+    });
+    var peca = m.escolha({ id: "sp12-peca", nome: "Peça", valor: "viga", opcoes: [["viga", "Viga"], ["marquise", "Marquise"]] });
+    var aco = m.escolha({ id: "sp12-aco", nome: "Aço", valor: "sem", opcoes: [["sem", "Sem aço"], ["cima", "Em cima"], ["baixo", "Embaixo"]] });
+    var carga = m.slider({ id: "sp12-carga", rotulo: "Carga espalhada", nome: "Carga espalhada, em quilonewtons por metro", min: 0, max: 40, valor: 4, texto: function (v) { return v + " kN/m"; } });
+    var alt = m.slider({ id: "sp12-altura", rotulo: "Altura da peça", nome: "Altura da peça, em centímetros", min: 25, max: 60, passo: 5, valor: 40, texto: function (v) { return v + " cm"; } });
+    var bar = m.slider({ id: "sp12-barras", rotulo: "Barras de aço", nome: "Número de barras de 10 milímetros", min: 1, max: 5, valor: 3, texto: function (v) { return v + (v === 1 ? " barra" : " barras"); } });
+    var T = m.tela(), pos = m.particulas(), T2 = m.tela(), s = {}, feito = {}, CH = 268, K = 112, fino = { stroke: "#2b2118", "stroke-width": 1 };
+    function conta() {
+      var viga = peca.valor() === "viga", q = +carga.value, h = +alt.value, n = +bar.value, onde = aco.valor(), M = 2 * q, Mr = 2500 * 0.2 * h * h / 1e4 / 6, Mu = n * 0.785 * 50 * 0.9 * (h - 4) / 100, certo = onde === (viga ? "baixo" : "cima");
+      var tr = M > Mr; return { viga: viga, q: q, h: h, n: n, onde: onde, M: M, Mr: Mr, Mu: Mu, certo: certo, trinca: tr, quebra: tr && (!certo || M > Mu), pouco: Mu < Mr };
+    }
+    m.laco(function (t, dt, par) {
+      var o = conta(), lado = o.viga ? 1 : -1, tipo = o.viga ? "v" : "m"; if (s.tipo !== tipo) { s.tipo = tipo; s.q = 0; s.fl = 0; s.caiu = 0; }
+      if (o.quebra && !s.caiu) { s.caiu = 1; if (!par) { m.som("queda"); pos.jogar({ x: o.viga ? 300 : 176, y: 150, n: 34, lx: 30, vy: -70, abre: 4, g: 330, vida: 1.1, r: 4, cor: ["#c9c4b6", "#a39e92", "#e3decf"], chao: CH }); } } if (!o.quebra) s.caiu = 0;
+      var q = m.suave(s, "q", o.quebra ? 1 : 0, dt, o.quebra ? 0.14 : 0.2), H = m.suave(s, "H", o.h / 100 * K, dt), cg = m.suave(s, "cg", o.q, dt, 0.18), Y = 158, x0 = o.viga ? 300 - 2 * K : 150, x1 = o.viga ? 300 + 2 * K : 150 + 2 * K;
+      var uso = o.certo && o.trinca ? lim(o.M / o.Mu, 0, 1) : 0, fl = m.suave(s, "fl", o.quebra ? 0 : (o.trinca ? 8 + 26 * uso : 6 * lim(o.M / o.Mr, 0, 1)) * Math.pow(40 / o.h, 0.7), dt, 0.18);
+      var ey = function (u) { return Y + (o.viga ? fl * (3 * Math.min(u, 1 - u) - 4 * Math.pow(Math.min(u, 1 - u), 3)) : fl * u * u * (6 - 4 * u + u * u) / 3); }, X = function (u) { return x0 + (x1 - x0) * u; };
+      T.ini(); T.sombra("sb", (x0 + x1) / 2, CH + 3, (x1 - x0) / 2 + 20, 8);
+      if (o.viga) [x0 + 12, x1 - 12].forEach(function (x, i) { T.bloco("ap" + i, x - 17, Y + H / 2, 34, CH - Y - H / 2, "pedra", fino); });
+      else { T.bloco("pa", 44, 24, 106, CH - 24, "muro", fino); T.ret("pt", 74, CH - 86, 46, 86, { fill: "#4a2f18", stroke: "#2b2118", "stroke-width": 1.4, rx: 3 }); T.cir("mc", 112, CH - 42, 2.6, { fill: "#d9b45a" }); }
+      // quem está embaixo sai de lá quando a peça começa a trincar
+      var foge = m.suave(s, "foge", o.quebra ? 1 : o.trinca ? 0.55 : 0, dt, 0.25); T.img("ge", "obr-g4", (o.viga ? 262 : 232) + foge * (o.viga ? 330 : 250), CH - 60, 50, 62);
+      var ang = o.viga ? Math.min(24, Math.asin(lim((CH - Y - H * 0.7) / (2 * K), 0, 1)) * 57.3) : Math.asin(lim((CH - Y - H / 2 - 4) / (2 * K), 0, 1)) * 57.3, partes = q < 0.02 ? [[0, 1, null]] : o.viga ? [[0, 0.5, "rotate(" + n1(ang * q) + " " + n1(x0 + 12) + " " + n1(Y + H / 2) + ")"], [0.5, 1, "rotate(" + n1(-ang * q) + " " + n1(x1 - 12) + " " + n1(Y + H / 2) + ")"]] : [[0, 1, "rotate(" + n1(ang * q) + " " + n1(x0 + 3) + " " + n1(Y + H / 2) + ")"]];
+      partes.forEach(function (pt, k) {
+        var a = pt[0], b = pt[1], at = { transform: pt[2] }, seg = function (d) { var r = []; for (var i = 0; i <= 16; i++) { var u = a + (b - a) * i / 16; r.push([X(u), ey(u) + d]); } return r; };
+        // os tijolos em cima: cada fiada inteira vale 10 kN por metro
+        var fil = Math.ceil(cg / 10 - 0.02), nb = Math.round((x1 - x0) / 28); for (var j = 0; j < fil; j++) for (var i = Math.round(nb * a); i < Math.round(nb * b); i++) { var hh = Math.min(1, cg / 10 - j) * 14, u = (i + 0.5) / nb; if (hh > 0.4) T.bloco("t" + k + "_" + j + "_" + i, X(i / nb) + 0.7, ey(u) - H / 2 - j * 14 - hh, 26.6, hh, "tijolo", Object.assign({ stroke: "#3b2412", "stroke-width": 0.6 }, at)); }
+        T.forma("co" + k, U.linha(seg(-H / 2).concat(seg(H / 2).reverse())) + "Z", "concreto", Object.assign({}, fino, at));
+        var fo = o.quebra ? 0 : lim(o.M / Math.max(o.Mu, o.Mr), 0.06, 1) * (o.q ? 1 : 0);
+        T.cam("es" + k, U.linha(seg(lado * (H / 2 - 4))), Object.assign({ fill: "none", stroke: "#d32f2f", "stroke-width": n1(3 + fo * 7), opacity: n1(fo * 0.7), "stroke-linecap": "round" }, at));
+        T.cam("ec" + k, U.linha(seg(-lado * (H / 2 - 4))), Object.assign({ fill: "none", stroke: V.COMPRESSAO, "stroke-width": n1(3 + fo * 7), opacity: n1(fo * 0.7), "stroke-linecap": "round" }, at));
+        if (o.onde !== "sem") { var da = (o.onde === "baixo" ? 1 : -1) * (H / 2 - 4.5); T.cam("a1" + k, U.linha(seg(da)), Object.assign({ fill: "none", stroke: "#2a130a", "stroke-width": n1(3.4 + o.n * 0.9), "stroke-linecap": "round" }, at)); T.cam("a2" + k, U.linha(seg(da)), Object.assign({ fill: "none", stroke: U.mistura("#c8713a", "#ffb02e", o.certo ? uso : 0), "stroke-width": n1(1.6 + o.n * 0.8), "stroke-linecap": "round" }, at)); }
+        // trincas: abrem mais quanto mais o aço trabalha
+        var tr = ""; if (o.trinca && !o.quebra) (o.viga ? [0.26, 0.34, 0.42, 0.5, 0.58, 0.66, 0.74] : [0.02, 0.09, 0.17, 0.26]).forEach(function (u, i) { var f = o.viga ? 1 - Math.abs(u - 0.5) * 2.4 : 1 - u * 2.6, L = H * 0.72 * f * lim(0.55 + uso * 0.5, 0, 1); tr += "M" + n1(X(u) + 1) + " " + n1(ey(u) + lado * H / 2) + "l" + (i % 2 ? 2 : -2) + " " + n1(-lado * L / 2) + "l" + (i % 2 ? -3 : 3) + " " + n1(-lado * L / 2); });
+        T.cam("tr" + k, tr || "M0 0", { fill: "none", stroke: "#1d120a", "stroke-width": n1(1 + uso * 2.4), "stroke-linecap": "round" });
+      });
+      if (q > 0.02 && o.onde !== "sem") { if (!o.viga) T.cam("so", "M" + (x0 - 2) + " " + n1(Y - H / 2 + 5) + "q14 -3 20 8", { fill: "none", stroke: "#c8713a", "stroke-width": 3 }); }
+      T.fim(); pos.passo(dt);
+      // a peça cortada, com as barras à vista
+      T2.ini(); var sx = 508, sy = 12, e = 1.5; T2.ret("f", sx - 14, sy, 88, 118, { class: "pv-folha", rx: 4 }); var hs = H / K * 100 * e, ty = sy + 104 - hs - 6 + (90 - hs) / -2 + 4; T2.bloco("sc", sx + 8, ty, 44, hs, "concreto", fino);
+      T2.ret("sr", sx + 8, lado > 0 ? ty + hs - 9 : ty, 44, 9, { fill: "#d32f2f", opacity: o.q ? 0.5 : 0 }); T2.ret("sz", sx + 8, lado > 0 ? ty : ty + hs - 9, 44, 9, { fill: V.COMPRESSAO, opacity: o.q ? 0.5 : 0 }); if (o.onde !== "sem") for (var i = 0; i < o.n; i++) T2.cir("b" + i, sx + 8 + 44 * (i + 0.5) / o.n, o.onde === "baixo" ? ty + hs - 7 : ty + 7, 3.8, { fill: "#c8713a", stroke: "#2a130a", "stroke-width": 1.2 });
+      if (o.q && !o.quebra) { var xr = o.viga ? 300 : 300; T2.txt("e1", xr, o.viga ? Y + H / 2 + fl + 24 : Y - H / 2 - Math.ceil(cg / 10) * 14 - 8, "estica", { "text-anchor": "middle", class: "pv-t pv-perigo" }); T2.txt("e2", xr, o.viga ? Y - H / 2 - Math.ceil(cg / 10) * 14 - 8 : Y + H / 2 + fl + 22, "aperta", { "text-anchor": "middle", class: "pv-t" }); }
+      if (o.quebra) T2.txt("av", 24, 34, o.certo && !o.pouco ? "Faltou aço!" : "Quebrou de repente!", { class: "pv-t pv-g pv-perigo" }); T2.fim();
+    });
+    m.aoMudar(function () {
+      var o = conta(), nome = o.viga ? "A viga" : "A marquise";
+      m.placar([["Momento na peça", fmt(o.M, 0) + " kN·m"], ["O concreto sozinho trinca em", fmt(o.Mr, 1) + " kN·m"], ["Com o aço do lado certo, quebra em", fmt(Math.max(o.Mu, o.Mr), 1) + " kN·m"]]);
+      if (o.quebra && o.onde === "sem") m.diz("perigo", nome + " quebrou de repente, sem avisar: concreto sozinho não sabe esticar.");
+      else if (o.quebra && !o.certo) m.diz("perigo", nome + " quebrou como se não tivesse aço: ele ficou do lado que aperta, e a trinca nasceu do outro.");
+      else if (o.quebra && o.pouco) m.diz("perigo", nome + " trincou e caiu no mesmo instante: o aço é tão pouco que não segura nem o que o concreto segurava.");
+      else if (o.quebra) m.diz("perigo", nome + " passou do que o aço segura. Ponha mais barras ou aumente a altura.");
+      else if (o.trinca) m.diz(o.M > 0.85 * o.Mu ? "alerta" : "ok", "O concreto trincou do lado que estica, mas o aço assumiu o puxão. " + (o.M > 0.85 * o.Mu ? "As trincas abriram bastante: a peça está avisando que está perto do fim." : "Trincas bem finas assim são esperadas."));
+      else m.diz(o.certo ? "ok" : "alerta", "Por enquanto o concreto aguenta o puxão sozinho." + (o.certo ? "" : " Suba a carga e veja até quando."));
+      if (o.q >= 18 && !o.quebra && o.certo) feito[o.viga ? "viga" : "marquise"] = 1;
+      if (feito.viga && feito.marquise) m.estrela(0, "Na viga, aço embaixo; na marquise, aço em cima. A regra é uma só: o aço mora do lado que estica.");
+      if (!o.viga && o.q >= 40 && !o.quebra) m.estrela(1, "Altura vale mais que barra: ela aumenta a distância entre o aperto e o puxão, e o mesmo aço segura mais.");
+      if (o.quebra && o.certo && o.pouco) m.estrela(2, "É por isso que a norma pede uma armadura mínima: com ela, a peça trinca, avisa e dá tempo de escorar.");
+    });
+  }
+
+  V.registrar({ "1.2": simArmadura, "1.3": simArmacao, "2.6": simMesa });
 })();

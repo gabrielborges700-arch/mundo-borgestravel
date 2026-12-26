@@ -14,6 +14,7 @@ const RECEITAS = {
   "0.8": ["/Pilar Esquerdo/ /Pilar Direito/ /Ombro Esquerdo/ /Ombro Direito/ /Pedra de Fecho/", "sr08-pilar=160 sr08-armacao sr08-peso=60", "sr08-peso=40 sr08-forma-ach"],
   "0.9": ["slider-forca=90 /Embaixo/", "sr09-secao-pe slider-forca=60 sr09-lupa=95 sr09-apoio-tramp", "sr09-apoio-pontas slider-forca=100 sr09-secao-pe sr09-pos=5"],
   "1.1": ["botoes-material-concreto slider-carga=60 sr11-altura=3 sr11-grossura=45", "botoes-material-madeira sr11-altura=8 sr11-grossura=15 slider-carga=60 ~600", "sr11-altura=2 sr11-grossura=45 slider-carga=100"],
+  "1.2": ["sp12-aco-baixo sp12-carga=18 sp12-peca-marquise sp12-aco-cima sp12-carga=18", "sp12-altura=60 sp12-barras=5 sp12-carga=40", "sp12-barras=1 sp12-carga=16"],
   "1.3": ["sr13-forma-quadrado sr13-barras=1 sr13-forca=10", "sr13-forma-hexagono sr13-barras=3 sr13-forca=10", "sr13-forma-quadrado sr13-corda sr13-barras=2 sr13-forca=10 ~200 sr13-lado ~200"],
   "1.4": ["sr14-agua=1 sr14-agua=2", "sr14-lama sr14-base=1.7 sr14-tronco ~200", "sr14-lama sr14-base=2.8 sr14-tronco ~200"],
   "1.5": ["sr15-andares=10 sr15-chuva=0 sr15-fabrica=20", "sr15-andares=3 sr15-chuva=15 sr15-fabrica=30", "sr15-andares=2 sr15-chuva=0 sr15-fabrica=40"],
@@ -71,6 +72,7 @@ const RECEITAS = {
 };
 // Controles que só trabalham depois de outro: o que apertar antes de medir.
 const PREPARA = {
+  "1.2": { "sp12-barras": "sp12-aco-baixo" },
   "1.3": { "sr13-barras": "sr13-forma-hexagono", "sr13-corda": "sr13-barras=1" },
   "1.8": { "rc18-lado": "rc18-mat-madeira", "rc18-esp-14": "rc18-mat-alvenaria rc18-esp-19", "rc18-esp-19": "rc18-mat-alvenaria", "rc18-fpk": "rc18-mat-alvenaria" },
   "4.7": { "rc47-n": "rc47-modo-pilar", "rc47-e": "rc47-modo-pilar" },
