@@ -301,6 +301,13 @@
       T2.ini();
       T2.cir("ar", LX, LY, LR, { fill: "none", stroke: "#5b3a17", "stroke-width": 9 }); T2.cir("ar2", LX, LY, LR + 1, { fill: "none", stroke: "#d8ab55", "stroke-width": 4 });
       T2.cota("cw", LX, LY - meia, LX, LY + meia);
+      // o vaso ao lado cresce com os dias: o tempo passa mesmo depois de a trinca parar
+      var cr = m.suave(s, "cr", o.d, dt), ta = 10 + cr * 1.6, vx = 566, vy = 244, bal = par ? 0 : Math.sin(t * 1.3) * ta * 0.03, cx = function (h) { return vx + bal * h * h / (ta * ta) + Math.sin(h / 17) * 2.4; };
+      var hs = ["M" + vx + " " + vy]; for (var hh = 6; hh < ta + 6; hh += 6) { var hk = Math.min(hh, ta); hs.push(n1(cx(hk)) + " " + n1(vy - hk)); }
+      T2.cam("vh", hs.join("L"), { fill: "none", stroke: "#4c7a35", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" });
+      for (var fo = 0; fo < 8; fo++) { var hf = 9 + fo * 12.5, tm = lim((ta - hf + 3) / 16, 0, 1), ld = fo % 2 ? 1 : -1; if (tm > 0.02) T2.cam("vf" + fo, "M0 0Q" + 8 * ld + " -10 " + 19 * ld + " -7Q" + 11 * ld + " 3 0 0Z", { fill: fo % 3 ? "#5f9440" : "#77ab4e", stroke: "#365a25", "stroke-width": 0.8, transform: "translate(" + n1(cx(hf)) + " " + n1(vy - hf) + ") scale(" + tm.toFixed(2) + ")" }); }
+      if (cr > 50) T2.cir("vr", cx(ta), vy - ta - 2, lim((cr - 50) * 0.75, 0.1, 7), { fill: "#d8743c", stroke: "#8a3f1b", "stroke-width": 1 });
+      T2.cam("vv", "M" + (vx - 13) + " " + vy + "h26l-4 20h-18Z", { fill: "#a9582f", stroke: "#4a2411", "stroke-width": 1.4 }); T2.ret("vb", vx - 15, vy - 4, 30, 6, { fill: "#c06a3a", stroke: "#4a2411", "stroke-width": 1.2, rx: 1.5 });
       T2.txt("kc", 120, 48, "dia " + o.d, { "text-anchor": "middle", class: "pv-t pv-g" });
       T2.txt("tw", LX, LY - meia - 10, "aberta: " + fmt(o.resta, 1) + " mm", { "text-anchor": "middle" });
       T2.txt("tv", 152, 288, !o.u ? "caixa vazia" : o.litros < 0.05 ? "parou de vazar!" : "vaza " + (o.litros < 10 ? fmt(o.litros, 1) : Math.round(o.litros)) + " L por dia", { "text-anchor": "middle", class: "pv-t" + (o.u && o.litros < 0.05 ? " pv-bom" : "") });

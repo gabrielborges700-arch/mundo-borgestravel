@@ -94,7 +94,7 @@
       else {
         var fr = [], tr = [], ba = [], esp = D === "caixa" ? 12 : D === "lamina" ? 3.5 : 5; for (i = 0; i <= 36; i++) { var x = XA - 4 + 512 * i / 36; fr.push([x, yD(x, 1) + tre]); tr.unshift([x, yD(x, -1) - 9 + tre]); ba.unshift([x + (D === "caixa" ? 0 : 0), yD(x, 1) + esp + tre]); }
         var rasga = quebra > 0.05 && cai === "E.1"; T.cam("tt", U.linha(fr.concat(tr)) + "Z", { fill: D === "bamba" ? "#c9b48a" : "#9d9a92", stroke: "#2d1a0c", "stroke-width": 1.2, transform: trD, opacity: oT }); T.forma("tl", U.linha(fr.concat(ba)) + "Z", D === "caixa" ? "concretofrio" : D === "lamina" ? "aco" : "madeira", { transform: trD, opacity: oT });
-        if (D === "caixa") { T.cam("ta1", U.linha(ba.map(function (p) { return [p[0], p[1] - 3]; })), { fill: "none", stroke: "#fff", "stroke-width": 1.4, opacity: 0.6 * oT, transform: trD }); }
+        if (D === "caixa") { T.cam("tab1", U.linha(ba.map(function (p) { return [p[0], p[1] - 3]; })), { fill: "none", stroke: "#fff", "stroke-width": 1.4, opacity: 0.6 * oT, transform: trD }); }
         if (D !== "lamina") { T.cam("co1", U.linha(tr.map(function (p) { return [p[0], p[1] - 11]; })), { fill: "none", stroke: "#4a3320", "stroke-width": 1.6, transform: trD, opacity: oT }); for (i = 0; i <= 18; i++) { x = XA + 504 * i / 18; T.lin("cp" + i, x, yD(x, -1) - 20, x, yD(x, -1) - 9, "#4a3320", 1.4, { transform: trD, opacity: oT }); } }
         if (rasga) T.cam("rg", "M292 " + n1(yD(292, 1) - 14) + "l10 9l-7 6l11 12", { fill: "none", stroke: "#1a0f08", "stroke-width": 4 });
       }

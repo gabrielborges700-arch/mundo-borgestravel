@@ -23,7 +23,7 @@
   // 1.7 — o ensaio: a viga avisa ou quebra de repente
   // =====================================================================
   V.calculos["1.7"] = function (m, tela) {
-    V.vida(m, { id: "1.7", nota: "Na cena de cima, o ensaio usa as mesmas resistências reduzidas da conta; uma viga de verdade aguentaria um pouco mais. As flechas e as trincas estão aumentadas para dar para ver.", alto: H, desce: tela.g, estrelas: ["ensaie uma viga que avisa antes: ela enverga, abre trincas e não cai", "ensaie uma viga frágil e veja como ela quebra sem avisar"] });
+    V.vida(m, { id: "1.7", nota: "Na cena de cima, o ensaio usa as mesmas resistências reduzidas da conta; uma viga de verdade aguentaria um pouco mais. As flechas e as trincas estão aumentadas para dar para ver. Os sacos de cimento só lembram que concreto mais forte costuma levar mais cimento: a quantidade não é a de um traço de verdade.", alto: H, desce: tela.g, estrelas: ["ensaie uma viga que avisa antes: ela enverga, abre trincas e não cai", "ensaie uma viga frágil e veja como ela quebra sem avisar"] });
     var T = m.fundoVivo, pos = m.particulas(), T2 = m.tela(), s = {}, e = { t: -1 };
     m.acao({ id: "rc17-ensaio", rotulo: "Ensaiar até o limite" }, function () { if (!s.r) return; e = { t: 0 }; m.som("pedra"); m.acordar(); });
     // quantas vezes a carga do dia a dia a seção aguenta, com as resistências já reduzidas da norma
@@ -43,6 +43,9 @@
       var L = m.suave(s, "L", v.L * 58, dt), h = m.suave(s, "h", 12 + (v.h - 25) * 0.52, dt), pf = m.suave(s, "pf", 5 + v.b * 0.42, dt), x0 = 300 - L / 2, x1 = 300 + L / 2, yb = 128;
       var fl = m.suave(s, "fl", lim((v.L / (v.h / 100)) * 0.32 * lim(uso, 0, 1), 0.4, 14) + cede * 26, dt, 0.1), par4 = function (u) { return 4 * u * (1 - u); };
       T.ini(); m.cenario(T, "f", "oficina", -74, 290);
+      // um saco de cimento para cada 5 MPa pedidos: concreto mais forte costuma levar mais cimento
+      var ns = m.suave(s, "ns", v.fck / 5, dt, 0.12); for (var sc = 0; sc < 8; sc++) { var ap = lim(ns - sc, 0, 1); if (ap < 0.1) continue; var sx = 192 + (sc % 4) * 32 + (sc > 3 ? 12 : 0), sy = 176 - (sc > 3 ? 16 : 0) - (1 - ap) * 30; T.cam("cim" + sc, "M" + n1(sx) + " " + n1(sy + 2) + "q14 -4 29 0q3 7 0 14q-15 3 -29 0q-3 -7 0 -14Z", { fill: sc % 2 ? "#c9c5b8" : "#d8d4c6", stroke: "#3c3a34", "stroke-width": 1 }); T.ret("cif" + sc, sx + 5, n1(sy + 6), 19, 5, { fill: "#8f3a2a", rx: 1 }); }
+      T.txt("cit", 334, 190, "cimento", { class: "pv-t pv-claro" });
       T.sombra("sb", 300, 186, L / 2 + 30, 8, 0.8);
       [x0, x1].forEach(function (x, i) { T.bloco("ap" + i, x - 20 + (i ? 6 : -6), yb + 2, 28, 52, "pedra", FINO); });
       var barras = Math.max(2, r.nb || 2), esp = lim(v.fi / 5, 1.6, 4.2);
@@ -171,7 +174,7 @@
       T.cam("g1", gc(20), { fill: "none", stroke: "#4a5a63", "stroke-width": 1.8 }); T.cam("g2", Array.from({ length: 21 }, function (_, i) { var u = i / 20; return "M" + n1(X(u)) + " " + n1(YT + w(u)) + "v-20"; }).join(""), { fill: "none", stroke: "#4a5a63", "stroke-width": 1.2 });
       if (!s.para) s.anda += dt * v.fp * 0.75 * K;
       var N = 9;
-      for (var i = 0; i < N; i++) { var px = (i / N * (L + 60) + s.anda) % (L + 60) - 30, u = lim(px / L, 0, 1), pu = s.para || par ? 0 : Math.abs(Math.sin(Math.PI * s.fi)) * 3.2, tomba = s.A > 14 ? Math.sin(2 * Math.PI * s.ff + i) * (s.A - 12) * 0.9 : 0, xx = x0 + px, yy = YT + w(u) - pu; T.img("g" + i, "obr-g" + (i % 6 + 1), xx - 17, yy - 39, 33, 40, { transform: "rotate(" + n1(par ? 0 : tomba) + " " + n1(xx) + " " + n1(yy) + ")" }); }
+      for (var i = 0; i < N; i++) { var px = (i / N * (L + 60) + s.anda) % (L + 60) - 30, u = lim(px / L, 0, 1), pu = s.para || par ? 0 : Math.abs(Math.sin(Math.PI * s.fi)) * 3.2, tomba = s.A > 14 ? Math.sin(2 * Math.PI * s.ff + i) * (s.A - 12) * 0.9 : 0, xx = x0 + px, yy = YT + w(u) - pu; T.img("gen" + i, "obr-g" + (i % 6 + 1), xx - 17, yy - 39, 33, 40, { transform: "rotate(" + n1(par ? 0 : tomba) + " " + n1(xx) + " " + n1(yy) + ")" }); }
       T.fim();
       // o risco da pena: o balanço no meio do tramo, ao longo do tempo
       if (par) { s.tr = []; for (i = 0; i < 90; i++) { var tt = i / 22; s.tr.push(s.para ? alvo * Math.exp(-r.zeta * 2 * Math.PI * r.f * tt) * Math.sin(2 * Math.PI * r.f * tt) : alvo * Math.sin(2 * Math.PI * fe * tt)); } } else { s.rel = (s.rel || 0) + dt; while (s.rel > 1 / 45) { s.rel -= 1 / 45; s.tr.push(s.A * fase); if (s.tr.length > 170) s.tr.shift(); } }
