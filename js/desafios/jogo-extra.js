@@ -340,14 +340,25 @@
     return reinosDados.filter(function (b) { return typeof calcularProgressoBloco === "function" && calcularProgressoBloco(b).completo; }).map(function (b) { return b.id; });
   }
   var bau = lerJSON("borgestravel_bau", null);
+  var bauEsperando = false;
   function conferirBaus() {
     var feitos = completos();
     if (!bau) { bau = { abertos: feitos.slice() }; gravar("borgestravel_bau", JSON.stringify(bau)); return; } // 1ª vez: os já concluídos ganham o enfeite sem cena
-    var novos = feitos.filter(function (id) { return bau.abertos.indexOf(id) < 0; });
-    if (!novos.length) return;
-    novos.forEach(function (id) { bau.abertos.push(id); });
-    gravar("borgestravel_bau", JSON.stringify(bau));
-    setTimeout(function () { abrirBau(novos[0]); }, 1200);
+    if (bauEsperando || !feitos.some(function (id) { return bau.abertos.indexOf(id) < 0; })) return;
+    bauEsperando = true;
+    // abrir a última runa já conta como lida: a festa espera a pessoa fechar o livro, para não cobrir a leitura.
+    // Só fica anotado quando a festa começa; se a página fechar antes, ela acontece na próxima visita
+    setTimeout(function quandoDer() {
+      if (document.querySelector('#modal-overlay, .vida-nivel, [id^="modal-"][id$="-overlay"], [aria-modal="true"]')) { setTimeout(quandoDer, 400); return; }
+      bauEsperando = false;
+      var novos = completos().filter(function (id) { return bau.abertos.indexOf(id) < 0; });
+      if (!novos.length) return;
+      novos.forEach(function (id) { bau.abertos.push(id); });
+      gravar("borgestravel_bau", JSON.stringify(bau));
+      var entregar = function () { abrirBau(novos[0]); };
+      // primeiro o vitral do reino acende no salão (js/expansoes/salao-vitrais.js), depois vem o baú
+      if (!(window.salaoVitrais && window.salaoVitrais.festejar(novos, entregar))) entregar();
+    }, 900);
   }
   function abrirBau(id) {
     var b = reinosDados.find(function (x) { return x.id === id; });

@@ -36,7 +36,7 @@
   if (movimento) raiz.classList.add("vida-ativa");
 
   function janelaAberta() {
-    return !!document.querySelector('#modal-overlay, [id^="modal-"][id$="-overlay"], .cronica-overlay, .portal-magico, .vida-nivel');
+    return !!document.querySelector('#modal-overlay, [id^="modal-"][id$="-overlay"], .cronica-overlay, .portal-magico, .vida-nivel, .svt-cena, .ex-bau');
   }
   function criar(tag, classe, pai, html) {
     var el = document.createElement(tag);
