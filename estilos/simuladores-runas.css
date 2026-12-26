@@ -101,3 +101,13 @@
 .sr-opcao[aria-pressed="true"] { background: var(--cor-tinta-madeira); color: #f6ecd2; border-color: var(--cor-tinta-madeira); }
 .sr-opcao:focus-visible { outline: 2px solid var(--cor-vinho); outline-offset: 2px; }
 .sr-slider[hidden] { display: none; }
+
+/* simuladores próprios (runas/proprios.js): letra maior, porque no celular o desenho encolhe */
+.sp-letra { font-size: 17px; font-weight: 700; }
+@media (max-width: 767px) { .sp-letra { font-size: 20px; } }
+
+/* a multidão pulando (5.5) */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.ex-menos-movimento) .sp-pula { animation: spPula 0.5s ease-in-out infinite alternate; }
+}
+@keyframes spPula { from { transform: translateY(0); } to { transform: translateY(-9px); } }

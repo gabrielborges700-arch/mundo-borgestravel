@@ -79,6 +79,7 @@ linha que você quer mudar.
 | acabamento dos 16 painéis (leitor de tela, contraste, visores desenhados) | `simuladores-polimento.js` |
 | as cenas animadas dos simuladores | `simuladores-vivos.js` |
 | um simulador para cada assunto (reinos 1 a 6) | `runas/reino-1-vilarejo.js` ... `runas/reino-6-grande-alianca.js` (um por reino) |
+| os oito mais novos, de runas que antes repetiam o da vizinha (1.2, 2.6, 3.5, 4.5, 5.4, 5.5, 6.4 e 6.5) | `runas/proprios.js` |
 | as peças de montar desses simuladores (moldura, slider, veredito...) | `simuladores-runas.js` |
 
 ### Runas de cálculo — pasta `js/calculo/`

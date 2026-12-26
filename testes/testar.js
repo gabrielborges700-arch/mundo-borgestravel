@@ -218,6 +218,28 @@ async function abrir(navegador, url, viewport) {
     await missao("2.8", [["#rc28-pilar", "clique"]]);
     await missao("6.8", [["#rc68-fina", "clique"], ["#rc68-malha", 4]]);
     await missao("6.9", [["#rc69-andares", 30], ["#rc69-nucleo", 7.5], ["#rc69-peso-leve", "clique"]]);
+    // as oito runas com simulador próprio (js/simuladores/runas/proprios.js)
+    await missao("1.2", [["#sp12-aco-baixo", "clique"], ["#sp12-carga", 18], ["#sp12-peca-marquise", "clique"], ["#sp12-aco-cima", "clique"], ["#sp12-carga", 18]]);
+    await missao("2.6", [["#sp26-ritmo", 2]]);
+    await missao("3.5", [["#sp35-pos", 2], ["#sp35-grossura", 2]]);
+    await missao("4.5", [["#sp45-fator", 1.65]]);
+    await missao("5.4", [["#sp54-vao", 12], ["#sp54-altura", 55]]);
+    await missao("5.5", [["#sp55-mat-aco", "clique"], ["#sp55-gente", 60]]);
+    await missao("6.4", [["#sp64-andares", 18], ["#sp64-bomba", "clique"], ["#sp64-altura", 30]]);
+    await missao("6.5", [["#sp65-solo-mole", "clique"], ["#sp65-estacas", 4]]);
+    // e as respostas erradas que não podem passar
+    async function naoPassa(id, passos) {
+      const antes = problemas.length; await missao(id, passos);
+      if (problemas.length === antes) problemas.push("missão " + id + " aceitou uma resposta errada"); else problemas.length = antes;
+    }
+    await naoPassa("1.2", [["#sp12-aco-baixo", "clique"], ["#sp12-carga", 18], ["#sp12-peca-marquise", "clique"], ["#sp12-carga", 18]]);
+    await naoPassa("2.6", [["#sp26-ritmo", 1]]);
+    await naoPassa("3.5", [["#sp35-pos", 3], ["#sp35-grossura", 1]]);
+    await naoPassa("4.5", [["#sp45-fator", 2]]);
+    await naoPassa("5.4", [["#sp54-vao", 12], ["#sp54-altura", 50]]);
+    await naoPassa("5.5", [["#sp55-mat-pedra", "clique"], ["#sp55-gente", 100]]);
+    await naoPassa("6.4", [["#sp64-andares", 18], ["#sp64-altura", 60]]);
+    await naoPassa("6.5", [["#sp65-solo-mole", "clique"], ["#sp65-lado", 4]]);
 
     let grimorio = 0;
     if (window.grimorioMago) {

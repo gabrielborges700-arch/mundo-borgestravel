@@ -218,21 +218,25 @@
       por(topo, { d: "M" + n(l - 1.5) + " " + n(y) + "L" + n(ax) + " " + n(ay) + "L" + n(l + w + 1.5) + " " + n(y) + "Z" }); por(cx, { x: n(l - 2), y: n(y - 1), width: n(w + 4) }); por(s, { rx: n(w + 14) });
     };
   }
-  // 4.4 e 4.5 — a morsa
+  // 4.4 — a morsa
   function morsa(defs, g, svg, i) { sombra(defs, i + "s"); piso(g, i, 72, 226, 62, 8); img(arq("torno"), 26, 66, 86, 162, g); return function () {}; }
   // 4.6 — o mastro, a coluna e a casa
   function trio(defs, g, svg, i) {
     sombra(defs, i + "s"); [[44, 211, 26], [306, 211, 52], [500, 211, 104]].forEach(function (p) { piso(g, i, p[0], p[1], p[2], 6); });
     img(arq("casa"), 405, 88, 180, 122, g); return function () {};
   }
-  // 5.2, 5.4 e 5.5 — a folha de papel onde o simulador traça o diagrama
+  // 4.5 — a folha grande na parede do estudo, com as cem pontes desenhadas
+  function papel(defs, g) { el("rect", { x: 26, y: 8, width: 548, height: 230, rx: 3, fill: "url(#crePapel)", opacity: 0.97, filter: "url(#creRelevo)" }, g); return function () {}; }
+  // 6.5 — a terra aberta em corte, embaixo da praça
+  function corteDoSolo(defs, g) { img(fundo("solo"), 0, 96, 600, 252, g); return function () {}; }
+  // 5.2 — a folha de papel onde o simulador traça o diagrama
   function folha(defs, g) { el("rect", { x: 7, y: 170, width: 586, height: 74, rx: 3, fill: "url(#crePapel)", opacity: 0.94, filter: "url(#creRelevo)" }, g); return function () {}; }
   // 6.1 — a torre
   function torre(defs, g, svg, i) {
     sombra(defs, i + "s"); piso(g, i, 306, 256, 74, 7, 0.9); var t = el("g", null, g); img(arq("torre"), 256, 4, 88, 251, t);
     return function () { var p = fora(svg, 'rect[fill="#8fa8a0"]')[0]; if (p) por(t, { transform: p.parentNode.getAttribute("transform") || "" }); };
   }
-  // 6.2, 6.4 e 6.5 — os quatro prédios da cidade: perdem a cor quando a beleza cai
+  // 6.2 — os quatro prédios da cidade: perdem a cor quando a beleza cai
   function cidade(defs, g, svg, i) {
     sombra(defs, i + "s"); [[122, 201, 50], [196, 201, 46], [448, 201, 52], [532, 201, 56]].forEach(function (p) { piso(g, i, p[0], p[1], p[2], 5); });
     var B = [[86, 62, 110], [162, 58, 150], [410, 64, 125], [490, 72, 92]], par = [];
@@ -260,29 +264,29 @@
     "0.8": lugar("poente", 290, 215, 230, 208, sombras([[204, 209, 40, 5], [410, 209, 40, 5]])),
     "0.9": lugar("lousa", 222, 200, 220, 200),
     "1.1": lugar("salao", 300, 222, 250, 222, sombras([[312, 223, 74, 7], [484, 212, 24, 4]])),
-    "1.2": lugar("patio", 290, 215, 250, 222, sombras([[312, 223, 74, 7], [484, 212, 24, 4]])),
+    "1.2": lugar("patio", 290, 215, 250, 222),
     "1.3": lugar("obra", 290, 215, 260, 222, sombras([[72, 223, 26, 4], [232, 223, 26, 4], [372, 223, 26, 4], [542, 223, 26, 4]])),
     "1.5": lugar("canteiro-chuva", 270, 250, 170, 150, sombras([[308, 151, 74, 5], [434, 151, 26, 4]])),
     "1.6": lugar("solo", 252, 220, 250, 220),
-    "2.1": lugar("mesa", 192, 170, 190, 170), "2.6": lugar("mesa", 192, 170, 190, 170),
+    "2.1": lugar("mesa", 192, 170, 190, 170), "2.6": lugar("bancada", 270, 203, 260, 230, sombras([[300, 230, 240, 6]])),
     "2.2": lugar("torneio", 290, 215, 240, 205, magdeburgo),
     "2.3": lugar("forja", 260, 184, 200, 180),
     "2.4": lugar("praca", 290, 240, 280, 240, catedral),
     "3.1": lugar("rio", 290, 215, 250, 214, sombras([[82, 215, 30, 4], [522, 212, 24, 4]])),
     "3.2": lugar("gelo", 240, 190, 220, 190, patins),
     "3.3": lugar("porto", 240, 225, 240, 225),
-    "3.4": lugar("bancada", 270, 203, 230, 200, sombras([[30, 201, 26, 4]])), "3.5": lugar("bancada", 270, 203, 230, 200, sombras([[30, 201, 26, 4]])),
+    "3.4": lugar("bancada", 270, 203, 230, 200, sombras([[30, 201, 26, 4]])), "3.5": lugar("salao", 300, 222, 260, 230, sombras([[70, 232, 40, 5], [530, 232, 40, 5]])),
     "3.6": lugar("estudo", 270, 205, 230, 205, sombras([[306, 206, 30, 4], [306, 207, 190, 5, 0.35]])),
     "4.1": lugar("circo", 270, 214, 230, 214, pisada),
     "4.2": lugar("poente-cidade", 290, 240, 260, 240, encolhe),
     "4.3": lugar("quimica", 270, 220, 240, 216),
-    "4.4": lugar("forja", 260, 184, 220, 184, morsa), "4.5": lugar("salao3", 300, 222, 220, 190, morsa),
+    "4.4": lugar("forja", 260, 184, 220, 184, morsa), "4.5": lugar("estudo", 270, 205, 250, 236, papel),
     "4.6": lugar("trio", 290, 210, 252, 210, trio),
-    "5.2": lugar("rio", 290, 215, 250, 180, folha), "5.4": lugar("salao2", 300, 222, 250, 180, folha), "5.5": lugar("canteiro-tarde", 270, 250, 250, 220, folha),
+    "5.2": lugar("rio", 290, 215, 250, 180, folha), "5.4": lugar("rio2", 290, 215, 265, 235), "5.5": lugar("margem", 290, 215, 260, 205, sombras([[89, 206, 34, 5], [511, 206, 34, 5]])),
     "5.3": lugar("margem", 290, 215, 230, 200, sombras([[114, 201, 34, 5], [494, 201, 34, 5]])),
     "5.6": lugar("portico", 290, 200, 220, 200, sombras([[106, 201, 28, 5], [516, 201, 28, 5]])),
     "6.1": lugar("tempestade", 290, 255, 270, 255, torre),
-    "6.2": lugar("cidade-dia", 290, dia, 230, 200, cidade), "6.4": lugar("cidade-tarde", 290, dia, 230, 200, cidade), "6.5": lugar("cidade-baia", 290, dia, 230, 200, cidade),
+    "6.2": lugar("cidade-dia", 290, dia, 230, 200, cidade), "6.4": lugar("poente-cidade", 290, 240, 265, 214, sombras([[120, 215, 40, 5], [446, 215, 74, 6]])), "6.5": lugar("poente-cidade", 290, 170, 270, 124, corteDoSolo),
     "6.3": lugar("salao2", 300, 222, 230, 200, sombras([[190, 201, 28, 5], [418, 201, 28, 5]])),
     "6.6": lugar("rio2", 290, 215, 240, 208),
   };

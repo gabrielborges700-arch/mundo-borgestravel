@@ -309,38 +309,39 @@
         cam("M40 60q90-14 180-4t150-6M360 180q90-10 200 0M90 176q60 8 120 0", "none", ' stroke="#f3ead2" stroke-width="16" stroke-opacity="0.035" stroke-linecap="round"') +
         cam("M26 30h34M26 30v34M26 64q20-2 32-26M470 40l24 22 24-22zM482 40v-10M506 40v-10M548 178v18h24v-18zM548 178l24 18M30 186q12-18 24 0t24 0", "none", giz) + ret(78, 207, 26, 5, "#f7f2e2") + ret(112, 207, 16, 5, "#f2c9b0") + ret(138, 204, 30, 8, "#8b1a1a", t(1));
     }],
-    // Runas 6.2, 6.4 e 6.5: a cidade da Aliança (quando a estética cai, o céu fica cinza por cima)
+    // Runa 6.2 (a 6.4 e a 6.5 têm cena própria logo abaixo): a cidade da Aliança (quando a estética cai, o céu fica cinza por cima)
     bloco6: [230, function (i, r) { return ceu(i, "dia", 200, [[70, 40, 150], [300, 34, 150]]) + sol(i, 548, 38, 14) + serra(r, 180, 80, true) + morros(r, 194) + rua(i, r) + aves(300, 84); }],
-    "6.4": [230, function (i, r) { return ceu(i, "tarde", 200, [[230, 44, 160], [440, 34, 140]]) + sol(i, 316, 104, 17) + '<g opacity="0.5">' + predios(r, -4, 604, 196, 96, "#a39c98", "#fff0c0") + "</g>" + rua(i, r); }],
-    "6.5": [230, function (i, r) { return ceu(i, "manha", 200, [[90, 36, 140], [330, 48, 160]]) + sol(i, 400, 40, 13) + deg(i + "mr", [[0, "#bfe0e0"], [1, "#8cc0cc"]]) + ret(0, 150, W, 50, "url(#" + i + "mr)") + serra(r, 156, 46) + barco(330, 168, 0.55) + barco(270, 162, 0.4, "#f1d1b8") + barco(588, 166, 0.5) + rua(i, r) + aves(300, 70); }],
-    // Runas 1.1 e 1.2: o pilar
+    "6.4": [265, function (i, r) { return ceu(i, "tarde", 214, [[230, 44, 160], [440, 34, 140]]) + '<g opacity="0.5">' + predios(r, -4, 604, 210, 96, "#a39c98", "#fff0c0") + "</g>" + lajes(i, 214, 265); }],
+    "6.5": [270, function (i, r) { return ceu(i, "manha", 122, [[60, 30, 140], [400, 36, 160]]) + '<g opacity="0.5">' + predios(r, -4, 604, 120, 60, "#a5a7a2", "#fff0c0") + "</g>" + ret(0, 120, W, 150, "#8a6a45"); }],
+    // Runas 2.6 e 3.5: a bancada da mesa que treme e o salão da viga pendurada
+    "2.6": [260, function (i, r) { return oficina(i, r, 230, 260, { parede: "cal", chao: "banca", janela: [30, 24, 66, 58] }); }],
+    "3.5": [260, function (i, r) { return oficina(i, r, 230, 260, { chao: "laje" }); }],
+    // Runa 1.1: o pilar
     bloco1: [250, function (i, r) {
       return oficina(i, r, 222, 250, { chao: "laje", janela: [120, 128, 54, 58], coisas: flamula(20, 14, 38, 60, "#3f7c86"), frente: pilhaTijolo(20, 226) + pilhaTijolo(388, 226) + lenha(98, 226, 2) });
     }],
     "1.2": [250, function (i, r) {
       return ceu(i, "dia", 222, [[30, 44, 150], [400, 36, 150]]) + serra(r, 200, 70) + morros(r, 212) + torreI(140, 218, 0.8) + casa(190, 218, 0.7) + casa(92, 218, 0.75, "#8a6a4a") + casa(412, 218, 0.75, "#3f7c86") + terra(i, r, 222, 250) + pilhaTijolo(20, 226) + gente(228, 226, 0.75, "#8b1a1a", "#b8892c") + moita(580, 224, 0.8);
     }],
-    // Runas 2.1 e 2.6: a régua, sobre a mesa do desenhista
+    // Runa 2.1: a régua, sobre a mesa do desenhista
     bloco2: [190, function (i, r) {
       return deg(i + "ms", [[0, "#c89a60"], [0.5, "#b98750"], [1, "#9a6a37"]], 'x1="0" y1="0" x2="1" y2="1"') + ret(0, 0, W, 190, "url(#" + i + "ms)") + cam("M0 24q150-8 300 0t300 0M0 60q180 8 330 0t270 0M0 104q150-8 300 0t300 0M0 150q180 8 330 0t270 0", "none", ' stroke="#6e4520" stroke-width="1.2" stroke-opacity="0.4"') +
         '<g transform="rotate(-1.5 300 95)">' + ret(34, 8, 536, 176, "#5a3415", ' opacity="0.25"') + ret(28, 3, 536, 178, "#fbf2da", t(1.2, 0.35)) + cam("M28 40h536M28 76h536M28 112h536M28 148h536M100 3v178M172 3v178M244 3v178M316 3v178M388 3v178M460 3v178M532 3v178", "none", ' stroke="#3f7c86" stroke-width="1" stroke-opacity="0.18"') + "</g>" +
         cam("M58 92l46-70 46 70zM82 80h44l-22-34z", "#d9b45c", t(1.4, 0.5) + ' fill-rule="evenodd" fill-opacity="0.85"') + cam("M470 22l12 0 20 66-5 6-7-4zM482 22l-20 68-7 4-4-7 19-65z", "#b8892c", t(1.3)) + bola(476, 20, 7, "#e3b84a", t(1.3)) + bola(554, 62, 15, "#f7ecd2", t(1.5)) + bola(554, 62, 11, "#7a4a24") + cam("M569 58q12 0 11 8t-13 6", "none", t(3, 0.55));
     }],
-    // Runas 3.4 e 3.5: a mola
+    // Runa 3.4: a mola
     bloco3: [230, function (i, r) {
       return oficina(i, r, 192, 230, { parede: "cal", chao: "banca", janela: [140, 10, 66, 58], coisas: estante(214, 62, 130, livros(226, 62, [[10, 28, "#8b1a1a"], [9, 32, "#3f5d8a"], [12, 24, "#b8892c"]]) + frasco(284, 62, "#3f8fa0") + frasco(312, 62, "#c75b12")) });
     }],
-    // Runas 4.4 e 4.5: a máquina de fadiga
+    // Runa 4.4: a máquina de fadiga
     bloco4: [220, function (i, r) {
       return oficina(i, r, 184, 220, { janela: [250, 10, 74, 56], chao: "laje", coisas: ferramentas(112, 16) + estante(312, 60, 90, frasco(332, 60, "#e3b84a") + frasco(356, 60, "#3f8fa0") + frasco(380, 60, "#8a9f4c")) });
     }],
-    "4.5": [220, function (i, r) {
-      return oficina(i, r, 184, 220, { parede: "tabua", chao: "tabua", janela: [350, 10, 66, 56, "neve"], coisas: estante(120, 60, 150, livros(132, 60, [[10, 28, "#3f7c86"], [9, 32, "#8b1a1a"], [12, 24, "#6b7c3a"]]) + bola(186, 48, 11, "#b8c0c4", t(1.3)) + bola(186, 48, 4, "#7d858c") + bola(214, 51, 8, "#d9b45c", t(1.3)) + bola(214, 51, 3, "#8a5a2b") + frasco(246, 60, "#c75b12")) });
-    }],
-    // Runas 5.2, 5.4 e 5.5: a viga e o seu momento (o gráfico de baixo fica sobre papel)
+    "4.5": [250, function (i, r) { return oficina(i, r, 236, 250, { parede: "cal", chao: "tabua" }) + ret(26, 8, 548, 230, "#fbf2da", t(1.4)); }],
+    // Runa 5.2: a viga e o seu momento (o gráfico de baixo fica sobre papel)
     bloco5: [250, function (i, r) { return vigaEm(i, r, function () { return ceu(i, "dia", 166, [[20, 40, 140], [410, 34, 150]]) + sol(i, 552, 38, 12) + serra(r, 140, 64, true) + morros(r, 152) + agua(i, r, 146, 172) + cam("M0 140h120q26 4 40 32H0zM600 140h-120q-26 4-40 32h160z", "#a9bf72") + arvore(40, 144, 0.8) + arvore(560, 144, 0.85) + moita(96, 144, 0.5); }); }],
-    "5.4": [250, function (i, r) { return vigaEm(i, r, function () { return pedras(i, r, 172) + facho(i, 46, 16, 46, 172) + janela(i, 46, 10, 44, 52) + flamula(536, 8, 38, 56, "#3f5d8a"); }); }],
-    "5.5": [250, function (i, r) { return vigaEm(i, r, function () { return ceu(i, "tarde", 172, [[30, 44, 150], [400, 40, 160]]) + sol(i, 80, 90, 15) + '<g opacity="0.55">' + predios(r, -4, 604, 158, 74, "#a5a7a2", "#fff0c0") + "</g>" + terra(i, r, 154, 172) + grua(556, 158, 120, -60, "#a9834a", 0.75) + pilhaTijolo(60, 160) + cone(130, 161); }); }],
+    "5.4": [265, function (i, r) { return ceu(i, "dia", 235, [[30, 40, 150], [410, 34, 150]]) + serra(r, 200, 80) + morros(r, 238); }],
+    "5.5": [260, function (i, r) { return ceu(i, "tarde", 205, [[30, 44, 150], [400, 40, 160]]) + serra(r, 170, 70) + morros(r, 208); }],
   };
   function rua(i, r) { // calçada, rio debaixo da ponte e postes
     var id = i + "ru", s = lajes(i, 200, 230) + '<clipPath id="' + id + '"><path d="M250 200h132q10 16-8 30H258q-18-14-8-30z"/></clipPath><g clip-path="url(#' + id + ')">' + agua(i + "r", r, 198, 230) + "</g>" + cam("M250 200q-10 16 8 30M382 200q10 16-8 30", "none", ' stroke="#8f7a54" stroke-width="4"');

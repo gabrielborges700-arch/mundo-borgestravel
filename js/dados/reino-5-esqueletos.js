@@ -102,7 +102,7 @@ Object.assign(dadosEspecificosCards, {
     "secreta1": "O Recorde do Vão Suspenso: A ponte de Çanakkale na Turquia possui o maior vão livre central do planeta, sustentando mais de 2 quilômetros de estrada sem pilares de apoio na água!",
     "secreta2": "O Perfil em I: Quando uma viga se curva para baixo, o topo é esmagado (compressão) e a base é esticada (tração). Essas tensões são máximas nas bordas e vão diminuindo até zero bem no meio da altura, na chamada linha neutra. Por isso o aço se concentra nas mesas de cima e de baixo, e o miolo fica fino. Mas fino não quer dizer inútil: a alma mantém as mesas afastadas e aguenta quase todo o cisalhamento. Tire a alma e a viga vira duas tiras soltas, muito mais fracas!",
     "dica": "💡 Se você dobrar a distância entre os pilares de suporte, a deflexão (barriga) no centro da viga aumenta 16 vezes!",
-    "desafio": "No painel, ponha L = 4 m e P = 20 kN e anote o momento. Uma viga duas vezes mais comprida também pesa o dobro: leve L para 8 e P para 40 e compare. Quantas vezes o momento cresceu, quantas cresceria dobrando só o vão, e por que vigas compridas sofrem mais do que parece?",
+    "desafio": "Com a viga de 50 cm de altura, anote a barriga num vão de 6 m. Antes de arrastar para 12 m, preveja quanto ela vai crescer (a dica desta runa ajuda) e confira. Agora ache a menor altura de viga que deixa os 12 m dentro do limite. Se você pudesse escolher, o que faria no lugar de engrossar a viga, e o que isso atrapalharia embaixo da ponte?",
     "fechamento": "Estender caminhos sobre o vazio é triunfar sobre a gravidade."
   },
   "5.5": {
@@ -113,7 +113,7 @@ Object.assign(dadosEspecificosCards, {
     "secreta1": "O Peso da Sabedoria: Engenheiros de bibliotecas públicas usam fatores de carga viva especiais porque o papel prensado de milhares de livros guardados pesa muito mais do que mobiliário comum.",
     "secreta2": "A Ressonância de Multidões: Quando milhares de pessoas pulam no mesmo ritmo num show, criam impactos repetidos que podem fazer uma bancada de estádio balançar de um jeito assustador. E, se a estrutura tiver um ponto fraco, ela pode até ceder: em 2021, no estádio Goffert, na Holanda, um pedaço de arquibancada desabou enquanto torcedores pulavam comemorando um gol. Por sorte, ninguém se feriu, e a investigação achou um erro de cálculo no projeto. Por isso os engenheiros calculam o 'ritmo natural' de cada bancada, para que ele fique bem longe do ritmo dos pulos.",
     "dica": "💡 Para aliviar o esqueleto, tente usar divisórias de parede leves (como gesso acartonado) no interior do seu edifício.",
-    "desafio": "Duas passarelas de faz de conta, com vão de 10 m no painel: uma pesada de concreto (P = 35) e uma leve de aço (P = 15). Ponha 10 kN de gente em cada uma (45 e 25) e compare com o momento sem ninguém. Em qual a multidão pesa mais na conta, em proporção, e qual você acha que vai sentir mais os pulos de um show?",
+    "desafio": "Ponha a mesma multidão na ponte de pedra e na passarela de aço e compare as duas barras: em qual delas a gente pesa mais na conta? Ache uma ponte em que o povo pesa mais do que ela própria. Depois mande todo mundo pular junto e responda: em qual das quatro você faria um show, e qual você acha que vai sentir mais os pulos?",
     "fechamento": "O esqueleto ergue a matéria própria para poder acolher com segurança o sopro da vida."
   },
   "5.6": {

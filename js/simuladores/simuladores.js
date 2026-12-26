@@ -4,7 +4,7 @@
  * Cada função monta um "painel de simulação" que é inserido dentro do
  * modal de leitura quando a runa correspondente é aberta. Cobre os 16
  * simuladores/painéis: os 9 exclusivos do Bloco 0 (0.1 a 0.9), os 6
- * compartilhados (um por bloco) dos Blocos 1 a 6 e o "Monte Sua Ponte"
+ * de reserva (um por bloco) dos Blocos 1 a 6 e o "Monte Sua Ponte"
  * da runa negra E.7 (Ilha Amaldiçoada). Todos são interativos — até os
  * painéis introdutórios 0.1 (mapa clicável dos reinos) e 0.2 (diário de
  * bordo com botão de registrar) respondem a cliques; os demais usam
@@ -17,7 +17,9 @@
  *   SIMULADORES_POR_RUNA / _POR_BLOCO e criarPainelSimulacao: quem abre o quê
  *   0.3, 0.7, 0.8, 0.9   os de física do Bloco 0 (sliders e montagem)
  *   0.1, 0.2, 0.4–0.6    os painéis do Bloco 0 que não são de física
- *   BLOCO 1 a BLOCO 6    um simulador compartilhado por reino
+ *   BLOCO 1 a BLOCO 6    um simulador por reino. Hoje aparece numa runa só de
+ *                        cada um (1.1, 2.1, 3.4, 4.4, 5.2 e 6.2): as outras
+ *                        ganharam o próprio, em simuladores/runas/
  *   E.7                  Monte Sua Ponte, da Ilha Amaldiçoada
  * As cenas animadas desses mesmos simuladores ficam no simuladores-vivos.js;
  * os simuladores próprios de cada runa dos reinos 1 a 6, em simuladores/runas/.
