@@ -57,6 +57,7 @@
       K.mostrar(tela.m, mostrador37(M, r));
       tela.conta.mostrar(passos37(M, v, r));
       julgar37(K, tela, M, v, r);
+      if (tela.vivo) tela.vivo(Object.assign({ mat: tela.mat.valor(), lim: M.lim, jeito: M.jeito }, v), r);
     });
   }
 
@@ -83,6 +84,7 @@
     tela.conta = K.passos(m);
     tela.hach = K.hachura(m.svg);
     tela.g = K.el("g", null, m.svg);
+    tela.vivo = window.PV && PV.calculos["3.7"] && PV.calculos["3.7"](m, tela); // a obra de verdade, em cima do gráfico (vivos/calculo-2.js)
     return tela;
   }
 
@@ -241,6 +243,7 @@
         itens = passosPilar47(sec, rp);
         julgarPilar47(K, tela, rp);
       }
+      if (tela.vivo) tela.vivo({ modo: viga ? "viga" : "pilar", B: B, H: H, P: Number(tela.carga.value), L: Number(tela.vao.value), N: Number(tela.normal.value), e: Number(tela.exc.value) }, viga ? rv : rp);
       tela.conta.mostrar(itens);
     });
   }
@@ -274,6 +277,7 @@
       min: 0, max: 20, passo: 0.5, valor: 3, texto: function (v) { return curto(v) + " cm"; } });
     tela.conta = K.passos(m);
     tela.g = K.el("g", null, m.svg);
+    tela.vivo = window.PV && PV.calculos["4.7"] && PV.calculos["4.7"](m, tela); // a obra de verdade, em cima do gráfico (vivos/calculo-2.js)
     return tela;
   }
 

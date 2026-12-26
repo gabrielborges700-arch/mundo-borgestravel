@@ -7,6 +7,7 @@
  */
 "use strict";
 // "id=valor" move o controle deslizante; "id" aperta o botão; "~300" espera. Uma receita para a missão e uma para cada estrela.
+const serie = (id, a, b, passo) => Array.from({ length: Math.round((b - a) / passo) + 1 }, (_, i) => id + "=" + (a + i * passo)).join(" ");
 const RECEITAS = {
   "0.3": ["slider-vento=100 botao-reforco", "sr03-forma-red sr03-base=14 slider-vento=120", "botao-reforco slider-vento=150 sr03-altura=14 sr03-base=8 sr03-forma-quad ~400 botao-reforco sr03-base=14 sr03-forma-red"],
   "0.7": ["sr07-xl=0 sr07-xr=100 col-mais col-dir-mais sr07-xl=20 sr07-xl=0", "sr07-xl=30 sr07-xr=70", "@sorteio"],
@@ -61,6 +62,12 @@ const RECEITAS = {
   "4.8": ["rc48-sx=0 rc48-sy=0", "rc48-txy=0 rc48-sx=80 rc48-romper", "rc48-mat-aco rc48-romper"],
   "6.7": ["rc67-w=900", "rc67-pilar-vento rc67-g=300", "rc67-pilar-la rc67-g=1600"],
   "6.8": ["rc68-malha=4 rc68-fina", "rc68-malha=1 rc68-puxar", "rc68-malha=4 rc68-puxar"],
+  "1.8": ["rc18-h=3 rc18-n=150 " + serie("rc18-tubo", 6, 25, 1) + " rc18-mat-madeira " + serie("rc18-lado", 6, 30, 1) + " rc18-mat-alvenaria " + serie("rc18-fpk", 2, 12, 0.5), "rc18-mat-aco rc18-tubo=8 rc18-h=6 rc18-carregar", "rc18-tubo=25 rc18-h=2 rc18-carregar"],
+  "3.7": ["rc37-mat-aco rc37-area=1 rc37-comp=1 rc37-forca=20", "rc37-mat-madeira rc37-forca=100", "rc37-mat-aco rc37-forca=100 rc37-soltar"],
+  "4.7": ["rc47-b=5 rc47-h=20", "rc47-b=20 rc47-h=5 rc47-vao=6 rc47-carga=3", "rc47-modo-pilar rc47-h=30 rc47-e=10"],
+  "5.7": ["rc57-secao=50 rc57-vao=20 rc57-pos=10", "rc57-qual-reacao rc57-pos=1.5", "rc57-qual-momento rc57-vao=40 rc57-secao=25 rc57-pos=11.5"],
+  "5.8": ["rc58-l1=5 rc58-l2=5 rc58-q=48", "rc58-l1=4 rc58-l2=4 rc58-q=12 rc58-tirar", "rc58-tirar rc58-l1=4 rc58-l2=9 rc58-q=60"],
+  "6.9": ["rc69-peso-leve rc69-andares=30 rc69-nucleo=7.5", "rc69-andares=40 rc69-nucleo=3 rc69-peso-pesado", "rc69-peso-leve rc69-nucleo=10 rc69-v0=45"],
 };
 // Controles que só trabalham depois de outro: o que apertar antes de medir.
 const PREPARA = {

@@ -56,6 +56,7 @@
       K.mostrar(tela.m, mostrador57(v, r));
       tela.conta.mostrar(passos57(v, r));
       julgar57(K, tela, v, r);
+      if (tela.vivo) tela.vivo(v, r);
     });
   }
 
@@ -79,6 +80,7 @@
       min: -3, max: 23, passo: 0.5, valor: 4, texto: function (v) { return curto(v) + " m"; } });
     tela.conta = K.passos(m);
     tela.g = K.el("g", null, m.svg);
+    tela.vivo = window.PV && PV.calculos["5.7"] && PV.calculos["5.7"](m, tela); // a obra de verdade, em cima do gráfico (vivos/calculo-2.js)
     return tela;
   }
 
@@ -263,6 +265,7 @@
       K.mostrar(tela.m, mostrador58(v, r));
       tela.conta.mostrar(passos58(tela.metodo.valor(), v, r));
       julgar58(K, tela, v, r);
+      if (tela.vivo) tela.vivo(v, r);
     });
   }
 
@@ -282,6 +285,7 @@
     tela.carga = K.slider(m, { id: "rc58-q", rotulo: "Carga distribuída (q)", nome: "Carga distribuída, em quilonewtons por metro", min: 0, max: 100, passo: 1, valor: 20, texto: function (v) { return n(v) + " kN/m"; } });
     tela.conta = K.passos(m);
     tela.g = K.el("g", null, m.svg);
+    tela.vivo = window.PV && PV.calculos["5.8"] && PV.calculos["5.8"](m, tela); // a obra de verdade, em cima do gráfico (vivos/calculo-2.js)
     return tela;
   }
 

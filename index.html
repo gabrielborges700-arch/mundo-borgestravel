@@ -75,7 +75,7 @@
       var cima = Math.min(f[1] - alt, Math.round(f[2] - alt * (emPe ? (A < 720 ? 0.4 : 0.345) : 0.375)));
       var mini = emPe ? "data:image/webp;base64,UklGRkIBAABXRUJQVlA4IDYBAAAwBwCdASocADIAPrVGoUqnI6MhsBQMAOAWiUAWdnQwV/3wleOaTyPV6ZgmePYTjz3Pcfx/56L+QcBYyqs/HerxycAA/vWX/6/tQdGOP4uC3mQoOOZ0ZQIVfqQvVmy/1P4ZSbzhn/1TRbuOzYERmcpK2NSfdrxRbRe0lI1pE5bopHVJ8VdpP0OEU2LilqBsqzaT8/Bcbj2aTsWP+aTAIfEPMb992PZvQ6G4yOONkNh1WkVxqIRyTFIO3fiHL1VgNl0xdT0MmPTzN1JUDV2tvSwJHfXpEjarJyVtwhoH0z5SLh8uB/A+wWBnAKyxmvt00sPcqjDPsReko78LLgkrzX53RYpiqxXu5HwgU1O8lhidXMWF2rwis9XC3jTHlp3BamuxOygYJibzgnmWXSVnmfC4atiLWAAA" : "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAADwBACdASocABAAPrVInkmnJCKhMAgA4BaJbACdMoRwIszA26+rdsaFDnHn+Va/SBAA/uzCalLeksGDqM5oFJN/lhYEtiP3V/Disn9/XiaTCQqT1qTYbFCtW3RuPY7LrQ71vZcUvhGXqbULrLYEvUtjz89qDRU22th8ifBrXDjlHwcV6e7H86laHScjNFGQXFwvdHtRgrrZ2ENcqCVAkeyFtzeV3oQj8yCaywAA";
       function foto(q, y) { return '<image href="imagens/abertura/' + q + "-" + nome + V + '" y="' + y + '" width="' + f[0] + '" height="' + f[1] + '" preserveAspectRatio="none"/>'; }
-      var c = document.createElement("div"), total = 154, relogio;
+      var c = document.createElement("div"), total = 155, relogio;
       c.id = "cortina"; c.setAttribute("aria-hidden", "true"); c.style.backgroundImage = "url(" + mini + ")";
       c.innerHTML = '<svg viewBox="0 ' + cima + " " + f[0] + " " + alt + '" preserveAspectRatio="xMidYMid slice">' + foto("ceu", Math.min(0, cima)) + foto("cena", 0) + "</svg>" +
         '<div class="letras"><b>Mundo Borgestrável</b></div><small>Abrindo o reino…</small><div class="barra"><i></i></div>';
@@ -363,6 +363,7 @@
   <script src="js/simuladores/vivos/mais-3.js?fr=51"></script>
   <script src="js/simuladores/vivos/mais-4.js?fr=51"></script>
   <script src="js/simuladores/vivos/calculo.js?fr=51"></script>
+  <script src="js/simuladores/vivos/calculo-2.js?fr=51"></script>
   <script src="js/leitura/oraculo.js?fr=50"></script>
   <!-- Grimório do Mago: ~130 perguntas e respostas (sem IA), curiosidade construtiva e perguntas prontas. Tirar estas 2 linhas e o link do grimorio.css volta ao Mago antigo -->
   <script src="js/dados/grimorio-dados.js?fr=50"></script>

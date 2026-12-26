@@ -339,6 +339,7 @@
       K.mostrar(tela.m, mostrador18(tela, v, r));
       tela.conta.mostrar(passos18(v, r));
       julgar18(K, tela, v, r);
+      if (tela.vivo) tela.vivo(v, r);
     });
   }
 
@@ -372,6 +373,7 @@
     tela.conta = K.passos(m);
     tela.hach = K.hachura(m.svg);
     tela.g = K.el("g", null, m.svg);
+    tela.vivo = window.PV && PV.calculos["1.8"] && PV.calculos["1.8"](m, tela); // a obra de verdade, em cima do gráfico (vivos/calculo-2.js)
     return tela;
   }
 

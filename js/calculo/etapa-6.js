@@ -453,6 +453,7 @@
       K.mostrar(tela.m, mostrador69(v, r));
       tela.conta.mostrar(passos69(v, r));
       julgar69(K, tela, v, r);
+      if (tela.vivo) tela.vivo(v, r);
     });
   }
 
@@ -477,6 +478,7 @@
       min: 30, max: 50, passo: 1, valor: 35, texto: function (v) { return n(v) + " m/s (" + n(v * 3.6) + " km/h)"; } });
     tela.conta = K.passos(m);
     tela.g = K.el("g", null, m.svg);
+    tela.vivo = window.PV && PV.calculos["6.9"] && PV.calculos["6.9"](m, tela); // a obra de verdade, em cima do gráfico (vivos/calculo-2.js)
     return tela;
   }
 

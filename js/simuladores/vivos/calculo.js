@@ -16,6 +16,7 @@
   function ligar(m, s, novo) {
     return function (v, r) { var k = JSON.stringify(v), mudou = k !== s.chave; s.v = Object.assign({}, v); s.r = r; if (mudou) { s.chave = k; if (novo) novo(v, r); } m.acordar(); };
   }
+  V.ligarCalculo = ligar; // o calculo-2.js usa a mesma ligação
   function folha(T, k, x, y, w, h) { T.ret(k, x, y, w, h, { class: "pv-folha", rx: 3 }); }
 
   // =====================================================================
