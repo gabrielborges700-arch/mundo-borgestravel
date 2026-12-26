@@ -589,7 +589,7 @@
       el("path", { d: d, fill: "url(#" + idC + ")", stroke: TINTA, "stroke-width": 2 }, gN);
       el("path", { d: d, fill: "#2a180b", transform: "translate(" + n1(CX * 0.09) + " " + n1((Yq - 40) * 0.09) + ") scale(0.91)" }, gN); // o vão de dentro
       // pedras do lastro
-      var alt = 1 + (120 + L) / 420 * 2.2; el("path", { d: "M" + n1(CX - b * 0.55 - alt * 5) + " " + y(0.6 + alt) + "H" + n1(CX + b * 0.55 + alt * 5) + "Q" + n1(CX + b * 0.55) + " " + y(0.6) + " " + CX + " " + y(0.45) + "Q" + n1(CX - b * 0.55) + " " + y(0.6) + " " + n1(CX - b * 0.55 - alt * 5) + " " + y(0.6 + alt) + "Z", fill: "#7d7f7b", stroke: TINTA, "stroke-width": 1.2 }, gN);
+      var alt = 0.8 + (120 + L) / 420 * 3.6; el("path", { d: "M" + n1(CX - b * 0.55 - alt * 5) + " " + y(0.6 + alt) + "H" + n1(CX + b * 0.55 + alt * 5) + "Q" + n1(CX + b * 0.55) + " " + y(0.6) + " " + CX + " " + y(0.45) + "Q" + n1(CX - b * 0.55) + " " + y(0.6) + " " + n1(CX - b * 0.55 - alt * 5) + " " + y(0.6 + alt) + "Z", fill: "#7d7f7b", stroke: TINTA, "stroke-width": 1.2 }, gN);
       for (var k = 0; k < 16; k++) el("circle", { cx: n1(CX - b * 0.5 + (k * 0.618 % 1) * b), cy: y(0.8 + (k * 0.37 % 1) * (alt - 0.5)), r: 3.2, fill: k % 2 ? "#a4a69f" : "#62645f" }, gN);
       // cobertas, canhões e portinholas
       var dec = c.port - (f ? 2 : 0) + c.T; // altura da soleira de baixo acima da quilha

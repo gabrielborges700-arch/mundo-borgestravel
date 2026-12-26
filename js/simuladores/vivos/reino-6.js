@@ -58,7 +58,7 @@
       // a câmara aberta no topo, com a esfera
       var topo = cx + tm + px, yT = CH - H, hc = 118, ang = lim(y * 0.62, -24, 24);
       T.ret("cm", topo - 33, yT + 8, 66 - 0, hc, { fill: "#241a12", stroke: "#e2b95a", "stroke-width": 2, rx: 4, opacity: 0.94 });
-      var Lp = 18 + s.L * 3.1, R = s.M < 1 ? 0 : 5 + Math.pow(s.M / 660, 1 / 3) * 14, ex = topo + ang, ey = yT + 12 + Lp;
+      var Lp = 18 + s.L * 3.1, R = s.M < 1 ? 0 : 4 + s.M / 660 * 17, ex = topo + ang, ey = yT + 12 + Lp;
       if (R) { [-14, 14].forEach(function (c, n) { T.lin("cb" + n, topo + c, yT + 9, ex + c * 0.5, ey, "#d9c79a", 1.8); }); T.cir("es", ex, ey + R * 0.6, R, { class: "pv-m pv-latao" }); T.cir("es2", ex, ey + R * 0.6, R, { fill: "url(#pvLuzV)" }); T.cir("es3", ex - R * 0.35, ey + R * 0.2, R * 0.22, { fill: "#fff", opacity: 0.6 }); if (trava.ligado()) T.cam("tv", "M" + n1(topo - 32) + " " + n1(ey + R * 0.6) + "h64", { stroke: "#c62828", "stroke-width": 5 }); }
       if (o.q !== "terremoto") { var f = Math.max(0, forca(o.q, s.t)), LL = o.q === "tufao" ? 26 + f * 60 : 14; for (j = 0; j < 4; j++) T.seta("v" + j, 6, 60 + j * 44, 6 + LL * (1 - j * 0.12), 60 + j * 44, "#3d8fb5", o.q === "tufao" ? 11 : 5, { opacity: 0.85 }); }
       else T.cam("tq", "M40 288l20-7 16 12 18-14 20 13 18-11 20 10 18-9 20 8 22-9 20 6", { stroke: "#c62828", "stroke-width": 2.5, fill: "none", transform: "translate(" + n1(tm) + " 0)" });

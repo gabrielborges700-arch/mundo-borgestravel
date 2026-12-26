@@ -117,8 +117,8 @@
       T.bloco("cg", xc - cl / 2, -ch, cl, ch, "ferro", { transform: G, stroke: "#1f140b", "stroke-width": 1.4 }); T.txt("ct", xc, -ch / 2 + 5, o.P + " kN", { transform: G, "text-anchor": "middle", class: "pv-t pv-claro" });
       if (q && !par && !s.poe && Math.abs(ang) > caido(o) * 0.96) { s.poe = 1; s.va *= -0.25; m.som("queda"); pos.jogar({ x: q < 0 ? X1 : X2, y: 280, n: 26, lx: 90, vy: -70, abre: 3, g: 60, vida: 1.3, r: 8, incha: 18, cor: ["#c9b28a", "#a98f66"], op: 0.5 }); }
       if (!q) s.poe = 0;
-      [[X1, yE, 3 + o.g * 2.4, o.uE / (largou ? 2 : 1), -1], [X2, yD, 5.4, o.uD / (largou ? 2 : 1), 1]].forEach(function (c, i) {
-        T.bloco("an" + i, c[0] - 10, TOPO - 4, 20, 10, "ferro"); var cor = U.mistura("#c3ccd2", "#d32f2f", lim((c[3] - 0.35) / 0.65, 0, 1));
+      [[X1, yE, 1 + o.g * 4.4, o.uE / (largou ? 2 : 1), -1], [X2, yD, 5.4, o.uD / (largou ? 2 : 1), 1]].forEach(function (c, i) {
+        var an = i ? 10 : 4 + 6 * o.g; T.bloco("an" + i, c[0] - an, TOPO - 4, an * 2, 10, "ferro"); var cor = U.mistura("#c3ccd2", "#d32f2f", lim((c[3] - 0.35) / 0.65, 0, 1));
         if (q === c[4]) { T.cam("cb" + i, "M" + c[0] + " " + (TOPO + 6) + "q" + n1(-9 * Math.sin(t * 2)) + " 22 " + n1(5 + 4 * Math.sin(t * 2)) + " 44", { fill: "none", stroke: "#8b959c", "stroke-width": c[2] }); T.cam("fi" + i, "M" + (c[0] - 4) + " " + (TOPO + 60) + "l3 -9l3 10l4 -8", { stroke: "#c3ccd2", "stroke-width": 1.4, fill: "none" }); return; }
         T.lin("cb" + i, c[0], TOPO + 6, c[0], c[1] + 2, "#2b2f33", c[2] + 1.8); T.lin("cc" + i, c[0], TOPO + 6, c[0], c[1] + 2, cor, c[2]); T.lin("cd" + i, c[0], TOPO + 6, c[0], c[1] + 2, "#4c555b", c[2], { "stroke-dasharray": "2 4", opacity: 0.6 });
         T.cir("gz" + i, c[0], c[1] + 4, 6, { class: "pv-m pv-ferro" });
