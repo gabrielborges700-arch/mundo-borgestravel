@@ -161,7 +161,7 @@
     document.body.appendChild(raiz);
     document.body.classList.add("tl-aberta");
     atualizar();
-    if (!trocando) { document.addEventListener("keydown", teclas); window.addEventListener("resize", aoMudarTela); }
+    if (!trocando) { window.addEventListener("keydown", teclas, true); window.addEventListener("resize", aoMudarTela); }
     void raiz.offsetWidth;
     raiz.classList.add("tl-visivel");
     if (antiga) setTimeout(function () { antiga.remove(); }, parado() ? 0 : 450);
@@ -352,7 +352,7 @@
     if (cena.quadro) cancelAnimationFrame(cena.quadro);
     cena = null;
     document.body.classList.remove("tl-aberta");
-    document.removeEventListener("keydown", teclas);
+    window.removeEventListener("keydown", teclas, true);
     window.removeEventListener("resize", aoMudarTela);
     raiz.classList.remove("tl-visivel");
     setTimeout(function () { raiz.remove(); }, parado() ? 0 : 380);
@@ -376,7 +376,7 @@
     abrir(id);
   }
   function temJanelaPorCima() {
-    return [].some.call(document.querySelectorAll('[id$="-overlay"], .livro-overlay, [aria-modal="true"], .ex-janela'), function (e) {
+    return [].some.call(document.querySelectorAll('[id$="-overlay"], .livro-overlay, [aria-modal="true"], .ex-janela, .ex-overlay, #oraculo-container .gm-balao'), function (e) {
       return e !== cena.raiz && !cena.raiz.contains(e) && e.getClientRects().length > 0;
     });
   }

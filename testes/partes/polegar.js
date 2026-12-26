@@ -38,6 +38,7 @@ module.exports = async function ({ navegador, url, tamanhos, falhou }) {
       if (total < 7) p.push("faltam jogos na gaveta: " + total);
       if (!q(".bp-gaveta").contains(document.activeElement)) p.push("o foco não entrou na gaveta");
       esc(); if (!(await ate(() => !q(".bp-gaveta-fundo"), 1500))) p.push("Esc não fechou a gaveta");
+      if (janela()) p.push("o Esc que fechou a gaveta abriu outra janela: " + (janela().id || janela().className));
       if (document.activeElement !== q('.bp-item[data-bp="jogos"]')) p.push("o foco não voltou para Jogos: " + (document.activeElement.id || document.activeElement.className || document.activeElement.tagName));
       toca("jogos"); await espera(60); q(".bp-gaveta-fundo").click(); if (!(await ate(() => !q(".bp-gaveta-fundo"), 1500))) p.push("tocar fora não fechou a gaveta");
       for (let i = 0; i < total; i++) {

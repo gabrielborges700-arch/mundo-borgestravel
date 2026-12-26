@@ -56,6 +56,11 @@ module.exports = async function ({ navegador, url, tamanhos, falhou, abrir }) {
       q(".tl-lista").click(); await espera(500);
       if (q("#trilha-reino") || armazenamentoLer("borgestravel_vista_reino") !== "lista") p.push("Ver em lista não guardou a escolha");
       const volta = q(".tl-abrir"); if (!volta) p.push("a lista ficou sem o botão Ver como trilha"); else { volta.click(); if (!(await ate(cena))) p.push("Ver como trilha não voltou"); }
+      // Esc volta ao mapa (e não abre a Pausa junto)
+      document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })); await espera(500);
+      if (q("#trilha-reino")) p.push("Esc não voltou da trilha para o mapa");
+      if (q(".ex-menu")) { p.push("o Esc da trilha abriu a Pausa"); q(".ex-menu").remove(); }
+      const denovo = q(".tl-abrir"); if (denovo) { denovo.click(); await ate(cena); }
       q(".tl-voltar") && q(".tl-voltar").click(); await espera(500);
       if (document.body.classList.contains("tl-aberta") || q("#trilha-reino")) p.push("Mapa não fechou a trilha");
       return p;

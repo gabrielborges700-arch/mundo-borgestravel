@@ -40,7 +40,7 @@
     if (!gaveta) return;
     var g = gaveta;
     gaveta = null;
-    document.removeEventListener("keydown", tecla, true);
+    window.removeEventListener("keydown", tecla, true);
     g.classList.remove("bp-visivel");
     setTimeout(function () { g.remove(); }, menosMovimento() ? 0 : 260);
     if (depois) depois();
@@ -83,7 +83,7 @@
     folha.addEventListener("touchstart", function (ev) { y0 = folha.scrollTop <= 0 ? ev.touches[0].clientY : null; }, { passive: true });
     folha.addEventListener("touchend", function (ev) { if (y0 !== null && ev.changedTouches[0].clientY - y0 > 70) fecharGaveta(); }, { passive: true });
     document.body.appendChild(g);
-    document.addEventListener("keydown", tecla, true);
+    window.addEventListener("keydown", tecla, true);
     void folha.offsetWidth;
     g.classList.add("bp-visivel");
     grade.querySelector("button").focus({ preventScroll: true });
