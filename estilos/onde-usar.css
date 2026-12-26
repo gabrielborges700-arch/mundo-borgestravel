@@ -1,0 +1,37 @@
+/* onde-usar.css — "Onde usar esta runa" e o botão da próxima runa (par do js/leitura/onde-usar.js) */
+.uso-caixa { margin: 1.1rem 0 0.4rem !important; }
+.uso-titulo { margin: 0 0 0.55rem; font-family: var(--font-unicase, "Cinzel", Georgia, serif); font-size: var(--letra-sm); letter-spacing: 0.06em; color: var(--vinho, var(--cor-vinho)); }
+.uso-fila { display: grid; gap: 0.8rem; }
+.uso-carta {
+  display: grid; padding: 0; overflow: hidden; text-align: left; font: inherit; color: #3b2412; cursor: pointer;
+  background: linear-gradient(180deg, #fffaec, #f4e4bd); border: 1px solid #a9803c; border-radius: 12px;
+  box-shadow: 0 0 0 2px rgba(255, 246, 214, 0.7) inset, 0 3px 10px rgba(43, 22, 8, 0.2);
+}
+.uso-carta img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.uso-texto { display: flex; flex-direction: column; justify-content: center; gap: 0.2rem; padding: 0.7rem 0.95rem; min-width: 0; }
+.uso-onde { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.7rem; font-size: var(--letra-xs); color: #6d4a17; }
+.uso-estado { color: #7a1f1f; font-weight: 700; white-space: nowrap; }
+.uso-nome { font-size: var(--letra-md); line-height: 1.2; }
+.uso-porque { font-size: var(--letra-sm); line-height: 1.4; }
+.uso-1 .uso-carta { grid-template-columns: minmax(9rem, 36%) 1fr; min-height: 8rem; }
+.uso-carta:focus-visible { outline: 3px solid var(--vinho, var(--cor-vinho)); outline-offset: 2px; }
+.uso-carta img { transition: transform 0.5s ease; }
+@media (hover: hover) { .uso-carta:hover { border-color: #7d5312; filter: brightness(1.03); } .uso-carta:hover img { transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .uso-carta img { transition: none; } }
+html.ex-menos-movimento .uso-carta img { transition: none; }
+@media (min-width: 620px) {
+  .uso-2 { grid-template-columns: 1fr 1fr; }
+  .uso-2 .uso-carta { grid-template-rows: 8.2rem 1fr; }
+  .uso-2 .uso-texto { justify-content: flex-start; }
+}
+@media (max-width: 619px) {
+  .uso-fila .uso-carta { grid-template-columns: 7.2rem 1fr; min-height: 7rem; }
+  .uso-texto { padding: 0.6rem 0.75rem; }
+  .uso-nome { font-size: var(--letra-base); }
+}
+/* na última página o "Fim" dá lugar à próxima runa */
+.uso-proxima { display: none; justify-self: end; color: #3a2008; background: linear-gradient(180deg, #f8dc8d, #dcab45 55%, #c48d2c); border-color: #7d5312; white-space: nowrap; }
+.uso-proxima:hover:not(:disabled) { background: linear-gradient(180deg, #ffe7a4, #e4b552 55%, #cd9633); }
+.livro-proxima:disabled:has(+ .uso-proxima) { display: none; }
+.livro-proxima:disabled + .uso-proxima { display: inline-flex; }
+@media print { .uso-caixa, .uso-proxima { display: none !important; } }
