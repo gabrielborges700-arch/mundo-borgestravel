@@ -240,7 +240,7 @@ function polirAplicarEstatico(painel, runaId) {
   ["#peso-menos", "#col-menos"].forEach((seletor) => {
     const botao = painel.querySelector(seletor);
     const caixa = botao && botao.parentElement && botao.parentElement.parentElement;
-    if (caixa && caixa !== painel) caixa.classList.add("sim-mostrador");
+    if (caixa && caixa !== painel && !painel.querySelector(".pv-sim")) caixa.classList.add("sim-mostrador");
   });
 
   // Bloco 4: o mostrador "Ciclos | Vida à Fadiga" lado a lado partia "Ciclos:"
@@ -254,7 +254,7 @@ function polirAplicarEstatico(painel, runaId) {
   // a classe só deixa a fileira quebrar linha, os botões continuam os mesmos
   ["#peso-menos", "#col-menos", "#botao-ciclo"].forEach((seletor) => {
     const botao = painel.querySelector(seletor);
-    if (botao && botao.parentElement && botao.parentElement !== painel) botao.parentElement.classList.add("sim-linha-flexivel");
+    if (botao && botao.parentElement && botao.parentElement !== painel && !painel.querySelector(".pv-sim")) botao.parentElement.classList.add("sim-linha-flexivel");
   });
 
   SIM_POLIR_VEREDITOS.forEach((seletor) => {

@@ -79,7 +79,7 @@
     palco.style.aspectRatio = (cfg.larg || 600) + " / " + (cfg.alt || 260);
     var svg = el("svg", { class: "sv-cena", viewBox: "0 0 " + (cfg.larg || 600) + " " + (cfg.alt || 260), focusable: "false" }, palco);
     el("defs", null, svg);
-    if (window.cenasRunas) window.cenasRunas.pintar(svg, palco, cfg.id); // o cenário pintado, atrás de tudo
+    if (window.cenasRunas && !cfg.fundo) window.cenasRunas.pintar(svg, palco, cfg.id); // o cenário pintado, atrás de tudo (o palco-vivo.js traz o seu, em cfg.fundo)
     raiz.appendChild(palco);
     var legenda = criarElemento("p", "sv-legenda");
     legenda.setAttribute("aria-hidden", "true");

@@ -1,0 +1,44 @@
+/* =====================================================================
+   palco-vivo.css — par do js/simuladores/palco-vivo.js: letras, materiais,
+   botões de acontecimento e estrelas dos simuladores que se mexem.
+   ===================================================================== */
+.pv-t { font-family: var(--font-body, Georgia, serif); font-size: 15px; font-weight: 700; fill: #2b1a0e; stroke: rgba(255, 252, 243, 0.94) !important; stroke-width: 3.6px !important; paint-order: stroke; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+.pv-t.pv-g { font-size: 20px; }
+.pv-t.pv-mini { font-size: 11px; stroke-width: 2px !important; }
+.pv-t.pv-claro { fill: #fff6dc; stroke: rgba(20, 12, 6, 0.85) !important; }
+.pv-t.pv-perigo { fill: #b3140f; }
+.pv-t.pv-bom { fill: #1f6420; }
+@media (max-width: 767px) { .pv-t { font-size: 20px; stroke-width: 4.4px !important; } .pv-t.pv-g { font-size: 25px; } .pv-t.pv-mini { font-size: 13.5px; } }
+
+.pv-seta { stroke: #fff6df; stroke-width: 1.5; paint-order: stroke; stroke-linejoin: round; }
+.pv-cota { stroke: #2b1a0e; stroke-width: 1.6; fill: none; filter: drop-shadow(0 0 0.8px #fffaf0) drop-shadow(0 0 0.8px #fffaf0); }
+.pv-folha { fill: url(#crePapel); stroke: rgba(59, 36, 18, 0.7); stroke-width: 1; }
+.pv-m { stroke: rgba(28, 18, 10, 0.62); stroke-width: 0.9; stroke-linejoin: round; }
+.pv-concreto { fill: url(#creConcreto); } .pv-concretofrio { fill: url(#creConcretoFrio); } .pv-pedra { fill: url(#crePedra); } .pv-muro { fill: url(#creMuro); }
+.pv-tijolo { fill: url(#creTijolo); } .pv-madeira { fill: url(#creMadeira); } .pv-viga { fill: url(#creViga); } .pv-madeirape { fill: url(#creMadeiraPe); } .pv-vigape { fill: url(#creVigaPe); }
+.pv-aco { fill: url(#creAco); } .pv-ferro { fill: url(#creFerro); } .pv-latao { fill: url(#creLatao); } .pv-cobre { fill: url(#creCobre); } .pv-aluminio { fill: url(#creAluminio); }
+.pv-telha { fill: url(#creTelha); } .pv-vidro { fill: url(#creVidro); } .pv-gelo { fill: url(#creGelo); } .pv-papel { fill: url(#crePapel); } .pv-regua { fill: url(#creRegua); } .pv-rocha { fill: url(#creRocha); } .pv-reboco { fill: url(#creReboco); }
+
+/* botão de acontecimento */
+.sr-chave.pv-acao { background: linear-gradient(#f0cf7a, #d3a23d); border-color: #7a5514; color: #2b1a0e; min-height: 44px; }
+.sr-chave.pv-acao:is(:hover, :focus-visible) { background: linear-gradient(#f8dd96, #ddb04e); }
+.sr-chave.pv-acao:active { transform: translateY(1px); }
+.sr-chave.pv-acao:disabled { opacity: 0.55; cursor: default; }
+.sr-chave[hidden], .sr-escolha[hidden] { display: none; }
+
+/* estrelas */
+.pv-estrelas { float: right; font-size: 1.15rem; line-height: 1.2; letter-spacing: 2px; color: #b9820f; }
+.pv-ganhou { position: absolute; z-index: 3; left: 50%; top: 42%; margin: -3rem 0 0 -3rem; width: 6rem; font-size: 5.4rem; line-height: 6rem; text-align: center; color: #ffd257; text-shadow: 0 0 3px #4a2a0c, 0 3px 10px rgba(43, 22, 8, 0.85); opacity: 0; pointer-events: none; }
+.pv-desafios { margin: 0; padding: 0.5rem 0.7rem; border-radius: var(--canto-md); background: var(--cor-papel); border: 1px dashed var(--cor-latao); color: var(--cor-tinta-madeira); font-size: var(--letra-sm); line-height: 1.45; }
+.pv-desafios p { margin: 0; } .pv-desafios .pv-desafios-tit { font-weight: 700; margin-bottom: 0.15rem; }
+.pv-desafio { padding: 0.15rem 0; } .pv-ponto { color: #8a6414; font-size: 1.05em; }
+.pv-feito .pv-ponto { color: #b9820f; } .pv-fala { display: block; font-weight: 700; color: #6b4e0f; }
+@media (prefers-reduced-motion: no-preference) { html:not(.ex-menos-movimento) .pv-ganhou.pv-brilha { animation: pvGanhou 1.7s ease-out; } }
+@keyframes pvGanhou { 0% { opacity: 0; transform: scale(0.2) rotate(-40deg); } 22% { opacity: 1; transform: scale(1.15) rotate(6deg); } 65% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1) translateY(-2.4rem); } }
+/* 0.7: quatro medidores com menos e mais */
+.pv-pares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; flex: 1 1 100%; }
+.pv-par { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px; border: 1px solid rgba(122, 85, 20, 0.45); border-radius: 8px; background: rgba(255, 250, 235, 0.6); font-weight: 700; font-size: 0.86rem; color: #2b1a0e; text-align: center; }
+.pv-par .pv-acao { justify-content: center; text-align: center; min-width: 44px; width: 44px; padding: 0; font-size: 1.25rem; line-height: 1; flex: none; }
+.pv-pecas { width: 100%; flex: 1 1 100%; }
+.pv-pecas .sr-escolha-rotulo { flex: 1 1 100%; }
+.pv-pecas .sr-opcao { white-space: normal; text-align: left; }

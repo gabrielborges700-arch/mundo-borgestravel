@@ -347,5 +347,5 @@
       return true;
     } catch (e) { return false; }
   }
-  window.cenasReais = { montar: montar, CENAS: CENAS };
+  window.cenasReais = { montar: montar, CENAS: CENAS, materiais: materiais, fundo: fundo, arq: arq };
 })();
