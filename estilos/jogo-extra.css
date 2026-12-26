@@ -148,6 +148,7 @@
   background: linear-gradient(180deg, var(--cor-papel), #ead8ad); border: 2px solid #9a7a4a; box-shadow: var(--sombra-elev-4);
 }
 .ex-guia-mago { font-size: 2.2rem; grid-row: 1 / span 2; }
+.ex-guia-foto { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #9a7a4a; background: #2a190c; }
 .ex-guia-texto { margin: 0; line-height: 1.45; font-size: var(--letra-md); }
 .ex-guia-acoes { display: flex; align-items: center; gap: 0.45rem; justify-content: flex-end; flex-wrap: wrap; }
 .ex-guia-acoes .btn-gotico { font-size: var(--letra-xs); padding: 0.4rem 0.8rem; }

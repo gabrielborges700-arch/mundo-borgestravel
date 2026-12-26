@@ -150,6 +150,7 @@ cada expansão. Nenhuma delas tranca o jogo principal.
 | A Torre das Eras: lista de andares, vitral, missões e as 3 simulações (corrente, onda, tanque) | `expansoes/torre-eras.js` (visual em `estilos/torre-eras.css`) |
 | os 8 andares da Torre (cards, missões, relíquias) e os números das simulações | `dados/torre-eras-dados.js` |
 | Oficina das Pontes: o jogo de montar treliça, o dinheiro, as estrelas e a ponte que quebra | `expansoes/oficina-pontes.js` (visual em `estilos/oficina-pontes.css`; cenários em `imagens/oficina/`) |
+| A primeira ponte: a história que abre o jogo para quem nunca entrou (consertar a ponte do moinho); `?primeiraponte` mostra de novo | `expansoes/primeira-ponte.js` |
 | a conta da treliça (força em cada barra, esmagar, esticar e flambar) | `expansoes/oficina-conta.js` |
 | o desenho da ponte, dos carros e das forças (vermelho puxa, azul empurra) | `expansoes/oficina-desenho.js` |
 | os 12 desafios da Oficina: vão, carga, moedas e dicas | `dados/oficina-niveis.js` |
@@ -260,6 +261,7 @@ dar um apelido curto, como já se faz: `var el = criarSVG;`.
 | `borgestravel_guilda` | melhores estrelas de cada caso da Guilda e os capítulos do Manual já abertos | `expansoes/guilda.js` |
 | `borgestravel_torre_eras` | andares vencidos e cards lidos da Torre | `expansoes/torre-eras.js` |
 | `borgestravel_oficina` | pontes montadas, estrelas e gasto de cada desafio da Oficina | `expansoes/oficina-pontes.js` |
+| `borgestravel_primeira_ponte` | se a história da primeira ponte já foi vista | `expansoes/primeira-ponte.js` |
 | `borgestravel_treino` | o treino de hoje e quando cada assunto volta | `expansoes/treino.js` |
 | `borgestravel_vista_reino` | se o reino abre como trilha ou como lista | `mapa/trilha-reino.js` |
 | outras (`_som`, `_horizonte`, `_glossario`, `_bau`, `_leitura_facil`...) | preferências e lembretes pequenos | o arquivo do recurso |

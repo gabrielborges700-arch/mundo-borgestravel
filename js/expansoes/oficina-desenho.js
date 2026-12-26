@@ -82,7 +82,7 @@
     var c = lente(nivel.vao), w = livre.dir - livre.esq, h = livre.baixo - livre.cima;
     var cima = Math.max(nivel.alto + 0.9, 3.4), baixo = Math.max(nivel.baixo, 0.8) + 0.9;
     // a foto cobre a tela até a mesa de ferramentas: no celular em pé sobra uma tira, que fica atrás da mesa
-    var fim = Math.min(altura, livre.baixo + 34), cobre = Math.max(largura / FOTO[0], fim / FOTO[1]);
+    var fim = livre.tudo ? altura : Math.min(altura, livre.baixo + 34), cobre = Math.max(largura / FOTO[0], fim / FOTO[1]);
     var cabe = Math.min(w / ((nivel.vao + 1.7) * c.K), h / ((cima + baixo) * c.K));
     var s = Math.max(cobre, Math.min(cabe, 1.45));
     var ox = (livre.esq + livre.dir) / 2 - s * 800;

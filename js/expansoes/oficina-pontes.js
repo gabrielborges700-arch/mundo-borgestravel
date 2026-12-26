@@ -46,6 +46,7 @@
   }
   function proximoNivel() { return OFICINA_NIVEIS.find(function (n) { return !estrelasDe(n.id); }) || null; }
   function guardarDesenho() {
+    if (j.historia) return;
     var p = progresso();
     if (j.nivel.livre) p.livre = compactar(j.barras); else doNivel(p, j.nivel.id).barras = compactar(j.barras);
     X.gravarEstado(CHAVE, p);
@@ -91,14 +92,15 @@
   }
 
   // =============== 2. A escolha do desafio ===============
-  function abrir(id) {
+  // `historia` (só a primeira ponte usa, js/expansoes/primeira-ponte.js) toma conta das falas, do que se pode montar e do fim
+  function abrir(id, historia) {
     if (j) fechar();
     var raiz = el("div", "of-cena"), quemAbriu = document.activeElement;
     raiz.id = "oficina";
     raiz.setAttribute("role", "dialog"); raiz.setAttribute("aria-modal", "true"); raiz.setAttribute("aria-label", "Oficina das Pontes");
     document.body.appendChild(raiz);
     document.body.classList.add("of-aberta");
-    j = { raiz: raiz, quemAbriu: quemAbriu, cargaLivre: "torre" };
+    j = { raiz: raiz, quemAbriu: quemAbriu, cargaLivre: "torre", historia: historia || null };
     window.addEventListener("keydown", teclas, true);
     window.addEventListener("resize", aoMudarTela);
     void raiz.offsetWidth;
@@ -153,9 +155,9 @@
     var n = OFICINA_NIVEIS.concat([OFICINA_LIVRE]).find(function (q) { return q.id === id; });
     if (!n) return mostrarEscolha();
     pararQuadros();
-    var p = progresso(), salvo = n.livre ? p.livre : (p.niveis[id] || {}).barras;
+    var p = progresso(), salvo = j.historia ? [] : n.livre ? p.livre : (p.niveis[id] || {}).barras;
     j.nivel = n; j.barras = abrirDesenho(salvo, n); j.passado = []; j.mat = n.materiais[0]; j.apagar = false; j.inicio = null; j.mira = null; j.escolhida = null;
-    j.modo = "montar"; j.dica = 0; j.fantasma = null; j.teste = null; j.cursor = [0, 0]; j.teclado = false; j.fala = ""; j.ajuda = !n.livre && id === 1 && !estrelasDe(1);
+    j.modo = "montar"; j.dica = 0; j.fantasma = null; j.teste = null; j.cursor = [0, 0]; j.teclado = false; j.fala = ""; j.ajuda = !n.livre && id === 1 && !estrelasDe(1) && !j.historia;
     montarTela(n);
     var im = j.foto, esta = j, faltam = 2;
     j.raiz.classList.add("of-carregando");
@@ -218,9 +220,10 @@
     ligarDedo(j.tela);
     j.raiz.replaceChildren(t);
     falar(n.missao);
+    if (j.historia) j.historia.montar(t, j);
   }
 
-  function falar(texto) { j.fala = texto; if (j.missao) j.missao.textContent = texto; }
+  function falar(texto) { if (j.historia) return; j.fala = texto; if (j.missao) j.missao.textContent = texto; }
   function avisar(texto) { if (typeof mostrarToast === "function") mostrarToast(texto, "🔧"); else falar(texto); }
 
   function atualizarPainel() {
@@ -245,6 +248,7 @@
     b.textContent = j.modo === "montar" ? "Testar" : "Parar";
     b.classList.toggle("of-parar", j.modo !== "montar");
     b.disabled = j.modo === "montar" && passou;
+    if (j.historia) j.historia.painel(b);
     raiz.querySelector(".of-bancada").classList.toggle("of-testando", j.modo !== "montar");
     if (passou) falar("Passou do orçamento. Tire uma barra ou troque o material.");
   }
@@ -293,6 +297,7 @@
   // põe a barra, partindo-a nos nós que estão no caminho (senão ela passaria por cima sem se ligar)
   function porBarra(p, q, mat) {
     var ruim = impedimento(p, q, mat);
+    if (j.historia && !j.historia.podePor({ x1: p[0], y1: p[1], x2: q[0], y2: q[1] }, mesma)) { som("erro"); return false; }
     if (ruim) { if (ruim !== "nada") { falar(ruim); som("erro"); } return false; }
     var inteira = { x1: p[0], y1: p[1], x2: q[0], y2: q[1], mat: mat };
     var cortes = todosNos().filter(function (k) { return naBarra(inteira, k[0], k[1]); });
@@ -317,6 +322,7 @@
     if (!pos) { j.passado.pop(); return false; }
     som("clique");
     mudou();
+    if (j.historia) j.historia.pos();
     return true;
   }
   function tirarBarra(i) { lembrar(); j.barras.splice(i, 1); som("papel"); mudou(); }
@@ -346,7 +352,8 @@
     function onde(ev) { var r = tela.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; }
     tela.addEventListener("pointerdown", function (ev) {
       if (!j || !j.cam || (ev.button && ev.button !== 0)) return;
-      if (j.modo !== "montar") { if (j.modo === "fim") voltarAMontar(); return; }
+      if (j.modo !== "montar") { if (j.modo === "fim" && !j.historia) voltarAMontar(); return; }
+      if (j.historia && !j.ajuda) return;
       ev.preventDefault(); tela.focus({ preventScroll: true });
       j.teclado = false;
       try { tela.setPointerCapture(ev.pointerId); } catch (e) {}
@@ -422,6 +429,7 @@
     if (!j) return;
     if (ev.key === "Escape") {
       ev.stopImmediatePropagation(); ev.preventDefault();
+      if (j.historia) return j.historia.sair();
       if (!j.nivel) return fechar();
       if (!j.folha.hidden) return fecharFolha();
       if (j.modo !== "montar") return voltarAMontar();
@@ -462,9 +470,18 @@
     var w = j.raiz.clientWidth, h = j.raiz.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
     j.w = w; j.h = h; j.dpr = dpr;
     j.tela.width = Math.round(w * dpr); j.tela.height = Math.round(h * dpr);
-    j.cam = D.enquadrar(j.nivel, w, h, { esq: 8, dir: w - 8, cima: j.topo.offsetHeight + 6, baixo: h - j.mesa.offsetHeight - 6 });
+    j.cam = D.enquadrar(j.nivel, w, h, { esq: 8, dir: w - 8, cima: j.topo.offsetHeight + 6, baixo: h - j.mesa.offsetHeight - 6, tudo: !!j.historia });
+    j.eixo = j.cam.ox;
     j.foto.style.width = D.FOTO[0] * j.cam.s + "px";
-    j.foto.style.transform = "translate(" + j.cam.ox.toFixed(1) + "px," + j.cam.oy.toFixed(1) + "px)";
+    ajeitarFoto();
+  }
+  function ajeitarFoto() { j.foto.style.transform = "translate(" + j.cam.ox.toFixed(1) + "px," + j.cam.oy.toFixed(1) + "px)"; }
+  // na história, em tela estreita, a câmera começa na carroça e segue com ela até a ponte
+  function filmar(x) {
+    if (!j.historia) return;
+    var q = 1 - limitarEntre((x + 0.6) / 4.6, 0, 1), quanto = Math.max(0, Math.min(-j.eixo, 3 * j.cam.u)) * q * q * (3 - 2 * q);
+    if (Math.abs(j.eixo + quanto - j.cam.ox) < 0.3) return;
+    j.cam.ox = j.eixo + quanto; ajeitarFoto();
   }
   var espera = 0;
   function aoMudarTela() { clearTimeout(espera); espera = setTimeout(function () { if (j && j.nivel && j.cam) { medir(); pedirQuadro(); } }, 120); }
@@ -485,9 +502,11 @@
   function tracejado(x, a, b, cor, g) { x.save(); x.setLineDash([9, 8]); x.lineCap = "round"; x.lineWidth = g || 4; x.strokeStyle = cor; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); x.restore(); }
 
   function pintarMontagem(agora) {
+    filmar(j.historia && !j.ajuda && !j.barras.length ? -0.6 : 9);
     var x = comecarPintura(), n = j.nivel, c = j.cam, m = modelo(n, j.barras), P = function (k) { return D.ponto(c, k[0], k[1], 0); };
     m.barras.forEach(function (b) { if (b.doDesenho != null && b.doDesenho === j.escolhida) b.realce = "#ffe08a"; if (j.numeros && j.pior) b.cor = 0; });
-    D.pintar(x, c, { nos: m.nos, barras: m.barras, fixos: n.ancoras });
+    D.pintar(x, c, { nos: m.nos, barras: m.barras, fixos: n.ancoras, veiculo: j.historia ? { tipo: tipoCarga(n), x: -0.6, alturaEm: function () { return 0; }, cavalo: { x: -0.6, y: 0, fase: 0.15 } } : null });
+    if (j.historia && !j.ajuda) return false; // a história ainda não pediu nada: sem malha nem anéis
     // a malha: um pontinho por metro; quem está ao alcance da barra fica mais claro
     var ini = j.inicio, M = C.MATERIAIS[j.mat];
     if (!j.apagar) for (var gx = 0; gx <= n.vao; gx++) for (var gy = -n.baixo; gy <= n.alto; gy++) {
@@ -527,6 +546,7 @@
     var falta = oficinaGabarito(j.nivel).filter(function (g) { return !j.barras.some(function (b) { return mesma(b, g); }); })[0];
     var bt = j.raiz.querySelector(".of-testar");
     bt.classList.toggle("of-chama", !falta);
+    if (j.historia && !falta) return false;
     if (!falta) { falar("Pronto: três barras, dois triângulos. Toque em Testar."); return false; }
     falar("Arraste de uma chapa de ferro até o outro ponto, como a mãozinha mostra.");
     var a = P([g0(falta)[0], g0(falta)[1]]), b = P([g0(falta)[2], g0(falta)[3]]), t = parado() ? 1 : Math.min(1, ((agora / 1000) % 2.4) / 1.5), q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -548,12 +568,13 @@
     j.resultado = r;
     j.teste = {
       m: r.modelo, carga: Q, tipo: tipoCarga(n), x: -0.6, fim: n.vao + recuo + 1.2, vel: (n.vao + recuo + 2) / (5.6 + 0.34 * n.vao), fase: 0, recuo: recuo,
-      etapa: r.mecanismo ? "balanca" : "anda", tempo: 0, lascas: [], pingos: [], soltas: [], quebras: 0, u: r.modelo.nos.map(function () { return [0, 0]; })
+      cede: !!(j.historia && r.mecanismo), etapa: r.mecanismo && !j.historia ? "balanca" : "anda", tempo: 0, lascas: [], pingos: [], soltas: [], quebras: 0, u: r.modelo.nos.map(function () { return [0, 0]; })
     };
     falar(r.mecanismo ? "Segure-se: a ponte está se mexendo sozinha..." : "Lá vem " + { feno: "a carroça de feno", pedra: "a carroça de pedras", sino: "o grande sino", torre: "a torre de cerco" }[j.teste.tipo] + ".");
     som("reino");
     atualizarPainel();
     if (parado() && !r.mecanismo) j.teste.vel *= 1.6;
+    if (j.historia) j.historia.andando(!r.mecanismo);
     pedirQuadro();
   }
   function voltarAMontar() {
@@ -596,7 +617,7 @@
       b.uso = uso; b.N = N; b.modoRd = r.modo; b.Rd = r.Rd;
       b.cor = Math.abs(N) < 0.4 ? 0 : (N > 0 ? 1 : -1) * Math.max(0.1, Math.min(1, uso));
       b.curva = r.modo === "flambagem" && uso > 0.45 ? Math.min(0.09, (uso - 0.45) * 0.09) * (i % 2 ? 1 : -1) : 0;
-      b.realce = uso > 0.9 ? (N > 0 ? "rgba(90,170,255,0.9)" : "rgba(255,110,70,0.95)") : null;
+      b.realce = uso > 0.9 ? (N > 0 ? "rgba(255,110,70,0.95)" : "rgba(90,170,255,0.9)") : null;
     });
   }
 
@@ -606,6 +627,12 @@
     if (t.etapa === "anda") {
       var devagar = t.quebras ? 0.35 : 1, dx = t.vel * dt * devagar;
       t.x += dx; t.fase += dx / 0.89;
+      if (t.cede) { // a história: o piso solto afunda na emenda até a carroça cair
+        var afunda = 0.05 * limitarEntre(t.x / 2, 0, 1) + 0.24 * Math.pow(limitarEntre((t.x - 3.6) / 2.2, 0, 1), 1.6);
+        t.vis = m.nos.map(function (p) { return { x: p.x, y: p.y - (p.x > 0 && p.x < j.nivel.vao ? afunda : 0) }; });
+        if (t.x >= 5.9) return cair(t);
+        pintarTeste(t); return true;
+      }
       s = C.resolver(m.nos, m.barras, C.cargas(m.nos, m.barras, C.rodasEm(t.carga, t.x)));
       if (s.mecanismo) return cair(t);
       deformada(t, s); colorir(t, s);
@@ -630,6 +657,7 @@
   }
 
   function pintarTeste(t) {
+    filmar(j.barras.length ? 9 : t.x);
     var x = comecarPintura(), sac = t.treme ? t.treme : 0;
     if (sac && !parado()) { x.translate((Math.random() - 0.5) * sac, (Math.random() - 0.5) * sac); t.treme = sac * 0.86 < 0.4 ? 0 : sac * 0.86; }
     var alt = alturaDoPiso(t), v = null;
@@ -733,6 +761,7 @@
     var n = j.nivel, r = j.resultado, t = j.teste, ganhou = r.estrelas > 0;
     j.modo = "fim";
     atualizarPainel();
+    if (j.historia) { if (ganhou) { som("conquista"); premiar(n, r); } j.historia.fim(ganhou); return; }
     var titulo, texto, dica = "";
     if (ganhou) {
       var folga = r.max.uso;
@@ -864,6 +893,6 @@
 
   window.oficinaPontes = {
     abrir: abrir, fechar: fechar, avaliar: avaliar, modelo: modelo, contaHTML: contaHTML,
-    aberta: function () { return !!j; }, estado: function () { return j; }, porBarra: porBarra, testar: testar, entrarNoNivel: entrarNoNivel, resumo: resumo
+    aberta: function () { return !!j; }, estado: function () { return j; }, porBarra: porBarra, testar: testar, voltarAMontar: voltarAMontar, mostrarFolha: mostrarFolha, redesenhar: function () { atualizarPainel(); pedirQuadro(); }, entrarNoNivel: entrarNoNivel, resumo: resumo
   };
 })();

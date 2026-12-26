@@ -343,7 +343,7 @@
   function chatAbertoAgora() { try { return typeof chatAberto !== "undefined" && !!chatAberto; } catch (e) { return false; } }
   function mostrarDica() {
     if (dicasMostradas >= 3) return;
-    if (document.hidden || janelaAberta() || chatAbertoAgora() || document.querySelector(".vida-mago-dica, .ex-guia, .ex-abertura") || !document.querySelector(".avatar-mago")) {
+    if (document.hidden || janelaAberta() || chatAbertoAgora() || document.querySelector(".vida-mago-dica, .ex-guia, .ex-abertura, .of-cena, [role=\"dialog\"][aria-modal=\"true\"]") || !document.querySelector(".avatar-mago")) {
       setTimeout(mostrarDica, 20000);
       return;
     }

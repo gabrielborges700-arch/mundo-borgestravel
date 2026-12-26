@@ -138,7 +138,7 @@
         '<h2 class="ex-abertura-titulo font-display">Mundo Borgestrável</h2>' +
         '<p class="ex-abertura-sub">O Reino das Super Estruturas</p>' +
         '<div class="ex-abertura-acoes"></div>' +
-        '<p class="ex-abertura-dica">Toque em qualquer lugar para abrir o mapa</p>' +
+        '<p class="ex-abertura-dica">Toque em qualquer lugar para ' + (temProgresso ? "abrir o mapa" : "começar") + "</p>" +
       "</div>";
     tela.querySelector(".ex-abertura-selo span").textContent = icone;
     var acoes = tela.querySelector(".ex-abertura-acoes");
@@ -188,6 +188,10 @@
     var luz = el("div", "ex-guia-luz");
     var balao = el("div", "ex-guia-balao");
     balao.innerHTML = '<span class="ex-guia-mago" aria-hidden="true">🧙‍♂️</span><p class="ex-guia-texto" aria-live="polite"></p><div class="ex-guia-acoes"></div>';
+    var rosto = new Image(); // o Mago de verdade; sem a foto, fica o emblema
+    rosto.className = "ex-guia-mago ex-guia-foto"; rosto.alt = "";
+    rosto.onload = function () { var m = balao.querySelector("span.ex-guia-mago"); if (m) m.replaceWith(rosto); };
+    rosto.src = "imagens/retratos/mago.webp";
     var acoes = balao.querySelector(".ex-guia-acoes");
     var contagem = el("span", "ex-guia-contagem");
     var pular = botao("Pular", function () { fim(); }, "ex-secundario");
@@ -492,7 +496,10 @@
     var largo = window.matchMedia ? window.matchMedia("(min-width: 768px)") : null;
     if (largo && largo.addEventListener) largo.addEventListener("change", function () { setTimeout(colocarBotaoMenu, 0); });
     window.addEventListener("load", colocarBotaoMenu);
-    abertura(function () { setTimeout(guia, 300); });
+    abertura(function () {
+      var visita = function () { setTimeout(guia, 300); };
+      if (!(window.primeiraPonte && window.primeiraPonte.comecar(visita))) visita(); // primeira-ponte.js: jogar antes de ler
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(iniciar, 0); });
   else iniciar();
