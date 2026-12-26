@@ -388,6 +388,8 @@
 
   // ordem em que um jogador novo encontra os tipos: da mais visual à mais técnica
   var ORDEM = ["gangorra", "quadro", "tomba", "cabo", "reacao", "tensao", "trelica", "resultante", "rigidez", "flambagem", "momento"];
+  // sem a conta da Oficina (oficina-conta.js) no site, os dois tipos que usam o resolvedor saem do sorteio
+  if (typeof document !== "undefined" && !raiz.oficinaConta) ORDEM = ORDEM.filter(function (t) { return t !== "trelica" && t !== "quadro"; });
   var api = { ordem: ORDEM, gerar: function (tipo, r) { return G[tipo](r); }, trelicas: TRELICAS, momentos: MOMENTOS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   raiz.treinoFiguras = api;
