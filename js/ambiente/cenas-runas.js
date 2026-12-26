@@ -313,6 +313,13 @@
     bloco6: [230, function (i, r) { return ceu(i, "dia", 200, [[70, 40, 150], [300, 34, 150]]) + sol(i, 548, 38, 14) + serra(r, 180, 80, true) + morros(r, 194) + rua(i, r) + aves(300, 84); }],
     "6.4": [265, function (i, r) { return ceu(i, "tarde", 214, [[230, 44, 160], [440, 34, 140]]) + '<g opacity="0.5">' + predios(r, -4, 604, 210, 96, "#a39c98", "#fff0c0") + "</g>" + lajes(i, 214, 265); }],
     "6.5": [270, function (i, r) { return ceu(i, "manha", 122, [[60, 30, 140], [400, 36, 160]]) + '<g opacity="0.5">' + predios(r, -4, 604, 120, 60, "#a5a7a2", "#fff0c0") + "</g>" + ret(0, 120, W, 150, "#8a6a45"); }],
+    // Ilha dos Erros Famosos (E.1 a E.6)
+    "E.1": [270, function (i, r) { return ceu(i, "manha", 122, [[60, 24, 150], [380, 30, 160]]) + serra(r, 118, 46) + agua(i, r, 118, 152); }],
+    "E.2": [280, function (i, r) { return ceu(i, "manha", 214, [[60, 34, 150], [380, 40, 160]]) + serra(r, 212, 80) + agua(i, r, 212, 68); }],
+    "E.3": [290, function (i, r) { return oficina(i, r, 264, 290, { chao: "laje" }); }],
+    "E.4": [280, function (i, r) { return ceu(i, "manha", 134, [[60, 24, 150], [400, 34, 160]]) + '<g opacity="0.6">' + predios(r, -4, 604, 132, 74, "#a5a7a2", "#fff0c0") + "</g>" + agua(i, r, 130, 150); }],
+    "E.5": [300, function (i, r) { return ceu(i, "dia", 216, [[60, 34, 150], [400, 40, 160]]) + serra(r, 196, 60) + morros(r, 212) + ret(0, 214, W, 86, "#8a6a45"); }],
+    "E.6": [330, function (i, r) { return ceu(i, "manha", 178, [[60, 34, 150], [400, 40, 160]]) + serra(r, 176, 50) + agua(i, r, 176, 154); }],
     // Runas 2.6 e 3.5: a bancada da mesa que treme e o salão da viga pendurada
     "2.6": [260, function (i, r) { return oficina(i, r, 230, 260, { parede: "cal", chao: "banca", janela: [30, 24, 66, 58] }); }],
     "3.5": [260, function (i, r) { return oficina(i, r, 230, 260, { chao: "laje" }); }],

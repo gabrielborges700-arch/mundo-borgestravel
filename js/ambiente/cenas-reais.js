@@ -228,6 +228,13 @@
   // 4.5 — a folha grande na parede do estudo, com as cem pontes desenhadas
   function papel(defs, g) { el("rect", { x: 26, y: 8, width: 548, height: 230, rx: 3, fill: "url(#crePapel)", opacity: 0.97, filter: "url(#creRelevo)" }, g); return function () {}; }
   // 6.5 — a terra aberta em corte, embaixo da praça
+  // Ilha dos Erros Famosos: a torre de Pisa com o chão cortado, e o Vasa com o mar cortado
+  function pisa(defs, g) { img(fundo("solo-corte"), 0, 186, 600, 252, g); return function () {}; }
+  function marDoVasa(defs, g, svg, i) {
+    var d = el("linearGradient", { id: i + "mg", x1: 0, y1: 0, x2: 0, y2: 1 }, defs); el("stop", { offset: 0, "stop-color": "#000" }, d); el("stop", { offset: 0.16, "stop-color": "#fff" }, d);
+    var m = el("mask", { id: i + "mm" }, defs); el("rect", { x: 0, y: 107, width: 600, height: 240, fill: "url(#" + i + "mg)" }, m);
+    img(fundo("porto"), 0, 107, 600, 240, el("g", { mask: "url(#" + i + "mm)" }, g)); return function () {};
+  }
   function corteDoSolo(defs, g) { img(fundo("solo"), 0, 96, 600, 252, g); return function () {}; }
   // 5.2 — a folha de papel onde o simulador traça o diagrama
   function folha(defs, g) { el("rect", { x: 7, y: 170, width: 586, height: 74, rx: 3, fill: "url(#crePapel)", opacity: 0.94, filter: "url(#creRelevo)" }, g); return function () {}; }
@@ -289,6 +296,8 @@
     "6.2": lugar("cidade-dia", 290, dia, 230, 200, cidade), "6.4": lugar("poente-cidade", 290, 240, 265, 214, sombras([[120, 215, 40, 5], [446, 215, 74, 6]])), "6.5": lugar("poente-cidade", 290, 170, 270, 124, corteDoSolo),
     "6.3": lugar("salao2", 300, 222, 230, 200, sombras([[190, 201, 28, 5], [418, 201, 28, 5]])),
     "6.6": lugar("rio2", 290, 215, 240, 208),
+    "E.1": lugar("mar", 286, 139, 270, 118), "E.2": lugar("rio2", 290, 215, 280, 246), "E.3": lugar("salao2", 300, 222, 290, 264),
+    "E.4": lugar("cidade-baia", 290, 152, 280, 132), "E.5": lugar("praca", 290, 170, 300, 214, pisa), "E.6": lugar("praca", 290, 170, 330, 200, marDoVasa),
   };
   for (var k0 in OUTRAS) CENAS[k0] = OUTRAS[k0];
 

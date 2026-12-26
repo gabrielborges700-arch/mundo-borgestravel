@@ -309,8 +309,10 @@ function abrirModalRunaNegra(runaId) {
     <p style="font-style: italic; text-align: center;">${runa.fechamento || ""}</p>
   `;
 
-  // Runa E.7: insere o simulador Monte Sua Ponte antes do fechamento
-  if (runa.simulador && typeof criarPainelSimulacao === "function") {
+  // Os erros famosos que se refazem (E.1 a E.6, em simuladores/runas/erros.js) e o
+  // Monte Sua Ponte (E.7) entram antes do fechamento
+  const temSimulador = runa.simulador || (typeof SIMULADORES_POR_RUNA !== "undefined" && SIMULADORES_POR_RUNA[runa.id]);
+  if (temSimulador && typeof criarPainelSimulacao === "function") {
     const painelSimulacao = criarPainelSimulacao(runa.id);
     if (painelSimulacao) {
       const divisor = painel.querySelector(".divisor-rune:last-of-type");
