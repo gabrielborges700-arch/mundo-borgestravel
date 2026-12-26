@@ -23,17 +23,43 @@
   var fotos = {};
 
   function carregar(aoFim) {
-    var falta = 0, falhou = false;
+    var falta = 0;
     PECAS.forEach(function (n) {
       if (fotos[n]) return;
       falta++;
       var im = new Image();
       im.onload = function () { fotos[n] = im; if (!--falta) fim(); };
-      im.onerror = function () { falhou = true; if (!--falta) fim(); };
+      im.onerror = function () { fotos[n] = reserva(n); if (!--falta) fim(); };
       im.src = PASTA + "pecas/" + n + ".webp";
     });
-    function fim() { if (!falhou) { escurecer("tiras", 0.52); escurecer("roda", 0.45); escurecer("rodona", 0.45); } aoFim(!falhou); }
+    function fim() { escurecer("tiras", 0.52); escurecer("roda", 0.45); escurecer("rodona", 0.45); aoFim(); }
     if (!falta) fim();
+  }
+
+  // Se uma imagem não chegar (internet ruim), entra um desenho simples no lugar e o jogo continua
+  function lona(w, h) { var t = document.createElement("canvas"); t.width = w; t.height = h; return t; }
+  function reserva(n) {
+    var t = lona.apply(null, { cavalo: [2640, 270], tiras: [1000, 300], tabuas: [400, 500], torre: [800, 720], roda: [160, 160], rodona: [200, 200], no: [72, 72], ancora: [110, 110] }[n] || [740, 360]), x = t.getContext("2d"), w = t.width, h = t.height, i;
+    function caixa(cor, a, b, c, d) { x.fillStyle = cor; x.fillRect(a, b, c, d); }
+    if (n === "tiras") { caixa("#96602f", 0, 18, w, 40); caixa("#9fb2c4", 0, 88, w, 32); caixa("#cfd6dc", 0, 152, w, 16); caixa("#6f4524", 0, 196, w, 52); }
+    else if (n === "tabuas") { caixa("#8d5c30", 0, 0, w, h); for (i = 0; i < 8; i++) caixa("#5c3a1c", i * 50, 0, 4, h); }
+    else if (n === "no" || n === "ancora") { x.fillStyle = n === "no" ? "#7f9bb0" : "#b59a4e"; x.beginPath(); x.arc(w / 2, h / 2, w / 2 - 2, 0, 7); x.fill(); }
+    else if (n === "roda" || n === "rodona") {
+      x.strokeStyle = "#5c3a1c"; x.lineWidth = w * 0.09; x.beginPath(); x.arc(w / 2, h / 2, w * 0.44, 0, 7); x.stroke(); x.lineWidth = w * 0.05;
+      for (i = 0; i < 4; i++) { x.beginPath(); x.moveTo(w / 2 + w * 0.42 * Math.cos(i * 0.785), h / 2 + w * 0.42 * Math.sin(i * 0.785)); x.lineTo(w / 2 - w * 0.42 * Math.cos(i * 0.785), h / 2 - w * 0.42 * Math.sin(i * 0.785)); x.stroke(); }
+    } else if (n === "cavalo") for (i = 0; i < 8; i++) {
+      var o = i * 330, z = Math.sin(i * 0.785) * 16;
+      caixa("#7a4526", o + 70, 105, 170, 62); caixa("#7a4526", o + 222, 50, 34, 90); caixa("#7a4526", o + 236, 46, 72, 32);
+      caixa("#5f341b", o + 82 + z, 160, 20, 100); caixa("#5f341b", o + 112 - z, 160, 20, 100); caixa("#5f341b", o + 188 + z, 160, 20, 100); caixa("#5f341b", o + 216 - z, 160, 20, 100);
+    } else { caixa("#7b4f28", 20, h - 125, n === "torre" ? 490 : 440, 40); caixa({ feno: "#d9b24a", pedra: "#a7aaae", sino: "#c79a3a", torre: "#8a5a2e" }[n], 60, n === "torre" ? 40 : 110, n === "torre" ? 400 : 340, h - (n === "torre" ? 165 : 235)); }
+    return t;
+  }
+  function paisagem(nivel) {
+    var t = lona(FOTO[0], FOTO[1]), x = t.getContext("2d"), c = lente(nivel.vao), e = 800 - nivel.vao / 2 * c.K, d = 1600 - e, agua = CHAO + (nivel.fundo || 5) * c.K, g = x.createLinearGradient(0, 0, 0, c.hor);
+    g.addColorStop(0, "#3f77a8"); g.addColorStop(1, "#dfe6da"); x.fillStyle = g; x.fillRect(0, 0, 1600, c.hor);
+    x.fillStyle = "#54773a"; x.fillRect(0, c.hor, 1600, 1360); x.fillStyle = "#2d5a68"; x.fillRect(e, c.hor, d - e, 1360);
+    x.fillStyle = "#6b5138"; x.fillRect(0, CHAO + 30, e, 1360); x.fillRect(d, CHAO + 30, 1600 - d, 1360); x.fillStyle = "#234953"; x.fillRect(e, agua, d - e, 1360);
+    return t.toDataURL("image/jpeg", 0.8);
   }
 
   // versão na sombra de uma peça (treliça de trás e rodas do outro lado)
@@ -54,7 +80,7 @@
   // Enquadra a ponte na área livre (sem painéis) e nunca deixa a foto faltar
   function enquadrar(nivel, largura, altura, livre) {
     var c = lente(nivel.vao), w = livre.dir - livre.esq, h = livre.baixo - livre.cima;
-    var cima = nivel.alto + 0.9, baixo = Math.max(nivel.baixo, 0.8) + 0.9;
+    var cima = Math.max(nivel.alto + 0.9, 3.4), baixo = Math.max(nivel.baixo, 0.8) + 0.9;
     // a foto cobre a tela até a mesa de ferramentas: no celular em pé sobra uma tira, que fica atrás da mesa
     var fim = Math.min(altura, livre.baixo + 34), cobre = Math.max(largura / FOTO[0], fim / FOTO[1]);
     var cabe = Math.min(w / ((nivel.vao + 1.7) * c.K), h / ((cima + baixo) * c.K));
@@ -250,6 +276,6 @@
 
   window.oficinaDesenho = {
     PASTA: PASTA, FOTO: FOTO, VEICULO: VEICULO, FUNDO_TRELICA: FUNDO_TRELICA,
-    carregar: carregar, enquadrar: enquadrar, ponto: ponto, metros: metros, pintar: pintar, barra: barra, etiqueta: etiqueta, pronto: function () { return PECAS.every(function (n) { return fotos[n]; }); }
+    carregar: carregar, paisagem: paisagem, enquadrar: enquadrar, ponto: ponto, metros: metros, pintar: pintar, barra: barra, etiqueta: etiqueta, pronto: function () { return PECAS.every(function (n) { return fotos[n]; }); }
   };
 })();

@@ -374,7 +374,7 @@
   }
   function teclas(ev) {
     if (!cena || temJanelaPorCima()) return;
-    if (ev.key === "Escape") { ev.stopPropagation(); fechar(false); return; }
+    if (ev.key === "Escape") { ev.preventDefault(); ev.stopImmediatePropagation(); fechar(false); return; }
     var passo = ev.key === "ArrowRight" || ev.key === "ArrowUp" ? 1 : ev.key === "ArrowLeft" || ev.key === "ArrowDown" ? -1 : 0;
     if (passo) {
       var i = limitarEntre(cena.atual + passo, 0, cena.itens.length - 1);

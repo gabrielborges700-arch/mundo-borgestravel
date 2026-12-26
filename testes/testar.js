@@ -46,7 +46,7 @@ function servidor() {
 }
 
 const TAMANHOS = [["computador", { width: 1440, height: 900 }], ["tablet", { width: 820, height: 1180 }], ["celular", { width: 390, height: 844 }]];
-const PARTES = ["trilha"];
+const PARTES = ["trilha", "oficina"];
 const falhas = [];
 function falhou(onde, o_que) { falhas.push(onde + ": " + o_que); }
 

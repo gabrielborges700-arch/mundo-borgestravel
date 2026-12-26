@@ -29,9 +29,17 @@
   capa();
   window.addEventListener("resize", capa);
 
-  // ---------- 2. Portais da Guilda e da Torre das Eras ----------
+  // ---------- 2. Portais da Oficina das Pontes, da Guilda e da Torre das Eras ----------
   // (nascem quando a página termina de carregar; por isso a segunda chamada no "load")
   function portais() {
+    var oficina = document.getElementById("portal-oficina"); // a Oficina tem foto própria: uma cena do jogo
+    if (oficina && !oficina.querySelector(".pt-faixa")) {
+      var quadro = document.createElement("div"), foto = document.createElement("img");
+      quadro.className = "pt-faixa pt-faixa-portal"; quadro.setAttribute("aria-hidden", "true");
+      foto.className = "cn-faixa"; foto.alt = ""; foto.loading = "lazy"; foto.width = 960; foto.height = 400; foto.onerror = function () { quadro.remove(); oficina.classList.remove("pt-portal"); };
+      foto.src = "imagens/oficina/portal.webp"; quadro.appendChild(foto);
+      oficina.insertBefore(quadro, oficina.firstChild); oficina.classList.add("pt-portal");
+    }
     ["guilda", "torre"].forEach(function (id) {
       var cartao = document.getElementById("portal-" + id);
       if (!cartao || cartao.querySelector(".pt-faixa")) return;

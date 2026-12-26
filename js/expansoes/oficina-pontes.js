@@ -31,6 +31,8 @@
   function som(t) { if (typeof somTocar === "function") somTocar(t); }
   function el(tag, classe, html) { var e = criarElemento(tag, classe); if (html != null) e.innerHTML = html; return e; }
   function n1(v, casas) { return numeroBR(v, casas == null ? 1 : casas); }
+  // duas forças lado a lado: com casas bastantes para a diferença aparecer (10,3 t e 10,0 t, e não 10 t e 10 t)
+  function comparar(a, b) { var c = Math.abs(Math.abs(a) - Math.abs(b)) < 1 ? 2 : 1; return [a, b].map(function (k) { return n1(Math.abs(k) / 10, c) + " t"; }); }
   function toneladas(kN) { return n1(Math.abs(kN) / 10, Math.abs(kN) < 100 ? 1 : 0) + " t"; }
 
   // =============== 1. Progresso ===============
@@ -97,7 +99,7 @@
     document.body.appendChild(raiz);
     document.body.classList.add("of-aberta");
     j = { raiz: raiz, quemAbriu: quemAbriu, cargaLivre: "torre" };
-    document.addEventListener("keydown", teclas, true);
+    window.addEventListener("keydown", teclas, true);
     window.addEventListener("resize", aoMudarTela);
     void raiz.offsetWidth;
     raiz.classList.add("of-visivel");
@@ -108,7 +110,7 @@
     var raiz = j.raiz, volta = j.quemAbriu;
     pararQuadros();
     j = null;
-    document.removeEventListener("keydown", teclas, true);
+    window.removeEventListener("keydown", teclas, true);
     window.removeEventListener("resize", aoMudarTela);
     document.body.classList.remove("of-aberta");
     raiz.classList.remove("of-visivel");
@@ -157,15 +159,14 @@
     montarTela(n);
     var im = j.foto, esta = j, faltam = 2;
     j.raiz.classList.add("of-carregando");
-    function chegou(ok) {
+    function chegou() {
       if (j !== esta || esta.nivel !== n) return;
-      if (ok === false) { avisar("Não consegui carregar as figuras da Oficina. Confira a internet e abra de novo."); return; }
       if (--faltam) return;
       j.raiz.classList.remove("of-carregando");
       medir(); atualizarPainel(); pedirQuadro();
     }
-    im.onload = function () { chegou(true); };
-    im.onerror = function () { chegou(false); };
+    im.onload = function () { chegou(); };
+    im.onerror = function () { im.onerror = null; im.src = D.paisagem(n); }; // sem a foto, uma paisagem simples
     im.src = D.PASTA + "n" + (n.livre ? 12 : n.id) + ".webp";
     D.carregar(chegou);
   }
@@ -420,7 +421,7 @@
   function teclas(ev) {
     if (!j) return;
     if (ev.key === "Escape") {
-      ev.stopPropagation(); ev.preventDefault();
+      ev.stopImmediatePropagation(); ev.preventDefault();
       if (!j.nivel) return fechar();
       if (!j.folha.hidden) return fecharFolha();
       if (j.modo !== "montar") return voltarAMontar();
@@ -682,7 +683,7 @@
     // nós: caem ligados uns aos outros pelas barras que sobraram
     v.forEach(function (p) {
       if (p.preso) return;
-      var molhado = p.y < agua, a = molhado ? 0.86 : 0.995, nx = p.x + (p.x - p.px) * a, ny = p.y + (p.y - p.py) * a - (molhado ? 0.6 : g) * dt * dt;
+      var molhado = p.y < agua, a = molhado ? 0.86 : 0.986, nx = p.x + (p.x - p.px) * a, ny = p.y + (p.y - p.py) * a - (molhado ? 0.6 : g) * dt * dt;
       if (!molhado && ny < agua) espirrar(t, nx);
       p.px = p.x; p.py = p.y; p.x = nx; p.y = ny;
     });
@@ -746,9 +747,10 @@
     } else {
       var f = t.primeira || { modo: r.max.modo, mat: r.max.barra >= 0 ? r.modelo.barras[r.max.barra].mat : "madeira", N: r.max.N, Rd: r.max.Rd, L: r.modelo.barras[r.max.barra].L };
       var nome = f.mat === "piso" ? "viga do piso" : "barra de " + C.MATERIAIS[f.mat].nome.toLowerCase();
-      if (f.modo === "flambagem") { titulo = "Entortou!"; texto = "A " + nome + " de " + n1(f.L, 1) + " m foi empurrada com " + toneladas(f.N) + ". Comprida assim, ela entorta com " + toneladas(f.Rd) + ". É a flambagem."; dica = "Encurte a barra, divida-a com um triângulo ou use um material mais rígido."; }
-      else if (f.N > 0) { titulo = "Esticou e partiu"; texto = "A " + nome + " foi puxada com " + toneladas(f.N) + ", e só aguenta " + toneladas(f.Rd) + "."; dica = "Aumente a altura da treliça ou divida a força com mais uma barra."; }
-      else { titulo = "Esmagou"; texto = "A " + nome + " foi empurrada com " + toneladas(f.N) + ", e só aguenta " + toneladas(f.Rd) + "."; dica = "Aumente a altura da treliça ou use um material mais forte nesse lugar."; }
+      var q = comparar(f.N, f.Rd);
+      if (f.modo === "flambagem") { titulo = "Entortou!"; texto = "A " + nome + " de " + n1(f.L, 1) + " m foi empurrada com " + q[0] + ". Comprida assim, ela entorta com " + q[1] + ". É a flambagem."; dica = "Encurte a barra, divida-a com um triângulo ou use um material mais rígido."; }
+      else if (f.N > 0) { titulo = "Esticou e partiu"; texto = "A " + nome + " foi puxada com " + q[0] + ", e só aguenta " + q[1] + "."; dica = "Aumente a altura da treliça ou divida a força com mais uma barra."; }
+      else { titulo = "Esmagou"; texto = "A " + nome + " foi empurrada com " + q[0] + ", e só aguenta " + q[1] + "."; dica = "Aumente a altura da treliça ou use um material mais forte nesse lugar."; }
       if (t.etapa !== "caindo") dica = "A ponte ainda ficou de pé, mas com uma barra partida ninguém a liberaria. " + dica;
     }
     som(ganhou ? "conquista" : "erro");

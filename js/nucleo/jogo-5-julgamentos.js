@@ -144,11 +144,51 @@ function abrirModalMissaoBoss(blocoId) {
   });
 }
 
+// A nota e o prêmio, iguais no duelo (js/desafios/duelo.js) e na janela em lista.
+// Guarda a vitória, dá o Poder Rúnico (só na primeira vez) e devolve o texto do resultado.
+function concluirJulgamento(blocoId, total, acertos, cfg) {
+  const passou = acertos >= cfg.minimo;
+  if (typeof somTocar === "function") somTocar(passou ? "acerto" : "erro");
+
+  if (passou) {
+    const estado = obterEstadoJogo();
+    const vencidos = estado[cfg.listaVencidos];
+    if (!vencidos.includes(blocoId)) { // o prêmio só vem na primeira vitória
+      vencidos.push(blocoId);
+      estado.xp += cfg.xp;
+      if (!estado.conquistas.includes(cfg.conquista)) estado.conquistas.push(cfg.conquista);
+      salvarEstadoJogo(estado);
+      atualizarBarraXP();
+      atualizarGaleriaConquistas();
+      cfg.avisoVitoria();
+      if (typeof somTocar === "function") somTocar("conquista");
+    }
+    aposRenderizarBlocos(); // troca (sem duplicar) o botão do bloco pra "superado"
+    return { passou, selo: SELOS_MISSAO[blocoId] && SELOS_MISSAO[blocoId].icone, html: `
+      <div class="painel-pergaminho-velho js-caixa">
+        <strong>${acertos}/${total} corretas — ${cfg.vitoria}</strong>
+        <p style="margin-top:0.5rem; font-style:italic;">${cfg.falaVitoria}</p>
+      </div>
+    ` };
+  }
+  const consolo = concederXPConsolo(cfg.chaveConsolo);
+  return { passou, html: `
+    <div class="painel-pergaminho-velho js-caixa">
+      <strong>${acertos}/${total} corretas — ${cfg.derrota}</strong>
+      <p style="margin-top:0.5rem;">${cfg.falaDerrota}</p>
+      ${consolo ? '<p style="margin-top:0.5rem;"><strong>✨ Seu esforço não foi em vão: +5 Poder Rúnico!</strong></p>' : ""}
+    </div>
+  ` };
+}
+
 // A janela de um Julgamento: perguntas com opções embaralhadas, botão de
 // confirmar, nota e prêmio. "cfg" vem de abrirModalMissao / abrirModalMissaoBoss.
 function montarModalJulgamento(bloco, perguntas, cfg) {
   const blocoId = bloco.id;
   const s = cfg.sufixo;
+
+  // com o duelo.js carregado, o Julgamento é uma luta na arena; a lista abaixo fica de reserva
+  if (window.dueloReino && window.dueloReino.montar(bloco, perguntas, cfg, (acertos) => concluirJulgamento(blocoId, perguntas.length, acertos, cfg))) return;
 
   const overlay = document.createElement("div");
   overlay.id = "modal-" + s + "-overlay";
@@ -222,40 +262,7 @@ function montarModalJulgamento(bloco, perguntas, cfg) {
       if (respostas[i] === p.correta) acertos++;
     });
 
-    const resultadoEl = painel.querySelector("#resultado-" + s);
-    const passou = acertos >= cfg.minimo;
-    if (typeof somTocar === "function") somTocar(passou ? "acerto" : "erro");
-
-    if (passou) {
-      const estado = obterEstadoJogo();
-      const vencidos = estado[cfg.listaVencidos];
-      if (!vencidos.includes(blocoId)) { // o prêmio só vem na primeira vitória
-        vencidos.push(blocoId);
-        estado.xp += cfg.xp;
-        if (!estado.conquistas.includes(cfg.conquista)) estado.conquistas.push(cfg.conquista);
-        salvarEstadoJogo(estado);
-        atualizarBarraXP();
-        atualizarGaleriaConquistas();
-        cfg.avisoVitoria();
-        if (typeof somTocar === "function") somTocar("conquista");
-      }
-      resultadoEl.innerHTML = `
-        <div class="painel-pergaminho-velho js-caixa">
-          <strong>${acertos}/${perguntas.length} corretas — ${cfg.vitoria}</strong>
-          <p style="margin-top:0.5rem; font-style:italic;">${cfg.falaVitoria}</p>
-        </div>
-      `;
-      aposRenderizarBlocos(); // troca (sem duplicar) o botão do bloco pra "superado"
-    } else {
-      const consolo = concederXPConsolo(cfg.chaveConsolo);
-      resultadoEl.innerHTML = `
-        <div class="painel-pergaminho-velho js-caixa">
-          <strong>${acertos}/${perguntas.length} corretas — ${cfg.derrota}</strong>
-          <p style="margin-top:0.5rem;">${cfg.falaDerrota}</p>
-          ${consolo ? '<p style="margin-top:0.5rem;"><strong>✨ Seu esforço não foi em vão: +5 Poder Rúnico!</strong></p>' : ""}
-        </div>
-      `;
-    }
+    painel.querySelector("#resultado-" + s).innerHTML = concluirJulgamento(blocoId, perguntas.length, acertos, cfg).html;
   });
 
   document.addEventListener("keydown", cfg.fecharComEsc);

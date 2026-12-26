@@ -80,8 +80,8 @@ body.of-aberta .som-controles, body.of-aberta #oraculo-container, body.of-aberta
 .of-custo-num small { color: #e0cfa6; font-size: 0.92rem; }
 .of-barra { display: block; position: relative; height: 10px; margin-top: 0.25rem; margin-bottom: 1.05rem; border-radius: 6px; background: rgba(0, 0, 0, 0.45); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7); }
 .of-barra i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: linear-gradient(#ffd873, #c98f27); transition: width 0.25s ease; }
-.of-barra em { position: absolute; top: -3px; height: 16px; border-left: 2px solid #fff0c4; font-style: normal; font-size: 0.66rem; line-height: 1; color: rgba(255, 238, 200, 0.45); letter-spacing: -0.05em; }
-.of-barra em { padding-top: 18px; transform: translateX(-1px); text-indent: -1.1em; white-space: nowrap; }
+.of-barra em { position: absolute; top: -3px; width: 0; height: 16px; border-left: 2px solid #fff0c4; padding-top: 18px; display: flex; font-style: normal; font-size: 0.68rem; line-height: 1; white-space: nowrap; color: rgba(255, 238, 200, 0.45); }
+.of-barra em:first-of-type { justify-content: flex-end; }
 .of-barra .of-vale { color: #ffcf4d; }
 .of-estourou .of-custo-num b { color: #ff9a80; }
 .of-estourou .of-barra i { background: linear-gradient(#ff8f70, #b8341c); }
@@ -136,7 +136,8 @@ body.of-aberta .som-controles, body.of-aberta #oraculo-container, body.of-aberta
   .of-mesa { flex-wrap: wrap; gap: 0.5rem 0.6rem; padding: 0.55rem; bottom: max(0.4rem, env(safe-area-inset-bottom)); width: calc(100% - 0.8rem); }
   .of-materiais, .of-ferramentas { flex: 1 1 auto; }
   .of-material { flex: 1; min-width: 0; padding: 0.35rem 0.5rem; }
-  .of-ferramenta { flex: 1; min-width: 0; padding: 0.2rem; }
+  .of-ferramenta { flex: 1 1 auto; min-width: 0; padding: 0.2rem 0.15rem; font-size: 0.82rem; }
+  .of-ferramentas { gap: 0.3rem; }
   .of-custo { flex: 1 1 45%; }
   .of-testar { flex: 0 1 42%; min-height: 52px; min-width: 0; }
   .of-bancada > .of-topo { flex-wrap: wrap; gap: 0.4rem 0.6rem; padding: max(0.5rem, env(safe-area-inset-top)) 0.6rem 1.1rem; }
