@@ -15,7 +15,7 @@ module.exports = async function ({ navegador, url, tamanhos, falhou }) {
       const visivel = (e) => !!e && getComputedStyle(e).display !== "none" && getComputedStyle(e).visibility === "visible" && e.getBoundingClientRect().top < innerHeight;
       const esc = () => (document.activeElement || document.body).dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
       const janela = () => [...document.querySelectorAll('[aria-modal="true"], [id^="modal-"][id$="-overlay"]')].find((e) => !e.closest(".bp-gaveta-fundo"));
-      const fechaTudo = async () => { for (let i = 0; i < 8 && janela(); i++) { esc(); await espera(120); if (janela()) { const x = janela().querySelector('[aria-label*="echar"], .modal-fechar'); if (x) x.click(); await espera(120); } } };
+      const fechaTudo = async () => { for (let i = 0; i < 8 && janela(); i++) { esc(); await ate(() => !janela(), 700); if (janela()) { const x = janela().querySelector('[aria-label*="echar"], .modal-fechar'); if (x) x.click(); await espera(120); } } };
       await espera(500);
       if (!celular) { if (visivel(q(".bp-barra"))) p.push("a barra apareceu fora do celular"); return p; }
       if (!(await ate(() => visivel(q(".bp-barra"))))) return ["a barra não apareceu"];
@@ -36,7 +36,7 @@ module.exports = async function ({ navegador, url, tamanhos, falhou }) {
       if (total < 7) p.push("faltam jogos na gaveta: " + total);
       if (!q(".bp-gaveta").contains(document.activeElement)) p.push("o foco não entrou na gaveta");
       esc(); if (!(await ate(() => !q(".bp-gaveta-fundo"), 1500))) p.push("Esc não fechou a gaveta");
-      if (document.activeElement !== q('.bp-item[data-bp="jogos"]')) p.push("o foco não voltou para Jogos");
+      if (document.activeElement !== q('.bp-item[data-bp="jogos"]')) p.push("o foco não voltou para Jogos: " + (document.activeElement.id || document.activeElement.className || document.activeElement.tagName));
       toca("jogos"); await espera(60); q(".bp-gaveta-fundo").click(); if (!(await ate(() => !q(".bp-gaveta-fundo"), 1500))) p.push("tocar fora não fechou a gaveta");
       for (let i = 0; i < total; i++) {
         toca("jogos"); await espera(60);
