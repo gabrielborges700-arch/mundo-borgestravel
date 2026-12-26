@@ -112,15 +112,22 @@
       if (o.quebra && !quebrou) { quebrou = true; s.v = 0; if (!par) m.som("estalo"); } if (!o.quebra) { quebrou = false; s.q = 0; }
       if (quebrou && s.q < 1) { if (par) s.q = 1; else { s.v += dt * 3; s.q = Math.min(1, s.q + s.v * dt); if (s.q >= 1) { m.som("agua"); pos.jogar({ x: 300, y: 190, n: 40, lx: 160, vy: -170, abre: 4, g: 360, vida: 1.1, r: 4, cor: ["#d9f0f5", "#8fc3cf"], op: 0.8, chao: 205 }); } } }
       var K = 44, cx = 300, yD = 112, x0 = cx - s.L * K / 2, x1 = cx + s.L * K / 2, q = s.q, esc = lim(0.18, 0, 1), ib = o.ix / N;
-      function yv(u) { var i = lim(u, 0, 1) * N, j = Math.min(N - 1, Math.floor(i)), y = o.y[j] + (o.y[j + 1] - o.y[j]) * (i - j); y = y * esc; y = y > 0 ? 46 * (1 - Math.exp(-y / 46)) : Math.max(-10, y); if (q) y += q * 74 * (u < ib ? u / Math.max(ib, 0.05) : (1 - u) / Math.max(1 - ib, 0.05)); return yD + y; }
+      function yv(u) { var i = lim(u, 0, 1) * N, j = Math.min(N - 1, Math.floor(i)), y = o.y[j] + (o.y[j + 1] - o.y[j]) * (i - j); y = y * esc; y = y > 0 ? 46 * (1 - Math.exp(-y / 46)) : Math.max(-10, y); if (q) y = y * (1 - q) + q * 72 * (u < ib ? u / Math.max(ib, 0.05) : (1 - u) / Math.max(1 - ib, 0.05)); return yD + y; }
+      var xq = x0 + (x1 - x0) * ib, vao2 = q * 9, bn = o.e ? -4 : 10, sep = q > 0.02, uq = function (x) { return (x - x0) / (x1 - x0); };
       T.ini();
       if (s.nv > 0.02) T.ret("fr", 0, 0, 600, 320, { fill: "#e9f1f8", opacity: 0.38 * s.nv });
       // encontros de pedra
       T.bloco("ea", -10, yD + 10, x0 + 24, 90, "muro"); T.bloco("eb", x1 - 14, yD + 10, 620 - x1, 90, "muro"); T.bloco("ta", -10, yD - 8, x0 - 2, 19, "pedra"); T.bloco("tb", x1 + 12, yD - 8, 600 - x1, 19, "pedra");
       if (o.e) { T.bloco("ga", x0 - 34, yD - 26, 38, 46, "ferro", { rx: 3 }); T.bloco("gb", x1 - 4, yD - 26, 38, 46, "ferro", { rx: 3 }); } else { T.cam("pa", "M" + n1(x0) + " " + (yD + 8) + "l-9 13h18z", { fill: "#e3d3ad", stroke: "#2d1a0c", "stroke-width": 1.6 }); T.cir("pb", x1, yD + 14.5, 6.5, { fill: "#e3d3ad", stroke: "#2d1a0c", "stroke-width": 1.6 }); }
-      T.forma("vg", U.faixa(x0 - 12, x1 + 12, function (u) { return yv((u * (x1 - x0 + 24) - 12) / (x1 - x0)); }, 17, 34), "viga"); if (q > 0.1) { var xq = x0 + (x1 - x0) * ib; T.cam("rc", "M" + n1(xq - 5) + " " + n1(yv(ib) - 13) + "l6 9-7 6 8 8-5 8", { stroke: "#1a0f06", "stroke-width": 4, fill: "none" }); }
+      if (!sep) { T.forma("vg", U.faixa(x0 - 12, x1 + 12, function (u) { return yv((u * (x1 - x0 + 24) - 12) / (x1 - x0)); }, 17, 34), "viga"); T.forma("vh", "M-90 -90h1v1Z", "viga"); T.cam("la", "M0 0", { fill: "none" }); }
+      else { // partida: dois pedaços retos, com as fibras rasgadas na ponta
+        var pe = ib > 0.06, pd2 = ib < 0.94, nada = "M-90 -90h1v1Z", xe = pe ? xq - vao2 : x0 + 1, xd = pd2 ? xq + vao2 : x1 - 1; // rasgou rente ao bloco: só sobra o pedaço de lá
+        T.forma("vg", !pe ? nada : U.faixa(x0 - 12, xe, function (u) { return yv(uq(x0 - 12 + (xe - x0 + 12) * u)); }, 17, 20), "viga"); T.forma("vh", !pd2 ? nada : U.faixa(xd, x1 + 12, function (u) { return yv(uq(xd + (x1 + 12 - xd) * u)); }, 17, 20), "viga");
+        var lasca = function (x, l) { var y = yv(uq(x)) - 8.5, d = "M" + n1(x) + " " + n1(y); [9, 3, 12, 4, 8, 2].forEach(function (c, k) { d += "L" + n1(x + l * c * q) + " " + n1(y + 1.4 + k * 2.9) + "L" + n1(x + l) + " " + n1(y + 2.9 + k * 2.8); }); return d + "Z"; };
+        T.cam("la", (pe ? lasca(xe, 1) : "") + (pd2 ? lasca(xd, -1) : ""), { fill: "#d9a866", stroke: "#2b1a0c", "stroke-width": 0.9 });
+      }
       if (o.top > LIMITE * 0.6 && !o.quebra) { var xr = x0 + (x1 - x0) * ib, lado = o.M[o.ix] > 0 ? 1 : -1; T.cam("tr", "M" + n1(xr) + " " + n1(yv(ib) + 8.5 * lado) + "l3 " + -5 * lado + " -4 " + -3 * lado + " 3 " + -4 * lado, { stroke: "#1a0f06", "stroke-width": 1.8, fill: "none" }); }
-      if (s.nv > 0.02) T.cam("nv", U.faixa(x0 - 10, x1 + 10, function (u) { return yv(u) - 8.5 - 5 * s.nv; }, 11 * s.nv, 24), { fill: "#fbfdff", stroke: "#cdd9e6", "stroke-width": 1 });
+      if (s.nv > 0.02) T.cam("nv", sep ? (ib < 0.06 ? "" : U.faixa(x0 - bn, xq - 14, function (u) { return yv(u * uq(xq - 14)) - 8.5 - 5 * s.nv; }, 11 * s.nv, 14)) + (ib > 0.94 ? "" : U.faixa(xq + 14, x1 + bn, function (u) { return yv(uq(xq + 14) + (1 - uq(xq + 14)) * u) - 8.5 - 5 * s.nv; }, 11 * s.nv, 14)) : U.faixa(x0 - bn, x1 + bn, function (u) { return yv(u) - 8.5 - 5 * s.nv; }, 11 * s.nv, 24), { fill: "#fbfdff", stroke: "#cdd9e6", "stroke-width": 1 });
       // a carga, com quem empurra
       var xc = x0 + (x1 - x0) * s.u, yc = yv(s.u) - 9 - 8 * s.nv, l = 24 + s.P * 0.62, h = l * 0.8; T.img("cg", "carga", xc - l / 2, yc - h, l, h); T.img("ge", "obr-g2", xc - l / 2 - 27, yc - 34 + (anda && !par ? Math.abs(Math.sin(t * 9)) * -2 : 0), 28, 34);
       T.seta("sp", xc, yc - h - 32, xc, yc - h - 3, V.FORCA, 4 + s.P / 7); T.txt("tp", xc + 14, yc - h - 16, o.P + " kN");
@@ -128,16 +135,17 @@
       if (s.nv > 0.3 && !par) pos.jogar({ x: Math.random() * 600, y: -5, n: 1, lx: 80, vy: 45, abre: 0.4, g: 0, vida: 3.4, r: 2.4, cor: "#fff", op: 0.9 });
       T.fim(); pos.passo(dt);
       // o diagrama, na folha
-      T2.ini(); var fy = 208, base = 238, ky = 62 / 100; T2.ret("ff", 20, fy, 560, 106, { class: "pv-folha", rx: 4 });
-      var up = [], pd = ["M" + n1(x0) + " " + base]; for (var i = 0; i <= N; i++) pd.push(n1(x0 + (x1 - x0) * i / N) + " " + n1(base + lim(o.M[i] * ky, -26, 70))); T2.cam("dg", pd.join("L") + "L" + n1(x1) + " " + base + "Z", { fill: o.quebra ? "rgba(198,40,40,.4)" : "rgba(11,111,122,.32)", stroke: o.quebra ? "#c62828" : "#0b6f7a", "stroke-width": 2.4, "stroke-linejoin": "round" });
-      for (i = 1; i < 14; i++) { var j = Math.round(i / 14 * N), xx = x0 + (x1 - x0) * j / N; T2.lin("h" + i, xx, base, xx, base + lim(o.M[j] * ky, -26, 70), "rgba(11,111,122,.4)", 1); }
-      T2.lin("bs", x0, base, x1, base, "#2d1a0c", 2); T2.lin("lm", 26, base + LIMITE * ky, 574, base + LIMITE * ky, "#c62828", 1.4, { "stroke-dasharray": "6 4" }); T2.txt("lt", 572, base + LIMITE * ky - 4, "quebra: 90", { "text-anchor": "end", class: "pv-t pv-mini" });
-      T2.txt("mm", 30, fy + 18, "maior momento", { class: "pv-t pv-mini" }); T2.txt("mv", 30, fy + 40, fmt(o.top, o.top < 100 ? 1 : 0), { class: "pv-t pv-g" + (o.quebra ? " pv-perigo" : "") }); T2.txt("mu", 30, fy + 56, "kN·m", { class: "pv-t pv-mini" });
+      T2.ini(); m.suave(s, "fx", o.e ? 1 : 0, dt); var fy = 208, base = 238 + 24 * s.fx, ky = Math.min(0.62, (308 - base) / Math.max(1, Math.max.apply(null, o.M)), (base - fy - 5) / Math.max(1, -Math.min.apply(null, o.M)), (306 - base) / LIMITE); // a folha se ajusta: nada fica cortado
+      T2.ret("ff", 20, fy, 560, 106, { class: "pv-folha", rx: 4 });
+      var up = [], pd = ["M" + n1(x0) + " " + base]; for (var i = 0; i <= N; i++) pd.push(n1(x0 + (x1 - x0) * i / N) + " " + n1(base + o.M[i] * ky)); T2.cam("dg", pd.join("L") + "L" + n1(x1) + " " + base + "Z", { fill: o.quebra ? "rgba(198,40,40,.4)" : "rgba(11,111,122,.32)", stroke: o.quebra ? "#c62828" : "#0b6f7a", "stroke-width": 2.4, "stroke-linejoin": "round" });
+      for (i = 1; i < 14; i++) { var j = Math.round(i / 14 * N), xx = x0 + (x1 - x0) * j / N; T2.lin("h" + i, xx, base, xx, base + o.M[j] * ky, "rgba(11,111,122,.4)", 1); }
+      T2.lin("bs", x0, base, x1, base, "#2d1a0c", 2); T2.lin("lm", 26, base + LIMITE * ky, 574, base + LIMITE * ky, "#c62828", 1.4, { "stroke-dasharray": "6 4" }); if (o.e) T2.lin("ln", 84, base - LIMITE * ky, 574, base - LIMITE * ky, "#c62828", 1.4, { "stroke-dasharray": "6 4" }); T2.txt("lt", 572, base + LIMITE * ky - 4, "quebra: 90", { "text-anchor": "end", class: "pv-t pv-mini" });
+      T2.txt("mm", 30, fy + 16, "maior", { class: "pv-t pv-mini" }); T2.txt("mn", 30, fy + 27, "momento", { class: "pv-t pv-mini" }); T2.txt("mv", 30, fy + 51, fmt(o.top, o.top < 100 ? 1 : 0), { class: "pv-t pv-g" + (o.quebra ? " pv-perigo" : "") }); T2.txt("mu", 30, fy + 66, "kN·m", { class: "pv-t pv-mini" });
       T2.lin("fio", xc, base - 4, xc, fy, "rgba(199,91,18,.7)", 1.4, { "stroke-dasharray": "3 3" }); T2.fim();
     });
     m.aoMudar(function () {
       var o = conta(); m.placar([["Maior momento", fmt(o.top, 1) + " kN·m"], ["Na carga simples no meio, P × L ÷ 4", fmt(o.P * o.L / 4, 1) + " kN·m"], ["Apoios seguram", fmt(o.RA, 1) + " e " + fmt(o.RB, 1) + " kN"]]);
-      if (o.quebra) m.diz("perigo", "Quebrou onde o desenho é mais fundo: passou de 90 kN·m.");
+      if (o.quebra) m.diz("perigo", "Quebrou onde o desenho mais se afasta da linha: passou de 90 kN·m.");
       else if (o.e) m.diz("ok", "Com as pontas presas, uma parte da dobra vai para as pontas (o desenho sobe ali) e o meio descansa.");
       else if (o.u === 0 || o.u === 1) m.diz("neutro", "Em cima do apoio, a carga não dobra a viga" + (o.q ? ". O que sobrou é só a neve." : "."));
       else if (o.q) m.diz("neutro", "A neve se espalha: o desenho dela é uma curva, não um bico. As duas dobras se somam.");
