@@ -69,7 +69,7 @@
       T2.fim();
     });
     m.aoMudar(function () {
-      var k = quem.valor() + chao.valor(); if (k !== ultimo) { if (ultimo) { s.alto = 66; s.d = 0; s.bateu = false; } ultimo = k; var sp = massa.closest(".sr-slider"); void sp; massa.dispatchEvent(new Event("input", { bubbles: true })); return; }
+      var k = quem.valor() + chao.valor(); if (k !== ultimo) { if (ultimo) { s.alto = 66; s.d = 0; s.bateu = false; } ultimo = k; massa.dispatchEvent(new Event("input", { bubbles: true })); }
       var o = conta(), kPa = o.p * 98.1;
       m.placar([["Força no chão", fmt(o.M * 9.81 / 1000, 2) + " kN"], ["Área que encosta", o.q.A.toLocaleString("pt-BR") + " cm²"], ["Tensão", kPa >= 1000 ? fmt(kPa / 1000, 1) + " MPa" : fmt(kPa, kPa < 10 ? 1 : 0) + " kPa"]]);
       if (o.r > 1) m.diz("perigo", "Afundou: cada cm² recebe " + fmt(o.p, o.p < 10 ? 2 : 0) + " kg, e " + o.c.nome + " aguenta " + fmt(o.c.L, o.c.L < 1 ? 1 : 0) + ".");

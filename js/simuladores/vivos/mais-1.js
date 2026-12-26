@@ -24,7 +24,7 @@
       intro: "Barras de madeira presas por <b>pinos</b>, juntas que deixam girar. Escolha a armação, empurre e veja se ela aguenta. " +
         "Se tombar, ponha barras extras por dentro. Elas podem ser de pau, que puxa e empurra, ou de <b>corda</b>, que só sabe puxar.",
       missao: "trave o quadrado com uma barra só e empurre com força 10.",
-      estrelas: ["trave o hexágono com o menor número de barras", "trave o quadrado só com cordas, empurrando de um lado e do outro"],
+      estrelas: ["trave o hexágono com o menor número de barras e empurre com força 10", "trave o quadrado só com cordas, com força 10 de um lado e do outro"],
       nota: "O movimento é calculado de verdade, pino por pino e barra por barra. O que é <b>deste modelo</b>: os pinos têm um pouco de atrito, por isso um empurrão fraco só entorta em vez de derrubar, e a força vai de 0 a 10 sem unidade.",
     });
     var forma = m.escolha({ id: "sr13-forma", nome: "Armação", valor: "quadrado", opcoes: [["triangulo", "Triângulo"], ["quadrado", "Quadrado"], ["casa", "Casinha"], ["hexagono", "Hexágono"]] });
