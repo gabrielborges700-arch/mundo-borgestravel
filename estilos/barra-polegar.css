@@ -1,0 +1,81 @@
+/* barra-polegar.css — par do js/ambiente/barra-polegar.js (só no celular) */
+.bp-barra, .bp-gaveta-fundo { display: none; }
+@media (max-width: 767.98px) {
+  .bp-ativa { --bp-altura: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  .bp-ativa body { padding-bottom: var(--bp-altura); }
+  .bp-barra {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 44; display: grid; grid-template-columns: 1fr 1fr 1.15fr 1fr 1fr; align-items: end;
+    height: var(--bp-altura); padding: 0 0.35rem env(safe-area-inset-bottom, 0px);
+    background: linear-gradient(180deg, rgba(58, 36, 18, 0.35), rgba(15, 8, 3, 0.7)), url("../imagens/mesa-madeira.webp") center / 520px #2b1a0d;
+    border-top: 1px solid rgba(214, 175, 92, 0.75); box-shadow: 0 -10px 24px rgba(10, 5, 2, 0.45), inset 0 1px 0 rgba(255, 233, 178, 0.18);
+    transition: transform 0.28s cubic-bezier(0.3, 0.7, 0.3, 1), visibility 0.28s;
+  }
+  .bp-item {
+    height: 61px; padding: 0; border: 0; background: none; color: #f0deb4; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.12rem; font: 600 0.68rem/1 var(--font-display, "Cinzel", serif); letter-spacing: 0.03em;
+  }
+  .bp-icone { display: grid; place-items: center; height: 1.75rem; font-size: 1.45rem; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6)); transition: transform 0.16s ease; }
+  .bp-icone :is(svg, img) { width: 1.7rem; height: 1.7rem; }
+  .bp-item:active .bp-icone { transform: scale(0.88); }
+  .bp-item:focus-visible { outline: 2px solid #ffd873; outline-offset: -4px; border-radius: 12px; }
+  /* Continuar: a moeda de ouro que sai da barra */
+  .bp-continuar { justify-content: flex-end; padding-bottom: 0.5rem; gap: 0.28rem; color: #ffe3a0; }
+  .bp-continuar .bp-icone {
+    width: 56px; height: 56px; margin-top: -26px; border-radius: 50%; color: #3b2208;
+    background: radial-gradient(circle at 36% 28%, #fff3c4, #f0c65d 42%, #b57e22 82%, #8a5a14); border: 2px solid #2b1a0d;
+    box-shadow: 0 0 0 1.5px #d6af5c, 0 6px 14px rgba(0, 0, 0, 0.55), inset 0 -3px 6px rgba(92, 52, 8, 0.5), inset 0 2px 3px rgba(255, 255, 255, 0.7); filter: none;
+  }
+  .bp-continuar .bp-icone svg { width: 1.55rem; height: 1.55rem; fill: currentColor; transform: translateX(1px); }
+  /* com uma janela aberta, ou a visita guiada, a barra sai do caminho */
+  body:is(:has(> * [aria-modal="true"]), :has(> [aria-modal="true"]), :has(> [id^="modal-"][id$="-overlay"]), :has(.gm-balao), .tl-aberta, .of-aberta, .du-aberta) .bp-barra { transform: translateY(130%); visibility: hidden; }
+  body:has(> .bp-gaveta-fundo) .bp-barra { transform: none !important; visibility: visible !important; }
+  /* o que a barra já oferece deixa de flutuar por cima da página */
+  .bp-ativa #oraculo-container { pointer-events: none; }
+  .bp-ativa #oraculo-container > * { pointer-events: auto; }
+  .bp-ativa body:not(:has([aria-modal="true"]:not(.bp-gaveta))) #oraculo-container > .avatar-mago { opacity: 0; pointer-events: none; }
+  .bp-ativa #botao-topo { display: none !important; }
+  .bp-ativa .hud-acoes .btn-gotico { display: none; }
+  .bp-ativa .hud-acoes .btn-gotico:last-child { display: inline-flex; }
+  .bp-ativa #pilha-toasts { bottom: calc(var(--bp-altura) + 30px); }
+  .bp-ativa .vida-mago-dica { bottom: calc(var(--bp-altura) + 14px) !important; }
+  /* a gaveta dos jogos */
+  .bp-gaveta-fundo { display: flex; align-items: flex-end; position: fixed; inset: 0 0 var(--bp-altura, 0px); z-index: 43; background: rgba(12, 6, 2, 0); transition: background 0.25s ease; overflow: hidden; }
+  .bp-gaveta-fundo.bp-visivel { background: rgba(12, 6, 2, 0.62); }
+  .bp-gaveta {
+    width: 100%; max-height: 88%; overflow-y: auto; overscroll-behavior: contain; padding: 0.5rem 0.9rem 1.6rem; color: #fdf3d8; border-radius: 20px 20px 0 0;
+    background: linear-gradient(180deg, rgba(62, 38, 19, 0.55), rgba(20, 11, 5, 0.85)), url("../imagens/mesa-madeira.webp") center / 620px #2b1a0d;
+    border: 1px solid rgba(214, 175, 92, 0.75); border-bottom: 0; box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.5);
+    transform: translateY(102%); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  .bp-visivel .bp-gaveta { transform: none; }
+  .bp-puxador { display: block; width: 44px; height: 4px; margin: 0 auto 0.5rem; border-radius: 4px; background: rgba(240, 222, 180, 0.45); }
+  .bp-titulo { margin: 0 0 0.7rem; text-align: center; font-size: 1.12rem; color: #ffd873; }
+  .bp-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+  .bp-jogo {
+    position: relative; min-height: 118px; padding: 0; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; overflow: hidden; cursor: pointer;
+    border-radius: 14px; border: 1px solid rgba(214, 175, 92, 0.7); background: #3a2412; color: #fdf3d8; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  }
+  .bp-jogo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bp-jogo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 10, 4, 0) 30%, rgba(20, 10, 4, 0.55) 60%, rgba(20, 10, 4, 0.92)); }
+  .bp-jogo > :is(strong, small) { position: relative; z-index: 1; padding: 0 0.6rem; text-shadow: 0 1px 2px #1a0d04; }
+  .bp-jogo strong { font-size: 0.92rem; line-height: 1.15; padding-bottom: 0.5rem; }
+  .bp-jogo strong:has(+ small) { padding-bottom: 0.1rem; }
+  .bp-jogo small { font: 500 0.78rem/1.2 var(--font-body, "Alegreya", serif); color: #f0deb4; padding-bottom: 0.5rem; }
+  .bp-trancado > img { filter: grayscale(0.85) brightness(0.6); }
+  .bp-trancado { border-color: rgba(214, 175, 92, 0.35); }
+  .bp-jogo:active { transform: scale(0.98); }
+  .bp-jogo:focus-visible, .bp-fechar:focus-visible { outline: 3px solid #ffd873; outline-offset: 2px; }
+  .bp-fechar { display: block; margin: 0.9rem auto 0; min-height: 44px; padding: 0 1.6rem; border-radius: 999px; border: 1px solid rgba(214, 175, 92, 0.7); background: rgba(20, 10, 4, 0.55); color: #f6e6c4; font: 600 0.9rem var(--font-display, "Cinzel", serif); }
+  /* a galeria começa curta */
+  .bp-ativa .bp-guardado { display: none !important; }
+  .bp-ver-selos { display: block; margin: 1rem auto 0; min-height: 44px; padding: 0 1.3rem; border-radius: 999px; border: 1px solid rgba(214, 175, 92, 0.75); background: rgba(20, 10, 4, 0.45); color: #ffe3a0; font: 600 0.86rem var(--font-display, "Cinzel", serif); }
+}
+html:not(.bp-ativa) .bp-ver-selos { display: none; }
+@media print { .bp-barra, .bp-gaveta-fundo { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .bp-barra, .bp-gaveta, .bp-gaveta-fundo { transition: none; } }
+@media (max-width: 767.98px) {
+  /* quem já joga vê uma capa mais baixa: o mapa chega antes */
+  .bp-veterano body.palco-ativo.pt-capa .hero-principal, .bp-veterano body.palco-ativo.pt-capa .hero-principal.hero-compacto { padding: 0.85rem 0.9rem 0.8rem; }
+  .bp-veterano .pt-capa .hero-titulo, .bp-veterano body.pt-capa .hero-titulo { margin-bottom: 74px; }
+  .bp-veterano body.pt-capa .hero-titulo-linha1 { font-size: clamp(1.45rem, 7vw, 2rem) !important; }
+}

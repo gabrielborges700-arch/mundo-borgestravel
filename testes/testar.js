@@ -46,7 +46,7 @@ function servidor() {
 }
 
 const TAMANHOS = [["computador", { width: 1440, height: 900 }], ["tablet", { width: 820, height: 1180 }], ["celular", { width: 390, height: 844 }]];
-const PARTES = ["trilha", "oficina", "duelo", "voo", "abertura"];
+const PARTES = ["trilha", "oficina", "duelo", "voo", "abertura", "polegar"];
 // TAM=celular roda só um tamanho de tela
 if (process.env.TAM) TAMANHOS.splice(0, 3, ...TAMANHOS.filter((t) => t[0] === process.env.TAM));
 const falhas = [];
