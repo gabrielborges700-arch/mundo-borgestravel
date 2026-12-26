@@ -551,6 +551,8 @@
 
     painel.innerHTML = htmlDaMesa(obra, bloco, cfg);
 
+    if (window.obrasMesa) window.obrasMesa.arrumar(painel); // mesa em tela grande (obras-mesa.js)
+
     var cena = painel.querySelector("#ob-cena");
     var estrutura = painel.querySelector("#ob-estrutura");
     var legenda = painel.querySelector("#ob-legenda");

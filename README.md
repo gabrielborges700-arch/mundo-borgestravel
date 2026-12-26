@@ -137,6 +137,7 @@ Grimório) ao `runasCalculo.registrar` e precisa carregar **antes** do
 | a foto do experimento de cada runa, no livro e na lista | `ambiente/capas-runas.js` (visual em `estilos/capas-runas.css`; fotos em `imagens/capas/`) |
 | a frase embaixo de cada foto | `dados/capas-runas.js` |
 | o simulador da runa em tela grande (desenho sempre à vista) | `leitura/laboratorio.js` (visual em `estilos/laboratorio.css`) |
+| a Mesa de Projeto em tela grande (desenho e botão de erguer sempre à vista, laudo no lugar das escolhas) | `desafios/obras-mesa.js` (visual em `estilos/obras-mesa.css`) |
 | o kit comum: salvar, "menos movimento", avisos, montar HTML/SVG, números e datas | `nucleo/base.js` |
 
 ### Expansões do Reino — pasta `js/expansoes/`
