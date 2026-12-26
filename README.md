@@ -48,6 +48,7 @@ linha que você quer mudar.
 | cadeados nas provas ainda fechadas | `desafios/cadeados.js` |
 | vilões do Julgamento Supremo | `desafios/chefoes.js` |
 | Julgamento em forma de duelo: arena, golpes, corações e escudos (as figuras ficam em `imagens/duelo/`) | `desafios/duelo.js` e `estilos/duelo.css` |
+| a frase que explica cada resposta no duelo | `dados/duelo-porques.js` |
 | o porquê de cada resposta do Julgamento e a runa para reler | `dados/duelo-porques.js` |
 | Mesa de Projeto (o motor das obras) | `desafios/obras.js` |
 | Código do Aprendiz (levar o progresso para outro aparelho) | `desafios/codigo-aprendiz.js` |
@@ -112,6 +113,10 @@ Grimório) ao `runasCalculo.registrar` e precisa carregar **antes** do
 | placas que se abrem, peão e névoa | `mapa-jogo.js` |
 | brilho do selo e caminhos vivos | `acabamento.js` |
 | a gaveta do reino e os sons da interface | `gaveta.js` |
+| o reino por dentro: a cena em 3D com uma pedra para cada runa, o herói que anda e o botão "Ver em lista" | `trilha-reino.js` (visual em `estilos/trilha-reino.css`; fotos em `imagens/trilhas/`) |
+| onde fica cada pedra da trilha | `dados/trilhas-dos-reinos.js` |
+| a câmera que voa do mapa até o reino, e volta | `voo.js` (visual em `estilos/voo.css`) |
+| o mapa à noite: luar, janelas acesas e o medalhão que troca o dia pela noite | `mapa-noite.js` (visual em `estilos/mapa-noite.css`; fotos em `imagens/mapa/`) |
 
 ### Ambiente — pastas `js/ambiente/` e `js/nucleo/`
 
@@ -126,6 +131,10 @@ Grimório) ao `runasCalculo.registrar` e precisa carregar **antes** do
 | a hora do reino (amanhecer, dia, noite) | `ambiente/relogio.js` |
 | o clima do dia | `ambiente/clima.js` |
 | o pergaminho do Arauto (o recado do dia) | `ambiente/arauto.js` |
+| a barra de baixo do celular (Mapa, Jogos, Continuar, Diário, Mago) e a gaveta de jogos | `ambiente/barra-polegar.js` (visual em `estilos/barra-polegar.css`) |
+| a profundidade da abertura, que acompanha o mouse ou o celular | `ambiente/abertura-viva.js` (visual em `estilos/abertura-viva.css`) |
+| a foto do experimento de cada runa, no livro e na lista | `ambiente/capas-runas.js` (visual em `estilos/capas-runas.css`; fotos em `imagens/capas/`) |
+| a frase embaixo de cada foto | `dados/capas-runas.js` |
 | o kit comum: salvar, "menos movimento", avisos, montar HTML/SVG, números e datas | `nucleo/base.js` |
 
 ### Expansões do Reino — pasta `js/expansoes/`
@@ -140,6 +149,12 @@ cada expansão. Nenhuma delas tranca o jogo principal.
 | os 4 casos da Guilda e os 8 capítulos do Manual do Perito | `dados/guilda-casos.js` |
 | A Torre das Eras: lista de andares, vitral, missões e as 3 simulações (corrente, onda, tanque) | `expansoes/torre-eras.js` (visual em `estilos/torre-eras.css`) |
 | os 8 andares da Torre (cards, missões, relíquias) e os números das simulações | `dados/torre-eras-dados.js` |
+| Oficina das Pontes: o jogo de montar treliça, o dinheiro, as estrelas e a ponte que quebra | `expansoes/oficina-pontes.js` (visual em `estilos/oficina-pontes.css`; cenários em `imagens/oficina/`) |
+| a conta da treliça (força em cada barra, esmagar, esticar e flambar) | `expansoes/oficina-conta.js` |
+| o desenho da ponte, dos carros e das forças (vermelho puxa, azul empurra) | `expansoes/oficina-desenho.js` |
+| os 12 desafios da Oficina: vão, carga, moedas e dicas | `dados/oficina-niveis.js` |
+| o Treino do Dia: cinco perguntas, pontos e datas de revisão (1, 3, 7, 14 e 30 dias) | `expansoes/treino.js` (visual em `estilos/treino.css`) |
+| as figuras e as contas das perguntas do Treino | `dados/treino-figuras.js` |
 
 Os scripts carregam depois dos reinos e antes do `palco.js`. Tirar as
 linhas de `js/expansoes/` e `estilos/expansoes.css` do `index.html`
@@ -240,6 +255,9 @@ dar um apelido curto, como já se faz: `var el = criarSVG;`.
 | `borgestravel_termometro` | respostas do "Entendeu?" | `leitura/termometro.js` |
 | `borgestravel_guilda` | melhores estrelas de cada caso da Guilda e os capítulos do Manual já abertos | `expansoes/guilda.js` |
 | `borgestravel_torre_eras` | andares vencidos e cards lidos da Torre | `expansoes/torre-eras.js` |
+| `borgestravel_oficina` | pontes montadas, estrelas e gasto de cada desafio da Oficina | `expansoes/oficina-pontes.js` |
+| `borgestravel_treino` | o treino de hoje e quando cada assunto volta | `expansoes/treino.js` |
+| `borgestravel_vista_reino` | se o reino abre como trilha ou como lista | `mapa/trilha-reino.js` |
 | outras (`_som`, `_horizonte`, `_glossario`, `_bau`, `_leitura_facil`...) | preferências e lembretes pequenos | o arquivo do recurso |
 
 O Código do Aprendiz (`desafios/codigo-aprendiz.js`) junta todas elas num

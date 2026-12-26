@@ -111,6 +111,7 @@
     div.className = "pt-faixa pt-faixa-livro";
     div.setAttribute("aria-hidden", "true");
     div.innerHTML = C.reino(m[1], parseInt(m[2], 10) - 1);
+    if (window.capasRunas) capasRunas.noLivro(div, m[0]); // a foto do experimento da runa, por cima da paisagem
     painel.classList.add("pt-livro");
     painel.insertBefore(div, painel.firstChild);
   }

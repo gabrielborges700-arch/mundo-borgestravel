@@ -1,0 +1,23 @@
+/* capas-runas.css — a foto do experimento de cada runa, no livro e nas cartas da lista
+   (js/ambiente/capas-runas.js). Tirar o <link> volta à paisagem do reino no livro. */
+#modal-overlay .pt-faixa-livro .cr-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; opacity: 0; transition: opacity 0.45s ease; }
+#modal-overlay .pt-faixa-livro.cr-pronta .cr-foto { opacity: 1; }
+#modal-overlay .pt-faixa-livro.cr-pronta > svg { visibility: hidden; }
+#modal-overlay > .pt-livro:not([data-pagina="simulador"]) .pt-faixa-livro { height: auto; aspect-ratio: 1280 / 262; max-height: 26vh; }
+#modal-overlay .cr-legenda { margin: -0.35rem 0 0.8rem; font-size: 0.95rem; line-height: 1.35; font-style: italic; color: #6b4a22; text-wrap: balance; }
+#modal-overlay > .pt-livro[data-pagina="simulador"] .cr-legenda { display: none; }
+@media (max-width: 600px) {
+  #modal-overlay > .pt-livro:not([data-pagina="simulador"]) .pt-faixa-livro { aspect-ratio: 1280 / 400; }
+  #modal-overlay .pt-faixa-livro .cr-foto { object-position: var(--cr-foco, 50%) 60%; }
+}
+@media (max-height: 520px) { #modal-overlay > .pt-livro .pt-faixa-livro.pt-faixa-livro { height: 60px; aspect-ratio: auto; } }
+
+/* as cartas da lista */
+.lista-runas .espada-card.cr-carta { flex-wrap: wrap; }
+.cr-mini { flex: 0 0 100%; aspect-ratio: 480 / 105; border-radius: 6px; overflow: hidden; background: #3a2616; box-shadow: 0 0 0 1px rgba(120, 82, 34, 0.55), 0 2px 5px rgba(43, 22, 8, 0.28); }
+.cr-mini .cr-foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) {
+  .cr-mini .cr-foto { transition: transform 0.5s ease; }
+  .espada-card:hover .cr-mini .cr-foto { transform: scale(1.05); }
+}
+@media print { .cr-mini, .cr-legenda { display: none; } }
