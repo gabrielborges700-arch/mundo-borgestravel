@@ -1,0 +1,54 @@
+/* provas-vivas.css — a cena do Sprint Rúnico e da Torre do Desafio Infinito (par do js/expansoes/provas-vivas.js) */
+.painel-leitura.pv-jogando { max-width: min(1080px, 96vw); max-height: 94vh; max-height: 94dvh; padding: 0; overflow-y: auto; overflow-x: hidden; }
+.pv-jogando > :is(h2, p, .divisor-rune, .pt-faixa) { display: none !important; }
+.pv-jogando > .js-botao-fechar { z-index: 5; }
+.pv-jogando > :is(#area-sprint, #area-torre) { min-height: 0 !important; }
+.pv-cena { position: relative; overflow: hidden; background: #8fb4cf; }
+.pv-cena canvas { display: block; width: 100%; height: 100%; font-family: var(--font-body); }
+.pv-sprint .pv-cena { height: clamp(210px, 42vh, 400px); }
+.pv-hud { position: absolute; left: 0.75rem; top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap; max-width: calc(100% - 5.5rem); }
+.pv-hud > span { background: rgba(36, 20, 10, 0.86); color: #fdf3d8 !important; border: 1px solid rgba(214, 175, 92, 0.75); border-radius: 999px; padding: 0.3rem 0.8rem; font-weight: 700; font-size: var(--letra-md); white-space: nowrap; }
+.pv-hud > .pv-fim { background: #8f2626; }
+.pv-hud > .pv-pausa { opacity: 0.6; }
+.pv-fala { position: absolute; left: 50%; bottom: 0.75rem; transform: translate(-50%, 8px); width: max-content; max-width: calc(100% - 1.5rem); margin: 0; padding: 0.4rem 0.9rem; border-radius: 10px; background: rgba(36, 20, 10, 0.88); color: #fdf3d8 !important; font-size: var(--letra-md); line-height: 1.3; text-align: center; opacity: 0; transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
+.pv-fala.pv-visivel { opacity: 1; transform: translate(-50%, 0); }
+.pv-mesa { padding: 1rem 1.5rem 1.4rem; }
+.pv-mesa .js-enunciado { font-size: var(--letra-xl); line-height: 1.3; margin: 0 0 0.7rem; }
+.pv-mesa .js-escolha-pergunta { min-height: 46px; }
+@media (min-width: 900px) { .pv-sprint .js-coluna-opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); } }
+.pv-errada, .pv-certa { margin: 0 0 0.45rem; padding: 0.5rem 0.8rem 0.5rem 2.2rem; border-radius: 8px; position: relative; line-height: 1.35; }
+.pv-errada { background: rgba(143, 38, 38, 0.12); color: #6d1a1a; }
+.pv-certa { background: rgba(56, 104, 48, 0.18); color: #234a1c; font-weight: 700; }
+.pv-errada::before, .pv-certa::before { position: absolute; left: 0.8rem; content: "✕"; display: inline-block; font-weight: 700; }
+.pv-certa::before { content: "✓"; }
+.pv-porque { margin: 0.6rem 0 0.8rem; line-height: 1.5; }
+.pv-acerto { margin: 0 0 0.8rem; padding: 0.5rem 0.8rem; border-left: 4px solid #4c7a3c; background: rgba(56, 104, 48, 0.12); line-height: 1.4; font-size: var(--letra-md); }
+.pv-seguir { display: block; width: 100%; min-height: 48px; }
+.pv-reler { margin-top: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: center; }
+.pv-reler p { margin: 0; flex-basis: 100%; text-align: center; font-weight: 700; }
+.pv-reler button { min-height: 44px; }
+.pv-torre .pv-cena { height: clamp(220px, 38vh, 330px); }
+@media (min-width: 800px) {
+  .pv-torre > #area-torre { display: grid; grid-template-columns: minmax(360px, 44%) 1fr; height: min(680px, 94vh); height: min(680px, 94dvh); }
+  .pv-torre .pv-cena { height: 100%; }
+  .pv-torre .pv-mesa { padding: 3.6rem 1.8rem 1.4rem; overflow-y: auto; }
+}
+@media (max-width: 767px) {
+  #modal-sprint-overlay:has(.pv-jogando), #modal-torre-overlay:has(.pv-jogando) { padding: 0; align-items: stretch; }
+  .painel-leitura.pv-jogando { max-width: none; width: 100%; max-height: none; height: 100vh; height: 100dvh; border-radius: 0; }
+  .pv-mesa { padding: 0.8rem 1rem 1.2rem; }
+  .pv-mesa .js-enunciado { font-size: 1.08rem; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #modal-sprint-overlay:has(.pv-jogando), #modal-torre-overlay:has(.pv-jogando) { padding: 0; align-items: stretch; }
+  .painel-leitura.pv-jogando { max-width: none; width: 100%; max-height: none; height: 100vh; height: 100dvh; border-radius: 0; overflow: hidden; }
+  .pv-jogando > :is(#area-sprint, #area-torre) { display: grid; grid-template-columns: 46% 1fr; height: 100vh; height: 100dvh; }
+  .pv-jogando .pv-cena { height: 100%; min-height: 0; }
+  .pv-jogando .pv-mesa { overflow-y: auto; padding-top: 3rem; }
+  .pv-sprint .js-coluna-opcoes { display: flex !important; }
+  .pv-jogando .pv-mesa .js-enunciado { font-size: 1.05rem; }
+}
+html.ex-menos-movimento .pv-fala { transition: none; }
+@media (prefers-reduced-motion: reduce) { .pv-fala { transition: none; } }
+.pv-mesa .rs-medalha { width: clamp(70px, 15vh, 120px) !important; margin-inline: auto; }
+.pv-mesa .rs-medalha svg { width: 100%; height: auto; }

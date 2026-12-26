@@ -164,6 +164,7 @@ cada expansão. Nenhuma delas tranca o jogo principal.
 | os 12 desafios de ponte e os 6 de torre da Oficina: medidas, carga, vento, moedas e dicas | `dados/oficina-niveis.js` |
 | o Treino do Dia: cinco perguntas, pontos e datas de revisão (1, 3, 7, 14 e 30 dias) | `expansoes/treino.js` (visual em `estilos/treino.css`) |
 | as figuras e as contas das perguntas do Treino | `dados/treino-figuras.js` |
+| o Sprint Rúnico e a Torre do Desafio em cena (ponte que cresce, torre que sobe e tomba, resposta certa com o porquê) | `expansoes/provas-vivas.js` (visual em `estilos/provas-vivas.css`; prêmio e recorde seguem no `nucleo/jogo-4-sprint-torre.js`) |
 
 Os scripts carregam depois dos reinos e antes do `palco.js`. Tirar as
 linhas de `js/expansoes/` e `estilos/expansoes.css` do `index.html`
