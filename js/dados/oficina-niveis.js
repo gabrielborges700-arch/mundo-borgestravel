@@ -33,7 +33,7 @@ var OFICINA_NIVEIS = [
     licao: "As barras inclinadas empurram para fora e o piso segura as pontas, puxado. Quem trabalha assim se chama tirante.", runa: "3.2",
     orcamento: 170, prata: 120, ouro: 95, gabarito: "0,0 3,1 m; 2,0 3,1 m", espelho: true },
   { id: 3, vao: 8, alto: 3, baixo: 0, fundo: 2.8, carga: "pedra", materiais: ["madeira"],
-    nome: "Puxa e empurra", missao: "Pedra pesa mais do que feno. Repare nas cores: azul está puxada, vermelha está empurrada.",
+    nome: "Puxa e empurra", missao: "Pedra pesa mais do que feno. Repare nas cores: vermelha está puxada, azul está empurrada.",
     dica: "Repita o triângulo: pontos no alto a cada 2 m, ligados entre si e ao piso.",
     licao: "Numa ponte apoiada nas duas pontas, a parte de cima é empurrada e a de baixo é puxada. É a mesma flexão da régua, separada em barras.", runa: "2.1",
     orcamento: 280, prata: 215, ouro: 165, gabarito: "0,0 2,1 m; 2,1 4,1 m; 2,0 2,1 m; 2,1 4,0 m; 4,0 4,1 m", espelho: true },

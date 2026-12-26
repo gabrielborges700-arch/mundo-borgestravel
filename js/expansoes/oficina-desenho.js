@@ -136,7 +136,7 @@
   function tinta(ctx, comp, g, cor) {
     if (!cor) return;
     var f = Math.min(1, Math.abs(cor));
-    ctx.fillStyle = "rgba(" + (cor > 0 ? AZUL : VERMELHO) + "," + ((cor > 0 ? 0.34 : 0.22) + 0.5 * f).toFixed(2) + ")";
+    ctx.fillStyle = "rgba(" + (cor > 0 ? VERMELHO : AZUL) + "," + ((cor > 0 ? 0.32 : 0.34) + 0.5 * f).toFixed(2) + ")";
     ctx.fillRect(0, -g / 2, comp, g);
   }
   // puxada: setas para fora (‹ ›); empurrada: setas para dentro (› ‹). Serve a quem não separa as cores

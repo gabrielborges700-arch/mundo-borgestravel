@@ -3,8 +3,8 @@
  *
  * Um jogo de montar treliças: a pessoa liga os pontos com barras, toca em
  * "Testar" e a carroça atravessa. As forças vêm da conta de verdade
- * (oficina-conta.js); as cores mostram quem puxa (azul) e quem é empurrada
- * (vermelho); a barra que passa do limite parte.
+ * (oficina-conta.js); as cores são as do resto do site: quem é puxada (vermelho) e quem é empurrada
+ * (azul); a barra que passa do limite parte.
  *
  * Partes deste arquivo:
  *   1. progresso guardado          4. o teste (carroça, quebra, queda)

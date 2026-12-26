@@ -129,7 +129,7 @@ body.of-aberta .som-controles, body.of-aberta #oraculo-container, body.of-aberta
 .of-tabela { overflow-x: auto; }
 .of-tabela table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
 .of-tabela th, .of-tabela td { padding: 0.28rem 0.4rem; text-align: left; border-bottom: 1px solid rgba(120, 84, 34, 0.2); white-space: nowrap; }
-.of-puxa { color: #1a4f9c; } .of-empurra { color: #a8281a; } .of-pior td { background: rgba(255, 206, 90, 0.35); font-weight: 700; }
+.of-puxa { color: #a8281a; } .of-empurra { color: #1a4f9c; } .of-pior td { background: rgba(255, 206, 90, 0.35); font-weight: 700; }
 
 /* ---------- celular e telas baixas ---------- */
 @media (max-width: 820px) {
