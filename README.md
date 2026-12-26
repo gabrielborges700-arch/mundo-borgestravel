@@ -149,6 +149,7 @@ cada expansão. Nenhuma delas tranca o jogo principal.
 |---|---|
 | a seção, os portais, a janela comum, o card de leitura e o XP das expansões | `expansoes/expansoes.js` (visual em `estilos/expansoes.css`) |
 | A Guilda dos Peritos: Casa da Guilda, dossiê com croqui e pistas, laudo, Tribunal, veredito e estrelas | `expansoes/guilda.js` (visual em `estilos/guilda.css`) |
+| A perícia de campo: o lugar de cada caso em tela cheia, com a lupa que acha as pistas e a foto de perto de cada uma ("Ver as pistas em lista" abre a investigação de sempre) | `expansoes/pericia-campo.js` (visual em `estilos/pericia-campo.css`; fotos em `imagens/pericia/`); tirar as duas linhas do `index.html` devolve a lista |
 | os 4 casos da Guilda e os 8 capítulos do Manual do Perito | `dados/guilda-casos.js` |
 | A Torre das Eras: lista de andares, vitral, missões e as 3 simulações (corrente, onda, tanque) | `expansoes/torre-eras.js` (visual em `estilos/torre-eras.css`) |
 | os 8 andares da Torre (cards, missões, relíquias) e os números das simulações | `dados/torre-eras-dados.js` |

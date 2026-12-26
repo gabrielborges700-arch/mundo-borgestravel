@@ -1,0 +1,118 @@
+/* =====================================================================
+   pericia-campo.css — PERÍCIA DE CAMPO (js/expansoes/pericia-campo.js)
+   A cena da obra em tela cheia, a lupa de latão, a bolsa de pistas e a
+   foto de perto. Também o cartão de entrada no dossiê da Guilda.
+   ===================================================================== */
+.pcm-lugar { position: fixed; inset: 0; z-index: 72; background: #0d0906; color: #fdf3d8; overflow: clip; font-family: var(--font-body); animation: pcm-entra .5s ease both; }
+@keyframes pcm-entra { from { opacity: 0; } }
+html.pcm-aberta, html.pcm-aberta body { overflow: hidden; }
+.pcm-carregando { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #e6cf95; font-style: italic; pointer-events: none; }
+.pcm-pronta .pcm-carregando { display: none; }
+
+/* ---------- a cena e a lupa ---------- */
+.pcm-cena { position: absolute; inset: 0; overflow: clip; cursor: none; touch-action: none; user-select: none; -webkit-user-select: none; opacity: 0; transition: opacity .7s; outline: none; }
+.pcm-pronta .pcm-cena { opacity: 1; }
+.pcm-foto, .pcm-pontos { position: absolute; left: 0; top: 0; will-change: transform; }
+.pcm-fundo { display: block; width: 100%; height: 100%; filter: brightness(.7) saturate(.86); -webkit-user-drag: none; }
+.pcm-cena::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(8,5,3,.62), transparent 17%, transparent 74%, rgba(8,5,3,.72)); }
+.pcm-lupa { position: absolute; left: 0; top: 0; width: calc(var(--pcm-raio) * 2); height: calc(var(--pcm-raio) * 2); z-index: 2; pointer-events: none; will-change: transform; }
+.pcm-vidro { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #1a120b; box-shadow: inset 0 0 0 2px rgba(0,0,0,.5); }
+.pcm-vidro img { position: absolute; left: 0; top: 0; max-width: none; will-change: transform; }
+.pcm-vidro::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 24%, rgba(255,255,255,.28), transparent 26%), radial-gradient(circle, transparent 62%, rgba(20,10,4,.42)); }
+.pcm-aro { position: absolute; inset: -9px; border-radius: 50%; padding: 11px; background: conic-gradient(from 210deg, #6b4617, #f3d489, #a87528, #ffe9ae, #7b521c, #d7a94f, #5a3a12, #e8c677, #6b4617); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); filter: drop-shadow(0 8px 14px rgba(0,0,0,.6)); transition: filter .25s; }
+.pcm-cabo { position: absolute; left: 50%; top: 50%; width: calc(var(--pcm-raio) * .24); height: calc(var(--pcm-raio) * 1.05); margin-left: calc(var(--pcm-raio) * -.12); transform-origin: 50% 0; transform: rotate(-38deg) translateY(calc(var(--pcm-raio) * 1.02)); border-radius: 0 0 14px 14px / 0 0 22px 22px; background: linear-gradient(90deg, #2c170b, #7d4b26 34%, #a5683a 48%, #5a3218 78%, #22110a); box-shadow: 0 10px 18px rgba(0,0,0,.5); }
+.pcm-cabo::before { content: ""; position: absolute; left: -8%; right: -8%; top: 0; height: 17%; border-radius: 3px; background: linear-gradient(90deg, #6b4617, #f3d489 45%, #7b521c); }
+.pcm-em-cima .pcm-aro { filter: drop-shadow(0 0 16px rgba(255,216,115,.95)) drop-shadow(0 8px 14px rgba(0,0,0,.6)); }
+.pcm-ponto { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; background: none; opacity: 0; pointer-events: none; }
+.pcm-brilhos i { position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, rgba(255,246,214,.95) 0 6%, rgba(255,216,115,.6) 14%, rgba(255,200,90,.18) 42%, transparent 68%); }
+.pcm-brilhos .pcm-cintila { animation: pcm-cintila 1.9s ease-out; }
+@keyframes pcm-cintila { 0% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; transform: scale(1); } 55% { opacity: .55; transform: scale(.8); } 75% { opacity: .9; transform: scale(1.05); } 100% { opacity: 0; transform: scale(1.3); } }
+
+/* ---------- em volta ---------- */
+.pcm-topo { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 1rem; padding: calc(.7rem + env(safe-area-inset-top)) 1rem .7rem; pointer-events: none; z-index: 3; }
+.pcm-topo > * { pointer-events: auto; }
+.pcm-lugar .btn-gotico { font-size: .86rem; padding: .5rem .95rem; min-height: 44px; margin: 0; }
+.pcm-nome { flex: 1; text-align: center; font-size: 1.35rem; color: #ffe9ae; text-shadow: 0 2px 8px #000; }
+.pcm-horas { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; font-weight: bold; text-shadow: 0 1px 5px #000; min-width: 6.2rem; }
+.pcm-horas-barra { display: flex; gap: 4px; }
+.pcm-horas-barra i { width: 13px; height: 9px; border-radius: 3px; border: 1px solid rgba(214,175,92,.85); background: rgba(10,6,3,.6); transition: background .4s; }
+.pcm-horas-barra .pcm-hora-cheia { background: linear-gradient(180deg, #ffe9a8, #d19a35); }
+.pcm-aviso { position: absolute; left: 50%; bottom: 6.6rem; transform: translateX(-50%); z-index: 3; margin: 0; padding: .5rem 1.05rem; width: max-content; max-width: min(92vw, 640px); border-radius: 999px; background: rgba(24,14,8,.82); border: 1px solid rgba(214,175,92,.5); text-align: center; font-size: .95rem; line-height: 1.35; pointer-events: none; }
+.pcm-embaixo .pcm-aviso { bottom: auto; top: 4.6rem; }
+.pcm-embaixo .pcm-cartao { bottom: auto; top: 4.8rem; }
+.pcm-aviso-forte { border-color: #ffd873; color: #ffefc4; border-radius: 18px; }
+.pcm-base { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 1rem calc(.8rem + env(safe-area-inset-bottom)); pointer-events: none; }
+.pcm-base > * { pointer-events: auto; }
+.pcm-bolsa { display: flex; gap: .55rem; list-style: none; margin: 0; padding: 0; }
+.pcm-vaga { position: relative; width: 74px; height: 60px; padding: 0; border-radius: 10px; border: 2px solid rgba(214,175,92,.45); background: rgba(24,14,8,.78); color: #cdb27c; font-size: 1.45rem; overflow: hidden; display: grid; place-items: center; }
+.pcm-vaga:disabled { cursor: default; }
+.pcm-vaga:not(:disabled) { cursor: pointer; }
+.pcm-vaga-achada { border-color: #ffd873; border-style: dashed; color: #fff3cf; }
+.pcm-vaga-vista { border-color: #ffd873; }
+.pcm-vaga img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pcm-vaga-vista > span { position: absolute; right: 3px; bottom: 3px; width: 19px; height: 19px; border-radius: 50%; background: #3e6b2f; color: #fff; font-size: .78rem; line-height: 19px; text-align: center; }
+.pcm-vaga svg, .pcm-vaga > span img { width: 1.9rem; height: 1.9rem; }
+.pcm-vaga-nova { animation: pcm-pula .6s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pcm-pula { 0% { transform: scale(.6); } 60% { transform: scale(1.14); } }
+.pcm-vaga:focus-visible, .pcm-lugar .btn-gotico:focus-visible { outline: 3px solid #ffd873; outline-offset: 2px; }
+.pcm-cena:focus-visible .pcm-aro { filter: drop-shadow(0 0 7px #fff3cf) drop-shadow(0 8px 14px rgba(0,0,0,.6)); }
+.pcm-acoes { display: flex; gap: .6rem; flex: none; }
+.pcm-sem-horas .pcm-laudo { animation: pcm-chama 1.5s ease-in-out infinite alternate; }
+@keyframes pcm-chama { to { box-shadow: 0 0 22px 5px rgba(255,216,115,.75); } }
+
+/* ---------- cartão do ponto ---------- */
+.pcm-cartao { position: absolute; left: 50%; bottom: 7rem; transform: translateX(-50%); z-index: 4; width: min(92vw, 430px); padding: 1rem 1.15rem 1.1rem; border-radius: 14px; border: 2px solid #cfa24a; background: linear-gradient(180deg, #fdf3d8, #ecd9ae); color: #3a2413; text-align: center; box-shadow: 0 18px 44px rgba(0,0,0,.6); animation: pcm-sobe .28s ease-out; }
+.pcm-cartao[hidden], .pcm-perto[hidden] { display: none; }
+@keyframes pcm-sobe { from { opacity: 0; translate: 0 16px; } }
+.pcm-cartao p { margin: 0; }
+.pcm-cartao-nome { font-weight: bold; font-size: 1.08rem; line-height: 1.3; }
+.pcm-cartao-custo { margin: .3rem 0 .75rem !important; color: #6b4a2a; font-size: .95rem; }
+.pcm-cartao-botoes { display: flex; gap: .6rem; justify-content: center; }
+.pcm-escolhendo .pcm-aviso { visibility: hidden; }
+.pcm-escolhendo .pcm-cena { cursor: default; }
+
+/* ---------- a foto de perto ---------- */
+.pcm-perto { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 1rem; background: rgba(8,5,3,.72); overflow: auto; animation: pcm-entra .25s ease; }
+.pcm-perto-moldura { margin: 0; width: min(100%, 860px, calc((100vh - 13rem) * 1.6)); border-radius: 14px; overflow: hidden; border: 3px solid #cfa24a; background: linear-gradient(180deg, #fdf3d8, #ecd9ae); color: #3a2413; box-shadow: 0 26px 70px rgba(0,0,0,.75); animation: pcm-chega .45s cubic-bezier(.2,.9,.3,1); }
+@keyframes pcm-chega { from { transform: scale(.72); opacity: 0; } }
+.pcm-perto-moldura > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #2a1a0e; }
+.pcm-perto-moldura figcaption { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1.2rem; align-items: center; padding: .85rem 1.15rem 1rem; font-size: 1.03rem; line-height: 1.42; }
+.pcm-perto-moldura figcaption strong { grid-column: 1 / -1; color: var(--vinho); }
+
+/* ---------- a entrada no dossiê ---------- */
+.pcm-entrada { position: relative; display: block; width: 100%; margin: .9rem 0 .5rem; padding: 0; border: 3px solid #b98a37; border-radius: 14px; overflow: hidden; background: #1a120b; cursor: pointer; text-align: center; box-shadow: 0 8px 22px rgba(40,20,5,.35); }
+.pcm-entrada > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8.4; object-fit: cover; transition: transform .8s ease; }
+.pcm-entrada:hover > img { transform: scale(1.04); }
+.pcm-entrada:focus-visible { outline: 3px solid var(--vinho); outline-offset: 3px; }
+.pcm-entrada-faixa { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.4rem 1rem .85rem; background: linear-gradient(180deg, transparent, rgba(12,6,2,.86)); color: #ffe9ae; font-size: 1.2rem; text-shadow: 0 2px 6px #000; }
+.pcm-entrada-faixa small { display: block; margin-top: .1rem; color: #f3e4c0; font-family: var(--font-body); font-size: .88rem; }
+.pcm-lista { margin: .6rem 0; }
+.pcm-lista > summary { cursor: pointer; padding: .5rem 0; color: var(--vinho); font-weight: bold; }
+
+@media (min-width: 768px) and (max-width: 1100px) { .pcm-vaga { width: 60px; height: 54px; } .pcm-bolsa { gap: .35rem; } .pcm-lugar .pcm-base .btn-gotico { font-size: .8rem; padding: .55rem .8rem; white-space: nowrap; } .pcm-base .pcm-dica .pcm-seta { display: none; } }
+@media (max-width: 767px) {
+  .pcm-topo { gap: .5rem; padding-left: .6rem; padding-right: .7rem; }
+  .pcm-nome { font-size: 1rem; line-height: 1.15; }
+  .pcm-lugar .btn-gotico { font-size: .82rem; padding: .45rem .75rem; }
+  .pcm-horas { min-width: 5.4rem; }
+  .pcm-horas-barra i { width: 9px; }
+  .pcm-base { flex-direction: column; align-items: stretch; gap: .55rem; padding: .5rem .6rem calc(.6rem + env(safe-area-inset-bottom)); }
+  .pcm-bolsa { justify-content: space-between; gap: .3rem; }
+  .pcm-bolsa li { flex: 1; }
+  .pcm-vaga { width: 100%; height: 48px; }
+  .pcm-acoes > * { flex: 1; }
+  .pcm-seta { display: none; }
+  .pcm-cena { bottom: 7.6rem; }
+  .pcm-aviso { bottom: 8.3rem; font-size: .88rem; border-radius: 16px; }
+  .pcm-cartao { bottom: 8.3rem; }
+  .pcm-embaixo .pcm-aviso, .pcm-embaixo .pcm-cartao { bottom: auto; top: 4.4rem; }
+  .pcm-perto { padding: .6rem; }
+  .pcm-perto-moldura figcaption { grid-template-columns: 1fr; padding: .75rem .9rem .9rem; font-size: 1rem; }
+  .pcm-guardar { width: 100%; margin-top: .45rem !important; }
+  .pcm-entrada-faixa { font-size: 1.08rem; }
+  .pcm-entrada > img { aspect-ratio: 16 / 10; }
+}
+@media (max-height: 520px) { .pcm-aviso { bottom: 5rem; } .pcm-cartao { bottom: 1rem; } .pcm-perto-moldura { width: min(100%, 560px); } }
+@media (prefers-reduced-motion: reduce) { .pcm-lugar, .pcm-lugar *, .pcm-entrada > img { animation: none !important; transition: none !important; } .pcm-brilhos .pcm-cintila { opacity: .9; } }
+html.ex-menos-movimento .pcm-lugar, html.ex-menos-movimento .pcm-lugar *, html.ex-menos-movimento .pcm-entrada > img { animation: none !important; transition: none !important; }
+html.ex-menos-movimento .pcm-brilhos .pcm-cintila { opacity: .9; }

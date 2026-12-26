@@ -225,7 +225,7 @@ window.GUILDA_DADOS = {
         { quem: "Estalajadeira Matilde", fala: "Uma rachadura torta apareceu na parede dos fundos e a porta da despensa começou a emperrar. Meus hóspedes já estão comentando!" },
         { quem: "Decana Lupércia", fala: "Fissura em parede de tijolo tem muitas causas possíveis. Hoje você vai precisar de paciência e de um instrumento." },
       ],
-      legendaDesenho: "Croqui da parede dos fundos: fissura inclinada em escada, pelas juntas dos tijolos, descendo em direção ao canto direito. Há um selo de gesso sobre ela.",
+      legendaDesenho: "Croqui da parede dos fundos: fissura inclinada em escada, pelas juntas dos tijolos, subindo em direção ao canto direito. Há um selo de gesso sobre ela.",
       horas: 3,
       dicaDecana: "Uma medição só diz pouco. Procure saber se a fissura ainda está se mexendo.",
       pistas: [

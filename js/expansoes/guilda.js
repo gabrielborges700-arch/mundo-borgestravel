@@ -6,6 +6,8 @@
  * COMO SE JOGA UM CASO
  *  1. Dossiê: a cena, o croqui da fissura e as pistas. Cada pista custa
  *     "horas do perito" e o orçamento é curto (3 h): é preciso escolher.
+ *     Com o js/expansoes/pericia-campo.js, as pistas são procuradas com a
+ *     lupa na foto do lugar; a lista fica logo abaixo, para quem preferir.
  *  2. Laudo: causa, mecanismo e conceito (3 perguntas, opções embaralhadas).
  *  3. Tribunal: o vilão volta como advogado de defesa e contesta; depois vem
  *     a recomendação que vai no laudo.
@@ -101,12 +103,12 @@
       }
       // fundação: o trecho da direita um pouco mais baixo
       s += '<path class="gc-fundacao" d="M14 122 H200 L206 125 H306 V134 H14 Z"/>';
-      // fissura em escada descendo para o canto direito
-      var d = "M134 28", cx = 134, cy = 28;
-      for (var k = 0; k < 9; k++) { cx += 14; d += " H" + cx; cy += 10; d += " V" + cy; }
+      // fissura em escada subindo para o canto direito, o lado que afundou
+      var d = "M146 118", cx = 146, cy = 118;
+      for (var k = 0; k < 9; k++) { cx += 14; d += " H" + cx; cy -= 10; d += " V" + cy; }
       s += '<path class="gc-fissura" d="' + d + '"/>';
       // selo de gesso rachado
-      s += '<rect x="174" y="56" width="22" height="12" rx="2" class="gc-selo"/><path class="gc-fissura" d="M184 56 L186 62 L183 68"/>';
+      s += '<rect x="191" y="72" width="22" height="12" rx="2" class="gc-selo"/><path class="gc-fissura" d="M204 72 L201 78 L203 84"/>';
       s += '<text x="160" y="146" class="gc-texto" text-anchor="middle">fissura em escada pelas juntas · selo de gesso</text>';
       return s;
     },
@@ -227,9 +229,10 @@
       '<h2 class="font-display guilda-titulo">' + c.icone + ' Caso ' + c.numero + ': ' + esc(c.nome) + '</h2>' +
       '<p class="guilda-caso-lugar">' + esc(c.lugar) + ' · Testemunhas: ' + esc(c.testemunhas) + '</p>' +
       c.abertura.map(function (f) { return '<p class="guilda-fala"><strong>' + esc(f.quem) + ':</strong> “' + f.fala + '”</p>'; }).join("") +
+      htmlCampo(c) +
       '<figure class="guilda-figura">' + croqui(c) + '<figcaption>' + esc(c.legendaDesenho) + '</figcaption></figure>' +
       '<p class="guilda-horas" aria-live="polite"></p>' +
-      '<ul class="guilda-pistas"></ul>' +
+      (temCampo(c) ? '<details class="pcm-lista"' + (j.emLista ? " open" : "") + '><summary>Ver as pistas em lista</summary><ul class="guilda-pistas"></ul></details>' : '<ul class="guilda-pistas"></ul>') +
       '<div class="guilda-dica-caixa"><button type="button" class="btn-gotico guilda-botao-dica" data-dica="">💬 Pedir uma dica à Decana (grátis)</button></div>' +
       '<div class="guilda-acoes"><button type="button" class="btn-gotico guilda-avancar" data-avancar="">Montar o laudo →</button></div>';
     janela.trocar(html);
@@ -243,6 +246,36 @@
     if (j.dica) mostrarDica();
     else cont.querySelector("[data-dica]").addEventListener("click", function () { j.dica = true; mostrarDica(); });
     desenharPistas(j);
+    var entrada = cont.querySelector(".pcm-entrada");
+    if (entrada) {
+      entrada.querySelector("img").onerror = function () { entrada.remove(); var l = cont.querySelector(".pcm-lista"); if (l) l.open = true; };
+      entrada.addEventListener("click", function () { irAoCampo(j); });
+      cont.querySelector(".pcm-lista").addEventListener("toggle", function () { j.emLista = this.open; });
+    }
+  }
+
+  // ---------- Perícia de campo (js/expansoes/pericia-campo.js) ----------
+  function temCampo(c) { return !!(window.periciaCampo && window.periciaCampo.tem(c.id)); }
+  function htmlCampo(c) {
+    if (!temCampo(c)) return "";
+    return '<button type="button" class="pcm-entrada"><img alt="" src="' + window.periciaCampo.imagem(c.id, "-m") + '">' +
+      '<span class="pcm-entrada-faixa font-display">' + esc(window.periciaCampo.entrada(c.id)) + '<small>Procure as pistas com a lupa</small></span></button>';
+  }
+  function irAoCampo(j) {
+    window.periciaCampo.abrir(j, {
+      examinar: function (p) { return examinar(j, p); },
+      laudo: function () { telaLaudo(j); },
+      sair: function () { telaDossie(j); },
+      lista: function () { j.emLista = true; telaDossie(j); mostrarToast("A foto do lugar não abriu. As pistas estão na lista.", "🔎"); },
+    });
+  }
+  // gasta as horas da pista; devolve false quando não sobra tempo
+  function examinar(j, p) {
+    if (j.pistasVistas[p.id]) return true;
+    if (!(p.custo <= j.horasRestantes + 1e-9)) return false;
+    j.horasRestantes = Math.round((j.horasRestantes - p.custo) * 10) / 10;
+    j.pistasVistas[p.id] = true;
+    return true;
   }
 
   function desenharPistas(j) {
@@ -259,9 +292,7 @@
       } else {
         var cabe = p.custo <= j.horasRestantes + 1e-9;
         var b = criarBotao(p.icone + " " + p.nome + " (" + horas(p.custo) + ")", function () {
-          if (!(p.custo <= j.horasRestantes + 1e-9)) return;
-          j.horasRestantes = Math.round((j.horasRestantes - p.custo) * 10) / 10;
-          j.pistasVistas[p.id] = true;
+          if (!examinar(j, p)) return;
           desenharPistas(j);
           var nova = janela.conteudo.querySelector('[data-pista="' + p.id + '"]');
           if (nova) { nova.setAttribute("tabindex", "-1"); try { nova.focus(); } catch (e) {} }
