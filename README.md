@@ -197,6 +197,7 @@ barra de couro, faixas ilustradas no alto das janelas):
 | Atlas em relevo, rostos, medalhas do resultado, selos de cera e vitral da Torre em foto | `estilos/foto-retoques.css`, com `js/leitura/atlas.js` (nomes dos mares), `js/ambiente/retratos.js`; fotos em `imagens/atlas/`, `imagens/retratos/` e `imagens/torre/` |
 | fotos do Álbum e do Bestiário e o baú que se abre | `js/ambiente/colecoes.js` e `estilos/colecoes.css`; fotos em `imagens/bau/`, `imagens/capas/` e `imagens/duelo/` |
 | o mar, o canteiro e a oficina das simulações da Torre das Eras | `js/ambiente/cenas-torre.js` (as contas ficam em `expansoes/torre-eras.js`) |
+| a imagem que aparece quando alguém manda o link do site, e o ícone e o nome na tela inicial do celular | `imagens/og-borgestravel.jpg`, `site.webmanifest`, `imagens/icone-*.png` e `apple-touch-icon.png` |
 | o castelo do fim da página: um vitral aceso por reino e a bandeira dourada (também aparece no card de conquistas) | `js/ambiente/castelo-vitrais.js` e `estilos/castelo-vitrais.css`; fotos em `imagens/castelo/` (a regra de acender é do `mapa/horizonte.js`) |
 | vida do mapa: balão, barco, rebanho, acampamento, árvores da trilha | `js/mapa/mapa-vida.js` e `estilos/pintura-9-vida.css`; tirar a linha do `.js` desfaz |
 | medalha no aviso de conquista e a luz de quando a janela abre | `js/ambiente/medalha.js` e `estilos/pintura-9-vida.css`; tirar a linha do `.js` devolve a plaquinha |

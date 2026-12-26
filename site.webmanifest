@@ -1,0 +1,18 @@
+{
+  "name": "Mundo Borgestrável — O Reino das Super Estruturas",
+  "short_name": "Borgestrável",
+  "description": "Monte pontes, vença duelos e descubra por que pontes, torres e castelos ficam de pé.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2c170b",
+  "theme_color": "#3a2412",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "imagens/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "imagens/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "imagens/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
