@@ -124,7 +124,8 @@
     var esc = (geo.XB - geo.XA) / L;
     geo.px = function (x) { return geo.XA + x * esc; };
     geo.k = r.pico > 1e-9 ? 46 / r.pico : 0;
-    ponte57(K, g, geo);
+    ponte57(K, g, geo, v, r);
+    var caixaSecao = tela.secao.closest(".sr-slider"); if (caixaSecao) caixaSecao.hidden = tipo === "reacao"; // o apoio A não tem seção a escolher
     // a seção estudada (a linha para no pico do momento, ou no degrau da cortante; na reação, só aponta o apoio)
     geo.xs0 = tipo === "reacao" ? geo.XA : geo.px(a);
     K.el("line", { x1: d1(geo.xs0), y1: 52, x2: d1(geo.xs0), y2: tipo === "reacao" ? geo.YD - 2 : tipo === "momento" ? d1(geo.YL + r.pico * geo.k) : geo.YL, stroke: "#5a4228", "stroke-width": 1.2, "stroke-dasharray": "5 4", opacity: 0.8 }, g);
@@ -135,11 +136,18 @@
   }
 
   // As cabeceiras (aterros), o tabuleiro e os apoios A e B
-  function ponte57(K, g, geo) {
+  function ponte57(K, g, geo, v, r) {
     var TINTA = K.cores.TINTA, XA = geo.XA, XB = geo.XB, YD = geo.YD;
     K.el("rect", { x: 0, y: YD, width: XA - 6, height: 34, class: "sv-pedra" }, g);
     K.el("rect", { x: XB + 6, y: YD, width: 600 - XB - 6, height: 34, class: "sv-pedra" }, g);
-    K.el("rect", { x: XA, y: YD, width: XB - XA, height: 10, fill: "#b9b2a4", stroke: TINTA, "stroke-width": 1.6 }, g);
+    // o tabuleiro cede embaixo do caminhão (exagerado): a soma da flecha de cada eixo
+    var cima = [], baixo = [], L = v.L, D = geo.D = function (x) {
+      var s = 0; if (x <= 0 || x >= L) return 0;
+      r.xs.forEach(function (a) { if (a <= 0 || a >= L) return; var y = x, b = L - a; if (y > a) { y = L - x; b = a; } s += b * y * (L * L - b * b - y * y) / (6 * L); });
+      return 17 * Math.tanh(s / 2600);
+    };
+    for (var i = 0; i <= 40; i++) { var x = L * i / 40, y = D(x); cima.push(d1(geo.px(x)) + " " + d1(YD + y)); baixo.unshift(d1(geo.px(x)) + " " + d1(YD + 10 + y)); }
+    K.el("path", { d: "M" + cima.join("L") + "L" + baixo.join("L") + "Z", fill: "#b9b2a4", stroke: TINTA, "stroke-width": 1.6, "stroke-linejoin": "round" }, g);
     K.apoio(g, XA, YD + 10, false);
     K.apoio(g, XB, YD + 10, true);
     K.texto(g, XA - 12, YD + 50, "A", { class: "sv-rotulo", "text-anchor": "end" });
@@ -148,8 +156,9 @@
 
   // O caminhão (anda para a direita): carroceria, cabine e 3 eixos
   function caminhao57(K, g, geo, r) {
-    var TINTA = K.cores.TINTA, xs = r.xs, YD = geo.YD;
+    var TINTA = K.cores.TINTA, xs = r.xs, YD = geo.YD, fundo = (geo.D(xs[0]) + geo.D(xs[2])) / 2;
     var r1 = geo.px(xs[0]), r3 = geo.px(xs[2]);
+    g = K.el("g", { transform: "translate(0 " + d1(fundo) + ") rotate(" + d1(Math.atan2(geo.D(xs[2]) - geo.D(xs[0]), r3 - r1) * 180 / Math.PI) + " " + d1((r1 + r3) / 2) + " " + YD + ")" }, g);
     K.el("rect", { x: d1(r1 - 12), y: 80, width: d1(Math.max(20, r3 - r1 + 4)), height: 26, rx: 2, fill: "#d9c49a", stroke: TINTA, "stroke-width": 1.6 }, g);
     K.el("path", { d: "M" + d1(r3 - 6) + " 106V88h14l8 10v8z", fill: "#c75b12", stroke: TINTA, "stroke-width": 1.6, "stroke-linejoin": "round" }, g);
     xs.forEach(function (x) {
@@ -259,7 +268,7 @@
 
   function montar58(painel, K) {
     var m = K.moldura(painel, {
-      id: "5.8", larg: 600, alt: 280,
+      id: "5.8", larg: 600, alt: 306,
       prancha: ["XXXVII", "Da viga de dois vãos, do apoio que sobra e da rótula que avisa"],
       intro: "Uma viga de aço sobre três apoios: um a mais do que o equilíbrio precisa. Escolha os vãos e a carga, e a calculadora resolve o osso extra de dois jeitos: " +
         "pelo método das forças ou pelo processo de Cross. Embaixo, o diagrama de momentos, desenhado do lado que é puxado. Aumente a carga e veja nascer a rótula plástica.",
@@ -317,9 +326,10 @@
     geo.px = function (x) { return geo.XA + x * esc; };
     geo.XB = geo.px(v.L1);
     carga58(K, g, geo, v);
-    viga58(K, g, geo, r);
+    viga58(K, g, geo, r, v);
+    metodo58(K, g, geo, tela.metodo.valor(), v, r);
     momentos58(K, g, geo, v, r);
-    K.texto(g, 300, 272, "momentos em kN·m, desenhados do lado puxado", { class: "sv-texto sv-numero", "text-anchor": "middle" });
+    K.texto(g, 300, 294, "momentos em kN·m, desenhados do lado puxado", { class: "sv-texto sv-numero", "text-anchor": "middle" });
   }
 
   // A carga distribuída: uma fileira de setas sobre a viga
@@ -327,17 +337,59 @@
     if (!(v.q > 0)) return;
     var XA = geo.XA, XC = geo.XC;
     var nSetas = Math.max(6, Math.round((XC - XA) / 26));
-    K.el("line", { x1: XA, y1: 56, x2: XC, y2: 56, stroke: LARANJA, "stroke-width": 1.6 }, g);
+    var topo = 66 - v.q * 0.3; // quanto mais carga, mais altas as setas
+    K.el("rect", { x: XA, y: d1(topo), width: XC - XA, height: d1(geo.YV - 4 - topo), fill: LARANJA, opacity: 0.16 }, g);
+    K.el("line", { x1: XA, y1: d1(topo), x2: XC, y2: d1(topo), stroke: LARANJA, "stroke-width": 1.6 }, g);
     for (var i = 0; i <= nSetas; i++) {
       var xx = XA + i * (XC - XA) / nSetas;
-      K.seta(g, xx, 56, xx, geo.YV - 2, LARANJA, 1.6);
+      K.seta(g, xx, topo, xx, geo.YV - 2, LARANJA, 1.6);
     }
-    K.texto(g, 300, 46, "q = " + n(v.q) + " kN/m", { class: "sv-valor", "text-anchor": "middle" });
+    K.texto(g, 300, d1(48 - v.q * 0.3), "q = " + n(v.q) + " kN/m", { class: "sv-valor", "text-anchor": "middle" });
   }
 
   // A viga (no colapso, o vão maior dobra na rótula do vão), os 3 apoios,
   // as letras e as rótulas plásticas
-  function viga58(K, g, geo, r) {
+  // Quanto cada ponto da viga desce (sem o EI): cada vão, integrado duas vezes,
+  // com zero nas duas pontas. O desenho exagera e achata o que passar da conta.
+  function desce58(M, x0, L) {
+    var N = 40, h = L / N, inc = 0, y = [0], i;
+    for (i = 1; i <= N; i++) { var m1 = M(x0 + (i - 0.5) * h); y.push(y[i - 1] + inc * h - m1 * h * h / 2); inc -= m1 * h; }
+    return y.map(function (yy, k) { return yy - y[N] * k / N; });
+  }
+  function px58(d, max, meio) { return max * Math.tanh(d / meio); }
+  function curva58(geo, v, r) {
+    var pts = [], a = desce58(r.momento, 0, v.L1), b = desce58(r.momento, v.L1, v.L2);
+    a.forEach(function (d, i) { pts.push([geo.px(v.L1 * i / 40), geo.YV + px58(d, 17, 260)]); });
+    b.forEach(function (d, i) { if (i) pts.push([geo.px(v.L1 + v.L2 * i / 40), geo.YV + px58(d, 17, 260)]); });
+    return pts;
+  }
+  // O que cada método imagina, desenhado em cima da viga: no das forças, a viga
+  // sem o apoio B e o empurrão que a traz de volta; no de Cross, o nó B preso,
+  // com o momento que cada lado pede.
+  function metodo58(K, g, geo, metodo, v, r) {
+    if (!(v.q > 0)) return;
+    var XB = geo.XB, YV = geo.YV, CIANO = K.cores.CIANO, L = v.L;
+    if (metodo === "forcas") {
+      var d = desce58(function (x) { return v.q * x * (L - x) / 2; }, 0, L), k = 40 * Math.tanh(d[20] / 6000) / d[20], pts = d.map(function (y, i) { return d1(geo.px(L * i / 40)) + " " + d1(YV + y * k); });
+      K.el("path", { d: "M" + pts.join("L"), fill: "none", stroke: CIANO, "stroke-width": 3, "stroke-dasharray": "7 5", opacity: 0.9 }, g);
+      K.texto(g, d1(geo.px(L * 0.5) < XB ? geo.XA + 74 : geo.XC - 74), YV + 42, "sem o apoio B, desceria assim", { class: "sv-texto sv-numero rc-halo", "text-anchor": "middle" });
+      var comp = 14 + 26 * Math.min(1, r.RB / 400);
+      K.seta(g, d1(XB), YV + 26 + comp, d1(XB), YV + 12, CIANO, 4);
+      K.texto(g, d1(XB + 10), YV + 30 + comp, "R_B = " + n(r.RB, 0) + " kN", { class: "sv-valor rc-halo" });
+      return;
+    }
+    var M1 = v.q * v.L1 * v.L1 / 8, M2 = v.q * v.L2 * v.L2 / 8;
+    K.el("rect", { x: d1(XB - 12), y: YV - 13, width: 24, height: 26, rx: 4, fill: "none", stroke: CIANO, "stroke-width": 3 }, g);
+    [[-1, M1], [1, M2]].forEach(function (c) {
+      var q = 9 + 15 * Math.min(1, c[1] / 300), x = XB + c[0] * 20, s = c[0];
+      K.el("path", { d: "M" + d1(x) + " " + d1(YV - q) + "Q" + d1(x + s * q * 1.5) + " " + YV + " " + d1(x) + " " + d1(YV + q), fill: "none", stroke: CIANO, "stroke-width": 3 }, g);
+      K.el("path", { d: "M" + d1(x - s * 5) + " " + d1(YV - q) + "l" + (s * 9) + " -5v10z", fill: CIANO }, g);
+      K.texto(g, d1(XB + s * 54), YV + 38, n(c[1], 0) + " kN·m", { class: "sv-valor rc-halo", "text-anchor": s < 0 ? "end" : "start" });
+    });
+    K.texto(g, d1(XB), YV + 54, M1 === M2 ? "nó preso: os dois lados pedem igual" : "nó preso: ao soltar, ele gira para o lado do maior", { class: "sv-texto sv-numero rc-halo", "text-anchor": XB < 190 ? "start" : XB > 410 ? "end" : "middle" });
+  }
+
+  function viga58(K, g, geo, r, v) {
     var TINTA = K.cores.TINTA, VERMELHO = K.cores.VERMELHO;
     var XA = geo.XA, XB = geo.XB, XC = geo.XC, YV = geo.YV;
     if (r.fase === "colapso") {
@@ -346,7 +398,8 @@
       var xOut2 = r.critico === 1 ? XC : XA;
       K.el("rect", { x: d1(Math.min(XB, xOut2)), y: YV - 5, width: d1(Math.abs(xOut2 - XB)), height: 10, fill: "#9aa7b1", stroke: TINTA, "stroke-width": 1.4 }, g);
     } else {
-      K.el("rect", { x: XA, y: YV - 5, width: XC - XA, height: 10, fill: "#9aa7b1", stroke: TINTA, "stroke-width": 1.4 }, g);
+      var c = curva58(geo, v, r);
+      K.el("path", { d: "M" + c.map(function (p) { return d1(p[0]) + " " + d1(p[1] - 5); }).join("L") + "L" + c.slice().reverse().map(function (p) { return d1(p[0]) + " " + d1(p[1] + 5); }).join("L") + "Z", fill: "#9aa7b1", stroke: TINTA, "stroke-width": 1.4, "stroke-linejoin": "round" }, g);
     }
     K.apoio(g, XA, YV + 5, false);
     K.apoio(g, d1(XB), YV + 5, true);
@@ -363,7 +416,7 @@
   function momentos58(K, g, geo, v, r) {
     var TINTA = K.cores.TINTA, VERMELHO = K.cores.VERMELHO;
     var XA = geo.XA, XB = geo.XB, XC = geo.XC, px = geo.px, L1 = v.L1, L2 = v.L2;
-    var Y0 = 204, kM = 48 / MP, YMp = Y0 - MP * kM, YMn = Y0 + MP * kM;
+    var Y0 = 226, kM = 48 / MP, YMp = Y0 - MP * kM, YMn = Y0 + MP * kM;
     K.el("line", { x1: XA, y1: Y0, x2: XC, y2: Y0, stroke: TINTA, "stroke-width": 1.4 }, g);
     [YMp, YMn].forEach(function (y) {
       K.el("line", { x1: XA, y1: y, x2: XC, y2: y, stroke: VERMELHO, "stroke-width": 1, "stroke-dasharray": "4 4", opacity: 0.7 }, g);

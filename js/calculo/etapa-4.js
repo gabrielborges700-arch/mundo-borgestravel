@@ -461,7 +461,9 @@
     var yb = YC18 - 18, yt = yb - v.h * PXM18;
     var dim = v.mat === "aco" ? v.B : v.mat === "madeira" ? v.b : v.t;
     var meia = (8 + dim * 0.6) / 2;
-    var curva = r.proibido ? 22 : 18 * (1 - Math.max(0, r.fator));
+    // enverga pela esbeltez e pela parte da força que a carga já gasta; passou da conta, dobra de vez
+    var uso = r.NRd > 0 ? r.Nd / r.NRd : 2, dobra = v.N > 0 && (uso > 1 || r.proibido);
+    var curva = Math.min(30, (r.proibido ? 14 : 16 * (1 - Math.max(0, r.fator))) * (0.35 + 0.9 * Math.min(1, uso)) + (dobra ? 12 : 0));
     var desvio = function (y) { return -curva * Math.sin(Math.PI * (y - yt) / (yb - yt)); };
     // o eixo reto (tracejado) e o pilar envergado, de cima para baixo e de volta
     K.el("line", { x1: XC18, y1: d1(yt), x2: XC18, y2: yb, class: "sv-tracejado" }, g);
@@ -469,6 +471,7 @@
     for (k = 0; k <= 16; k++) { y = yt + k * (yb - yt) / 16; pts.push(d1(XC18 - meia + desvio(y)) + " " + d1(y)); }
     for (k = 16; k >= 0; k--) { y = yt + k * (yb - yt) / 16; pts.push(d1(XC18 + meia + desvio(y)) + " " + d1(y)); }
     K.el("path", { d: "M" + pts.join("L") + "Z", class: M.classe }, g);
+    if (v.N > 0) K.el("path", { d: "M" + pts.join("L") + "Z", fill: dobra ? K.cores.VERMELHO : LARANJA, opacity: d1(0.55 * Math.min(1, uso) * 10) / 10 }, g);
     // na parede, as fiadas de blocos (uma a cada 20 cm)
     if (v.mat === "alvenaria") {
       for (y = yb - 0.2 * PXM18; y > yt + 1; y -= 0.2 * PXM18) {
@@ -478,8 +481,11 @@
     K.el("circle", { cx: XC18, cy: d1(yt), r: 4, class: "sv-apoio-claro" }, g);
     K.apoio(g, XC18, yb);
     if (v.N > 0) {
-      K.seta(g, XC18, d1(yt - 34), XC18, d1(yt - 5), CIANO, 2.6);
-      K.texto(g, XC18 + 10, d1(yt - 20), "Nd = " + n(r.Nd) + " kN", { class: "sv-valor rc-halo" });
+      // a carga, desenhada como um bloco que cresce com Nk
+      var lado = 12 + 30 * Math.sqrt(v.N / 600), larg = lado * 1.5;
+      K.el("rect", { x: d1(XC18 - larg / 2), y: d1(yt - 4 - lado), width: d1(larg), height: d1(lado), rx: 2, class: "sv-pedra" }, g);
+      K.seta(g, XC18, d1(yt - 4 - lado * 0.8), XC18, d1(yt - 6), CIANO, 2.6);
+      K.texto(g, d1(XC18 + larg / 2 + 5), d1(yt - lado / 2), "Nd = " + n(r.Nd) + " kN", { class: "sv-valor rc-halo" });
     }
     K.cota(g, XC18 + 38, d1(yt), XC18 + 38, yb);
     K.texto(g, XC18 + 44, d1((yt + yb) / 2 + 4), curto(v.h) + " m", { class: "sv-texto sv-numero" });
