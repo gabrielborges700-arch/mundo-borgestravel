@@ -25,6 +25,7 @@ module.exports = async function ({ navegador, url, tamanhos, falhou, abrir }) {
         const cena = livro.querySelector(".lab-cena");
         if (!cena) continue; // simulador sem desenho: a página de sempre
         bancadas++;
+        if (Array.from(livro.querySelectorAll(".sv-oculto")).some((x) => x.offsetHeight)) r.push(id + ": o painel antigo aparece junto do desenho");
         const caixa = livro.getBoundingClientRect(), c = cena.getBoundingClientRect();
         if (caixa.left < -1 || caixa.right > innerWidth + 1) r.push(id + ": o livro sai da tela");
         if (c.width < caixa.width * (largo ? 0.5 : 0.84)) r.push(id + ": desenho pequeno, " + Math.round(c.width) + " de " + Math.round(caixa.width));

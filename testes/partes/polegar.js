@@ -29,7 +29,7 @@ module.exports = async function ({ navegador, url, tamanhos, falhou }) {
       else { const x = q('#oraculo-container .balao-fala [aria-label*="echar"]'); if (x) x.click(); else esc(); await ate(() => !q("#oraculo-container .balao-fala"), 1500); }
       toca("continuar"); if (!(await ate(janela))) p.push("Continuar não abriu nada"); else if (visivel(q(".bp-barra"))) p.push("a barra não some com a janela aberta"); await fechaTudo();
       if (janela()) p.push("uma janela ficou aberta");
-      await espera(500); // a janela da runa devolve o foco um pouco depois
+      await espera(1200); // a janela da runa devolve o foco um pouco depois
       // a gaveta: cada jogo abre a sua janela
       toca("jogos"); await espera(60);
       const total = document.querySelectorAll(".bp-jogo").length;

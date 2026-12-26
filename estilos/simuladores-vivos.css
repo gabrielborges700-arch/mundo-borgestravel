@@ -3,7 +3,7 @@
    simuladores-vivos.js). Os desenhos antigos ficam só escondidos.
    ===================================================================== */
 
-.sv-oculto { display: none; }
+.sv-oculto { display: none !important; /* o painel antigo traz display:flex no próprio elemento */ }
 .sv-vivo .sim-visor { display: none !important; } /* visores pequenos do polimento: a cena faz o papel deles */
 
 .sv-palco {
