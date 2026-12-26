@@ -61,7 +61,7 @@
       for (var k = 10; k <= 40; k += 10) texto(gCena, TX + k * ESC, TOPO - 14, k + " m", { class: "sv-numero", "text-anchor": "middle" });
       // medidor do momento
       el("rect", { x: 560, y: 80, width: 22, height: 150, rx: 4, fill: "#f3e7c9", stroke: TINTA, "stroke-width": 1.5 }, gCena);
-      texto(gCena, 571, 72, "momento", { class: "sv-numero", "text-anchor": "middle" });
+      texto(gCena, 590, 72, "momento", { class: "sv-numero", "text-anchor": "end" });
       el("rect", { x: 563, y: 228 - 145 * Math.min(uso / 1.3, 1), width: 16, height: 145 * Math.min(uso / 1.3, 1), rx: 2, fill: uso > 1 ? VERMELHO : uso > 0.9 ? "#d9b04a" : "#4f8a3b" }, gCena);
       el("line", { x1: 554, x2: 588, y1: 228 - 145 / 1.3, y2: 228 - 145 / 1.3, stroke: VERMELHO, "stroke-width": 2.4 }, gCena);
       mostrar(m, [["Momento da carga", fmt(mom, 0) + " t·m (" + c.toString().replace(".", ",") + " t × " + d + " m)"], ["Uso do limite", Math.round(uso * 100) + "%"], ["Na ponta (40 m), a tabela permite", "3 t"]]);

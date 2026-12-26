@@ -462,8 +462,8 @@
     faixa(3.2, 4.8, LARANJA, 0.07);
     faixa(LIM28, FMAX28, VERDE, 0.12);
     K.el("line", { x1: d1(gx28(LIM28)), y1: GY0_28, x2: d1(gx28(LIM28)), y2: GY1_28, stroke: VERDE, "stroke-width": 1.8, "stroke-dasharray": "5 4" }, g);
-    K.texto(g, d1(gx28(2)), GY0_28 + 30, "andar", { class: "sv-texto sv-numero", "text-anchor": "middle" });
-    K.texto(g, d1(gx28(4)), GY0_28 + 30, "eco do andar", { class: "sv-texto sv-numero", "text-anchor": "middle" });
+    K.texto(g, d1(gx28(2)), GY0_28 + 30, "andar", { class: "sv-texto sv-numero sv-justo", "text-anchor": "middle" });
+    K.texto(g, d1(gx28(4)), GY0_28 + 30, "eco do andar", { class: "sv-texto sv-numero sv-justo", "text-anchor": "middle" });
     K.texto(g, d1(gx28((LIM28 + FMAX28) / 2)), GY0_28 + 30, "norma", { class: "sv-texto sv-numero", "text-anchor": "middle" });
   }
   // Os eixos (o ritmo embaixo, em Hz; as vezes à esquerda), o título e a legenda

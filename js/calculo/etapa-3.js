@@ -170,7 +170,7 @@
         K.el("rect", { x: x - 3, y: d1(yt - 3), width: esc.LB + 6, height: d1(yb - yt + 6), rx: 2, fill: "none", stroke: perigoTracao ? VERMELHO : LARANJA, "stroke-width": 2.5 }, g);
       }
       K.texto(g, XS[j], d1(b.total >= 0 ? esc.py(b.total) - 7 : esc.py(b.total) + 16), n(b.total), { class: "sv-valor rc-halo", "text-anchor": "middle" });
-      K.texto(g, XS[j], 262, b.nome, { class: "sv-texto sv-numero", "text-anchor": "middle" });
+      b.nome.split(": ").forEach(function (linha, i) { K.texto(g, XS[j], 259 + 14 * i, linha, { class: "sv-texto sv-numero", "text-anchor": "middle" }); });
     });
     // o que o pilar aguenta (desenhada por último, por cima das barras)
     K.el("line", { x1: 300, y1: d1(yN), x2: 528, y2: d1(yN), stroke: VERMELHO, "stroke-width": 1.3, "stroke-dasharray": "5 4" }, g);

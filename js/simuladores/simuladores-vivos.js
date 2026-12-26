@@ -550,7 +550,7 @@
     function yMedidor(frac) { return MY1 - (MY1 - MY0) * limitar(frac / 1.25, 0, 1); }
     el("line", { x1: MX - 6, x2: MX + 28, y1: yMedidor(0.6), y2: yMedidor(0.6), stroke: "#b26a00", "stroke-width": 2, "stroke-dasharray": "4 3" }, svg);
     el("line", { x1: MX - 6, x2: MX + 28, y1: yMedidor(1), y2: yMedidor(1), stroke: VERMELHO, "stroke-width": 2.4 }, svg);
-    texto(svg, MX + 32, yMedidor(0.6) + 4, "60%: sem margem", { class: "sv-texto sv-nota" });
+    texto(svg, MX + 30, yMedidor(0.6) + 4, "60%: sem folga", { class: "sv-texto sv-nota" });
     texto(svg, MX + 32, yMedidor(1) + 4, "100%: rompe", { class: "sv-texto sv-nota" });
     texto(svg, MX + 11, MY1 + 16, "uso", { "text-anchor": "middle", class: "sv-texto sv-nota" });
     var rotuloMat = texto(svg, 120, 90, "", { "text-anchor": "middle", class: "sv-texto sv-rotulo" });

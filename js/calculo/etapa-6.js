@@ -596,7 +596,7 @@
       K.el("circle", { cx: BX69[k], cy: BY69, r: d1(raio), fill: "#ffffff", stroke: K.cores.TINTA, "stroke-width": 1.3 }, g);
       if (k > 0) K.texto(g, BX69[k] - 27, BY69 + 5, "+", { class: "sv-valor", "text-anchor": "middle" });
       K.texto(g, BX69[k], BY69 + 38, nomes[k], { class: "sv-texto sv-numero", "text-anchor": "middle" });
-      if (!r.flamba) K.texto(g, BX69[k], BY69 + 52, (k ? "+" : "") + cm69(u1 * c) + " cm", { class: "sv-texto sv-numero", "text-anchor": "middle" });
+      if (!r.flamba) K.texto(g, BX69[k], BY69 + 52, (k ? "+" : "") + cm69(u1 * c) + " cm", { class: "sv-texto sv-numero sv-justo", "text-anchor": "middle" });
     }
     K.texto(g, 554, BY69 + 5, "+ …", { class: "sv-valor" });
     // O fim: quanto o topo anda no total ou, se o prédio flamba, o aviso em duas linhas (numa só, não cabe)
