@@ -8,6 +8,8 @@ module.exports = async function ({ navegador, url, tamanhos, falhou }) {
   for (const [nome, viewport] of tamanhos) {
     const ctx = await navegador.newContext({ viewport, reducedMotion: "reduce" }), pagina = await ctx.newPage(), erros = [];
     pagina.on("pageerror", (e) => erros.push("erro de script: " + e.message));
+    // o Arauto do dia abre sozinho e esconde a barra (certo no jogo); aqui ele já foi lido
+    await pagina.addInitScript(() => { const d = new Date(), h = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); localStorage.setItem("borgestravel_arauto", JSON.stringify({ ultimaVisita: h, ultimoArauto: h })); });
     await pagina.goto(url + "?semabertura", { waitUntil: "load" });
     const achados = await pagina.evaluate(async (celular) => {
       const espera = (ms) => new Promise((r) => setTimeout(r, ms)), q = (s) => document.querySelector(s), p = [];
