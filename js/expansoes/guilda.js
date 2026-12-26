@@ -160,6 +160,7 @@
     DADOS.casos.forEach(function (c) {
       var n = estrelasDe(c.id);
       html += '<li class="guilda-caso-item">' +
+        '<img class="guilda-caso-foto" src="imagens/pericia/' + c.id + '-p.webp?fr=49" alt="" width="640" height="400" loading="lazy" onerror="this.remove()">' +
         '<span class="guilda-caso-icone" aria-hidden="true">' + c.icone + '</span>' +
         '<span class="guilda-caso-texto"><strong>Caso ' + c.numero + ': ' + esc(c.nome) + '</strong><br>' +
         '<span class="guilda-caso-lugar">' + esc(c.lugar) + '</span><br>' +

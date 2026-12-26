@@ -1,0 +1,32 @@
+/* guilda-fotos.css — a lista de casos da Guilda com a foto de cada obra
+   (imagens/pericia/<caso>-p.webp). Sem a foto, o cartão continua inteiro.
+   Para desfazer: apagar a linha deste arquivo no index.html. */
+li.guilda-caso-item .guilda-caso-foto { display: block; object-fit: cover; }
+ul.guilda-lista-casos {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem;
+}
+li.guilda-caso-item {
+  position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end;
+  gap: 0.55rem 0.6rem; padding: 0 0.85rem 0.85rem; overflow: hidden;
+  border: 1px solid rgba(138, 99, 32, 0.6); border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+li.guilda-caso-item img.guilda-caso-foto {
+  grid-column: 1 / -1; width: calc(100% + 1.7rem); max-width: none; height: auto; aspect-ratio: 16 / 9;
+  margin: 0 -0.85rem; border-bottom: 2px solid #c9a14a;
+}
+li.guilda-caso-item .guilda-caso-icone {
+  position: absolute; left: 0.6rem; top: 0.6rem; width: 40px; height: 40px; font-size: 1.2rem;
+}
+li.guilda-caso-item .guilda-caso-icone:first-child { position: static; }  /* a foto falhou */
+li.guilda-caso-item .guilda-caso-texto { grid-column: 1 / -1; align-self: start; line-height: 1.35; }
+li.guilda-caso-item .guilda-estrelas { display: inline-block; margin-top: 0.45rem; }
+li.guilda-caso-item .guilda-botao-caso { position: absolute; right: 0.85rem; bottom: 0.75rem; white-space: nowrap; margin: 0; padding: 0.45rem 0.9rem !important; }
+@media (hover: hover) {
+  li.guilda-caso-item:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(43, 29, 16, 0.28); }
+}
+html.ex-menos-movimento li.guilda-caso-item { transition: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { li.guilda-caso-item { transition: none; transform: none; } }
+@media (max-width: 600px) {
+  ul.guilda-lista-casos { grid-template-columns: 1fr; }
+}

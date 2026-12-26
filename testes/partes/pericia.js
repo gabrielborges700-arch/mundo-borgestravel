@@ -17,6 +17,10 @@ module.exports = async function ({ navegador, url, tamanhos, falhou, abrir }) {
       const dentro = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.left >= -1 && r.right <= innerWidth + 1 && r.top >= -1 && r.bottom <= innerHeight + 1; };
       const carrega = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i.naturalWidth); i.onerror = () => r(0); i.src = src; });
       document.documentElement.classList.add("ex-menos-movimento"); // a lupa vai direto ao ponto
+      guildaPeritos.abrir(); // a lista de casos mostra a foto de cada obra
+      document.querySelectorAll(".guilda-caso-foto").forEach((i) => { i.loading = "eager"; });
+      if (!(await ate(() => { const f = [...document.querySelectorAll(".guilda-caso-foto")]; return f.length === casos.length && f.every((i) => i.complete && i.naturalWidth > 300); }))) p.push("a lista da Guilda está sem as fotos dos casos");
+      document.querySelectorAll(".guilda-botao-caso").forEach((b) => { if (b.offsetHeight > 60) p.push("botão do caso quebrado em várias linhas"); });
       for (const c of casos) {
         if (!P.tem(c.id)) { p.push(c.id + " ficou sem o lugar"); continue; }
         const pontos = P.LUGAR[c.id];
