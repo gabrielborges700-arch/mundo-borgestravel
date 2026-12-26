@@ -77,7 +77,7 @@ module.exports = async function ({ navegador, url, tamanhos, falhou, abrir }) {
         const acesa = () => !!P.querySelector(".sr-missao.sr-cumprida");
         if (P.querySelectorAll(".sr-missao").length !== 1) { r.push(id + ": missão faltando ou repetida"); continue; }
         casos[id][0](); await espera(110); if (acesa()) r.push(id + ": missão acendeu cedo");
-        casos[id][1](); await espera(110); if (!acesa()) r.push(id + ": missão não acendeu");
+        casos[id][1](); for (let i = 0; i < 15 && !acesa(); i++) await espera(110); if (!acesa()) r.push(id + ": missão não acendeu");
       }
       fecharModalRuna();
       return r;

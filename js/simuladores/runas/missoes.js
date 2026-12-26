@@ -127,8 +127,8 @@
       } else if (m.meio && M.meio) dizer(M.meio);
     }
     // os botões e barras do simulador respondem antes; aqui o número já é o novo
-    // (o arco só marca a pedra um instante depois do toque: por isso a segunda olhada)
-    ["input", "click"].forEach(function (t) { painel.addEventListener(t, function () { conferir(); setTimeout(conferir, 80); }); });
+    // (o arco só marca a pedra um instante depois do toque: e celular lento atrasa o placar: por isso as outras olhadas)
+    ["input", "click"].forEach(function (t) { painel.addEventListener(t, function () { conferir(); [80, 300, 900].forEach(function (d) { setTimeout(conferir, d); }); }); });
   }
 
   depoisDeRodar("criarPainelSimulacao", function (painel, runaId) { try { pendurar(painel, runaId); } catch (e) {} });
