@@ -233,7 +233,7 @@
       // as distâncias e os momentos
       T.cota("c1", X0, CH + 14, fx, CH + 14); T.cota("c2", fx, CH + 14, X0 + s.L * K, CH + 14); T.txt("d1", (X0 + fx) / 2, CH + 31, fmt(o.a, 1) + " m", { "text-anchor": "middle" }); T.txt("d2", (fx + X0 + s.L * K) / 2, CH + 31, fmt(o.b, 1) + " m", { "text-anchor": "middle" });
       T.fim(); pos.passo(dt);
-      T2.ini(); var mx = Math.max(o.M1, o.M2); T2.ret("fo", 392, 10, 198, 62, { class: "pv-folha", rx: 4 }); [["o peso", o.M1, "#5a4228"], ["as pessoas", o.M2, "#0b6f7a"]].forEach(function (p, j) { T2.ret("bm" + j, 400, 18 + j * 25, 182 * p[1] / mx, 19, { fill: p[2], opacity: 0.78, rx: 2 }); T2.txt("bt" + j, 405, 32 + j * 25, p[0] + ": " + mil(p[1]), { class: "pv-t pv-mini" }); }); T2.fim(); ult = o.e;
+      T2.ini(); var mx = Math.max(o.M1, o.M2); T2.ret("fo", 392, 10, 198, 78, { class: "pv-folha", rx: 4 }); [["o peso", o.M1, "#5a4228"], ["as pessoas", o.M2, "#0b6f7a"]].forEach(function (p, j) { var y = 28 + j * 33; T2.txt("bt" + j, 401, y, p[0], { class: "pv-t pv-mini" }); T2.txt("bv" + j, 581, y, mil(p[1]) + " kg·m", { class: "pv-t pv-mini", "text-anchor": "end" }); T2.ret("bf" + j, 401, y + 5, 180, 12, { fill: "rgba(74,51,32,.18)", rx: 2 }); T2.ret("bm" + j, 401, y + 5, 180 * p[1] / mx, 12, { fill: p[2], rx: 2 }); }); T2.fim(); ult = o.e;
     });
     m.aoMudar(function () {
       var o = conta(); m.placar([["Momento do peso", mil(o.P) + " × " + fmt(o.a, 1) + " = " + mil(o.M1) + " kg·m"], ["Momento das pessoas", 70 * o.n + " × " + fmt(o.b, 1) + " = " + mil(o.M2) + " kg·m"], ["Para subir " + fmt(o.sobe * 100, 0) + " cm, a ponta desce", fmt(o.desce * 100, 0) + " cm"]]);

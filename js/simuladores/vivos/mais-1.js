@@ -165,7 +165,7 @@
       T2.grafico("g", 408, 14, 180, 150, { xm: 2.7, ym: 10.5, curvas: cur, ty: "quantas vezes o chão", tx: "duração do vaivém" });
       var px = 421 + (P - 0.3) / 2.7 * 158; T2.lin("gp", px, 30, px, 149, V.FORCA, 2.4, { "stroke-dasharray": "5 3", opacity: tipo.valor() === "igual" ? 1 : 0.25 });
       T2.ret("qf", 408, 172, 180, 92, { class: "pv-folha", rx: 3 });
-      TT.forEach(function (o, i) { var y = 190 + i * 27, f = pior(o, A, P, zz) / limite(o); T2.txt("qa" + i, 417, y + 4, String(o.n), { class: "pv-t pv-g", fill: cores[i], style: "fill:" + cores[i] }); T2.ret("qb" + i, 442, y - 7, 136, 13, { fill: "rgba(74,51,32,.18)", rx: 2 }); T2.ret("qc" + i, 442, y - 7, lim(f, 0.01, 1) * 136, 13, { fill: o.caiu || f > 1 ? "#c62828" : cores[i], rx: 2 }); T2.txt("qd" + i, 574, y + 4, o.caiu || f > 1 ? "desaba" : fmt(pior(o, A, P, zz), 0) + " cm", { "text-anchor": "end", class: "pv-t pv-mini" }); });
+      TT.forEach(function (o, i) { var y = 190 + i * 27, f = pior(o, A, P, zz) / limite(o); T2.txt("qa" + i, 417, y + 4, String(o.n), { class: "pv-t pv-g", fill: cores[i], style: "fill:" + cores[i] }); T2.ret("qb" + i, 440, y - 7, 90, 13, { fill: "rgba(74,51,32,.18)", rx: 2 }); T2.ret("qc" + i, 440, y - 7, lim(f, 0.01, 1) * 90, 13, { fill: o.caiu || f > 1 ? "#c62828" : cores[i], rx: 2 }); T2.txt("qd" + i, 583, y + 4, o.caiu || f > 1 ? "desaba" : fmt(pior(o, A, P, zz), 0) + " cm", { "text-anchor": "end", class: "pv-t pv-mini" }); });
       T2.fim();
     });
     function pior2() { return 0; }

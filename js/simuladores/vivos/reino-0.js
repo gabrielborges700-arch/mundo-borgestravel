@@ -60,7 +60,7 @@
       if (!q && A > 1.5) { [-1, 1].forEach(function (l, i) { var sv = top; top = s.d + l * A * 0.5; T.cam("fa" + i, "M" + [0, .15, .3, .45, .6, .75, .9, 1].map(function (u) { var z = P(u, l); return n1(z[0]) + " " + n1(z[1]); }).join("L"), { fill: "none", stroke: "#0b6f7a", "stroke-width": 2, "stroke-dasharray": "3 4", opacity: 0.9 }); top = sv; }); }
       T.fim();
       T2.ini(); if (!q) { if (s.d > 6) T2.cota("ct", CX, ty - 32, CX + s.d, ty - 32); T2.txt("dt", CX - 8, ty - 22, "desvio " + fmt(o.d, 1) + " cm", { "text-anchor": "end" }); } else T2.txt("qd", 300, 40, "A torre caiu", { "text-anchor": "middle", class: "pv-t pv-g pv-perigo" });
-      T2.seta("vs", 14, 34, 24 + s.v * 0.62, 34, "#0b6f7a", 6 + s.v / 14); T2.txt("vt", 14, 62, o.v + " km/h", { class: "pv-t pv-g" });
+      T2.seta("vs", 14, 34, 24 + s.v * 0.62, 34, "#0b6f7a", 6 + s.v / 14); T2.txt("vt", 14, 64 + s.v * 0.1, o.v + " km/h", { class: "pv-t pv-g" });
       // o registro do vai e vem
       if (!par && dt) { hist.push(osc / 2 + 0); if (hist.length > 84) hist.shift(); } var hh = par ? [] : hist; if (par) for (i = 0; i < 84; i++) hh.push(A * 0.25 * Math.sin(i * 0.5));
       T2.ret("rf", 462, 12, 126, 62, { class: "pv-folha", rx: 4 }); T2.txt("rt", 469, 25, "balanço ±" + fmt(o.bal, 1) + " cm", { class: "pv-t pv-mini" }); T2.lin("rz", 468, 50, 582, 50, "#8a7350", 1); T2.cam("rl", "M" + hh.map(function (v, i) { return n1(468 + i * 1.36) + " " + n1(50 - lim(v, -20, 20)); }).join("L") + (hh.length ? "" : "0 0"), { fill: "none", stroke: "#0b6f7a", "stroke-width": 2 }); T2.fim();
@@ -110,7 +110,7 @@
       // cada bloco de pedra vale 1 kN
       [s.a, s.b].forEach(function (u, i) { var n = Math.round(s["p" + i]), at = 0; for (var k = 0; k < 12; k++) { if (k >= n) continue; var lin = k < 4 ? 0 : k < 8 ? 1 : 2, col = k % 4, q = G(u + ((col - 1.5) * 19) / L, -8 - lin * 17); T.bloco("pe" + i + "_" + k, q[0] - 9, q[1] - 17, 18, 17, "pedra", { transform: "rotate(" + n1(a * 57.3) + " " + n1(q[0]) + " " + n1(q[1]) + ")" }); at = lin + 1; } var pt = G(u, -8 - at * 17); T.txt("pt" + i, pt[0], pt[1] - 7, P[i] + " kN", { "text-anchor": "middle", class: "pv-t pv-g" }); });
       T.fim(); pos.passo(dt);
-      T2.ini(); [0, 1].forEach(function (i) { var x = X0 + i * L + (i ? 56 : -56), p = Math.min(G(i, 0)[1], 206); T2.seta("sc" + i, x, p + 64, x, p + 64 - (12 + s["c" + i] * 6.4), "#0b6fa5", 5 + s["c" + i] * 0.9); T2.txt("tc" + i, x, p + 82, C[i] + " kN", { "text-anchor": "middle", class: "pv-t pv-g" }); });
+      T2.ini(); [0, 1].forEach(function (i) { var x = X0 + i * L + (i ? 56 : -56), p = Math.min(G(i, 0)[1], 206); T2.seta("sc" + i, x, p + 64, x, p + 64 - (12 + s["c" + i] * 6.4), "#0b6fa5", 5 + s["c" + i] * 0.9); T2.txt("tc" + i, x, p + 87, C[i] + " kN", { "text-anchor": "middle", class: "pv-t pv-g" }); });
       T2.ret("fo", 214, 10, 172, 42, { class: "pv-folha", rx: 4 }); T2.txt("t1", 300, 27, "Soma F: " + o.soma + " kN", { "text-anchor": "middle", class: "pv-t" + (o.soma ? " pv-perigo" : " pv-bom") }); T2.txt("t2", 300, 45, o.M === 0 ? "Giro: empatado" : "Giro: " + fmt(Math.abs(o.M) * 4, 1) + " kN·m para a " + (o.M > 0 ? "direita" : "esquerda"), { "text-anchor": "middle", class: "pv-t pv-mini" + (o.M ? " pv-perigo" : " pv-bom") });
       if (o.ok) T2.txt("ok", 300, 82, "Equilíbrio Perfeito", { "text-anchor": "middle", class: "pv-t pv-g pv-bom" }); else if (o.soma) T2.seta("sm", 300, 74, 300, 74 + lim(o.soma * 6, -20, 34) + (o.soma > 0 ? 12 : 0), V.FORCA, 9, o.soma < 0 ? { transform: "translate(0 14)" } : null); T2.fim();
     });

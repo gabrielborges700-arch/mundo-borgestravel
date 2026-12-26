@@ -407,7 +407,7 @@
       T2.grafico("gr", 420, 26, 166, 116, { xm: Math.max(0.3, pts[pts.length - 1][0]), ym: Math.max(3, o.f * 1.15, o.L / o.M > 12 ? 0 : Math.min(o.L / o.M * 1.1, 14)), curvas: [{ pts: pts.length > 1 ? pts : [[0, 0], [0.01, 0]], cor: "#c75b12", esp: 2.4 }], limite: o.L / o.M, ty: "vezes o peso", tx: "tempo" });
       T2.txt("v1", 14, 34, s.fase === "fim" || s.pico > 0.05 ? "empurrou " + fmt(s.fase === "fim" ? o.f : s.pico, 1) + "×" : "", { class: "pv-t pv-g" });
       T2.txt("v2", 14, 58, "o peso do saco");
-      if (s.quebrou) T2.txt("v3", 300, 290, "A tábua quebrou!", { "text-anchor": "middle", class: "pv-t pv-g pv-perigo" });
+      if (s.quebrou) T2.txt("v3", 588, 164, "A tábua quebrou!", { "text-anchor": "end", class: "pv-t pv-g pv-perigo" });
       T2.fim();
     });
     m.aoMudar(function () {
