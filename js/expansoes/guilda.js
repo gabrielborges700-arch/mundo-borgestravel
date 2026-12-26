@@ -189,14 +189,18 @@
         '<button type="button" class="btn-gotico guilda-voltar" data-voltar="">← ' + (voltar ? "Voltar ao veredito" : "Voltar ao Manual") + '</button>' +
         '<h2 class="font-display guilda-titulo-pequeno">📖 Manual do Perito</h2>' + EXP.htmlCard(cap));
       janela.conteudo.querySelector("[data-voltar]").addEventListener("click", function () { if (voltar) voltar(); else abrirManual(); });
+      if (window.manualVivo) manualVivo.montar(janela, capId); // o experimento do capítulo
       return;
     }
     var html = '<button type="button" class="btn-gotico guilda-voltar" data-voltar="">← Casa da Guilda</button>' +
       '<h2 class="font-display guilda-titulo">📖 Manual do Perito</h2>' +
-      '<p class="guilda-intro">Oito capítulos para ler fissuras, manchas e trincas. Os quatro primeiros casos usam os capítulos P.1 a P.6; os outros dois preparam os próximos casos.</p>' +
+      '<p class="guilda-intro">Oito capítulos para ler fissuras, manchas e trincas. Os quatro primeiros casos usam os capítulos P.1 a P.6; os outros dois preparam os próximos casos.' + (window.manualVivo ? ' Cada capítulo traz um experimento para você mexer.' : '') + '</p>' +
       '<ul class="guilda-lista-manual">';
     DADOS.manual.forEach(function (cap) {
-      html += '<li><button type="button" class="btn-gotico guilda-botao-capitulo" data-cap="' + cap.id + '">' + cap.icone + ' ' + cap.id + ' · ' + esc(cap.titulo) + '</button></li>';
+      html += '<li><button type="button" class="btn-gotico guilda-botao-capitulo" data-cap="' + cap.id + '">' +
+        (window.manualVivo ? '<img class="guilda-cap-foto" src="imagens/manual/' + cap.id.replace(".", "").toLowerCase() + '.webp?fr=49" alt="" width="640" height="360" loading="lazy" onerror="this.remove()">' : '') +
+        '<span class="guilda-cap-nome">' + cap.icone + ' ' + cap.id + ' · ' + esc(cap.titulo) + '</span>' +
+        (window.manualVivo && manualVivo.feito(cap.id) ? '<span class="guilda-cap-feito">Missão cumprida</span>' : '') + '</button></li>';
     });
     html += '</ul>';
     janela.trocar(html);

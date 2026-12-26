@@ -1,0 +1,75 @@
+/* manual-vivo.css — o experimento de cada capítulo do Manual do Perito (par do js/expansoes/manual-vivo.js) */
+.mv { margin: 0 0 1.2rem; }
+.mv-cena { position: relative; overflow: hidden; border-radius: 12px; border: 2px solid #c9a14a; background: #4a3420; box-shadow: 0 6px 18px rgba(43, 29, 16, 0.35); }
+.mv-cena canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; font-family: var(--font-body); }
+.mv-titulo { margin: 0.9rem 0 0.5rem; font-size: 1.3rem; line-height: 1.25; }
+.mv-painel { display: grid; gap: 0.55rem; }
+.mv-rotulo { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; font-weight: 700; color: #3a2414; line-height: 1.3; }
+.mv-valor { font-variant-numeric: tabular-nums; color: #7c2320; white-space: nowrap; }
+.mv-campo input[type="range"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 34px; margin: 0; padding: 0; background: transparent; cursor: pointer; }
+.mv-campo input::-webkit-slider-runnable-track { height: 9px; border: 1px solid #5a3a10; border-radius: 999px; background: linear-gradient(90deg, #d4a13a var(--p, 50%), #cdb88c var(--p, 50%)); box-shadow: inset 0 1px 2px rgba(20, 10, 4, 0.4); }
+.mv-campo input::-moz-range-track { height: 9px; border: 1px solid #5a3a10; border-radius: 999px; background: linear-gradient(90deg, #d4a13a var(--p, 50%), #cdb88c var(--p, 50%)); }
+.mv-campo input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 27px; height: 27px; margin-top: -10px; border: 2px solid #2b1710; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff2c4, #d9a236 48%, #8a5a14); box-shadow: 0 2px 5px rgba(43, 22, 8, 0.45); }
+.mv-campo input::-moz-range-thumb { box-sizing: border-box; width: 27px; height: 27px; border: 2px solid #2b1710; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff2c4, #d9a236 48%, #8a5a14); }
+.mv-escolha { display: grid; gap: 0.3rem; }
+.mv-opcoes { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.mv-opcao { flex: 1 1 0; min-width: max-content; min-height: 44px; padding: 0.4rem 0.8rem; border: 1px solid rgba(138, 99, 32, 0.6); border-radius: 10px; background: #fffdf6; color: #3a2414; font: inherit; font-weight: 700; line-height: 1.25; cursor: pointer; transition: background 0.15s; }
+.mv-opcao:not(:disabled):hover { background: #f8e8bd; }
+.mv-opcao[aria-pressed="true"] { background: linear-gradient(180deg, #ffe08f, #dba63c); border-color: #6b4a14; color: #3b2412; }
+.mv-opcao:focus-visible, .mv-botao:focus-visible { outline: 3px solid #7c2320; outline-offset: 2px; }
+.mv-botao { min-height: 46px; padding: 0.5rem 1.1rem; border: 1px solid #6b4a14; border-radius: 10px; background: linear-gradient(180deg, #ffe08f, #dba63c); color: #3b2412; font: inherit; font-weight: 700; cursor: pointer; }
+.mv .mv-pergunta { margin: 0; font-weight: 700; color: #3a2414; }
+.mv-respostas { display: grid; grid-template-columns: 1fr 1fr; }
+.mv-respostas .mv-opcao { min-width: 0; text-align: left; }
+.mv-opcao:disabled { cursor: default; opacity: 0.6; }
+.mv-opcao.mv-certa { opacity: 1; background: #dcebd0; border-color: #4c7a3c; color: #234a1c; }
+.mv-opcao.mv-certa::before { content: "✓ "; }
+.mv-opcao.mv-errada { opacity: 1; background: #f3d9d3; border-color: #8f2626; color: #6d1a1a; }
+.mv-opcao.mv-errada::before { content: "✕ "; }
+.mv .mv-fala { min-height: 4.6em; margin: 0.8rem 0 0; padding: 0.6rem 0.9rem; border-left: 4px solid #c9a14a; border-radius: 0 8px 8px 0; background: rgba(214, 175, 92, 0.18); line-height: 1.5; }
+.mv-fala.mv-ruim { border-color: #8f2626; background: rgba(143, 38, 38, 0.1); }
+.mv .mv-missao { margin: 0.7rem 0 0; line-height: 1.45; }
+.mv-missao.mv-ok strong { color: #2f5e24; }
+.mv-missao.mv-ok::before { content: "✓ "; font-weight: 700; color: #2f5e24; }
+
+/* computador: experimento de um lado, capítulo do outro */
+.guilda-janela:has(.mv-artigo) { max-width: min(1240px, 95vw) !important; }
+@media (min-width: 1000px) {
+  .mv-artigo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+  .mv-artigo > .mv { position: sticky; top: 0; margin: 0; }
+  .mv-artigo .mv-painel:has(.mv-campo) { grid-template-columns: 1fr 1fr; gap: 0.6rem 1.2rem; align-items: end; }
+}
+/* tablet e celular: o desenho fica preso no alto enquanto se mexe nos controles */
+@media (max-width: 999px) {
+  .mv { display: flow-root; }
+  .mv-cena { position: sticky; top: 0; z-index: 2; }
+}
+@media (max-width: 600px) {
+  .mv-cena { margin: 0 -0.4rem; border-radius: 8px; }
+  .mv-respostas { grid-template-columns: 1fr; }
+  .mv-titulo { font-size: 1.15rem; }
+}
+
+/* a lista de capítulos em cartões */
+ul.guilda-lista-manual:has(.guilda-cap-nome) { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.9rem; }
+.guilda-lista-manual .guilda-botao-capitulo:has(.guilda-cap-nome) { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; margin: 0; padding: 0 !important; overflow: hidden; text-align: left; white-space: normal; }
+.guilda-cap-foto { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 2px solid #c9a14a; }
+.guilda-cap-nome { padding: 0.65rem 0.8rem; line-height: 1.35; }
+.guilda-cap-feito { position: absolute; right: 0.5rem; top: 0.5rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: #3d6b30; color: #fff; font-size: 0.8rem; }
+@media (max-width: 600px) {
+  ul.guilda-lista-manual:has(.guilda-cap-nome) { grid-template-columns: 1fr; }
+  .guilda-lista-manual .guilda-botao-capitulo:has(.guilda-cap-foto) { display: grid; grid-template-columns: 38% 1fr; align-items: center; }
+  .guilda-cap-foto { height: 100%; min-height: 84px; border-bottom: 0; border-right: 2px solid #c9a14a; }
+}
+/* no capítulo, a faixa do alto dá lugar ao experimento */
+.guilda-janela:has(.mv-artigo) > .pt-faixa { display: none; }
+.guilda-janela .expansao-conteudo:has(.mv-artigo) { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 1rem; }
+.expansao-conteudo:has(.mv-artigo) > .guilda-voltar { margin: 0; }
+.expansao-conteudo:has(.mv-artigo) > .guilda-titulo-pequeno { margin: 0 3.4rem 0 0; }
+.expansao-conteudo > .mv-artigo { grid-column: 1 / -1; margin-top: 0.8rem; min-width: 0; }
+@media (max-width: 600px) { .expansao-conteudo:has(.mv-artigo) > .guilda-titulo-pequeno { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } }
+ul.guilda-lista-manual:has(.guilda-cap-nome) > li { margin: 0; }
+@media (min-width: 1000px) {
+  .guilda-janela:has(.guilda-cap-nome) { max-width: min(1180px, 94vw) !important; }
+  ul.guilda-lista-manual:has(.guilda-cap-nome) { grid-template-columns: repeat(4, 1fr); }
+}
