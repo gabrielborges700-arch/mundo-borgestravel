@@ -190,7 +190,8 @@ function polirAplicarDinamico(painel) {
   painel.querySelectorAll("#mapa-reinos > button").forEach((botao) => {
     if (botao.title) polirAtributo(botao, "aria-label", botao.title);
   });
-  SIM_POLIR_REGRAS_SELECAO.forEach((regra) => {
+  // nos simuladores do palco-vivo.js o próprio botão guarda se está ligado: reescrever aqui o desligaria sozinho
+  if (!painel.querySelector(".pv-sim")) SIM_POLIR_REGRAS_SELECAO.forEach((regra) => {
     painel.querySelectorAll(regra.seletor).forEach((botao) => {
       polirAtributo(botao, "aria-pressed", regra.ativo(botao) ? "true" : "false");
     });

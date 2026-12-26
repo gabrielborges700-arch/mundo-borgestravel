@@ -45,6 +45,7 @@
       K.mostrar(tela.m, mostrador67(v, r));
       tela.conta.mostrar(passos67(v, r));
       julgar67(K, tela, v, r);
+      if (tela.vivo) tela.vivo(v, r);
     });
   }
 
@@ -71,6 +72,7 @@
       min: 0, max: 1000, passo: 25, valor: 200, texto: kn });
     tela.conta = K.passos(m);
     tela.g = K.el("g", null, m.svg);
+    tela.vivo = window.PV && PV.calculos["6.7"] && PV.calculos["6.7"](m, tela); // a obra de verdade, em cima do gráfico (vivos/calculo.js)
     return tela;
   }
 

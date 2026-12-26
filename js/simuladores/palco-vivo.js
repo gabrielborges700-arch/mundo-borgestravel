@@ -10,6 +10,7 @@
  *   m.suave(obj, k, v, dt) leva um número até o valor novo aos poucos (pula direto para quem pediu menos movimento)
  *   m.acao(cfg, fn)        botão de acontecimento ("Rajada!", "Soltar", "Tempestade")
  *   m.pos                  poeira, pedrinhas e faíscas
+ *   PV.vida(m, cfg)        põe uma cena viva em cima do gráfico de uma runa de cálculo (vivos/calculo.js)
  *   m.estrela(i, fala)     acende a estrela i (0 é a Missão do painel)
  *
  * Quem pediu menos movimento vê a mesma cena parada, já no resultado final: todo
@@ -145,6 +146,27 @@
     var gF = el("g", { class: "cr-cenario pv-fundo" }, svg);
     if (f[0]) { var im = el("image", { href: CR.fundo(f[0]), x: f[3] || 0, y: f[1] || 0, width: larg, height: h, preserveAspectRatio: "none" }, gF); im.addEventListener("error", function () { im.remove(); }); }
     m.fundo = gF;
+    return animar(m, cfg, palco);
+  }
+
+  // ---------- a obra de verdade em cima do gráfico (runas de cálculo) ----------
+  // Aumenta a cena para cima em cfg.alto e desce o desenho que já existia (cfg.desce). A faixa nova é uma cena viva como as outras.
+  function vida(m, cfg) {
+    luzes(); if (CR.materiais) CR.materiais();
+    var svg = m.svg, palco = svg.parentNode, H = cfg.alto || 200, vb = svg.getAttribute("viewBox").split(" ").map(Number);
+    svg.setAttribute("viewBox", "0 0 600 " + (vb[3] + H)); palco.style.aspectRatio = "600 / " + (vb[3] + H);
+    m.raiz.classList.add("pv-sim"); palco.classList.add("pv-palco", "pv-comgrafico");
+    cfg.desce.setAttribute("transform", "translate(0 " + H + ")");
+    var nota = m.raiz.querySelector(".sr-nota"); if (nota && cfg.nota) nota.insertAdjacentHTML("beforeend", " " + cfg.nota);
+    m.svg = svg; animar(m, cfg, palco);
+    var rec = m.recorte("M0 0H600V" + H + "H0Z"); m.tela = function (clip) { return tela(svg, clip || rec.url); }; m.particulas = function () { return particulas(el("g", { "clip-path": rec.url }, svg)); };
+    m.fundoVivo = m.tela(); m.cenario = function (T, k, nome, y, h, x, w, op) { return T.img(k, CR.fundo(nome), x || 0, y || 0, w || 600, h || 290, { opacity: op == null ? 1 : op }); };
+    m.beira = function (T) { T.lin("beira", 0, H, 600, H, "#4a3320", 3); };
+    return m;
+  }
+
+  function animar(m, cfg, palco) {
+    var svg = m.svg;
     m.camada = function () { return el("g", null, svg); };
     m.tela = function (clip) { return tela(svg, clip); };
     m.recorte = function (d) { var id = p.novoId("pvc"), c = el("clipPath", { id: id }, svg.querySelector("defs")); m.recortes = m.recortes || {}; var e = el("path", { d: d }, c); return { url: "url(#" + id + ")", el: e }; };
@@ -223,5 +245,5 @@
     sorteio: function (s) { s = (s * 7919 + 104729) % 2147483647; for (var k = 0; k < 4; k++) s = (s * 16807) % 2147483647; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; },
     mistura: function (a, b, k) { k = p.limitar(k, 0, 1); function h(c, i) { return parseInt(c.substr(1 + i * 2, 2), 16); } return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(h(a, i) + (h(b, i) - h(a, i)) * k); }).join(",") + ")"; },
   };
-  window.PV = { cena: cena, porEstrelas: porEstrelas, util: util, fmt: p.fmt, limitar: p.limitar, n1: n1, registrar: R.registrar, estrelas: lerEstrelas, CHAVE: CHAVE, TRACAO: "#d32f2f", COMPRESSAO: "#0b6fa5", FORCA: "#c75b12", PESO: "#5a4228" };
+  window.PV = { cena: cena, vida: vida, calculos: {}, porEstrelas: porEstrelas, util: util, fmt: p.fmt, limitar: p.limitar, n1: n1, registrar: R.registrar, estrelas: lerEstrelas, CHAVE: CHAVE, TRACAO: "#d32f2f", COMPRESSAO: "#0b6fa5", FORCA: "#c75b12", PESO: "#5a4228" };
 })();

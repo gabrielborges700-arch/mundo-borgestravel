@@ -53,6 +53,7 @@
       K.mostrar(tela.m, mostrador17(v, r));
       tela.conta.mostrar(passos17(v, r));
       julgar17(K, tela, v, r);
+      if (tela.vivo) tela.vivo(v, r);
     });
   }
 
@@ -82,6 +83,7 @@
       opcoes: [["10", "10 mm"], ["125", "12,5 mm"], ["16", "16 mm"], ["20", "20 mm"]] });
     tela.conta = K.passos(m);
     tela.g = K.el("g", null, m.svg);
+    tela.vivo = window.PV && PV.calculos["1.7"] && PV.calculos["1.7"](m, tela); // a obra de verdade, em cima do gráfico (vivos/calculo.js)
     return tela;
   }
 

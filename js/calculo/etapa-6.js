@@ -66,6 +66,7 @@
       K.mostrar(tela.m, mostrador68(v, r));
       tela.conta.mostrar(passos68(v, r));
       julgar68(K, tela, v, r);
+      if (tela.vivo) tela.vivo(v, r);
     });
   }
 
@@ -85,6 +86,7 @@
     tela.fina = K.chave(m, { id: "rc68-fina", rotulo: "Malha mais fina perto do furo" });
     tela.conta = K.passos(m);
     tela.g = K.el("g", null, m.svg);
+    tela.vivo = window.PV && PV.calculos["6.8"] && PV.calculos["6.8"](m, tela); // a obra de verdade, em cima do gráfico (vivos/calculo.js)
     return tela;
   }
   // A malha do nível k tem 2^k fatias em volta do furo e 2^(k−1) anéis; cada

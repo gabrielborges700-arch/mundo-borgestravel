@@ -6,7 +6,7 @@
 module.exports = async function ({ navegador, url, tamanhos, falhou, abrir }) {
   // [runa, passos, cumpre a missão?]
   const C = "clique", casos = [
-    ["E.1", [["#spe1-vento", 68], ["espera", "perigo"], ["#spe1-lado-trelica", C], ["#spe1-vento", 120]], true],
+    ["E.1", [["#spe1-vento", 68], ["espera", "perigo"], ["#spe1-lado-trelica", C], ["#spe1-altura", 6], ["#spe1-vento", 120]], true],
     ["E.1", [["#spe1-lado-trelica", C], ["#spe1-vento", 120]], false],
     ["E.2", [["#spe2-avanco", 9], ["espera", "perigo"], ["#spe2-conta-nova", C], ["#spe2-avanco", 10]], true],
     ["E.2", [["#spe2-conta-nova", C], ["#spe2-avanco", 10]], false],

@@ -569,6 +569,7 @@
       K.mostrar(tela.m, mostrador48(r));
       tela.conta.mostrar(passos48(v, r));
       julgar48(K, tela, v, r);
+      if (tela.vivo) tela.vivo(v, r);
     });
   }
 
@@ -592,6 +593,7 @@
       min: -100, max: 100, passo: 5, valor: 30, texto: function (v) { return n(v) + " MPa"; } });
     tela.conta = K.passos(m);
     tela.g = K.el("g", null, m.svg);
+    tela.vivo = window.PV && PV.calculos["4.8"] && PV.calculos["4.8"](m, tela); // a obra de verdade, em cima do gráfico (vivos/calculo.js)
     return tela;
   }
 

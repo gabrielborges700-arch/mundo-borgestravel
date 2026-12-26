@@ -67,6 +67,7 @@
       K.mostrar(tela.m, mostrador27(v, r));
       tela.conta.mostrar(passos27(v, r));
       julgar27(K, tela, v, r);
+      if (tela.vivo) tela.vivo(v, r);
     });
   }
 
@@ -92,6 +93,7 @@
       opcoes: [["hospital", "Hospital"], ["moradia", "Casa, prédio ou escritório"], ["galpao", "Galpão ou silo"]] });
     tela.conta = K.passos(m);
     tela.g = K.el("g", null, m.svg);
+    tela.vivo = window.PV && PV.calculos["2.7"] && PV.calculos["2.7"](m, tela); // a obra de verdade, em cima do gráfico (vivos/calculo.js)
     return tela;
   }
 
@@ -307,6 +309,7 @@
       K.mostrar(tela.m, mostrador28(v, r));
       tela.conta.mostrar(passos28(v, r));
       julgar28(K, tela, v, r);
+      if (tela.vivo) tela.vivo(v, r);
     });
   }
 
@@ -331,6 +334,7 @@
     tela.amort = K.chave(m, { id: "rc28-amort", rotulo: "Amortecedor" });
     tela.conta = K.passos(m);
     tela.g = K.el("g", null, m.svg);
+    tela.vivo = window.PV && PV.calculos["2.8"] && PV.calculos["2.8"](m, tela); // a obra de verdade, em cima do gráfico (vivos/calculo.js)
     return tela;
   }
   // O nome do ritmo: andando, a gente dá de 1,6 a 2,4 passos por segundo

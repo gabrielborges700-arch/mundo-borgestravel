@@ -173,8 +173,9 @@
     m.acao({ id: "botao-reset", rotulo: "Trocar a barra" }, function () { nova(); fala(); });
     function limite(e, r) { return r ? (e <= 12 ? Infinity : Math.round(400 / (e + 1))) : e <= 25 ? Infinity : Math.round(1000 / (e + 1)); }
     function nova() { n = 0; D = 0; no25 = 0; partiu = false; usou = {}; s.q = 0; auto = false; }
+    function trocou() { if (+est.value !== eAntes) { if (partiu) nova(); no25 = 0; eAntes = +est.value; } }
     function ciclo() {
-      if (partiu) return; var L = limite(+est.value, ris.ligado()); n++; no25++; s.alvo = (s.alvo || 0) + 1;
+      trocou(); if (partiu) return; var L = limite(+est.value, ris.ligado()); n++; no25++; s.alvo = (s.alvo || 0) + 1;
       if (L < Infinity) { D += 1 / L; usou[est.value] = (usou[est.value] || 0) + 1 / L; }
       if (D >= 1 - 1e-9) { partiu = true; partiuAntes = true; auto = false; if (ris.ligado()) m.estrela(1, "O risco é uma trinca já começada. Por isso peça que trabalha em vaivém é polida e vistoriada."); var ks = Object.keys(usou).filter(function (k) { return usou[k] > 0.25; }); if (ks.length > 1) m.estrela(2, "O aço não esquece: cada vaivém gasta um pedaço da vida, seja qual for a força."); }
       if (partiuAntes && !partiu && no25 >= 30) m.estrela(0, "Abaixo de certa força a trinca não cresce. É a isso que se chama limite de fadiga.");

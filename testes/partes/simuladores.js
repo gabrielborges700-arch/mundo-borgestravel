@@ -54,6 +54,13 @@ const RECEITAS = {
   "E.5": ["spe5-andares=8 spe5-obra-pausas spe5-terra=300", "spe5-onde-baixo", "spe5-onde-alto spe5-terra=150"],
   "E.6": ["spe6-lastro=0 spe6-rajada=30 spe6-casco-largo spe6-rajada=50", "spe6-casco-estreito spe6-lastro=220 spe6-rajada=34", "spe6-fechar spe6-lastro=200 spe6-rajada=60"],
   "E.7": ["ponte-rocha ponte-boa ponte-caixa ponte-testar", "ponte-rasa ponte-testar ponte-topo ponte-testar ponte-rocha ponte-flamba ponte-testar", "ponte-junta ponte-testar ponte-boa ponte-lamina ponte-testar ponte-bamba ponte-testar"],
+  // as runas de cálculo que ganharam a obra de verdade em cima do gráfico
+  "1.7": ["rc17-vao=5 rc17-q=20 rc17-h=35 rc17-b=25", "rc17-ensaio", "rc17-vao=8 rc17-q=40 rc17-ensaio"],
+  "2.7": ["rc27-v0=40 rc27-cat=5 rc27-uso-hospital rc27-h=40", "rc27-v0=50 rc27-h=80", "rc27-v0=45 rc27-uso-galpao"],
+  "2.8": ["rc28-pilar rc28-h=1.6", "rc28-pilar rc28-h=1 rc28-passo=1.75", "rc28-amort"],
+  "4.8": ["rc48-sx=0 rc48-sy=0", "rc48-txy=0 rc48-sx=80 rc48-romper", "rc48-mat-aco rc48-romper"],
+  "6.7": ["rc67-w=900", "rc67-pilar-vento rc67-g=300", "rc67-pilar-la rc67-g=1600"],
+  "6.8": ["rc68-malha=4 rc68-fina", "rc68-malha=1 rc68-puxar", "rc68-malha=4 rc68-puxar"],
 };
 // Controles que só trabalham depois de outro: o que apertar antes de medir.
 const PREPARA = {
@@ -111,7 +118,7 @@ module.exports = async function ({ navegador, url, tamanhos, falhou, abrir }) {
         const f = []; let antes = null; for (let i = 0; i <= 4; i++) { const s = +e.step || 1; e.value = +e.min + Math.round((e.max - e.min) * i / 4 / s) * s; if (e.value === antes) continue; antes = e.value; e.dispatchEvent(new Event("input", { bubbles: true })); await assenta(); f.push(retrato()); }
         const n = f.slice(1).map((x, i) => mudou(f[i], x)), parados = n.filter((x) => !x).length;
         if (parados === n.length) ruins.push(id + ": " + k + " não muda nada no desenho"); else if (parados > 1) ruins.push(id + ": " + k + " fica parado em " + parados + " dos " + n.length + " trechos (" + n + ")");
-      } else if (e.getAttribute("aria-pressed") !== "true" || !e.closest(".sr-escolha")) { const a = retrato(); e.click(); await assenta(); if (!mudou(a, retrato())) ruins.push(id + ": " + k + " não muda nada no desenho"); }
+      } else if (e.getAttribute("aria-pressed") !== "true" || !e.closest(".sr-escolha")) { const a = retrato(); e.click(); const fica = e.getAttribute("aria-pressed"); await assenta(); await quadro(); if (id !== "0.8" && e.isConnected && e.getAttribute("aria-pressed") !== fica) ruins.push(id + ": " + k + " volta sozinho depois do toque"); if (!mudou(a, retrato())) ruins.push(id + ": " + k + " não muda nada no desenho"); }
     }
     return ruins;
   };
