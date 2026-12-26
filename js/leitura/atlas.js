@@ -406,7 +406,7 @@
       if (andar && window.torreEras) {
         // andar ainda trancado: abre a Torre no térreo (não se pula andar)
         if (window.torreEras.andarAberto(andar)) window.torreEras.abrirCard(andar, botao.getAttribute("data-card"));
-        else window.torreEras.abrir();
+        else (window.torreSubir || window.torreEras).abrir();
         return;
       }
       var cap = botao.getAttribute("data-guilda");
