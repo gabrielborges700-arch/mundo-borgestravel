@@ -80,7 +80,7 @@
     { id: "tacoma", nome: "Tacoma", lat: 47.27, lon: -122.55, regiao: "americas", obras: ["tacoma"] },
     { id: "goldengate", nome: "São Francisco", lat: 37.82, lon: -122.48, regiao: "americas", obras: ["goldengate"] },
     { id: "hyatt", nome: "Kansas City", lat: 39.09, lon: -94.58, regiao: "americas", obras: ["hyatt"] },
-    { id: "quebec", nome: "Quebec", lat: 46.75, lon: -71.29, regiao: "americas", obras: ["quebec"] },
+    { id: "quebec", nome: "Quebec", lat: 46.75, lon: -71.29, regiao: "americas", rotulo: "direita", obras: ["quebec"] },
     { id: "brooklyn", nome: "Nova York", lat: 40.71, lon: -74.00, regiao: "americas", obras: ["brooklyn"] },
     { id: "cristo", nome: "Rio de Janeiro", lat: -22.95, lon: -43.21, regiao: "americas", obras: ["cristo"] },
     { id: "londres", nome: "Londres", lat: 51.51, lon: -0.11, regiao: "europa", obras: ["bigben", "millennium"] },
@@ -148,6 +148,72 @@
     for (var i = 0; i < LUGARES.length; i++) if (LUGARES[i].obras.indexOf(obraId) >= 0) return LUGARES[i];
     return null;
   }
+  // ---------- As maquetes (imagens/atlas/obras/<id>.webp e, para a estante, <id>-p.webp) ----------
+  // Sem a foto, a ficha e a estante continuam valendo só com o texto.
+  var FOTOS = "imagens/atlas/obras/", V = "?fr=49";
+  // o que a maquete mostra, quando não é a obra inteira do lado de fora
+  var MAQUETE = {
+    cristo: "O esqueleto de concreto do Cristo Redentor durante a obra, com os braços em treliça",
+    saopaulo: "Corte da Catedral de São Paulo, com o cone de tijolos entre as duas cúpulas, ao lado de uma corrente pendurada",
+    panteao: "Corte do Panteão, com a cúpula oca por dentro e a abertura no alto",
+    florenca: "A cúpula de Florença com um pedaço aberto para mostrar os anéis e as costelas",
+    sagrada: "A Sagrada Família ao lado do modelo de correntes com pesinhos",
+    taipei: "O Taipei 101 e, em tamanho maior, a esfera de aço que freia o balanço",
+    silverbridge: "A corrente de olhais da Silver Bridge em tamanho maior, com a trinca numa das peças",
+    pisa: "A Torre de Pisa com um corte do chão, mole de um lado, e um fio de prumo",
+    tacoma: "A ponte de Tacoma Narrows com o tabuleiro se torcendo",
+    quebec: "A ponte de Quebec com o vão da direita caído no rio",
+    hyatt: "O saguão do Hyatt com as passarelas caídas",
+    hartford: "A cobertura de treliça de Hartford afundando sob a neve",
+    boston: "O tanque de melaço de Boston aberto, com a onda escura empurrando as casas",
+    fidenas: "O anfiteatro de madeira de Fidenas com o meio desabado",
+    meudon: "A locomotiva com o eixo da frente partido e os vagões subindo uns nos outros",
+    gloucester: "Dois vagões em trilhos de larguras diferentes, com as caixas no chão entre eles",
+    vasa: "O navio Vasa adernando no mar",
+    suez: "Um navio de contêineres atravessado no canal"
+  };
+  function fotoDaObra(id, pequena) {
+    var o = OBRAS[id];
+    var alt = pequena ? "" : "Maquete: " + (MAQUETE[id] || o.nome) + ".";
+    return '<img src="' + FOTOS + id + (pequena ? "-p" : "") + ".webp" + V + '" alt="' + alt + '" width="' + (pequena ? 240 : 720) + '" height="' + (pequena ? 160 : 480) +
+      '" loading="lazy" decoding="async" draggable="false" onerror="if(this.parentNode)this.parentNode.classList.add(\'sem-foto\');this.remove()">';
+  }
+  function cartaoDaEstante(id) {
+    var o = OBRAS[id], lida = obraLida(o);
+    return '<li><button type="button" class="atlas-mini' + (o.tipo === "erro" ? " atlas-mini-erro" : "") + (lida ? " lida" : "") + '" data-obra="' + id + '">' +
+      '<span class="atlas-mini-foto">' + fotoDaObra(id, true) + '</span>' +
+      '<span class="atlas-mini-nome">' + o.nome + '</span>' + (lida ? '<span class="atlas-mini-selo" title="Você já leu">✓</span>' : "") + '</button></li>';
+  }
+  // A estante: as maquetes da região (ou do mundo todo), para escolher pela foto
+  function estante(vistaId) {
+    var ids = [];
+    LUGARES.forEach(function (l) { if (vistaId === "mundo" || l.regiao === vistaId) ids = ids.concat(l.obras); });
+    var lidas = ids.filter(function (id) { return obraLida(OBRAS[id]); }).length;
+    return '<div class="atlas-estante"><p class="atlas-estante-titulo"><strong class="font-display">Estante de maquetes</strong> <span>' + lidas + ' de ' + ids.length + ' lidas</span></p>' +
+      '<ul>' + ids.map(cartaoDaEstante).join("") + '</ul></div>';
+  }
+  // A obra do dia: muda todo dia; as que ainda não foram lidas vêm primeiro
+  function obraDoDia() {
+    var ids = Object.keys(OBRAS).filter(lugarDaObra);
+    var faltam = ids.filter(function (id) { return !obraLida(OBRAS[id]); });
+    if (faltam.length) ids = faltam;
+    var dia = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+    return ids[dia * 7 % ids.length];
+  }
+  // No celular a ficha fica embaixo do mapa: a janela desce até ela, deixando um pedaço do mapa à vista
+  function rolarAteFicha(painel) {
+    if (painel.scrollHeight <= painel.clientHeight + 4) return;
+    var alvo = Math.max(0, painel.querySelector(".atlas-ficha").offsetTop - 110);
+    var calmo = typeof menosMovimento === "function" && menosMovimento();
+    try { painel.scrollTo({ top: alvo, behavior: calmo ? "auto" : "smooth" }); } catch (e) { painel.scrollTop = alvo; }
+  }
+  function irParaObra(painel, id) {
+    var lugar = lugarDaObra(id);
+    if (!lugar) return;
+    mostrarVista(painel, lugar.regiao);
+    mostrarFicha(painel, lugar.obras, painel.querySelector('.atlas-ponto[data-lugar="' + lugar.id + '"]'), id);
+    rolarAteFicha(painel);
+  }
   function pct(valor) { return (Math.round(valor * 1000) / 1000) + "%"; }
 
   // ---------- A janela do Atlas ----------
@@ -183,18 +249,14 @@
       return '<button type="button" class="atlas-aba" data-vista="' + id + '" aria-pressed="false">' + VISTAS[id].nome + '</button>';
     }).join("");
 
-    // a contagem é só das obras das runas (as das expansões têm o progresso delas)
-    var dasRunas = Object.keys(OBRAS).filter(function (id) { return OBRAS[id].runa; });
-    var totalLidas = dasRunas.filter(function (id) { return runaLida(OBRAS[id].runa); }).length;
-
     painel.innerHTML =
       '<button id="fechar-modal-atlas" aria-label="Fechar o Atlas" class="btn-gotico js-botao-fechar">✕</button>' +
       '<h2 id="atlas-titulo" class="font-display js-sem-margem-topo" tabindex="-1">🗺️ Atlas das Maravilhas</h2>' +
       '<p class="atlas-intro">As obras de verdade que aparecem nas runas' + (EXTRA ? ", na Torre das Eras e na Guilda dos Peritos" : "") + '. <span class="atlas-legenda"><span class="atlas-leg-maravilha">★ maravilha</span> <span class="atlas-leg-erro">☠ erro famoso</span></span></p>' +
-      '<p class="atlas-contagem">Você já leu as runas de ' + totalLidas + ' de ' + dasRunas.length + ' obras.</p>' +
       '<div class="atlas-abas" role="group" aria-label="Escolha a região do mapa">' + abas + '</div>' +
       '<div class="atlas-mapa-moldura"><div class="atlas-mapa"></div></div>' +
-      '<div class="atlas-ficha" aria-live="polite"><p class="atlas-ficha-vazia">Toque numa região e depois num ponto do mapa para ver a obra.</p></div>' +
+      '<div class="atlas-dia"></div>' +
+      '<div class="atlas-ficha" aria-live="polite"></div>' +
       '<details class="atlas-todas"><summary>📋 Ver a lista de todos os lugares</summary><div class="atlas-todas-lista"></div></details>';
 
     overlay.appendChild(painel);
@@ -207,6 +269,10 @@
     painel.querySelector(".atlas-abas").addEventListener("click", function (evento) {
       var aba = evento.target.closest(".atlas-aba");
       if (aba) mostrarVista(painel, aba.getAttribute("data-vista"));
+    });
+    painel.addEventListener("click", function (evento) {
+      var mini = evento.target.closest(".atlas-mini");
+      if (mini) irParaObra(painel, mini.getAttribute("data-obra"));
     });
     montarListaTodos(painel);
 
@@ -230,6 +296,8 @@
     var mapa = painel.querySelector(".atlas-mapa");
     mapa.setAttribute("data-vista", vistaId);
     mapa.style.paddingBottom = pct(altura / largura * 100); // mantém a proporção do recorte
+    painel.setAttribute("data-vista", vistaId);
+    painel.style.setProperty("--atlas-razao", String(Math.round(largura / altura * 1000) / 1000));
     // A imagem do mundo inteiro (360° × 180°) é esticada e deslocada para mostrar só o recorte
     var html = vista.img
       ? '<img class="atlas-mapa-img" src="' + vista.img + '" alt="" aria-hidden="true" draggable="false" style="width:100%; height:100%; left:0; top:0;">'
@@ -267,8 +335,17 @@
     mapa.classList.remove("sem-foto");
     mapa.innerHTML = html;
     // Região nova: a ficha volta a explicar o que fazer (a obra anterior pode nem estar nesta região)
-    painel.querySelector(".atlas-ficha").innerHTML = '<p class="atlas-ficha-vazia">' +
-      (vistaId === "mundo" ? "Toque numa região e depois num ponto do mapa para ver a obra." : "Toque num ponto do mapa para ver a obra.") + "</p>";
+    var ficha = painel.querySelector(".atlas-ficha");
+    ficha.onclick = null;
+    ficha.innerHTML = '<p class="atlas-ficha-vazia">' +
+      (vistaId === "mundo" ? "Toque numa região do mapa ou escolha uma maquete." : "Toque num ponto do mapa ou escolha uma maquete.") + "</p>" + estante(vistaId);
+    ficha.scrollTop = 0;
+    var dia = painel.querySelector(".atlas-dia"), hoje = vistaId === "mundo" ? obraDoDia() : null;
+    dia.innerHTML = hoje
+      ? '<button type="button" class="atlas-dia-cartao" data-obra="' + hoje + '"><span class="atlas-dia-foto">' + fotoDaObra(hoje) + '</span>' +
+        '<span class="atlas-dia-texto"><small>Obra do dia</small><strong class="font-display">' + OBRAS[hoje].nome + '</strong><span>' + OBRAS[hoje].frase + '</span></span></button>'
+      : "";
+    dia.onclick = function (evento) { var c = evento.target.closest(".atlas-dia-cartao"); if (c) irParaObra(painel, c.getAttribute("data-obra")); };
 
     var abas = painel.querySelectorAll(".atlas-aba");
     for (var i = 0; i < abas.length; i++) abas[i].setAttribute("aria-pressed", abas[i].getAttribute("data-vista") === vistaId ? "true" : "false");
@@ -279,18 +356,23 @@
       var ponto = evento.target.closest(".atlas-ponto");
       if (ponto) {
         var lugar = LUGARES.filter(function (l) { return l.id === ponto.getAttribute("data-lugar"); })[0];
-        if (lugar) mostrarFicha(painel, lugar.obras, ponto);
+        if (lugar) { mostrarFicha(painel, lugar.obras, ponto); rolarAteFicha(painel); }
       }
     };
   }
 
-  function mostrarFicha(painel, obraIds, pontoAtivo) {
+  function mostrarFicha(painel, obraIds, pontoAtivo, escolhida) {
     var ficha = painel.querySelector(".atlas-ficha");
     var pontos = painel.querySelectorAll(".atlas-ponto");
     for (var i = 0; i < pontos.length; i++) pontos[i].classList.toggle("ativo", pontos[i] === pontoAtivo);
-    ficha.innerHTML = obraIds.map(function (id) {
+    obraIds = obraIds.filter(function (id) { return OBRAS[id]; });
+    if (obraIds.indexOf(escolhida) < 0) escolhida = obraIds[0];
+    // Lugar com mais de uma obra: as miniaturas em cima trocam a ficha de baixo
+    var troca = obraIds.length < 2 ? "" : '<div class="atlas-troca" role="group" aria-label="Obras deste lugar">' + obraIds.map(function (id) {
+      return '<button type="button" class="atlas-troca-botao" data-obra="' + id + '" aria-pressed="' + (id === escolhida) + '"><span class="atlas-mini-foto">' + fotoDaObra(id, true) + '</span>' + OBRAS[id].nome + '</button>';
+    }).join("") + '</div>';
+    ficha.innerHTML = '<button type="button" class="atlas-voltar">‹ Voltar para a estante</button>' + troca + obraIds.map(function (id) {
       var o = OBRAS[id];
-      if (!o) return "";
       var lida = obraLida(o);
       var erro = o.tipo === "erro";
       var botao = o.torre
@@ -298,14 +380,24 @@
         : o.guilda
           ? '<button type="button" class="btn-gotico atlas-ler" data-guilda="' + o.guilda + '">📖 Ler no Manual do Perito, ' + o.guilda + '</button>'
           : '<button type="button" class="btn-gotico atlas-ler" data-runa="' + o.runa + '">' + (erro ? "☠ Ler a runa negra " : "📜 Ler a runa ") + o.runa + '</button>';
-      return '<article class="atlas-obra ' + (erro ? "atlas-obra-erro" : "atlas-obra-maravilha") + '">' +
+      return '<article class="atlas-obra ' + (erro ? "atlas-obra-erro" : "atlas-obra-maravilha") + '" data-obra="' + id + '"' + (id === escolhida ? "" : " hidden") + '>' +
+        '<div class="atlas-obra-foto">' + fotoDaObra(id) + '</div>' +
         '<h3 class="font-display">' + (erro ? "☠ " : "★ ") + o.nome + '</h3>' +
         '<p class="atlas-obra-onde">' + o.onde + ' · ' + o.quando + '</p>' +
         '<p class="atlas-obra-frase">' + o.frase + '</p>' +
         botao + (lida ? ' <span class="atlas-obra-lida">✓ você já leu</span>' : "") +
         '</article>';
     }).join("");
+    ficha.scrollTop = 0;
     ficha.onclick = function (evento) {
+      if (evento.target.closest(".atlas-voltar")) { mostrarVista(painel, painel.getAttribute("data-vista") || "mundo"); return; }
+      var outra = evento.target.closest(".atlas-troca-botao");
+      if (outra) {
+        var id = outra.getAttribute("data-obra");
+        [].forEach.call(ficha.querySelectorAll(".atlas-troca-botao"), function (b) { b.setAttribute("aria-pressed", String(b === outra)); });
+        [].forEach.call(ficha.querySelectorAll(".atlas-obra"), function (a) { a.hidden = a.getAttribute("data-obra") !== id; });
+        return;
+      }
       var botao = evento.target.closest(".atlas-ler");
       if (!botao) return;
       var runa = botao.getAttribute("data-runa");
@@ -342,13 +434,7 @@
     lista.addEventListener("click", function (evento) {
       var item = evento.target.closest(".atlas-item");
       if (!item) return;
-      var id = item.getAttribute("data-obra");
-      var lugar = lugarDaObra(id);
-      if (lugar) mostrarVista(painel, lugar.regiao);
-      var ponto = lugar ? painel.querySelector('.atlas-ponto[data-lugar="' + lugar.id + '"]') : null;
-      mostrarFicha(painel, [id], ponto);
-      var ficha = painel.querySelector(".atlas-ficha");
-      if (ficha.scrollIntoView) { try { ficha.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+      irParaObra(painel, item.getAttribute("data-obra"));
     });
   }
 
@@ -379,8 +465,9 @@
     var caixa = document.createElement("p");
     caixa.className = "atlas-ver-no-mapa";
     var nomes = obras.map(function (id) { return OBRAS[id].nome; });
-    caixa.innerHTML = '<button type="button" class="btn-gotico">🗺️ Ver no Atlas: ' + (nomes.length > 2 ? nomes.slice(0, 2).join(", ") + " e mais" : nomes.join(" e ")) + '</button>';
-    caixa.querySelector("button").addEventListener("click", function () { abrirAtlas({ obras: obras }); });
+    caixa.innerHTML = '<span class="atlas-ver-fotos" aria-hidden="true">' + obras.slice(0, 4).map(function (id) { return '<span class="atlas-mini-foto">' + fotoDaObra(id, true) + '</span>'; }).join("") + '</span>' +
+      '<button type="button" class="btn-gotico">🗺️ Ver no Atlas: ' + (nomes.length > 2 ? nomes.slice(0, 2).join(", ") + " e mais" : nomes.join(" e ")) + '</button>';
+    caixa.addEventListener("click", function () { abrirAtlas({ obras: obras }); });
     // antes do Caderno do Aprendiz (o 2º divisor), ou no fim
     var divisores = painel.querySelectorAll(".divisor-rune");
     if (divisores.length > 1) painel.insertBefore(caixa, divisores[1]);

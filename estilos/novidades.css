@@ -199,7 +199,6 @@
 .atlas-legenda { white-space: nowrap; font-size: var(--letra-sm); }
 .atlas-leg-maravilha { color: var(--ouro-tinta); font-weight: 700; margin-left: 0.3rem; }
 .atlas-leg-erro { color: var(--vinho); font-weight: 700; margin-left: 0.5rem; }
-.atlas-contagem { margin: 0 0 0.4rem; font-size: var(--letra-sm); color: var(--tinta-suave); }
 
 /* Abas das regiões */
 .atlas-abas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0.7rem; }
