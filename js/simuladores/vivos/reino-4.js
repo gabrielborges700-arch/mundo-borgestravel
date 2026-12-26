@@ -115,7 +115,13 @@
       T.ini();
       T.sombra("so", cx, CH + 1, w * 0.9 + 20, 6);
       T.img("cs", "casa", cx + w / 2 + 14, CH - 9, 13, 9); m.suave(s, "ar", 10 + o.a * 0.75, dt, 0.12); T.img("ar", "arvore", cx - w / 2 - 14 - s.ar * 0.86, CH - s.ar, s.ar * 0.86, s.ar); // a árvore cresce com os anos
-      T.img("pr", "predio-2", cx - w / 2, CH - h0 + dy, w, h0 - dy);
+      // a torre de vidro: três degraus, uma faixa a cada 20 m de altura
+      var yt = CH - h0 + dy, hv = CH - yt, deg = [[0, 0.42], [0.45, 0.34], [0.78, 0.24]], lar = function (q) { return w * (q < 0.45 ? 0.42 : q < 0.78 ? 0.34 : 0.24); }, faixa = "", nf = Math.max(4, Math.round(s.H / 20));
+      deg.forEach(function (d, i) { var fim = i < 2 ? deg[i + 1][0] : 1; T.ret("pf" + i, cx - w * d[1], CH - hv * fim, w * d[1] * 2, hv * (fim - d[0]), { fill: "#2f5a74" }); T.bloco("pr" + i, cx - w * d[1], CH - hv * fim, w * d[1] * 2, hv * (fim - d[0]), "vidro", { stroke: "#1d3340", "stroke-width": 1.2, opacity: 0.62 }); });
+      for (var q = 1; q < nf; q++) { var l = lar(q / nf - 0.001), yq = n1(CH - hv * q / nf); faixa += "M" + n1(cx - l) + " " + yq + "H" + n1(cx + l); }
+      [-0.12, 0, 0.12].forEach(function (u) { faixa += "M" + n1(cx + u * w) + " " + n1(yt) + "V" + CH; });
+      T.cam("jan", faixa, { stroke: "#15303f", "stroke-width": 0.9, opacity: 0.7, fill: "none" });
+      T.lin("an", cx, yt, cx, yt - Math.min(14, h0 * 0.07), "#5b6a72", 1.6);
       T.ret("ft", cx - w / 2 - 3, CH - h0, w + 6, 2, { fill: "#c62828" }); T.lin("f1", cx - w / 2 - 34, CH - h0, cx + w / 2 + 34, CH - h0, "#c62828", 2, { "stroke-dasharray": "6 4" }); T.lin("f2", cx - w / 2 - 34, CH - h0 + dy, cx + w / 2 + 34, CH - h0 + dy, "#0b6f7a", 2);
       var bx = cx + w / 2 + 24; if (dy > 5) T.seta("fs", bx, CH - h0, bx, CH - h0 + dy, "#c62828", Math.min(5, dy * 0.3));
       T.txt("ta", cx, 292, o.H + " m", { "text-anchor": "middle", class: "pv-t" });
@@ -129,7 +135,7 @@
       var quebra = o.aperta > 0.001;
       if (quebra && !trincou) { trincou = true; if (!par && s.an > 0.05) { m.som("estalo"); pos.jogar({ x: 424, y: 140, n: 26, lx: 90, ly: 70, vy: -40, abre: 3, g: 300, vida: 1, r: 2.6, cor: ["#e8f8ff", "#a9d8e4"], op: 0.95, chao: 234 }); } } if (!quebra) trincou = false;
       T2.ret("vi", 352, topoV + sob, 144, yP - topoV - sob, { fill: "#9fd6e6", opacity: 0.55, stroke: "#4d6b75", "stroke-width": 3 }); T2.cam("vb", "M372 " + n1(yP - 20) + "L" + 440 + " " + n1(topoV + sob + 14) + "M396 " + n1(yP - 14) + "L470 " + n1(topoV + sob + 10), { stroke: "#fff", "stroke-width": 4, opacity: 0.6 });
-      if (quebra) { var c = lim(o.aperta / 1, 0.25, 1), dd = ""; for (var i = 0; i < 9; i++) { var an = i * 0.72 + 0.3, L = 34 + 58 * c * (i % 3 === 0 ? 1 : 0.7); dd += "M424 148L" + n1(424 + Math.cos(an) * L * 0.5 + 5) + " " + n1(148 + Math.sin(an) * L * 0.5) + "L" + n1(lim(424 + Math.cos(an) * L, 354, 494)) + " " + n1(lim(148 + Math.sin(an) * L, topoV + sob, yP)); } T2.cam("tr", dd, { stroke: "#12303a", "stroke-width": 1.8 + c, fill: "none" }); }
+      if (quebra) { var c = lim(o.aperta / 1, 0.25, 1), dd = ""; for (var i = 0; i < 9; i++) { var an = i * 0.72 + 0.3, L = 34 + 58 * c * (i % 3 === 0 ? 1 : 0.7); dd += "M424 148L" + n1(lim(424 + Math.cos(an) * L * 0.5 + 5, 354, 494)) + " " + n1(lim(148 + Math.sin(an) * L * 0.5, topoV + sob, yP)) + "L" + n1(lim(424 + Math.cos(an) * L, 354, 494)) + " " + n1(lim(148 + Math.sin(an) * L, topoV + sob, yP)); } T2.cam("tr", dd, { stroke: "#12303a", "stroke-width": 1.8 + c, fill: "none" }); }
       T2.bloco("p1", 338 - wp, yL + desce, wp, yP - yL - desce, "concreto", { rx: 1 }); T2.bloco("p2", 510, yL + desce, wp, yP - yL - desce, "concreto", { rx: 1 });
       T2.bloco("lj", 276, yL - 30 + desce, 300, 30, "concretofrio"); T2.bloco("lb", 276, yP, 300, 30, "concretofrio");
       if (desce > 5) { T2.seta("d1", 300, yL - 60 + desce, 300, yL - 32 + desce, "#c62828", 7); T2.seta("d2", 548, yL - 60 + desce, 548, yL - 32 + desce, "#c62828", 7); }
