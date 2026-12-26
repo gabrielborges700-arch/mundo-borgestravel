@@ -54,7 +54,7 @@ module.exports = async function ({ navegador, url, tamanhos, falhou, abrir }) {
       if (r.nan) falhou(onde, id + ": conta quebrada no desenho");
     }
     // a rajada que afundou o Vasa de verdade foi de uns 15 km/h
-    const v = await pagina.evaluate(() => ({ ok: simErros.contaVasa(120, false, 14, false), cai: simErros.contaVasa(120, false, 16, false) }));
+    const v = await pagina.evaluate(() => ({ ok: simErros.contaVasa(0, false, 14, false), cai: simErros.contaVasa(0, false, 16, false) }));
     if (v.ok.afunda || !v.cai.afunda) falhou(onde, "o Vasa devia aguentar 14 km/h e afundar com 16");
     erros.forEach((e) => falhou(onde, "erro na página: " + e));
     await pagina.close();
