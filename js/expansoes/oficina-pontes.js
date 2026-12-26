@@ -340,7 +340,7 @@
       j.barras.push(nova); pos++;
     }
     if (!pos) { j.passado.pop(); return false; }
-    som("clique");
+    som(mat === "madeira" ? "madeira" : "ferro");
     mudou();
     if (j.historia) j.historia.pos();
     return true;
@@ -588,7 +588,7 @@
     if (n.torre) {
       j.modo = "testar"; j.apagar = false; j.resultado = avaliar(n, j.barras); j.teste = TR.iniciar(n, j.resultado);
       falar("Primeiro só o peso: " + toneladas(TR.pesoDe(n)) + ".");
-      som("reino"); atualizarPainel(); pedirQuadro();
+      som("pedra"); atualizarPainel(); pedirQuadro();
       return;
     }
     var r = avaliar(n, j.barras, tipoCarga(n)), Q = carga(n), recuo = Math.max.apply(null, Q.eixos.map(function (e) { return e[0]; }));
@@ -599,7 +599,7 @@
       cede: !!(j.historia && r.mecanismo), etapa: r.mecanismo && !j.historia ? "balanca" : "anda", tempo: 0, lascas: [], pingos: [], soltas: [], quebras: 0, u: r.modelo.nos.map(function () { return [0, 0]; })
     };
     falar(r.mecanismo ? "Segure-se: a ponte está se mexendo sozinha..." : "Lá vem " + { feno: "a carroça de feno", pedra: "a carroça de pedras", sino: "o grande sino", torre: "a torre de cerco" }[j.teste.tipo] + ".");
-    som("reino");
+    som(r.mecanismo ? "estalo" : "carroca");
     atualizarPainel();
     if (parado() && !r.mecanismo) j.teste.vel *= 1.6;
     if (j.historia) j.historia.andando(!r.mecanismo);
@@ -713,7 +713,7 @@
     var b = t.m.barras[i], A = t.vis[b.a], B = t.vis[b.b], mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
     b.fora = true; t.quebras++; t.ultima = t.tempo; t.treme = 9;
     if (!t.primeira) { t.primeira = { barra: i, uso: b.uso, N: b.N, Rd: b.Rd, modo: b.modoRd, x: t.x, L: b.L, mat: b.mat }; falar(b.modoRd === "flambagem" ? "Uma barra entortou e partiu!" : b.N > 0 ? "Uma barra esticou demais e partiu!" : "Uma barra foi esmagada!"); }
-    som("erro");
+    som("estalo");
     lascar(t, mx, my, b.mat === "madeira" ? "#c08a4e" : "#b9c6d2", 14);
     // as duas metades ficam soltas no ar
     [[A, { x: mx, y: my }], [{ x: mx, y: my }, B]].forEach(function (p) { soltar(t, p[0], p[1], b.mat, b.L / 2); });
@@ -728,7 +728,7 @@
     if (!t.vis) t.vis = t.m.nos.map(function (p) { return { x: p.x, y: p.y }; });
     t.m.nos.forEach(function (p, i) { t.vis[i].px = t.vis[i].x; t.vis[i].py = t.vis[i].y; t.vis[i].preso = p.fx && p.fy; });
     t.m.barras.forEach(function (b) { b.cor = 0; b.curva = 0; b.realce = null; });
-    som("erro");
+    som("queda");
     if (!j.resultado.mecanismo && !t.primeira) falar("A ponte caiu!"); else if (j.resultado.mecanismo) falar("A ponte se desfez antes de a carroça chegar.");
     // o cavalo escapa num salto para a margem mais perto; a carga fica
     if (t.x > 0 && t.x < t.fim - 1.2) {

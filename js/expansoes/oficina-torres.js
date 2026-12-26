@@ -112,7 +112,7 @@
       t.fp = Math.min(1, t.tempo / T.peso); t.fp = t.fp * t.fp * (3 - 2 * t.fp);
       t.dir = t.tempo >= T.v2 ? -1 : t.tempo >= T.v1 ? 1 : 0;
       t.fv = t.dir > 0 ? rajada(t.tempo - T.v1) : t.dir < 0 ? -rajada(t.tempo - T.v2) : 0;
-      if (t.dir !== antes && t.dir) { kit.falar(t.dir > 0 ? "Vento da esquerda!" : "Agora o vento vira e vem da direita!"); kit.som("reino"); }
+      if (t.dir !== antes && t.dir) { kit.falar(t.dir > 0 ? "Vento da esquerda!" : "Agora o vento vira e vem da direita!"); kit.som("vento"); }
       var s = C.resolver(m.nos, m.barras, cargas(n, m, t.fp, t.fv));
       if (s.mecanismo) { balancar(t, s, n, kit); return t; }
       kit.deformada(t, s); kit.colorir(t, s);
@@ -153,7 +153,7 @@
   function arrancarPe(t, pe, s, kit) {
     var m = t.m, nela = m.barras.filter(function (b) { return !b.fora && (b.a === pe.no || b.b === pe.no); });
     t.pes[pe.no] = 1; t.tombou = { valor: pe.valor, x: m.nos[pe.no].x };
-    kit.som("erro"); t.treme = 8;
+    kit.som("estalo"); t.treme = 8;
     kit.lascar(t, m.nos[pe.no].x, -0.3, "#6b5436", 16);
     kit.falar("O pé saiu do chão!");
     if (nela.every(function (b) { return C.MATERIAIS[b.mat].soPuxa; })) { nela.forEach(function (b) { kit.arrancar(t, b); }); return; }
@@ -172,7 +172,7 @@
     t.cai = { x: o.x, y: o.y, ang: o.ang, vx: dir * (t.va ? 2.4 : 1.1), vy: 0, va: -dir * 0.7 };
     t.m.nos.forEach(function (p, i) { var v = t.vis[i]; v.px = v.x - dir * 0.02 * Math.min(1, p.y / 6); v.py = v.y; v.preso = !!p.fx && !t.pes[i]; });
     t.m.barras.forEach(function (b) { b.cor = 0; b.curva = 0; b.realce = null; });
-    kit.som("erro");
+    kit.som("queda");
     return t;
   }
   var ALTURA = { mirante: 1.6, tanque: 1.4, sinao: 1.6, bloco: 0.7, estandarte: 0.1 };
@@ -210,7 +210,7 @@
       if (alt < piso) {
         c.y += piso - alt;
         if (c.vy < -2) {
-          t.treme = 12; kit.som("erro");
+          t.treme = 12; kit.som(no === "tanque" ? "agua" : "pedra");
           for (var i = -1; i < 2; i++) kit.lascar(t, c.x + i, piso + 0.1, "#8d7a55", 8);
           if (no === "tanque" && kit.nivel.pesos[0][2] > 50 && !kit.parado()) for (i = 0; i < 46; i++) t.pingos.push({ x: c.x + (Math.random() - 0.5) * 2.6, y: 0.4 + Math.random() * 1.6, vx: (Math.random() - 0.5) * 7, vy: 1 + Math.random() * 5, t: 0.04 + Math.random() * 0.1, vida: 1.1 });
         }

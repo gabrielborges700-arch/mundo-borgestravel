@@ -244,7 +244,7 @@
     m.dizer("Cada acerto levanta um arco. Leve a carroça longe antes de anoitecer!");
     function nova() { espera = false; relogio.classList.remove("pv-pausa"); perguntar(m.mesa, prox(), null, responde); }
     function responde(certo, p, dito) {
-      feitas++; som(certo ? "acerto" : "erro");
+      feitas++; som("pedra"); som(certo ? "acerto" : "erro");
       if (certo) { acertos++; c.acertou(); if (acertos % 5 === 0) m.dizer(acertos * VAO + " m de ponte!"); } else { errei.push(p); c.errou(); }
       placar.textContent = "✅ " + acertos + " / " + feitas;
       if (certo) return nova();
@@ -272,7 +272,7 @@
     m.dizer("Cada acerto põe um andar de " + ANDAR + " m.");
     function nova() { perguntar(m.mesa, prox(), aviso, responde); aviso = null; }
     function responde(certo, p, dito) {
-      som(certo ? "acerto" : "erro");
+      som("pedra"); som(certo ? "acerto" : "erro");
       if (certo) {
         andar++; c.acertou(); andarEl.textContent = "🗼 Andar " + andar + " · " + andar * ANDAR + " m";
         var h = andar * ANDAR, marco = MARCOS.filter(function (x) { return x[0] <= h && x[0] > h - ANDAR; })[0], q = porqueDe(p);

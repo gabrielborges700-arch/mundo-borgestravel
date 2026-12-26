@@ -677,7 +677,7 @@
         deformar(0, 500);
       }
       legenda.textContent = caiu ? "💥 Estágio " + r.queda.estagio + ": " + r.queda.nome + "... e a obra cai." : (novo.fraca ? "⚠️ Passou nos três estágios, rangendo." : "🎉 Passou nos três estágios.");
-      if (typeof somTocar === "function") { try { somTocar(caiu ? "erro" : "acerto"); } catch (e) {} }
+      if (typeof somTocar === "function") { try { somTocar(caiu ? "queda" : "acerto"); } catch (e) {} }
 
       if (ganhouXP) darXPDaObra(ganhouXP, r.ouro);
 

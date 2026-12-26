@@ -127,6 +127,7 @@ Grimório) ao `runasCalculo.registrar` e precisa carregar **antes** do
 | brasões desenhados dos reinos | `ambiente/brasoes.js` |
 | estrelas, lua e partículas do fundo | `ambiente/efeitos.js` |
 | sons (todos feitos no próprio navegador) | `ambiente/som.js` |
+| barulhos da obra: madeira, ferro, pedra, queda, vento, carroça, pancada | `ambiente/som-da-obra.js` |
 | a transição de portal | `ambiente/portal.js` |
 | quadros que surgem ao rolar e cartas que entram em cascata | `ambiente/revelar.js` |
 | "vida no mapa" (as 20 animações) | `ambiente/vida.js` |

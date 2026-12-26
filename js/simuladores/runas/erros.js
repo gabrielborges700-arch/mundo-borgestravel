@@ -34,6 +34,11 @@
   }
   function linha(ps, fecha) { return "M" + ps.map(function (q) { return n1(q[0]) + " " + n1(q[1]); }).join("L") + (fecha ? "Z" : ""); }
   function cor(base, k) { return "rgb(" + base.map(function (c) { return Math.round(limitar(c * k, 0, 255)); }).join(",") + ")"; }
+  // o barulho da queda: uma vez por queda, e nunca ao abrir a página já no chão
+  function baque(m, caiu, tipo) {
+    if (caiu && m.noChao === false && typeof somTocar === "function") somTocar(tipo);
+    m.noChao = !!caiu;
+  }
   // lente redonda para ver um pedaço de perto
   function lente(svg, cx, cy, r, papel) {
     var id = p.novoId("lente"), c = el("clipPath", { id: id }, svg.querySelector("defs"));
@@ -171,12 +176,12 @@
       else veredito(m, "ok", "O ar atravessa a treliça em vez de enrolar atrás dela, e a lateral funda não deixa torcer. A ponte segue firme.");
       if (feitoQueda && !chapa && v >= 120 && !e.caiu) cumprir(m, "120 km/h e ela nem se torce. A lição de Tacoma: ponte leve também precisa de rigidez, e o vento precisa ter por onde passar.");
     }
-    function recomecar() { e.cai = 0; e.caiu = false; }
+    function recomecar() { e.cai = 0; e.caiu = false; baque(m, false); }
     var ultimo = "";
     var mexe = animar(m, function (dt, t) {
       var v = Number(vento.value), vc = critico();
       if (e.caiu) { e.cai = Math.min(4, e.cai + dt); }
-      else if (v >= vc) { e.A = Math.min(46, Math.max(1.2, e.A) * (1 + dt * (0.55 + (v - vc) * 0.012))); if (e.A >= 45.9) { firme += dt; if (firme > 1.6) { e.caiu = true; e.cai = 0.01; feitoQueda = true; firme = 0; dizer(); } } }
+      else if (v >= vc) { e.A = Math.min(46, Math.max(1.2, e.A) * (1 + dt * (0.55 + (v - vc) * 0.012))); if (e.A >= 45.9) { firme += dt; if (firme > 1.6) { e.caiu = true; baque(m, true, "queda"); e.cai = 0.01; feitoQueda = true; firme = 0; dizer(); } } }
       else { e.A = Math.max(0, e.A - dt * 16); firme = 0; }
       desenhar(t);
       var a = Math.round(e.A) + "|" + e.caiu; if (a !== ultimo) { ultimo = a; dizer(); }
@@ -240,7 +245,7 @@
     var caiuAntes = false, feito = false;
     aoMudar(m, function () {
       var n = Number(av.value), nova = conta.valor() === "nova", F = Math.pow(n / 10, 2), LIM = nova ? 2 : 0.7625, r = F / LIM, caiu = r >= 1, desvio = caiu ? 999 : 3 / (1 - r);
-      if (caiu) feito = true;
+      if (caiu) feito = true; baque(m, caiu, "queda");
       gFixo.innerHTML = ""; gBraco.innerHTML = ""; gAgua.innerHTML = "";
       braco(gFixo, -1, 10, 19, Math.min(1, F * 0.8)); // o braço de trás, preso na margem
       el("rect", { x: -4, y: 166, width: 22, height: 46, fill: "#a99f8a", stroke: TINTA, "stroke-width": 1.2 }, gFixo);
@@ -307,7 +312,7 @@
     var gL = lente(svg, 494, 106, 88), gDiz = el("g", null, svg), feito = false;
     aoMudar(m, function () {
       var n = Number(gente.value), dois = tir.valor() === "dois", cada = 7.35 / 2 + n * 0.07 / 6, F = dois ? 2 * cada : cada, LIM = 8.4, caiu = F >= LIM;
-      if (caiu) feito = true;
+      if (caiu) feito = true; baque(m, caiu, "queda");
       [gB, gC].forEach(function (g, i) { g.gente.innerHTML = ""; var q = Math.round(n / 4); for (var k = 0; k < q; k++) boneco(g.gente, X1 + 14 + ((k * 0.618 + i * 0.3) % 1) * (X2 - X1 - 28), i ? CIMA : BAIXO, k * 5 + i * 3, 0.92 + (k % 3) * 0.05); });
       gTir.innerHTML = "";
       XS.forEach(function (x) {
@@ -455,7 +460,7 @@
       var direto = obra.valor() === "direto", n = Number(andares.value), pronta = !direto && n === 8, dias = pronta ? Number(terra.value) : 0;
       terra.disabled = !pronta; terra.parentNode.classList.toggle("sr-desligado", !pronta);
       var graus = direto ? [0, 0.1, 0.4, 1.2, 3.6][n] : [0, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 1.6, 5.5][n], caiu = direto && n >= 5;
-      if (caiu) { graus = 78; feito = true; }
+      if (caiu) { graus = 78; feito = true; } baque(m, caiu, "queda");
       graus -= dias * 6 / 3600;
       var ano = direto ? ["1173", "1174", "1176", "1178", "1180", "1182", "1184", "1186", "1188"][n] : ["1173", "1174", "1176", "1178 (e a obra para)", "1272", "1274", "1276", "1278 (para outra vez)", dias ? "2001" : "1990"][n];
       // o chão: a argila escurece onde foi apertada por mais tempo
@@ -529,6 +534,7 @@
     aoMudar(m, function () {
       var km = Number(raj.value), L = Number(las.value), largo = casco.valor() === "largo", f = fech.ligado(), c = contaVasa(L, largo, km, f), b = (largo ? 12.7 : 11.7) / 2 * E, Yq = AGUA + c.T * E; // Yq: a quilha
       if (c.afunda && !L && !largo && !f) afundou = true;
+      baque(m, c.afunda, "agua");
       function y(h) { return n1(Yq - h * E); } // h metros acima da quilha
       gN.innerHTML = "";
       // mastro e velas (a vela enche com a rajada)

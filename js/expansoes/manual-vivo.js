@@ -401,7 +401,7 @@
       requestAnimationFrame(quadro);
     }
     function mudou() {
-      if (E.q != null) E.q = 1; var c = d.pintar === pintarFadiga ? null : pintar(), quebra = !!(c && d.anima && d.anima(c)); if (quebra && !ultimo) { E.q = 0; if (typeof somTocar === "function") somTocar("erro"); } ultimo = quebra; if (!c) c = pintar();
+      if (E.q != null) E.q = 1; var c = d.pintar === pintarFadiga ? null : pintar(), quebra = !!(c && d.anima && d.anima(c)); if (quebra && !ultimo) { E.q = 0; if (typeof somTocar === "function") somTocar("estalo"); } ultimo = quebra; if (!c) c = pintar();
       fala.textContent = d.fala(E, c); fala.classList.toggle("mv-ruim", !!(c && (c.rompe || c.escoa || c.passou || c.cai || c.forte || c.rompeu))); if (d.cumpriu && d.cumpriu(E, c, memo)) cumprir(); sujo = true;
     }
     s.por = function (v) { for (var k in v) E[k] = v[k]; if (s.acertar) s.acertar(); mudou(); }; s.valores = function () { return E; }; s.pintar = pintar;
@@ -409,7 +409,7 @@
     // a máquina da fadiga: leva uns 4 segundos até o fim da vida (ou até 10 milhões)
     function rodar(dt) {
       var N = Math.min(1e7, CONTA.fadiga(E.ds, E.redondo)); E.n = parado() ? N : Math.min(N, E.n + N * dt / 4);
-      if (E.n >= N - 1e-6) { E.n = N; E.ligada = false; if (CONTA.fadiga(E.ds, E.redondo) < 1e7) { E.q = 0; if (typeof somTocar === "function") somTocar("erro"); } s.botao.textContent = "Pôr uma chapa nova"; var c = pintar(); fala.textContent = d.fala(E, c); fala.classList.toggle("mv-ruim", c.rompeu); if (d.cumpriu(E)) cumprir(); }
+      if (E.n >= N - 1e-6) { E.n = N; E.ligada = false; if (CONTA.fadiga(E.ds, E.redondo) < 1e7) { E.q = 0; if (typeof somTocar === "function") somTocar("estalo"); } s.botao.textContent = "Pôr uma chapa nova"; var c = pintar(); fala.textContent = d.fala(E, c); fala.classList.toggle("mv-ruim", c.rompeu); if (d.cumpriu(E)) cumprir(); }
     }
     if (leitura) { lerFissuras(); return; }
 

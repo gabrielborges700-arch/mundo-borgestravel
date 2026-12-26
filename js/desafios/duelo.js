@@ -179,12 +179,12 @@
   function piscar(classe, ms) { d.raiz.classList.remove(classe); void d.raiz.offsetWidth; d.raiz.classList.add(classe); depois(ms, function () { d.raiz.classList.remove(classe); }); }
   function numero(t, classe) { var s = el("span", "du-numero " + classe); s.setAttribute("aria-hidden", "true"); s.textContent = t; d.raiz.querySelector(".du-arena").appendChild(s); depois(1100, function () { s.remove(); }); }
   function golpe() {
-    som("acerto");
+    som("golpe"); som("acerto");
     if (parado()) { pose("ferido", 900); return; }
     piscar("du-golpe", 650); depois(130, function () { pose("ferido", 950); estourar(0.5, 0.42, 46 + 16 * d.seguidos, d.supremo ? "#ffd27a" : "#ffe3a0"); numero("−1", "du-no-vilao"); });
   }
   function apanhar() {
-    som("erro"); falar(PROVOCA[d.quem], 3200);
+    som("golpe"); som("erro"); falar(PROVOCA[d.quem], 3200);
     pose("ataque", 1150);
     if (!parado()) { piscar("du-tapa", 700); depois(260, function () { estourar(0.5, 0.86, 26, "#ff7a4a"); }); }
   }

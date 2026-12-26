@@ -214,9 +214,12 @@ const EFEITOS_SOM = {
   }],
 };
 
+// Se o som-da-obra.js não estiver na página, toca o sino que havia no lugar
+const RESERVA_SOM = { madeira: "clique", ferro: "clique", estalo: "erro", queda: "erro", agua: "erro", vento: "reino", carroca: "reino" };
+
 function somTocar(tipo, blocoId) {
   try {
-    const efeito = EFEITOS_SOM[tipo];
+    const efeito = EFEITOS_SOM[tipo] || EFEITOS_SOM[RESERVA_SOM[tipo]];
     if (!efeito || preferenciasSom.mudo || !somGestoOcorreu) return;
     // Aba escondida: nada de som (e o ambiente fica suspenso)
     if (document.hidden) return;
