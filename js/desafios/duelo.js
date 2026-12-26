@@ -84,16 +84,26 @@
     raiz.addEventListener("keydown", teclas);
     document.addEventListener("keydown", cfg.fecharComEsc);
     vigia.observe(document.body, { childList: true });
-    vidas(); apresentar(); ligarFaiscas();
+    window.addEventListener("resize", medir);
+    vidas(); apresentar(); medir(); ligarFaiscas();
     requestAnimationFrame(function () { raiz.classList.add("du-visivel"); });
     return true;
+  }
+
+  // a figura cabe sempre entre o alto da tela e a mesa, que cresce e encolhe com o texto
+  function medir() {
+    if (!d) return;
+    var A = window.innerHeight, em_pe = window.innerWidth / A < 0.8, mesa = d.raiz.querySelector(d.fim ? ".du-fim" : ".du-mesa").offsetHeight;
+    var teto = d.raiz.querySelector(em_pe ? ".du-topo" : ".du-placa").getBoundingClientRect().bottom + (em_pe ? 6 : -A * 0.03);
+    var chao = Math.min(A * (em_pe ? 0.62 : 0.69), A - mesa + A * 0.012), alto = Math.max(A * 0.2, Math.min(A * (em_pe ? 0.4 : 0.56), chao - teto));
+    d.raiz.style.setProperty("--chao", Math.round(chao) + "px"); d.raiz.style.setProperty("--alto", Math.round(alto) + "px"); d.raiz.style.setProperty("--teto", Math.round(teto) + "px");
   }
 
   // a janela é tirada da página pelas funções fecharModalMissao/fecharModalMissaoBoss: ao sumir, desliga tudo
   var vigia = new MutationObserver(function () { if (d && !document.body.contains(d.raiz)) desligar(); });
   function desligar() {
     if (!d) return;
-    vigia.disconnect(); d.relogios.forEach(clearTimeout); cancelAnimationFrame(d.quadro); window.removeEventListener("resize", medirFaiscas);
+    vigia.disconnect(); d.relogios.forEach(clearTimeout); cancelAnimationFrame(d.quadro); window.removeEventListener("resize", medirFaiscas); window.removeEventListener("resize", medir);
     if (d.raiz.parentNode) d.raiz.remove();
     document.body.classList.remove("du-aberta");
     var q = d.quemAbriu; d = null;
@@ -114,8 +124,8 @@
     d.raiz.classList.add("du-esta-" + p);
     if (ms) depois(ms, function () { pose("calmo"); });
   }
-  function falar(t) { var b = d.raiz.querySelector(".du-balao"); b.textContent = t ? "“" + t + "”" : ""; b.classList.remove("du-fala"); void b.offsetWidth; b.classList.toggle("du-fala", !!t); }
-  function miolo(html) { var m = d.raiz.querySelector(".du-miolo"); m.innerHTML = html; m.parentNode.scrollTop = 0; m.classList.remove("du-entra"); void m.offsetWidth; m.classList.add("du-entra"); return m; }
+  function falar(t, ms) { if (ms) depois(ms, function () { falar(""); }); var b = d.raiz.querySelector(".du-balao"); b.textContent = t ? "“" + t + "”" : ""; b.classList.remove("du-fala"); void b.offsetWidth; b.classList.toggle("du-fala", !!t); }
+  function miolo(html) { var m = d.raiz.querySelector(".du-miolo"); m.innerHTML = html; m.parentNode.scrollTop = 0; m.classList.remove("du-entra"); void m.offsetWidth; m.classList.add("du-entra"); requestAnimationFrame(medir); return m; }
   function conta(t) { d.raiz.querySelector(".du-conta").textContent = t; }
 
   function apresentar() {
@@ -160,7 +170,7 @@
     q.innerHTML = '<p><b class="' + (certo ? "du-ok" : "du-ruim") + '">' + (certo ? (d.seguidos > 2 ? d.seguidos + " golpes seguidos!" : "Certo!") : "Não foi dessa vez.") + "</b> <span></span></p>";
     q.querySelector("span").textContent = saber ? saber.porque : "";
     var b = criarBotao(ultima ? "Ver o resultado" : "Próxima pergunta", function () { proxima(); }, "btn-gotico du-seguir"); b.type = "button"; q.appendChild(b);
-    m.classList.add("du-respondida");
+    m.classList.add("du-respondida"); medir();
     b.focus({ preventScroll: true });
     if (q.scrollIntoView) q.scrollIntoView({ block: "nearest", behavior: parado() ? "auto" : "smooth" });
   }
@@ -174,7 +184,7 @@
     piscar("du-golpe", 650); depois(130, function () { pose("ferido", 950); estourar(0.5, 0.42, 46 + 16 * d.seguidos, d.supremo ? "#ffd27a" : "#ffe3a0"); numero("−1", "du-no-vilao"); });
   }
   function apanhar() {
-    som("erro"); falar(PROVOCA[d.quem]);
+    som("erro"); falar(PROVOCA[d.quem], 3200);
     pose("ataque", 1150);
     if (!parado()) { piscar("du-tapa", 700); depois(260, function () { estourar(0.5, 0.86, 26, "#ff7a4a"); }); }
   }
@@ -187,7 +197,7 @@
     if (r.passou) { falar(d.vilao.derrota); pose("ferido"); if (!parado()) { depois(500, function () { estourar(0.5, 0.45, 150, "#ffc45a"); }); depois(900, function () { estourar(0.5, 0.35, 90, "#ffe9b0"); }); } }
     else { falar(d.supremo ? "Volte quando tiver relido as runas." : "Releia as runas deste reino e volte."); pose("ataque", 1600); }
     fim.hidden = false;
-    fim.innerHTML = '<div class="du-selo" aria-hidden="true"><span>' + (r.passou ? (d.supremo ? "👑" : r.selo || "🏆") : "🛡️") + "</span></div>" + r.html;
+    fim.innerHTML = r.html;
     if (d.falhas.length) {
       var ul = el("ul", "du-rever"), vistas = {};
       d.falhas.forEach(function (i) {

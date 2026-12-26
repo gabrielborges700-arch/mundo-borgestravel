@@ -47,6 +47,8 @@ linha que você quer mudar.
 | Julgamento do Reino, Julgamento Supremo e o que roda ao abrir a página | `nucleo/jogo-5-julgamentos.js` |
 | cadeados nas provas ainda fechadas | `desafios/cadeados.js` |
 | vilões do Julgamento Supremo | `desafios/chefoes.js` |
+| Julgamento em forma de duelo: arena, golpes, corações e escudos (as figuras ficam em `imagens/duelo/`) | `desafios/duelo.js` e `estilos/duelo.css` |
+| o porquê de cada resposta do Julgamento e a runa para reler | `dados/duelo-porques.js` |
 | Mesa de Projeto (o motor das obras) | `desafios/obras.js` |
 | Código do Aprendiz (levar o progresso para outro aparelho) | `desafios/codigo-aprendiz.js` |
 | Diário de Missão e o Poder Rúnico que voa | `desafios/missao-xp.js` |
