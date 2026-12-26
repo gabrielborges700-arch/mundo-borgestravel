@@ -153,6 +153,7 @@ cada expansão. Nenhuma delas tranca o jogo principal.
 | A perícia de campo: o lugar de cada caso em tela cheia, com a lupa que acha as pistas e a foto de perto de cada uma ("Ver as pistas em lista" abre a investigação de sempre) | `expansoes/pericia-campo.js` (visual em `estilos/pericia-campo.css`; fotos em `imagens/pericia/`); tirar as duas linhas do `index.html` devolve a lista |
 | os 4 casos da Guilda e os 8 capítulos do Manual do Perito | `dados/guilda-casos.js` |
 | A Torre das Eras: lista de andares, vitral, missões e as 3 simulações (corrente, onda, tanque) | `expansoes/torre-eras.js` (visual em `estilos/torre-eras.css`) |
+| A subida da Torre das Eras: um arco por andar, a grade, o elevador e a rosácea do topo ("Ver em lista" abre a lista de sempre) | `expansoes/torre-subir.js` (visual em `estilos/torre-subir.css`; fotos em `imagens/torre/`); tirar as duas linhas do `index.html` devolve a lista |
 | os 8 andares da Torre (cards, missões, relíquias) e os números das simulações | `dados/torre-eras-dados.js` |
 | Oficina das Pontes: o jogo de montar treliça, o dinheiro, as estrelas e a ponte que quebra | `expansoes/oficina-pontes.js` (visual em `estilos/oficina-pontes.css`; cenários em `imagens/oficina/`) |
 | A primeira ponte: a história que abre o jogo para quem nunca entrou (consertar a ponte do moinho); `?primeiraponte` mostra de novo | `expansoes/primeira-ponte.js` |

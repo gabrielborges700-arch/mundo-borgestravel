@@ -84,10 +84,14 @@
 
   // ---------- Telas ----------
   function abrir() {
-    janela = EXP.abrirJanela({ id: "torre", titulo: "Torre das Eras", classe: "torre-janela", aoFechar: function () { janela = null; EXP.atualizarPortal("torre"); } });
+    janela = EXP.abrirJanela({ id: "torre", titulo: "Torre das Eras", classe: "torre-janela", aoFechar: function () { janela = null; EXP.atualizarPortal("torre"); if (naTorre()) torreSubir.voltou(); } });
     telaTorre();
     return janela;
   }
+  // A torre por fora (torre-subir.js): quando ela está aberta atrás, voltar é fechar a janela
+  function naTorre() { return window.torreSubir && torreSubir.aberta(); }
+  function voltarATorre() { if (naTorre() && janela) janela.fechar(); else telaTorre(); }
+  function vestir(n) { if (window.torreSubir) torreSubir.vestir(janela, n); }
   function garantirJanela() { if (!janela || !janela.overlay.parentNode) abrir(); }
 
   function telaTorre() {
@@ -110,7 +114,7 @@
         '</li>';
     });
     html += '</ol><p class="torre-aviso">' + esc(DADOS.aviso) + '</p>';
-    janela.trocar(html);
+    janela.trocar(html); vestir(0);
     janela.conteudo.querySelectorAll("[data-andar]").forEach(function (b) {
       b.addEventListener("click", function () { abrirAndar(Number(b.getAttribute("data-andar"))); });
     });
@@ -136,9 +140,9 @@
     if (a.simulacao) html += '<button type="button" class="btn-gotico" data-sim="' + a.simulacao + '">🧪 ' + nomeSimulacao(a.simulacao) + '</button>';
     html += '<button type="button" class="btn-gotico torre-botao-missao" data-missao="">⚔️ ' + (venceu(n) ? "Refazer a missão" : "Começar a missão") + ': ' + esc(a.missao.nome) + '</button></div>';
     if (venceu(n)) html += '<p class="torre-reliquia-feita">' + a.reliquia.icone + ' <strong>' + esc(a.reliquia.nome) + ':</strong> ' + esc(a.reliquia.texto) + '</p>';
-    janela.trocar(html);
+    janela.trocar(html); vestir(n);
     var cont = janela.conteudo;
-    cont.querySelector("[data-voltar]").addEventListener("click", telaTorre);
+    cont.querySelector("[data-voltar]").addEventListener("click", voltarATorre);
     cont.querySelectorAll("[data-card]").forEach(function (b) { b.addEventListener("click", function () { abrirCard(n, b.getAttribute("data-card")); }); });
     cont.querySelector("[data-missao]").addEventListener("click", function () { abrirMissao(n); });
     var sim = cont.querySelector("[data-sim]");
@@ -163,6 +167,7 @@
       (proximo ? '<button type="button" class="btn-gotico" data-proximo="">Próximo card: ' + esc(proximo.titulo) + ' →</button>'
                : '<button type="button" class="btn-gotico" data-missao="">⚔️ Ir para a missão</button>') +
       '</div>');
+    vestir(n);
     var cont = janela.conteudo;
     cont.querySelector("[data-voltar]").addEventListener("click", function () { abrirAndar(n); });
     var bp = cont.querySelector("[data-proximo]");
@@ -183,6 +188,7 @@
       '<p class="torre-andar-lugar">' + esc(a.lugar) + ', ' + esc(a.ano) + '</p>' +
       '<p class="torre-fala"><strong>Mago Aurelius:</strong> “' + m.abertura + '”</p>' +
       '<div class="torre-acoes"><button type="button" class="btn-gotico" data-comecar="">Atravessar o portal →</button></div>');
+    vestir(n);
     janela.conteudo.querySelector("[data-voltar]").addEventListener("click", function () { abrirAndar(n); });
     janela.conteudo.querySelector("[data-comecar]").addEventListener("click", function () { telaDecisao(n, 0, 0); });
   }
@@ -247,8 +253,8 @@
     janela.trocar(html);
     var cont = janela.conteudo;
     var bp = cont.querySelector("[data-proximo]");
-    if (bp) bp.addEventListener("click", function () { abrirAndar(proximo.numero); });
-    cont.querySelector("[data-torre]").addEventListener("click", telaTorre);
+    if (bp) bp.addEventListener("click", function () { if (naTorre() && primeira) janela.fechar(); else abrirAndar(proximo.numero); }); // na torre, sobe de elevador
+    cont.querySelector("[data-torre]").addEventListener("click", voltarATorre);
     if (primeira) {
       EXP.darXP(XP_VITORIA, "Torre das Eras:", a.icone);
       EXP.darConquista(a.conquista.id);
@@ -268,6 +274,7 @@
     if (id === "corrente") simCorrente(topo);
     else if (id === "onda") simOnda(topo);
     else if (id === "tanque") simTanque(topo);
+    vestir(n);
     janela.conteudo.querySelector("[data-voltar]").addEventListener("click", function () { abrirAndar(n); });
   }
 
@@ -438,7 +445,7 @@
       id: "torre", icone: "⏳", titulo: "A Torre das Eras",
       texto: "Suba oito andares pela história da engenharia, de Fidenas a Boston, e trabalhe ao lado de mestres de verdade.",
       rotuloBotao: "Subir a Torre",
-      abrir: abrir,
+      abrir: function () { if (window.torreSubir) torreSubir.abrir(); else abrir(); },
       progresso: function () { return totalVitorias() + " de " + ANDARES.length + " relíquias no vitral"; },
     });
   }

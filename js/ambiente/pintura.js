@@ -32,8 +32,8 @@
   // ---------- 2. Portais da Oficina das Pontes, do Treino, da Guilda e da Torre das Eras ----------
   // (nascem quando a página termina de carregar; por isso a segunda chamada no "load")
   function portais() {
-    // a Oficina, o Treino e o Salão têm foto própria
-    [["oficina", "imagens/oficina/portal.webp", 960, 400], ["treino", "imagens/janelas/treino.webp", 2000, 500], ["salao", "imagens/salao/portal.webp", 960, 400]].forEach(function (p) {
+    // a Oficina, o Treino, o Salão e a Torre têm foto própria
+    [["oficina", "imagens/oficina/portal.webp", 960, 400], ["treino", "imagens/janelas/treino.webp", 2000, 500], ["salao", "imagens/salao/portal.webp", 960, 400], ["torre", "imagens/torre/portal.webp", 960, 400]].forEach(function (p) {
       var cartao = document.getElementById("portal-" + p[0]);
       if (!cartao || cartao.querySelector(".pt-faixa")) return;
       var quadro = document.createElement("div"), foto = document.createElement("img");
@@ -43,7 +43,7 @@
       foto.src = p[1]; quadro.appendChild(foto);
       cartao.insertBefore(quadro, cartao.firstChild); cartao.classList.add("pt-portal");
     });
-    ["guilda", "torre"].forEach(function (id) {
+    ["guilda"].forEach(function (id) {
       var cartao = document.getElementById("portal-" + id);
       if (!cartao || cartao.querySelector(".pt-faixa")) return;
       cartao.insertBefore(faixa(id, "pt-faixa-portal"), cartao.firstChild);

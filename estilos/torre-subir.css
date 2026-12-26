@@ -1,0 +1,125 @@
+/* torre-subir.css — a Torre das Eras por fora, para subir (js/expansoes/torre-subir.js)
+   --w é a largura da torre; todo o resto sai dela. A torre tem 8 m de largura na cena
+   em 3D e cada andar 5 m: por isso 0.625. A base e o telhado têm 10 m: 1.25 vez. */
+.te8-cena { --w: min(90vw, 780px, 125vh); --andar: calc(var(--w) * 0.625); position: fixed; inset: 0; z-index: 65; overflow: hidden; overflow: clip; background: #10143a; color: #f9efd6; outline: none; animation: te8Entra 0.45s ease both; }
+.te8-cena.te8-saindo { opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+@keyframes te8Entra { from { opacity: 0; } }
+body.te8-aberta { overflow: hidden; }
+body.te8-aberta #modal-torre-overlay, body.te8-aberta .expansao-fundo { z-index: 66 !important; }
+body.te8-aberta :is(.som-controles, #oraculo-container, #botao-topo, .vida-poeira, .bp-barra) { visibility: hidden; }
+.te8-esperando::after { content: "Chegando à torre..."; position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.15rem; background: #10143a; }
+.te8-cena button { font: inherit; color: inherit; cursor: pointer; }
+.te8-cena img { max-width: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.te8-rolagem { position: absolute; inset: 0; overflow: hidden auto; overscroll-behavior: contain; outline: none; scrollbar-width: thin; scrollbar-color: rgba(214, 175, 92, 0.6) transparent; }
+.te8-mundo { position: relative; overflow: hidden; overflow: clip; display: flex; flex-direction: column-reverse; align-items: center; padding-top: 9rem; }
+
+/* o céu vai da manhã, no chão, à noite, no telhado */
+.te8-ceu { position: absolute; inset: 0; background: linear-gradient(0deg, #e6eef0 0, #cfe2ec 9%, #8fbde0 24%, #5b8fc6 44%, #40609f 62%, #28376f 78%, #131740 92%, #0d1030); }
+.te8-estrelas { position: absolute; inset: 0 0 60%; background-image: radial-gradient(1.6px 1.6px at 22px 34px, #fff, transparent), radial-gradient(1.2px 1.2px at 140px 88px, #ffeec4, transparent), radial-gradient(1.8px 1.8px at 236px 190px, #fff, transparent), radial-gradient(1.1px 1.1px at 84px 214px, #dfe8ff, transparent), radial-gradient(1.3px 1.3px at 292px 58px, #fff, transparent); background-size: 330px 260px; -webkit-mask-image: linear-gradient(#000 30%, transparent); mask-image: linear-gradient(#000 30%, transparent); }
+.te8-nuvem { position: absolute; min-width: 260px; opacity: 0.75; animation: te8Vento 95s ease-in-out infinite alternate; }
+@keyframes te8Vento { from { transform: translateX(-9vw); } to { transform: translateX(9vw); } }
+
+/* o chão e a fala do mago */
+.te8-cena { --terra: max(100vw, 1160px); --chao: calc(var(--terra) * 0.215); }
+@media (max-width: 599px) { .te8-cena { --terra: 1620px; } }
+.te8-chao { position: relative; width: 100%; height: var(--chao); }
+.te8-terra { position: absolute; left: 50%; bottom: 0; width: var(--terra); transform: translateX(-50%); }
+.te8-fala { position: absolute; left: 50%; bottom: 1.1rem; transform: translateX(-50%); box-sizing: border-box; width: min(700px, calc(100vw - 1.6rem)); display: flex; gap: 0.9rem; align-items: center; padding: 0.8rem 1.1rem; border-radius: 16px; border: 1.5px solid rgba(214, 175, 92, 0.75); background: rgba(30, 18, 9, 0.88); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4); z-index: 3; }
+.te8-fala img { width: 76px; height: 76px; object-fit: cover; border-radius: 50%; border: 2px solid #d6af5c; flex: none; }
+.te8-fala p { margin: 0; font-size: 1.02rem; line-height: 1.42; color: #fbf1da; }
+@media (max-width: 1000px) { .te8-fala { bottom: 5rem; } }
+@media (max-width: 599px) { .te8-cena::after { content: ""; position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 6.5rem; pointer-events: none; background: linear-gradient(0deg, rgba(14, 9, 5, 0.94) 35%, rgba(14, 9, 5, 0.6) 70%, transparent); } .te8-fala { align-items: flex-start; } .te8-fala img { width: 56px; height: 56px; } }
+.te8-fala small { display: block; margin-top: 0.4rem; font-size: 0.88rem; color: #e0cda0; }
+
+/* as pedras */
+.te8-base { position: relative; width: calc(var(--w) * 1.25); margin-bottom: calc(var(--w) * -0.06); z-index: 1; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(0deg, transparent, #000 14%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(0deg, transparent, #000 14%); mask-composite: intersect; }
+.te8-andares { position: relative; z-index: 2; list-style: none; margin: 0; padding: 0; width: var(--w); display: flex; flex-direction: column-reverse; }
+.te8-andar { position: relative; height: var(--andar); margin: 0; padding: 0; --noite: calc(1 - var(--k) * 0.052); }
+.te8-cena .te8-arco { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; text-align: left; -webkit-tap-highlight-color: transparent; }
+.te8-pedra { position: absolute; left: 0; top: 0; width: 100%; height: 100%; filter: brightness(var(--noite)) saturate(calc(1 - var(--k) * 0.03)); }
+.te8-vao { position: absolute; left: 7%; top: 11.5%; width: 86%; height: 79%; overflow: hidden; overflow: clip; background: linear-gradient(#7fa6cc, #d7c69a); }
+.te8-epoca { position: absolute; left: 0; top: 50%; width: 100%; height: auto; transform: translateY(-50%); transition: filter 1.6s; }
+.te8-luz { position: absolute; left: 7%; top: 11.5%; width: 86%; height: 79%; box-shadow: inset 0 0 calc(var(--w) * 0.055) calc(var(--w) * 0.012) rgba(14, 9, 5, 0.62); transition: background 1.6s; }
+.te8-grade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform: translateY(-83%); transition: transform 1.7s cubic-bezier(0.5, 0, 0.3, 1); filter: brightness(1.15) drop-shadow(0 calc(var(--w) * 0.006) calc(var(--w) * 0.006) rgba(0, 0, 0, 0.6)); }
+.te8-modulo { position: absolute; inset: -0.5px 0; overflow: hidden; overflow: clip; }
+.te8-trancado .te8-grade { transform: none; }
+.te8-trancado .te8-epoca { filter: saturate(0.35) brightness(0.55); }
+.te8-trancado .te8-luz { background: linear-gradient(rgba(16, 20, 44, 0.32), rgba(16, 20, 44, 0.62)); }
+@media (hover: hover) { .te8-arco:hover .te8-epoca { filter: brightness(1.07); } .te8-trancado .te8-arco:hover .te8-epoca { filter: saturate(0.5) brightness(0.68); } }
+.te8-agora .te8-luz { animation: te8Chama 3s ease-in-out infinite alternate; }
+@keyframes te8Chama { from { box-shadow: inset 0 0 calc(var(--w) * 0.055) calc(var(--w) * 0.012) rgba(14, 9, 5, 0.6); } to { box-shadow: inset 0 0 calc(var(--w) * 0.05) calc(var(--w) * 0.008) rgba(255, 196, 92, 0.75); } }
+.te8-treme .te8-grade { animation: te8Treme 0.42s linear; }
+@keyframes te8Treme { 20% { transform: translate(-0.7%, 0.4%); } 45% { transform: translate(0.7%, -0.3%); } 70% { transform: translate(-0.4%, 0.3%); } }
+.te8-cena .te8-arco:focus-visible { outline: none !important; box-shadow: none !important; }
+.te8-arco:focus-visible .te8-placa { outline: 3px solid #fff2c4; outline-offset: 2px; }
+
+/* a chave do arco: o número e, depois da missão, a relíquia */
+.te8-selo { position: absolute; left: 50%; top: 1%; width: 12.5%; transform: translateX(-50%); overflow: visible; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55)); }
+.te8-aro { fill: #c9a14a; stroke: #6e430f; stroke-width: 2.5; }
+.te8-fundo { fill: #2c1b0e; stroke: #ffe6a0; stroke-width: 1.6; }
+.te8-selo text { font: 700 50px var(--font-display, serif); fill: #ffe6a8; }
+.te8-feito .te8-fundo { fill: #6b2320; }
+.te8-trancado .te8-aro { fill: #7f7a72; stroke: #34302b; } .te8-trancado .te8-fundo { fill: #24211e; stroke: #a59f94; } .te8-trancado .te8-selo text { fill: #cfc8ba; }
+.te8-ganhou .te8-selo { animation: te8Ganha 1.1s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes te8Ganha { 0% { transform: translateX(-50%) scale(0.2) rotate(-160deg); filter: brightness(3) drop-shadow(0 0 22px #ffd873); } 60% { filter: brightness(1.5) drop-shadow(0 0 26px #ffd873); } }
+
+/* a placa: no celular e no tablet, dentro do arco; no computador, ao lado da torre */
+.te8-placa { position: absolute; left: 15%; right: 12%; bottom: 12.4%; display: block; padding: 0.35rem 0.7rem 0.42rem; border-radius: 10px; border: 1.5px solid rgba(214, 175, 92, 0.7); background: rgba(26, 15, 7, 0.86); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45); }
+.te8-placa :is(small, b, i) { display: block; font-style: normal; }
+.te8-placa small { font-size: 0.86rem; line-height: 1.25; color: #ecd6a0; }
+.te8-placa b { font-family: var(--font-display, serif); font-size: 1.04rem; line-height: 1.2; color: #fff4d6; text-wrap: balance; }
+.te8-estado { font-size: 0.86rem; line-height: 1.25; color: #ffd873; }
+.te8-trancado .te8-placa { border-color: rgba(170, 164, 152, 0.55); } .te8-trancado .te8-placa b { color: #d9d2c4; } .te8-trancado .te8-estado { color: #cfc8ba; }
+@media (max-width: 599px) { .te8-placa { bottom: 4%; } .te8-estado { display: none; } .te8-trancado .te8-placa small { display: none; } .te8-placa { padding: 0.28rem 0.6rem 0.34rem; } .te8-placa b { font-size: 1rem; } }
+@media (min-width: 600px) { .te8-placa { left: 22%; right: 22%; text-align: center; padding: 0.5rem 0.9rem 0.6rem; } .te8-placa b { font-size: 1.25rem; } .te8-placa :is(small, .te8-estado) { font-size: 0.98rem; } }
+@media (min-width: 1240px) {
+  .te8-placa { top: 34%; bottom: auto; right: auto; left: calc(100% + 1.6rem); width: min(250px, calc((100vw - var(--w)) / 2 - 3.4rem)); text-align: left; padding: 0.8rem 1.1rem 0.95rem; border-width: 2px; border-radius: 12px; }
+  .te8-lado-esq .te8-placa { left: auto; right: calc(100% + 3.2rem); }
+  .te8-placa::before { content: ""; position: absolute; top: 50%; right: 100%; width: 1.7rem; height: 7px; margin-top: -4px; background: linear-gradient(#6b6258, #2b2622); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4); }
+  .te8-lado-esq .te8-placa::before { right: auto; left: 100%; width: 3.3rem; }
+  .te8-placa b { font-size: 1.4rem; margin: 0.1rem 0 0.25rem; }
+  .te8-arco:hover .te8-placa { border-color: #ffdf94; background: rgba(48, 29, 13, 0.92); }
+}
+
+/* o telhado e a rosácea */
+.te8-alto { position: relative; z-index: 1; width: calc(var(--w) * 1.25); aspect-ratio: 10 / 13; margin-bottom: -1px; }
+.te8-telhado { position: absolute; inset: 0; width: 100%; height: 100%; filter: brightness(0.6) saturate(0.85) hue-rotate(-6deg); }
+.te8-rosacea { position: absolute; left: 50%; top: 64.35%; width: 17.6%; transform: translate(-50%, -50%); overflow: visible; }
+.te8-gomo, .te8-ampulheta { fill: rgba(9, 10, 26, 0.74); stroke: #15110c; stroke-width: 2; transition: fill 0.5s; }
+.te8-gomo.te8-aceso { fill: var(--cor); fill-opacity: 0.78; filter: drop-shadow(0 0 7px var(--cor)); }
+.te8-ampulheta.te8-aceso { fill: rgba(255, 224, 130, 0.55); filter: drop-shadow(0 0 12px #ffe08f); }
+.te8-completa .te8-alto::after { content: ""; position: absolute; left: 50%; top: 64.35%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; background: radial-gradient(closest-side, rgba(255, 224, 150, 0.5), rgba(255, 190, 110, 0.16) 45%, transparent); mix-blend-mode: screen; animation: te8Pulsa 4s ease-in-out infinite alternate; }
+@keyframes te8Pulsa { from { opacity: 0.6; } }
+
+/* o elevador do aprendiz, por fora da torre */
+.te8-elevador { position: absolute; z-index: 3; left: calc(50% - var(--w) * 0.575); bottom: calc(var(--chao) + var(--w) * 0.3275); width: calc(var(--w) * 0.2); aspect-ratio: 1 / 2; pointer-events: none; transform: translateY(calc(var(--piso, 0) * var(--andar) * -1)); transition: transform 2.25s cubic-bezier(0.55, 0, 0.35, 1); }
+.te8-elevador.te8-parado { transition: none; }
+.te8-cesto { position: absolute; inset: 0; width: 100%; height: 100%; }
+.te8-heroi { position: absolute; left: 50%; bottom: 6.5%; height: 38%; transform: translateX(-50%); }
+.te8-corda { position: absolute; left: 50%; bottom: 99.6%; width: 3%; height: calc((8.1 - var(--piso, 0)) * var(--andar) - var(--w) * 0.4); transform: translateX(-50%); background: repeating-linear-gradient(62deg, #a5875a 0 4px, #7b6240 4px 6px); transition: height 2.25s cubic-bezier(0.55, 0, 0.35, 1); }
+.te8-parado .te8-corda { transition: none; }
+@media (max-width: 599px) { .te8-elevador { left: calc(50% - var(--w) * 0.55); } }
+
+/* o alto da tela */
+.te8-topo { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: 0.9rem; padding: max(0.6rem, env(safe-area-inset-top)) 1rem 1.6rem; pointer-events: none; background: linear-gradient(180deg, rgba(8, 9, 24, 0.86), rgba(8, 9, 24, 0.5) 60%, rgba(8, 9, 24, 0)); }
+.te8-topo > * { pointer-events: auto; }
+.te8-topo h2 { flex: 1; min-width: 0; margin: 0; border: 0; font-size: clamp(1.1rem, 2.1vw, 1.6rem); line-height: 1.15; color: #ffe6a8; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8); }
+.te8-topo p { margin: 0; font-size: 1.02rem; white-space: nowrap; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9); }
+.te8-placar b { font-size: 1.35em; color: #ffd873; }
+.te8-cena :is(.te8-sair, .te8-lista) { flex: none; min-height: 44px; padding: 0.35rem 0.95rem; border-radius: 999px; border: 1.5px solid rgba(214, 175, 92, 0.75); background: rgba(38, 24, 12, 0.88); font-size: 1rem; }
+.te8-cena .te8-lista { position: absolute; z-index: 5; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); }
+.te8-cena :is(.te8-sair, .te8-lista):hover { background: #5a3a1c; }
+.te8-cena :is(.te8-sair, .te8-lista, .te8-festa button):focus-visible { outline: 3px solid #fff2c4; outline-offset: 2px; }
+.te8-sair span { font-size: 1.3em; line-height: 0; position: relative; top: 0.06em; }
+.te8-festa:not(:empty) { position: absolute; z-index: 6; left: 50%; bottom: max(1.2rem, env(safe-area-inset-bottom)); transform: translateX(-50%); box-sizing: border-box; width: min(560px, calc(100vw - 1.4rem)); padding: 1rem 1.3rem 1.1rem; text-align: center; border-radius: 16px; border: 2px solid #d6af5c; background: rgba(30, 18, 9, 0.93); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); animation: te8Entra 0.6s both; }
+.te8-festa h3 { margin: 0 0 0.3rem; border: 0; font-size: 1.45rem; color: #ffe6a8; } .te8-festa p { margin: 0 0 0.8rem; font-size: 1.05rem; line-height: 1.4; }
+.te8-festa button { min-height: 46px; padding: 0.4rem 1.4rem; border-radius: 999px; border: 1.5px solid #fff0c0; font-weight: 700; color: #3b2412 !important; background: linear-gradient(180deg, #ffe08f, #dba63c); }
+
+/* a foto da época na janela do andar */
+.te8-vestida .pt-faixa-janela { height: clamp(150px, 31vh, 290px); }
+.te8-faixa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 600px) { .te8-vestida .pt-faixa-janela { height: clamp(130px, 23vh, 190px); } }
+.te8-aberta .torre-janela .torre-topo { display: none; }
+
+html.ex-menos-movimento .te8-cena :is(*, *::before, *::after) { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .te8-cena, .te8-cena :is(*, *::before, *::after) { animation: none !important; transition: none !important; } }
