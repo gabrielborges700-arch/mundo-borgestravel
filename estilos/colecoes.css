@@ -1,9 +1,10 @@
 /* colecoes.css — fotos do Álbum e do Bestiário (js/ambiente/colecoes.js). Tirar o <link> e o script volta aos emblemas. */
-.ex-carta.cl-carta { position: relative; min-height: 200px; }
-.cl-foto { position: absolute; left: 6px; top: 6px; width: calc(100% - 12px); height: 98px; object-fit: cover; border-radius: 7px 7px 0 0; background: #2c1a0e; }
-.cl-carta .ex-carta-num { position: relative; z-index: 1; background: rgba(20, 10, 4, 0.78); }
-.cl-carta .ex-carta-icone { visibility: hidden; }
-.ex-lendaria.cl-carta::before { content: ""; position: absolute; z-index: 1; left: 6px; top: 6px; width: calc(100% - 12px); height: 98px; border-radius: 7px 7px 0 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 246, 205, 0.5) 50%, transparent 62%) 0 0 / 260% 100%; }
+.ex-carta.cl-carta { position: relative; min-height: 0; padding: 6px 6px 0.55rem; gap: 0; }
+.cl-foto { order: -1; display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 7px 7px 0 0; background: #2c1a0e; }
+.cl-carta .ex-carta-num { position: absolute; left: 6px; top: 6px; z-index: 1; background: rgba(20, 10, 4, 0.78); }
+.cl-carta .ex-carta-icone { display: none; }
+.cl-carta .ex-carta-nome { margin: 0.45rem 0 0.4rem; }
+.ex-lendaria.cl-carta::before { content: ""; position: absolute; z-index: 1; left: 6px; top: 6px; width: calc(100% - 12px); height: auto; aspect-ratio: 1 / 1; border-radius: 7px 7px 0 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 246, 205, 0.5) 50%, transparent 62%) 0 0 / 260% 100%; }
 
 /* o salão dos vilões: cada um no seu nicho de pedra */
 .ex-bestiario .ex-feras:has(.cl-fera) { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.9rem; }

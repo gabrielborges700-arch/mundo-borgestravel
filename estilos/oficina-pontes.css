@@ -188,3 +188,9 @@ html.ex-menos-movimento .of-cena, html.ex-menos-movimento .of-cena * { animation
 .of-capitulo h3 { margin: 0; font-size: 1.3rem; color: #ffd873; }
 .of-capitulo p { margin: 0; color: #e8d9b5; font-size: 0.98rem; }
 .of-cartao + .of-capitulo { margin-top: 1.2rem; }
+/* Fileiras sem cartão sobrando: 2, 3 ou 6 colunas, e a obra livre como faixa inteira */
+@media (min-width: 768px) { .of-grade { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1200px) { .of-grade { grid-template-columns: repeat(6, 1fr); max-width: 1480px; } }
+.of-cartao.of-livre { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+.of-cartao.of-livre img { width: min(38%, 240px); flex: none; aspect-ratio: 2 / 1; }
+.of-cartao.of-livre .of-cartao-texto strong { font-size: 1.2rem; }

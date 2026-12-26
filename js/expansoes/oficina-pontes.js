@@ -144,7 +144,7 @@
     capitulo("Capítulo 1: Pontes", "A carga anda e cada barra trabalha na sua hora.");
     OFICINA_NIVEIS.concat([OFICINA_LIVRE], TORRES).forEach(function (n) {
       if (n === TORRES[0]) capitulo("Capítulo 2: Torres ao vento", "O peso fica parado no alto, e o vento sopra dos dois lados.");
-      var e = n.livre ? 0 : estrelasDe(n.id), b = el("button", "of-cartao" + (prox && prox.id === n.id ? " of-proximo" : "") + (e ? " of-feito" : ""));
+      var e = n.livre ? 0 : estrelasDe(n.id), b = el("button", "of-cartao" + (prox && prox.id === n.id ? " of-proximo" : "") + (e ? " of-feito" : "") + (n.livre ? " of-livre" : ""));
       b.type = "button";
       b.setAttribute("data-nivel", n.id);
       b.innerHTML = '<img alt="" loading="lazy" width="320" height="200" src="' + D.PASTA + "mini-" + (n.livre ? "livre" : (n.torre ? "t" : "n") + n.id) + '.webp"><span class="of-cartao-num font-display">' + (n.livre ? "✦" : n.num || n.id) + '</span>' +
@@ -944,6 +944,6 @@
 
   window.oficinaPontes = {
     abrir: abrir, fechar: fechar, avaliar: avaliar, modelo: modelo, contaHTML: contaHTML,
-    aberta: function () { return !!j; }, estado: function () { return j; }, porBarra: porBarra, testar: testar, voltarAMontar: voltarAMontar, mostrarFolha: mostrarFolha, redesenhar: function () { atualizarPainel(); pedirQuadro(); }, entrarNoNivel: entrarNoNivel, resumo: resumo
+    aberta: function () { return !!j; }, estado: function () { return j; }, porBarra: porBarra, testar: testar, voltarAMontar: voltarAMontar, mostrarFolha: mostrarFolha, redesenhar: function () { atualizarPainel(); pedirQuadro(); }, entrarNoNivel: entrarNoNivel, resumo: resumo, resumoTudo: function () { return resumo(OFICINA_NIVEIS.concat(TORRES)); }
   };
 })();
