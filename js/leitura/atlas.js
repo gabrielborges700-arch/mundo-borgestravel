@@ -205,7 +205,12 @@
     if (painel.scrollHeight <= painel.clientHeight + 4) return;
     var alvo = Math.max(0, painel.querySelector(".atlas-ficha").offsetTop - 110);
     var calmo = typeof menosMovimento === "function" && menosMovimento();
+    var antes = painel.scrollTop;
     try { painel.scrollTo({ top: alvo, behavior: calmo ? "auto" : "smooth" }); } catch (e) { painel.scrollTop = alvo; }
+    // se uma foto que falhou mexeu na página e o navegador cancelou a descida, vai direto
+    setTimeout(function () {
+      if (painel.isConnected && Math.abs(painel.scrollTop - antes) < 3) painel.scrollTop = Math.max(0, painel.querySelector(".atlas-ficha").offsetTop - 110);
+    }, 600);
   }
   function irParaObra(painel, id) {
     var lugar = lugarDaObra(id);
