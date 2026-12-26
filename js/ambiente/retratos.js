@@ -79,6 +79,13 @@
   function miolo(chave) { var o = ROSTOS[chave]; return o.osso ? caveira() : busto(o); }
 
   // medalhão redondo com o rosto; vilões (que já têm desenho no Bestiário) usam o deles
+  // foto do personagem (busto em 3D, imagens/retratos/); o desenho fica escondido por baixo e volta se a foto falhar
+  var FOTOS = { "Mago Aurelius": "mago", "Decana Lup": "decana", "Arquivista": "arquivista", "Estalajadeira": "estalajadeira", "Mestre do cais": "cais", "Moleiro": "moleiro", "Ossaldo": "ossaldo", "Seda, a Tecel": "seda",
+    "Duende": "duende", "Ogro": "ogro", "Aranha": "aranha", "Bruxa": "bruxa" };
+  function comFoto(desenho, arquivo, x, y, w, h) {
+    if (!arquivo) return desenho;
+    return '<g display="none">' + desenho + '</g><image class="rt-foto" href="imagens/retratos/' + arquivo + '.webp?fr=49" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMid slice" onerror="this.previousSibling.removeAttribute(\'display\');this.remove()"/>';
+  }
   function medalhao(nome) {
     var chave = quem(nome), k = C.novoId(), dentro = "", fundo = ["#8a2a2a", "#2a0a10"];
     if (chave) { fundo = ROSTOS[chave].fundo; dentro = '<g transform="translate(0 6) scale(.96)">' + miolo(chave) + "</g>"; }
@@ -87,13 +94,14 @@
       if (!icone || !window.emblemas) return "";
       dentro = window.emblemas.emSvg(icone, 40, 41, 50);
     }
+    dentro = comFoto(dentro, FOTOS[chave || nome.split(/[ -]/)[0]], 2, 2, 76, 76);
     return '<svg viewBox="0 0 80 80" aria-hidden="true" focusable="false"><defs>' + halo(k + "f", [[0, fundo[0]], [1, fundo[1]]]) + deg(k + "o", [[0, "#ffe9a8"], [0.5, "#c98f2e"], [1, "#6e430f"]], 'x1="0" y1="0" x2="1" y2="1"') +
       '<clipPath id="' + k + 'c"><circle cx="40" cy="40" r="35.5"/></clipPath></defs><circle cx="40" cy="40" r="36" fill="url(#' + k + 'f)"/><g clip-path="url(#' + k + 'c)">' + dentro + "</g>" +
       '<circle cx="40" cy="40" r="36" fill="none" stroke="' + T + '" stroke-width="6.5"/><circle cx="40" cy="40" r="36" fill="none" stroke="url(#' + k + 'o)" stroke-width="4"/></svg>';
   }
 
   // ---------- 2. O estúdio do Mago ----------
-  function estudio() {
+  function estudioDesenhado() {
     var k = C.novoId(), r = P.sorteio(19), i, D = "#150c1e";
     var s = '<svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>' + deg(k + "p", [[0, "#2a1c40"], [1, "#4a2c3e"]]) + deg(k + "n", [[0, "#141a44"], [1, "#6a5a9c"]]) +
       halo(k + "l", [[0, "#ffe9a8", 0.9], [0.35, "#ffb95a", 0.36], [1, "#ffb95a", 0]]) + halo(k + "g", [[0, "#c9fbff", 0.9], [0.35, "#6ad0e0", 0.4], [1, "#6ad0e0", 0]]) + deg(k + "m", [[0, "#a4683a"], [0.16, "#75421f"], [1, "#3e2010"]]) + "</defs>";
@@ -119,6 +127,15 @@
     s += '<circle cx="588" cy="150" r="60" fill="url(#' + k + 'g)" opacity=".7"/><path fill="#b8892c" stroke="' + D + '" stroke-width="1.6" d="M566 188l6-14h32l6 14z"/><circle cx="588" cy="152" r="25" fill="#5a4fb0" stroke="' + D + '" stroke-width="1.8"/><path fill="#8fd8ea" opacity=".75" d="M568 158q10-12 20-3t21-6q0 24-21 25-16-1-20-16z"/><path stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round" fill="none" d="M573 144q4-10 12-12"/>';
     return s + "</svg>";
   }
+  // a biblioteca do Mago à noite (foto); o desenho só entra se ela não carregar
+  function estudio() {
+    var img = document.createElement("img");
+    img.alt = ""; img.width = 1080; img.height = 360; img.decoding = "async"; img.className = "rt-estudio-foto";
+    img.setAttribute("onerror", "window.retratosReino&&retratosReino.semFoto(this)");
+    img.src = "imagens/retratos/estudio.webp?fr=49";
+    return img.outerHTML;
+  }
+  function semFoto(img) { if (img.parentNode) img.outerHTML = estudioDesenhado(); }
 
   // ---------- 3. Medalha de resultado ----------
   // tipo: "sprint", "torre", "vitoria" ou "derrota"
@@ -128,12 +145,12 @@
     for (i = 0; i < 16; i++) raios += "M130 62L" + P.n(130 + Math.cos((i - 0.22) * Math.PI / 8) * 160) + " " + P.n(62 + Math.sin((i - 0.22) * Math.PI / 8) * 160) + "L" + P.n(130 + Math.cos((i + 0.22) * Math.PI / 8) * 160) + " " + P.n(62 + Math.sin((i + 0.22) * Math.PI / 8) * 160) + "z";
     for (i = 0; i < 8; i++) { var a = (112 + i * 17) * Math.PI / 180, x = 130 + Math.cos(a) * 51, y = 62 + Math.sin(a) * 51, g = 112 + i * 17 + 60;
       [[x, g], [260 - x, 180 - g]].forEach(function (l) { folhas += '<path transform="translate(' + P.n(l[0]) + " " + P.n(y) + ") rotate(" + P.n(l[1]) + ')" d="M0 0q8-8 19 0-11 7-19 0z"/>'; }); }
-    return '<svg viewBox="0 0 260 124" aria-hidden="true" focusable="false"><defs>' + halo(k + "l", [[0, perdeu ? "#dfeaf2" : "#ffe59a", 0.95], [0.6, perdeu ? "#dfeaf2" : "#ffd66b", 0.35], [1, "#ffd66b", 0]]) + '<mask id="' + k + 'm"><circle cx="130" cy="62" r="96" fill="url(#' + k + 'l)"/></mask>' +
+    return '<svg viewBox="0 -8 260 152" aria-hidden="true" focusable="false"><defs>' + halo(k + "l", [[0, perdeu ? "#dfeaf2" : "#ffe59a", 0.95], [0.6, perdeu ? "#dfeaf2" : "#ffd66b", 0.35], [1, "#ffd66b", 0]]) + '<mask id="' + k + 'm"><circle cx="130" cy="62" r="96" fill="url(#' + k + 'l)"/></mask>' +
       deg(k + "o", [[0, anel[0]], [0.5, anel[1]], [1, anel[2]]], 'x1="0" y1="0" x2="1" y2="1"') + halo(k + "d", perdeu ? [[0, "#5f7486"], [1, "#2b3945"]] : [[0, "#b23a34"], [1, "#5b0f18"]]) + "</defs>" +
       '<g mask="url(#' + k + 'm)"><path class="rs-raios" fill="' + (perdeu ? "#b9c8d4" : "#f3c64c") + '" d="' + raios + '"/></g>' +
-      '<g fill="' + (perdeu ? "#9fb0a0" : "#6f9440") + '" stroke="' + D + '" stroke-width="1.2" stroke-linejoin="round">' + folhas + "</g>" +
+      comFoto('<g fill="' + (perdeu ? "#9fb0a0" : "#6f9440") + '" stroke="' + D + '" stroke-width="1.2" stroke-linejoin="round">' + folhas + "</g>" +
       '<g stroke="' + D + '" stroke-width="1.6"><path fill="' + (perdeu ? "#46606f" : "#2f5d9c") + '" d="M100 92l-14 30 16-6 9 8 9-28zM160 92l14 30-16-6-9 8-9-28z"/><circle cx="130" cy="62" r="40" fill="url(#' + k + 'o)"/><circle cx="130" cy="62" r="31" fill="url(#' + k + 'd)"/></g><circle cx="130" cy="62" r="35.5" fill="none" stroke="#fff6d2" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="1.5 4" stroke-linecap="round"/>' +
-      (window.emblemas ? window.emblemas.emSvg(centro, 130, 62, 38) : "") + "</svg>";
+      (window.emblemas ? window.emblemas.emSvg(centro, 130, 62, 38) : ""), "medalha-" + tipo, 55, -5, 150, 150) + "</svg>";
   }
 
   // ---------- Pôr no lugar ----------
@@ -183,5 +200,5 @@
     });
   }).observe(document.body, { childList: true, subtree: true });
 
-  window.retratosReino = { medalhao: medalhao, medalha: medalha, estudio: estudio };
+  window.retratosReino = { medalhao: medalhao, medalha: medalha, estudio: estudio, semFoto: semFoto };
 })();

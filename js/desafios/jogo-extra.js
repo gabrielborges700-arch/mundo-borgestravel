@@ -264,6 +264,7 @@
         carta.querySelector(".ex-carta-nome").textContent = lida ? nome : "Runa ainda não lida";
         carta.querySelector(".ex-carta-raridade").textContent = lida ? raridade(s.id)[1] : "—";
         carta.setAttribute("aria-label", "Carta " + s.id + ": " + (lida ? nome + ", " + raridade(s.id)[1] : "ainda não lida") + ". Abrir a runa.");
+        if (window.colecoesReino) window.colecoesReino.carta(carta, s.id, lida);
         carta.addEventListener("click", function () { fecharTodas(); if (typeof abrirModalRuna === "function") abrirModalRuna(s.id); });
         grade.appendChild(carta);
       });
@@ -286,6 +287,7 @@
         carta.querySelector(".ex-carta-icone").textContent = lida ? (titulo.match(/^\S+/) || ["☠"])[0] : "?";
         carta.querySelector(".ex-carta-nome").textContent = lida ? titulo.replace(/^\S+\s*/, "").replace(/^E\.\d+\s*—\s*/, "") : "Runa negra ainda não lida";
         carta.setAttribute("aria-label", "Carta " + r.id + (lida ? "" : ": ainda não lida") + ". Abrir a runa negra.");
+        if (window.colecoesReino) window.colecoesReino.carta(carta, r.id, lida);
         carta.addEventListener("click", function () { fecharTodas(); if (typeof abrirModalRunaNegra === "function") abrirModalRunaNegra(r.id); });
         grade.appendChild(carta);
       });
@@ -320,6 +322,7 @@
       ficha.querySelector(".ex-fera-reino").textContent = "Guarda o " + nomeReino(b);
       ficha.querySelector(".ex-fera-fala").textContent = venceu ? "“" + v.fala + "”" : "Vença o Julgamento Supremo deste reino para descobrir quem é.";
       ficha.querySelector(".ex-fera-fraqueza").textContent = venceu ? "Fraqueza: " + v.derrota : "";
+      if (window.colecoesReino) window.colecoesReino.fera(ficha, b.id);
       grade.appendChild(ficha);
     });
     j.corpo.appendChild(grade);
@@ -350,6 +353,7 @@
     j.corpo.innerHTML =
       '<div class="ex-bau-cena" aria-hidden="true"><span class="ex-bau-tampa"></span><span class="ex-bau-caixa"></span><span class="ex-bau-luz"></span><span class="ex-bau-premio"></span></div>' +
       '<p class="ex-bau-texto"></p>';
+    if (window.colecoesReino) window.colecoesReino.bau(j.corpo.querySelector(".ex-bau-cena"), id);
     j.corpo.querySelector(".ex-bau-texto").textContent = "Reino concluído! Você ganhou o selo de cera na cor do " + nomeReino(b) + ". Ele pinta o seu brasão e o seu peão no mapa.";
     var usar = botao("Usar este selo agora", function () { pref.selo = id; salvarPref(); fecharJanela(j.fundo); }, "ex-bau-usar");
     j.corpo.appendChild(usar);
@@ -403,6 +407,7 @@
       }, "ex-enfeite");
       b.style.setProperty("--cor", o[2]);
       b.setAttribute("aria-pressed", (pref.selo || "padrao") === o[0] ? "true" : "false");
+      if (window.colecoesReino) window.colecoesReino.selo(b, o[0]);
       enf.appendChild(b);
     });
     if (!ganhos.length) enf.appendChild(el("p", "ex-ajuda", "Conclua um reino para abrir o baú dele e ganhar uma cor nova."));

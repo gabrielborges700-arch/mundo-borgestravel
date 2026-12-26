@@ -120,6 +120,14 @@
     africaAsia: { nome: "🐫 África e Ásia", oeste: 26, leste: 135, norte: 52, sul: 5 }
   };
   var ORDEM_VISTAS = ["mundo", "americas", "europa", "africaAsia"];
+  // A foto em relevo de cada recorte (imagens/atlas/<vista>.webp) já vem no tamanho exato dele.
+  // Se ela não carregar, fica o mapa a tinta de sempre. Os nomes dos mares: [longitude, latitude, nome]
+  var MARES = {
+    mundo: [[-20, -27, "Oceano Atlântico"], [-152, -14, "Oceano Pacífico"], [76, -22, "Oceano Índico"], [163, 20, "Oceano Pacífico"]],
+    americas: [[-104, 1, "Oceano Pacífico"], [-52, 31, "Oceano Atlântico"], [-90.5, 25, "Golfo do México"], [-75, 14.6, "Mar do Caribe"]],
+    europa: [[-5.4, 45.6, "Golfo da Biscaia"], [3, 56.6, "Mar do Norte"], [5.6, 38, "Mar Mediterrâneo"], [18.6, 36.7, "Mar Jônico"]],
+    africaAsia: [[64, 13, "Mar da Arábia"], [88.5, 14, "Golfo de Bengala"]]
+  };
 
   // ---------- Ajudantes ----------
   function runaLida(runa) {
@@ -228,6 +236,11 @@
       : '<img class="atlas-mapa-img" src="imagens/atlas-mundo.svg" alt="" aria-hidden="true" draggable="false" style="' +
         "width:" + pct(360 / largura * 100) + "; height:" + pct(180 / altura * 100) + "; left:" + pct(-(vista.oeste + 180) / largura * 100) + "; top:" + pct(-(90 - vista.norte) / altura * 100) + ';">';
 
+    html += '<img class="atlas-mapa-foto" src="imagens/atlas/' + (VISTAS[vistaId] ? vistaId : "mundo") + '.webp" alt="" aria-hidden="true" draggable="false" onerror="if(this.parentNode)this.parentNode.classList.add(\'sem-foto\');this.remove()">';
+    (MARES[vistaId] || []).forEach(function (m) {
+      html += '<span class="atlas-mar" data-mar="' + m[2] + '" aria-hidden="true" style="left:' + pct((m[0] - vista.oeste) / largura * 100) + "; top:" + pct((vista.norte - m[1]) / altura * 100) + ';">' + m[2].replace(/ (?=\S+$)/, "<br>") + "</span>";
+    });
+
     if (vistaId === "mundo") {
       ["americas", "europa", "africaAsia"].forEach(function (id) {
         var r = VISTAS[id];
@@ -251,6 +264,7 @@
           '<span class="atlas-ponto-nome' + (l.rotulo ? " atlas-ponto-nome-" + l.rotulo : "") + '" aria-hidden="true">' + l.nome + '</span></button>';
       });
     }
+    mapa.classList.remove("sem-foto");
     mapa.innerHTML = html;
     // Região nova: a ficha volta a explicar o que fazer (a obra anterior pode nem estar nesta região)
     painel.querySelector(".atlas-ficha").innerHTML = '<p class="atlas-ficha-vazia">' +

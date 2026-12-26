@@ -229,6 +229,7 @@ function atualizarHorizonte() {
     : `🏰 ${concluidos.length} de ${total} vitrais acesos${quais} — cada reino concluído acende um vitral do castelo.`;
   horizonteSecao.querySelector(".horizonte-castelo").setAttribute("aria-label", horizonteDescricao(concluidos));
 
+  if (window.casteloVitrais) window.casteloVitrais.atualizar(concluidos, completo); // a foto (js/ambiente/castelo-vitrais.js)
   if (horizonteNaTela) horizonteRevelarRecemAcesos();
 }
 
@@ -249,6 +250,7 @@ function horizonteRevelarRecemAcesos() {
     novos.forEach((id) => {
       const g = horizonteSecao.querySelector(`[data-vitral="${id}"]`);
       if (g) horizonteAnimarUmaVez(g, "vitral-recem-aceso");
+      if (window.casteloVitrais) window.casteloVitrais.pulsar(id);
     });
     if (horizonteSecao.classList.contains("horizonte-completo")) {
       horizonteAnimarUmaVez(horizonteSecao.querySelector(".horizonte-estandarte"), "estandarte-recem-hasteado");
@@ -283,6 +285,7 @@ function montarHorizonte() {
   if (rodape) rodape.before(secao);
   else document.body.appendChild(secao);
   horizonteSecao = secao;
+  if (window.casteloVitrais) window.casteloVitrais.montar(secao);
 
   // primeira visita (sem a chave): grava o que já está aceso, sem animar
   if (horizonteLerVistos() === null) horizonteGravarVistos(horizonteBlocosConcluidos());

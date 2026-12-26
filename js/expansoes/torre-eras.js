@@ -63,12 +63,13 @@
     var s = '<svg class="torre-vitral" viewBox="0 0 220 300" role="img" aria-label="Vitral da Torre: ' + totalVitorias() + ' de 8 relíquias acesas">';
     s += '<path class="tv-moldura" d="M10 295 V110 Q10 10 110 6 Q210 10 210 110 V295 Z"/>';
     var completo = totalVitorias() === ANDARES.length;
+    if (window.cenasTorre && cenasTorre.vitral) s += cenasTorre.vitral(ANDARES.map(function (a) { return venceu(a.numero); }), completo); // as fotos do vitral
     s += '<circle cx="110" cy="70" r="40" class="tv-rosacea' + (completo ? " tv-aceso" : "") + '"/>';
     for (var k = 0; k < 8; k++) {
       var ang = (Math.PI * 2 * k) / 8;
       s += '<path class="tv-raio" d="M110 70 L' + (110 + Math.cos(ang) * 40).toFixed(1) + ' ' + (70 + Math.sin(ang) * 40).toFixed(1) + '"/>';
     }
-    s += desenhoNoVitral(completo ? DADOS.topo.icone : "⏳", 110, 70, 38) || '<text x="110" y="78" text-anchor="middle" class="tv-icone-grande">' + (completo ? DADOS.topo.icone : "⏳") + '</text>';
+    s += desenhoNoVitral(completo ? DADOS.topo.icone : "⏳", 110, 70, 32) || '<text x="110" y="78" text-anchor="middle" class="tv-icone-grande">' + (completo ? DADOS.topo.icone : "⏳") + '</text>';
     // vidros: duas colunas de 4, o Andar 1 embaixo à esquerda
     ANDARES.forEach(function (a, i) {
       var col = i % 2, linha = 3 - Math.floor(i / 2);

@@ -1,0 +1,60 @@
+/* foto-retoques.css — os desenhos que ainda destoavam, agora em quase foto (visual novo)
+   1. Atlas em relevo  2. retratos de quem fala  3. baú do reino e selos de cera  4. medalhas
+   Tirar o <link> deste arquivo devolve as medidas antigas; as fotos têm sempre o desenho a tinta como reserva. */
+
+/* ---------- 1. Atlas: a foto cobre o mapa a tinta ---------- */
+.atlas-mapa { container-type: inline-size; }
+.atlas-mapa .atlas-mapa-foto { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; user-select: none; pointer-events: none; }
+.atlas-mar {
+  position: absolute; translate: -50% -50%; text-align: center; pointer-events: none; font-family: var(--font-body); font-style: italic; font-size: clamp(0.5rem, 1.9cqw, 0.95rem);
+  line-height: 1.12; letter-spacing: 0.12em; color: rgba(226, 246, 246, 0.86); text-shadow: 0 1px 3px rgba(4, 34, 52, 0.75);
+}
+.atlas-mapa.sem-foto .atlas-mar { display: none; }
+@media (max-width: 560px) {
+  .atlas-mapa:has(.atlas-regiao) .atlas-mar[data-mar="Oceano Atlântico"] { display: none; }
+  .atlas-regiao[data-vista="africaAsia"] { align-items: flex-end; }
+  .atlas-regiao[data-vista="africaAsia"] span { margin: 0 0 4px; }
+}
+.atlas-mapa:not(.sem-foto) .atlas-regiao { border: 2px solid rgba(255, 216, 115, 0.85); background: rgba(255, 216, 115, 0.05); box-shadow: 0 0 0 1px rgba(40, 20, 6, 0.55), inset 0 0 0 1px rgba(40, 20, 6, 0.4); }
+.atlas-mapa:not(.sem-foto) .atlas-regiao:hover { background: rgba(255, 216, 115, 0.2); }
+.atlas-mapa:not(.sem-foto) .atlas-regiao span { border: 1px solid #8a6320; color: #4a1414; }
+.atlas-mapa:not(.sem-foto) .atlas-ponto { box-shadow: 0 0 0 1.5px rgba(255, 246, 214, 0.85), 0 3px 6px rgba(10, 20, 20, 0.6); }
+.atlas-mapa:not(.sem-foto) .atlas-ponto.lido { box-shadow: 0 0 0 2.5px #b9e07a, 0 3px 6px rgba(10, 20, 20, 0.6); }
+.atlas-mapa:not(.sem-foto) .atlas-ponto-nome { padding: 0 0.28rem; border-radius: 4px; background: rgba(38, 20, 8, 0.72); color: #fff3d0; text-shadow: none; line-height: 1.3; }
+
+/* ---------- 3. O baú que se abre (js/ambiente/colecoes.js) ---------- */
+.ex-bau-cena.cl-com-bau { height: auto; max-width: 420px; aspect-ratio: 3 / 2; background: #1a0f08; }
+.cl-com-bau > .ex-bau-caixa, .cl-com-bau > .ex-bau-tampa, .cl-com-bau > .ex-bau-luz, .cl-com-bau > .ex-bau-premio { display: none; }
+.cl-bau { position: absolute; inset: 0; background: 0 100% / 100% 1000% no-repeat; }
+.ex-bau-cena.cl-com-bau::before { z-index: 1; bottom: auto; top: 44%; left: 50%; width: 150%; height: auto; aspect-ratio: 1; margin: 0; translate: -50% -50%; mix-blend-mode: screen; opacity: 0.55; }
+.cl-bau-selo { position: absolute; z-index: 2; left: 50%; top: 40%; width: 27%; height: auto; margin-left: -13.5%; translate: 0 -50%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 16px rgba(255, 216, 115, 0.6)); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.ex-menos-movimento) .cl-bau { animation: clAbreBau 1.05s 0.45s steps(9, end) both; }
+  html:not(.ex-menos-movimento) .cl-bau-selo { animation: clSobeSelo 0.95s 1.15s cubic-bezier(0.2, 1.35, 0.4, 1) both; }
+  html:not(.ex-menos-movimento) .ex-bau-cena.cl-com-bau::before { animation: ptGiraRaio 40s linear infinite, clRaios 0.8s 1.2s ease-out both; }
+}
+@keyframes clAbreBau { from { background-position: 0 0; } to { background-position: 0 100%; } }
+@keyframes clSobeSelo { from { opacity: 0; transform: translateY(75%) scale(0.35) rotateY(-200deg); } 35% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes clRaios { from { opacity: 0; } to { opacity: 0.55; } }
+/* o mesmo selo na escolha do menu de pausa */
+.ex-enfeite.cl-com-selo { display: inline-flex; align-items: center; gap: 0.4rem; padding-left: 0.35rem; }
+.ex-enfeite.cl-com-selo::before { display: none; }
+.cl-selo { flex: none; width: 34px; height: 34px; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)); }
+
+/* ---------- 2. Os rostos em foto (js/ambiente/retratos.js) ---------- */
+.rt-estudio-foto { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+
+/* ---------- 4. As simulações da Torre das Eras em foto (js/ambiente/cenas-torre.js) ---------- */
+.torre-svg-sim .ts-clara { fill: #fffaf0; stroke: #1a0e08; stroke-width: 3.2px; paint-order: stroke; stroke-linejoin: round; }
+.torre-svg-sim:has(image) .ts-texto { fill: #fffaf0; stroke: #1a0e08; stroke-width: 2.6px; paint-order: stroke; stroke-linejoin: round; font-size: 12px; font-weight: 700; }
+.torre-svg-sim:has(image) .ts-fio { stroke: #fff3d6; }
+.torre-svg-sim:has(image) .ts-peso { fill: #8f2626; stroke: #fff3d6; }
+
+/* o vitral fotografado: com a foto no lugar, os vidros desenhados saem e ficam só os números e as relíquias */
+.torre-vitral.tv-com-foto :is(.tv-moldura, .tv-vidro, .tv-rosacea, .tv-raio) { fill: none; stroke: none; }
+.torre-vitral.tv-com-foto { width: 250px; max-width: min(48%, 250px); }
+.torre-vitral.tv-com-foto .tv-icone { fill: #fff6dc; paint-order: stroke; stroke: rgba(12, 8, 16, 0.85); stroke-width: 3px; }
+.torre-vitral:not(.tv-com-foto) :is(.tv-foto, .tv-luz) { visibility: hidden; }
+@media (max-width: 560px) { .torre-vitral.tv-com-foto { width: 240px; max-width: 86%; } }
+@media (prefers-reduced-motion: no-preference) { html:not(.ex-menos-movimento) .tv-com-foto .tv-luz { animation: tvLuz 5s ease-in-out infinite; } }
+@keyframes tvLuz { 50% { filter: brightness(1.16); } }

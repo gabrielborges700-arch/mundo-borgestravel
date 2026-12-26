@@ -1,0 +1,30 @@
+/* colecoes.css — fotos do Álbum e do Bestiário (js/ambiente/colecoes.js). Tirar o <link> e o script volta aos emblemas. */
+.ex-carta.cl-carta { position: relative; min-height: 200px; }
+.cl-foto { position: absolute; left: 6px; top: 6px; width: calc(100% - 12px); height: 98px; object-fit: cover; border-radius: 7px 7px 0 0; background: #2c1a0e; }
+.cl-carta .ex-carta-num { position: relative; z-index: 1; background: rgba(20, 10, 4, 0.78); }
+.cl-carta .ex-carta-icone { visibility: hidden; }
+.ex-lendaria.cl-carta::before { content: ""; position: absolute; z-index: 1; left: 6px; top: 6px; width: calc(100% - 12px); height: 98px; border-radius: 7px 7px 0 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 246, 205, 0.5) 50%, transparent 62%) 0 0 / 260% 100%; }
+
+/* o salão dos vilões: cada um no seu nicho de pedra */
+.ex-bestiario .ex-feras:has(.cl-fera) { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.9rem; }
+.ex-fera.cl-fera { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; border-color: #7a5a2a; }
+.cl-fera .ex-fera-icone { display: none; }
+.cl-nicho { display: none; }
+.cl-fera .cl-nicho {
+  display: block; height: 216px; padding: 14px 10px 8px;
+  background: radial-gradient(ellipse 60% 14% at 50% 97%, rgba(0, 0, 0, 0.6), transparent), radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--cor-reino, #b8892c) 40%, #f7c676) 0, color-mix(in srgb, var(--cor-reino, #7a4a22) 42%, #3a2114) 48%, #120a07 100%);
+}
+.cl-fera-foto { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.ex-fera.cl-fera .ex-fera-texto { flex: 1; padding: 0.7rem 0.85rem 0.8rem; border-top: 3px solid #b8892c; }
+.ex-fera.cl-fera h3 { font-size: 1.02rem; }
+/* ainda não vencido: a sombra dele contra a luz fria */
+.ex-fera.cl-fera.ex-silhueta .cl-nicho { background: radial-gradient(ellipse 60% 12% at 50% 98%, rgba(0, 0, 0, 0.75), transparent), radial-gradient(circle at 50% 45%, #9fe0ce 0, #2d6d68 44%, #071314 100%); }
+.ex-fera.cl-fera.ex-silhueta .cl-fera-foto { filter: brightness(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .cl-foto, .cl-fera-foto { transition: filter 0.3s ease; }
+  .ex-lendaria.cl-carta::before { animation: clBrilho 5.5s ease-in-out infinite; }
+}
+html.ex-menos-movimento .ex-lendaria.cl-carta::before { animation: none; }
+@keyframes clBrilho { 0%, 55% { background-position: 110% 0; } 100% { background-position: -40% 0; } }
+@media (max-width: 480px) { .ex-bestiario .ex-feras:has(.cl-fera) { grid-template-columns: 1fr 1fr; gap: 0.6rem; } .cl-fera .cl-nicho { height: 160px; } .ex-fera.cl-fera .ex-fera-texto { padding: 0.55rem 0.6rem 0.65rem; } }
+@media print { .cl-foto, .cl-fera-foto { display: none; } }

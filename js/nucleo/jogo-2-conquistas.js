@@ -496,7 +496,9 @@ function desenharCardConquista(canvas, nome, nivel, estado) {
   const papel = ctx.createRadialGradient(meio, 430, 60, meio, 430, 480);
   papel.addColorStop(0, "#faf0d6"); papel.addColorStop(1, "#dcc391");
   ctx.fillStyle = papel; ctx.fillRect(24, 24, largura - 48, altura - 48);
-  pintarPaisagemCard(ctx, 24, 24, largura - 48, 226);
+  // a foto do castelo, com os vitrais que a pessoa já acendeu; se ainda não chegou, o desenho (e o card se refaz quando ela chegar)
+  const comFoto = window.casteloVitrais && window.casteloVitrais.noCard(ctx, 24, 24, largura - 48, 226, () => { if (canvas.isConnected) desenharCardConquista(canvas, nome, nivel, estado); });
+  if (!comFoto) pintarPaisagemCard(ctx, 24, 24, largura - 48, 226);
   moldura(9, "#8a6320", 2); moldura(21, "#d4af37", 6); moldura(30, "rgba(138,99,32,0.7)", 1.2);
   ctx.fillStyle = "#d4af37";
   [[21, 21], [largura - 21, 21], [21, altura - 21], [largura - 21, altura - 21]].forEach(([cx, cy]) => {
