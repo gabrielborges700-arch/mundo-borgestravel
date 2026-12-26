@@ -542,7 +542,7 @@
     var esq = lado(-MEIA69), dir = lado(MEIA69).reverse();
     K.el("path", { d: "M" + esq.concat(dir).join("L") + "Z", class: "sv-torre" }, g);
     for (var i = 1; i < v.n; i++) {
-      K.el("line", { x1: d1(XC69 - MEIA69 + d[i]), y1: d1(y69(zs[i])), x2: d1(XC69 + MEIA69 + d[i]), y2: d1(y69(zs[i])), class: "sv-torre-andares" }, g);
+      K.el("line", { x1: d1(XC69 - MEIA69 + d[i]), y1: d1(y69(zs[i])), x2: d1(XC69 + MEIA69 + d[i]), y2: d1(y69(zs[i])), class: "sv-torre-andares", style: "stroke-width:" + { leve: 0.7, comum: 1.5, pesado: 2.8 }[v.peso] }, g);
     }
     var nb = v.b * ESC69 / 2, nucleo = lado(-nb).concat(lado(nb).reverse());
     K.el("path", { d: "M" + nucleo.join("L") + "Z", fill: CONCRETO, stroke: TINTA, "stroke-width": 1, opacity: 0.85 }, g);
@@ -555,7 +555,7 @@
   // O peso de cima, fora do prumo, e quanto o topo andou
   function pesoNoTopo69(K, g, r, dTopo) {
     var x = d1(XC69 + dTopo), yt = d1(y69(r.H));
-    K.seta(g, x, yt - 30, x, yt - 4, K.cores.TINTA, 2);
+    var cp = ((r.P / GAMA69 / LADO69 / LADO69) - 9) / 5; K.seta(g, x, yt - 22 - cp * 26, x, yt - 4, K.cores.TINTA, 2 + cp * 5);
     K.texto(g, x - 6, yt - 16, "peso", { class: "sv-texto sv-numero", "text-anchor": "end" });
     var rotulo = r.flamba ? "o prédio flamba" : "topo: " + cm69(r.topo * r.gz * 100) + " cm";
     K.texto(g, d1(XC69 + MEIA69 + dTopo + 8), yt + 6, rotulo, { class: "sv-texto sv-numero rc-halo" });

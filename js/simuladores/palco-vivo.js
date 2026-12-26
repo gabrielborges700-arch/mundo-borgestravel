@@ -185,10 +185,16 @@
     m.diz = function (tipo, txt) { p.veredito(m, tipo, txt); };
     m.aoMudar = function (fn) { p.aoMudar(m, function () { fn(); m.acordar(); }); };
 
-    // ---------- as três estrelas ----------
-    var lista = cfg.estrelas || [], total = lista.length + 1, ganhas = {}, itens = [];
+    porEstrelas(m, cfg.id, cfg.estrelas, palco);
+    return m;
+  }
+
+  // ---------- as três estrelas (serve também para as cenas feitas na moldura antiga) ----------
+  function porEstrelas(m, id, lista, palco) {
+    lista = lista || []; palco = palco || m.svg.parentNode;
+    var total = lista.length + 1, ganhas = {}, itens = [];
     var placa = document.createElement("span"); placa.className = "pv-estrelas"; var salto = document.createElement("div"); salto.className = "pv-ganhou"; salto.textContent = "★"; salto.setAttribute("aria-hidden", "true"); palco.appendChild(salto);
-    function contar() { var g = lerEstrelas()[cfg.id] || 0, s = ""; for (var i = 0; i < total; i++) s += g & (1 << i) ? "★" : "☆"; placa.textContent = s; }
+    function contar() { var g = lerEstrelas()[id] || 0, s = ""; for (var i = 0; i < total; i++) s += g & (1 << i) ? "★" : "☆"; placa.textContent = s; }
     if (lista.length) {
       var caixa = document.createElement("div"); caixa.className = "pv-desafios";
       caixa.innerHTML = '<p class="pv-desafios-tit">Mais ' + (lista.length === 1 ? "um desafio" : lista.length + " desafios") + "</p>";
@@ -200,10 +206,9 @@
       if (ganhas[i]) return; ganhas[i] = true;
       if (i === 0) p.cumprir(m, fala);
       else { var d = itens[i - 1]; d.classList.add("pv-feito"); d.querySelector(".pv-ponto").textContent = "★"; var s = document.createElement("span"); s.className = "pv-fala"; s.setAttribute("role", "status"); s.textContent = fala; d.appendChild(s); }
-      guardarEstrela(cfg.id, i); contar();
+      guardarEstrela(id, i); contar();
       salto.classList.remove("pv-brilha"); void salto.offsetWidth; salto.classList.add("pv-brilha"); som("acerto");
     };
-    return m;
   }
 
   // contas que vários usam
@@ -218,5 +223,5 @@
     sorteio: function (s) { s = (s * 7919 + 104729) % 2147483647; for (var k = 0; k < 4; k++) s = (s * 16807) % 2147483647; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; },
     mistura: function (a, b, k) { k = p.limitar(k, 0, 1); function h(c, i) { return parseInt(c.substr(1 + i * 2, 2), 16); } return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(h(a, i) + (h(b, i) - h(a, i)) * k); }).join(",") + ")"; },
   };
-  window.PV = { cena: cena, util: util, fmt: p.fmt, limitar: p.limitar, n1: n1, registrar: R.registrar, estrelas: lerEstrelas, CHAVE: CHAVE, TRACAO: "#d32f2f", COMPRESSAO: "#0b6fa5", FORCA: "#c75b12", PESO: "#5a4228" };
+  window.PV = { cena: cena, porEstrelas: porEstrelas, util: util, fmt: p.fmt, limitar: p.limitar, n1: n1, registrar: R.registrar, estrelas: lerEstrelas, CHAVE: CHAVE, TRACAO: "#d32f2f", COMPRESSAO: "#0b6fa5", FORCA: "#c75b12", PESO: "#5a4228" };
 })();

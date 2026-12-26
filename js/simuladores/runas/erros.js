@@ -32,6 +32,8 @@
     g.letra = rotulo(g, x, y, t, { style: "fill:#ffe9b8;stroke:none" });
     return g;
   }
+  // as estrelas extras do palco-vivo.js (carregado depois deste arquivo, antes de qualquer runa abrir)
+  function estrelas(m, id, lista) { if (window.PV && window.PV.porEstrelas) window.PV.porEstrelas(m, id, lista); else m.estrela = function (i, fala) { if (!i) cumprir(m, fala); }; }
   function linha(ps, fecha) { return "M" + ps.map(function (q) { return n1(q[0]) + " " + n1(q[1]); }).join("L") + (fecha ? "Z" : ""); }
   function cor(base, k) { return "rgb(" + base.map(function (c) { return Math.round(limitar(c * k, 0, 255)); }).join(",") + ")"; }
   // o barulho da queda: uma vez por queda, e nunca ao abrir a página já no chão
@@ -81,15 +83,18 @@
       id: "E.1", larg: 600, alt: 270,
       prancha: ["E.I", "Da ponte que dançou até cair"],
       intro: "Você está em pé na ponte de Tacoma. A lateral dela é uma <b>chapa cheia</b>, e o vento enrola atrás dela. " +
-        "Suba o vento devagar e fique de olho no asfalto. Depois troque a chapa por uma <b>treliça aberta</b>, como fizeram na ponte nova.",
+        "Suba o vento devagar e fique de olho no asfalto. Depois troque a chapa por uma <b>treliça aberta</b>, mais funda, como fizeram na ponte nova.",
       missao: "derrube a ponte com o vento de 1940; depois troque a lateral e segure um vento de 120 km/h.",
-      nota: "Os 68 km/h são os do dia da queda. O ponto em que a torção dispara e a velocidade com que ela cresce são <b>deste modelo</b>: na ponte de verdade, a dança durou quase uma hora.",
+      nota: "Os 68 km/h são os do dia da queda. O ponto em que a torção dispara e a velocidade com que ela cresce são <b>deste modelo</b>: na ponte de verdade, a dança durou quase uma hora. As medidas são as reais: lateral de 2,4 m em 1940; treliça de 10 m e pista com grades por onde o ar passa, em 1950.",
     });
+    estrelas(m, "E.1", ["segure um vento de 200 km/h", "segure 120 km/h sem trocar a chapa cheia"]);
     var svg = m.svg;
-    var vento = slider(m, { id: "spe1-vento", rotulo: "Vento de lado", nome: "Vento de lado, em quilômetros por hora", min: 0, max: 120, passo: 4, valor: 20, texto: function (v) { return v + " km/h"; } });
+    var vento = slider(m, { id: "spe1-vento", rotulo: "Vento de lado", nome: "Vento de lado, em quilômetros por hora", min: 0, max: 200, passo: 4, valor: 20, texto: function (v) { return v + " km/h"; } });
     var lado = escolha(m, { id: "spe1-lado", nome: "Lateral da ponte", valor: "chapa", opcoes: [["chapa", "Chapa cheia"], ["trelica", "Treliça aberta"]] });
+    var fundura = slider(m, { id: "spe1-altura", rotulo: "Altura da lateral", nome: "Altura da lateral da ponte, em metros", min: 1.6, max: 10, passo: 0.4, valor: 2.4, texto: function (v) { return fmt(v, 1) + " m" + (v === 2.4 ? " (a de 1940)" : v === 10 ? " (a de 1950)" : ""); } });
+    var grade = chave(m, { id: "spe1-grade", rotulo: "Grades na pista" });
     var ver = olho(322, 108, 430, 5), Z = fatias(12.6, 150, 46), N = Z.length - 1, MEIA = 6.2;
-    var gLonge = el("g", null, svg), gChapa = el("path", { fill: "#4f5a52", stroke: TINTA, "stroke-width": 0.6 }, svg), gPista = el("g", null, svg), quads = [];
+    var gLonge = el("g", null, svg), gChapa = el("path", { fill: "#4f5a52", stroke: TINTA, "stroke-width": 0.6 }, svg), trel = el("path", { fill: "none", stroke: "#6f8a78", "stroke-width": 2.2 }, svg), gPista = el("g", null, svg), quads = [];
     // a torre do outro lado
     function T(X, Y) { return ver(X, Y, 150); }
     [-1, 1].forEach(function (s) { el("path", { d: linha([T(s * 8.6, -20), T(s * 7.6, 36), T(s * 6.2, 36), T(s * 6.8, -20)], true), fill: "#6f8a78", stroke: "#2b3a31", "stroke-width": 0.8 }, gLonge); });
@@ -100,14 +105,16 @@
     el("path", { d: "M-17 0v-12l5-10h24l5 10v12z", fill: "#7d2a22", stroke: TINTA, "stroke-width": 1.4 }, carro); el("path", { d: "M-10-13l3-6h14l3 6z", fill: "#cfe0e4" }, carro);
     [-14, 9].forEach(function (x) { el("rect", { x: x, y: -3, width: 6, height: 6, rx: 1.5, fill: "#1b1512" }, carro); });
     var pend = el("path", { fill: "none", stroke: "#2f3a36", "stroke-width": 1.1 }, svg), cabos = el("path", { fill: "none", stroke: "#26302c", "stroke-width": 4, "stroke-linecap": "round" }, svg);
+    var furos = el("path", { fill: "#1d3a40", stroke: "#9aa39c", "stroke-width": 0.8 }, svg); svg.insertBefore(furos, carro);
     var ar = el("path", { fill: "none", stroke: "#ffffff", "stroke-width": 1.6, "stroke-linecap": "round", opacity: 0.6 }, svg);
     var gL = lente(svg, 76, 76, 60, "#dbe9ee"), fluxo = el("path", { fill: "none", stroke: "#3f7f96", "stroke-width": 1.8, "stroke-linecap": "round" }, gL), corte = el("g", null, gL);
     rotulo(svg, 76, 158, "de perfil", { style: "fill:#fff3d6;stroke:#2a1a0e;stroke-width:4;paint-order:stroke" });
 
     var e = { A: 0, cai: 0, caiu: false, dito: "" }, firme = 0, feitoQueda = false;
-    function critico() { return lado.valor() === "chapa" ? 64 : 250; }
+    // lateral mais funda, mais rígida; treliça e grades deixam o ar passar (fatores deste modelo)
+    function critico() { return Math.round(64 * Math.sqrt(Number(fundura.value) / 2.4) * (lado.valor() === "chapa" ? 1 : 1.6) * (grade.ligado() ? 1.2 : 1)); }
     function desenhar(t) {
-      var v = Number(vento.value), chapa = lado.valor() === "chapa", rad = Math.PI / 180, giro = Math.cos(t * 1.35 * Math.PI * 2 * 0.62), mole = chapa ? Math.min(v, 60) / 60 * 0.32 : 0.03;
+      var v = Number(vento.value), chapa = lado.valor() === "chapa", rad = Math.PI / 180, giro = Math.cos(t * 1.35 * Math.PI * 2 * 0.62), fdr = Number(fundura.value), mole = Math.min(1.3, Math.pow(v / critico(), 1.2) * (chapa ? 1.05 : 0.45) * Math.sqrt(2.4 / fdr));
       var A = e.A * giro, E = [], D = [];
       Z.forEach(function (z, i) {
         var u = (z - 14) / 136, th = A * Math.sin(u * Math.PI * 2) * rad, y = mole * Math.sin(u * Math.PI * 5) * Math.sin(t * 3.4) * (1 - e.A / 60);
@@ -116,20 +123,22 @@
       });
       function P(q, dy) { return ver(q[0], q[1] - (dy || 0), q[2]); }
       function solto(i) { var u = (Z[i] - 14) / 136; return e.cai && u > 0.16 && u < 0.62; }
-      var lat = "", bE = [], bD = [], fx = "", pd = "", cE = [], cD = [], fundoLado = chapa ? 2.4 : 5;
+      var lat = "", bE = [], bD = [], fx = "", pd = "", cE = [], cD = [], fundoLado = fdr, fu = "", tl = "";
       for (var i = N - 1; i >= 0; i--) {
         var q = quads[i], some = solto(i) !== solto(i + 1);
         q.setAttribute("d", some ? "" : linha([P(E[i]), P(D[i]), P(D[i + 1]), P(E[i + 1])], true));
         q.setAttribute("fill", cor([112, 108, 101], 1 + E[i][3] * 0.9 + (i % 2 ? 0.015 : -0.015)));
         if (!some) {
           lat += linha([P(E[i]), P(E[i + 1]), P(E[i + 1], fundoLado), P(E[i], fundoLado)], true) + linha([P(D[i]), P(D[i + 1]), P(D[i + 1], fundoLado), P(D[i], fundoLado)], true);
+          if (!chapa) [E, D].forEach(function (L) { tl += linha([P(L[i]), P(L[i + 1], fundoLado)]) + linha([P(L[i + 1]), P(L[i], fundoLado)]); });
+          if (grade.ligado() && i % 3 === 0) [0.12, 0.42, 0.58, 0.88].forEach(function (g) { function mm(j, g) { return [E[j][0] * (1 - g) + D[j][0] * g, E[j][1] * (1 - g) + D[j][1] * g + 0.03, Z[j]]; } var d0 = g + 0.05; fu += linha([ver.apply(null, mm(i, g)), ver.apply(null, mm(i, d0)), ver.apply(null, mm(i + 1, d0)), ver.apply(null, mm(i + 1, g))], true); });
           if (i % 2 === 0) { // faixa do meio da pista
             var c1 = [(E[i][0] + D[i][0]) / 2, (E[i][1] + D[i][1]) / 2, Z[i]], c2 = [(E[i + 1][0] + D[i + 1][0]) / 2, (E[i + 1][1] + D[i + 1][1]) / 2, Z[i + 1]];
             fx += linha([ver(c1[0] - 0.12, c1[1] + 0.02, c1[2]), ver(c1[0] + 0.12, c1[1] + 0.02, c1[2]), ver(c2[0] + 0.12, c2[1] + 0.02, c2[2]), ver(c2[0] - 0.12, c2[1] + 0.02, c2[2])], true);
           }
         }
       }
-      gChapa.setAttribute("d", lat); gChapa.setAttribute("fill", chapa ? "#4f5a52" : "#5b6f63"); gChapa.setAttribute("fill-opacity", chapa ? 1 : 0.55);
+      gChapa.setAttribute("d", lat); gChapa.setAttribute("fill", chapa ? "#4f5a52" : "#5b6f63"); gChapa.setAttribute("fill-opacity", chapa ? 1 : 0.22); furos.setAttribute("d", fu); trel.setAttribute("d", tl);
       faixas.setAttribute("d", fx);
       [E, D].forEach(function (L) { var a = "", novo = true; L.forEach(function (q, i) { if (solto(i)) { novo = true; return; } var c = P(q, -0.25); a += (novo ? "M" : "L") + n1(c[0]) + " " + n1(c[1]); novo = false; }); (L === E ? bE : bD).push(a); });
       beiras.setAttribute("d", bE + bD);
@@ -147,20 +156,20 @@
       var ic = 15, mE = E[ic], mD = D[ic], c = ver(mE[0] * 0.25 + mD[0] * 0.75, mE[1] * 0.25 + mD[1] * 0.75, Z[ic]), esc = 430 * 1.9 / Z[ic] / 34;
       carro.setAttribute("transform", "translate(" + n1(c[0]) + " " + n1(c[1]) + ") rotate(" + n1(-mE[3] / rad) + ") scale(" + n1(esc * 100) / 100 + ")");
       // o vento passando
-      var w = ""; if (v) for (var r = 0; r < 7; r++) { var x = ((t * (60 + v * 5) + r * 131) % 760) - 80, y0 = 34 + (r * 53) % 200, comp = 14 + v * 0.45; w += "M" + n1(x) + " " + y0 + "q" + n1(comp / 2) + " -4 " + n1(comp) + " 0"; }
-      ar.setAttribute("d", w); ar.setAttribute("opacity", n1(0.25 + v / 200));
+      var w = ""; if (v) for (var r = 0; r < 5 + v / 8; r++) { var x = ((t * (60 + v * 5) + r * 131) % 760) - 80, y0 = 34 + (r * 53) % 200, comp = 14 + v * 0.6; w += "M" + n1(x) + " " + y0 + "q" + n1(comp / 2) + " -4 " + n1(comp) + " 0"; }
+      ar.setAttribute("d", w); ar.setAttribute("opacity", n1(0.3 + v / 320)); ar.setAttribute("stroke-width", n1(1.4 + v / 90));
       // a lente: o tabuleiro cortado e o ar em volta
       corte.innerHTML = "";
       corte.setAttribute("transform", "translate(76 78) rotate(" + n1(A * -0.9) + ")" + (e.cai ? " translate(0 " + n1(Math.min(90, 40 * e.cai * e.cai)) + ")" : ""));
-      var alto = chapa ? 13 : 24;
+      var alto = limitar(fdr * 5.2, 8, 52);
       if (!chapa) { el("path", { d: "M-34 0V" + alto + "H34V0M-34 " + alto + "L-17 0L0 " + alto + "L17 0L34 " + alto, fill: "none", stroke: "#4d6054", "stroke-width": 2.6, "stroke-linejoin": "round" }, corte); }
-      else [-34, 34].forEach(function (x) { el("rect", { x: x - 2.2, y: -8, width: 4.4, height: 22, fill: "#4f5a52", stroke: TINTA, "stroke-width": 0.8 }, corte); });
-      el("rect", { x: -35, y: -3, width: 70, height: 5, fill: "#77736b", stroke: TINTA, "stroke-width": 0.9 }, corte);
+      else [-34, 34].forEach(function (x) { el("rect", { x: x - 2.2, y: -8, width: 4.4, height: 8 + alto, fill: "#4f5a52", stroke: TINTA, "stroke-width": 0.8 }, corte); });
+      el("rect", { x: -35, y: -3, width: 70, height: 5, fill: "#77736b", stroke: TINTA, "stroke-width": 0.9 }, corte); if (grade.ligado()) [-26, -6, 6, 26].forEach(function (x) { el("rect", { x: x - 4, y: -3.6, width: 8, height: 6.2, fill: "#dbe9ee", stroke: "#3f7f96", "stroke-width": 0.8, "stroke-dasharray": "1.5 1.5" }, corte); });
       var f = "", s0 = (t * v * 0.9) % 22;
       if (v) [-34, -20, -4, 12, 28, 42].forEach(function (d, j) {
         for (var x0 = -14 + s0; x0 < 160; x0 += 22) {
           var perto = Math.abs(d) < 22, passou = x0 > 40, y1 = 78 + d;
-          if (chapa && perto && passou) { var rr = 3 + (x0 - 40) * 0.06; if (j % 2) f += "M" + n1(x0) + " " + n1(y1) + "a" + n1(rr) + " " + n1(rr) + " 0 1 1 " + n1(rr) + " " + n1(rr); }
+          if (chapa && perto && passou) { var rr = (3 + (x0 - 40) * 0.06) * (grade.ligado() ? 0.6 : 1) * (0.7 + v / 200); if (j % 2) f += "M" + n1(x0) + " " + n1(y1) + "a" + n1(rr) + " " + n1(rr) + " 0 1 1 " + n1(rr) + " " + n1(rr); }
           else f += "M" + n1(x0) + " " + n1(y1) + "h11";
         }
       });
@@ -173,8 +182,10 @@
       else if (passou) veredito(m, "alerta", "Olhe o asfalto: a cada balanço a ponte rouba mais energia do vento, e a torção cresce sozinha.");
       else if (chapa && v >= 24) veredito(m, "alerta", "O asfalto sobe e desce como galope, mas ainda não torce. Era assim que ela ganhou o apelido de Gertie Galopante.");
       else if (chapa) veredito(m, "ok", "Vento fraco: a ponte quase não se mexe.");
-      else veredito(m, "ok", "O ar atravessa a treliça em vez de enrolar atrás dela, e a lateral funda não deixa torcer. A ponte segue firme.");
-      if (feitoQueda && !chapa && v >= 120 && !e.caiu) cumprir(m, "120 km/h e ela nem se torce. A lição de Tacoma: ponte leve também precisa de rigidez, e o vento precisa ter por onde passar.");
+      else veredito(m, v > vc * 0.8 ? "alerta" : "ok", v > vc * 0.8 ? "Segura por pouco: faltam " + (vc - v) + " km/h para a torção disparar." : "O ar atravessa a treliça em vez de enrolar atrás dela" + (Number(fundura.value) >= 5 ? ", e a lateral funda não deixa torcer" : "") + ". A ponte segue firme.");
+      if (!passou && !e.caiu && v >= 200) m.estrela(1, "Vento de furacão, e ela só estremece. Funda, vazada e com grades: é a receita da ponte de 1950.");
+      if (!passou && !e.caiu && chapa && v >= 120) m.estrela(2, "Dá para salvar a chapa cheia, mas ela precisa ficar enorme. Por isso a treliça ganhou.");
+      if (feitoQueda && !chapa && v >= 120 && !passou && !e.caiu) m.estrela(0, "120 km/h e ela nem se torce. A lição de Tacoma: ponte leve também precisa de rigidez, e o vento precisa ter por onde passar.");
     }
     function recomecar() { e.cai = 0; e.caiu = false; baque(m, false); }
     var ultimo = "";
@@ -187,7 +198,7 @@
       var a = Math.round(e.A) + "|" + e.caiu; if (a !== ultimo) { ultimo = a; dizer(); }
     });
     aoMudar(m, function () {
-      var v = Number(vento.value), est = lado.valor() + (v >= critico());
+      var v = Number(vento.value), est = lado.valor() + fundura.value + grade.ligado() + (v >= critico());
       if (est !== e.est) { if (e.caiu) { recomecar(); e.A = 0; } e.est = est; }
       if (!mexe) { e.caiu = v >= critico(); e.A = e.caiu ? 45 : 0; e.cai = e.caiu ? 1.6 : 0; if (e.caiu) feitoQueda = true; desenhar(0); }
       else if (!m.raiz.isConnected) desenhar(0.2);
@@ -210,9 +221,11 @@
       missao: "avance como em 1907 até a queda; depois refaça a conta, engrosse a barra e chegue ao meio do rio.",
       nota: "Os 19 mm e os 57 mm fora da linha são as medidas do inspetor (¾ e 2¼ de polegada), nos dias antes da queda. A força que derruba a barra e os pedaços do avanço são <b>deste modelo</b>. Na lente, a curva está aumentada.",
     });
+    estrelas(m, "E.2", ["com a barra de 1907, chegue ao meio do rio aliviando a ponte", "pare a obra no último aviso: a barra de 40 a 60 mm fora da linha, sem cair"]);
     var svg = m.svg;
     var av = slider(m, { id: "spe2-avanco", rotulo: "Avanço sobre o rio", nome: "Quanto a ponte já avançou sobre o rio, em décimos do braço", min: 0, max: 10, passo: 0.5, valor: 3, texto: function (v) { return Math.round(v * 10) + "%"; } });
     var conta = escolha(m, { id: "spe2-conta", nome: "Barra de baixo", valor: "velha", opcoes: [["velha", "Como em 1907"], ["nova", "Conta refeita"]] });
+    var peso = slider(m, { id: "spe2-peso", rotulo: "Peso de cada pedaço", nome: "Peso de cada pedaço da ponte, em porcentagem do peso de 1907", min: 60, max: 150, passo: 5, valor: 100, texto: function (v) { return v + "%" + (v === 100 ? " (como em 1907)" : ""); } });
     var PX = 196, PY = 206, gPilar = el("g", null, svg), gFixo = el("g", null, svg), gBraco = el("g", { class: "spe-braco" }, svg), gAgua = el("g", null, svg);
     // pilar de pedra
     el("ellipse", { cx: PX, cy: 252, rx: 60, ry: 7, fill: "#0b1a1c", opacity: 0.45 }, gPilar);
@@ -233,6 +246,7 @@
           peca(g, ant.b, q.c, 2.6, "#7e8b8e"); peca(g, ant.c, q.b, 2.2, "#93a0a2");
           peca(g, ant.c, q.c, 4.4, misto([137, 146, 148], [211, 47, 47], f)); peca(g, ant.b, q.b, k === 1 && sentido > 0 ? 7 : 6, misto([137, 146, 148], [11, 95, 165], f));
           el("path", { d: "M" + n1(ant.b[0]) + " " + n1(172) + "H" + n1(q.b[0]), stroke: "#4c3a2a", "stroke-width": 5 }, g);
+          if (sentido > 0) { var hp = 3 + (Number(peso.value) - 60) * 0.19, wp = Math.max(0, q.b[0] - ant.b[0] - 5); el("rect", { x: n1(ant.b[0] + 2.5), y: n1(169 - hp), width: n1(wp), height: n1(hp), rx: 1, fill: Number(peso.value) > 100 ? "#8a4a34" : "#6f7d84", stroke: TINTA, "stroke-width": 1 }, g); }
         }
         if (k <= n) peca(g, q.c, q.b, k === 0 ? 7 : 3, "#87949a");
         ant = q;
@@ -244,7 +258,7 @@
     svg.insertBefore(aponta, gL.previousSibling.previousSibling); var gDiz = el("g", null, svg);
     var caiuAntes = false, feito = false;
     aoMudar(m, function () {
-      var n = Number(av.value), nova = conta.valor() === "nova", F = Math.pow(n / 10, 2), LIM = nova ? 2 : 0.7625, r = F / LIM, caiu = r >= 1, desvio = caiu ? 999 : 3 / (1 - r);
+      var n = Number(av.value), nova = conta.valor() === "nova", kp = Number(peso.value) / 100, F = Math.pow(n / 10, 2) * kp, LIM = nova ? 2 : 0.7625, r = F / LIM, caiu = r >= 1, desvio = caiu ? 999 : 3 / (1 - r);
       if (caiu) feito = true; baque(m, caiu, "queda");
       gFixo.innerHTML = ""; gBraco.innerHTML = ""; gAgua.innerHTML = "";
       braco(gFixo, -1, 10, 19, Math.min(1, F * 0.8)); // o braço de trás, preso na margem
@@ -270,11 +284,14 @@
       placa(gDiz, 385, 34, 104, caiu ? "dobrou" : fmt(desvio, 0) + " mm");
       mostrar(m, [["Braço pronto", Math.round(n * 10) + "%"], ["Aperto na barra de baixo", fmt(r * 100, 0) + "% do que ela aguenta"], ["Fora da linha reta", caiu ? "dobrou de vez" : fmt(desvio, 0) + " mm"]]);
       if (caiu) veredito(m, "perigo", "Em quinze segundos, 19 mil toneladas de aço foram para o rio. A barra vinha avisando, e a ordem de parar não chegou à obra.");
-      else if (!nova && desvio > 40) veredito(m, "perigo", "57 mm fora da linha! Foi o que o inspetor mediu dois dias antes da queda. Quem está lá em cima deveria descer agora.");
+      else if (!nova && n >= 10) veredito(m, "alerta", "Chegou com a barra velha, porque a ponte ficou mais leve. O peso manda na conta.");
+      else if (!nova && desvio > 40) veredito(m, "perigo", fmt(desvio, 0) + " mm fora da linha! O inspetor mediu 57 dois dias antes da queda. Quem está lá em cima deveria descer agora.");
       else if (!nova && desvio > 14) veredito(m, "alerta", "A barra saiu 19 mm da linha. Os engenheiros acharam que ela já tinha vindo torta de fábrica.");
       else if (n >= 10) veredito(m, "ok", "O braço chegou ao meio do rio. Com o peso certo na conta, a barra ganhou aço e boas travas, e quase não saiu da linha.");
       else veredito(m, "ok", nova ? "Conta refeita com o peso de verdade: a barra está folgada." : "Por enquanto a barra está reta. Mas o peso de cada pedaço novo cai todo nela.");
-      if (feito && nova && n >= 10) cumprir(m, "A ponte cruzou o rio! Em 1917 foi assim: barras muito mais fortes, com a conta feita para o peso verdadeiro.");
+      if (!nova && !caiu && n >= 10) m.estrela(1, "A barra era a mesma. O que derrubou a ponte foi o peso que ninguém somou de novo.");
+      if (!nova && !caiu && desvio >= 40 && desvio <= 60) m.estrela(2, "Foi este aviso que o inspetor mandou em 1907. Você parou a tempo.");
+      if (feito && nova && n >= 10 && !caiu) m.estrela(0, "A ponte cruzou o rio! Em 1917 foi assim: barras muito mais fortes, com a conta feita para o peso verdadeiro.");
     });
   }
 
@@ -290,11 +307,13 @@
       intro: "Duas passarelas, uma sobre a outra, penduradas no teto. No projeto, um <b>tirante inteiro</b> segurava as duas. Na obra, viraram <b>dois tirantes emendados</b>. " +
         "Ponha gente e olhe, na lente, a porca que segura a passarela de cima.",
       missao: "descubra com quantas pessoas a emenda abre; depois devolva o tirante inteiro e ponha 100 pessoas em cada passarela.",
-      nota: "As 8,4 toneladas em que a ligação abria vêm do laudo oficial. O peso próprio e as pessoas de 70 kg, espalhadas por igual, são <b>deste modelo</b>. E um aviso do mesmo laudo: nem o tirante inteiro cumpria a norma da cidade; ele só não teria caído naquela noite.",
+      nota: "As 8,4 toneladas em que a ligação abria vêm do laudo oficial. O peso próprio e as pessoas de 70 kg, espalhadas por igual, são <b>deste modelo</b>. E um aviso do mesmo laudo: nem o tirante inteiro cumpria a norma da cidade; ele só não teria caído naquela noite. A dança somando 30% ao peso das pessoas e a chapa de reforço dobrando a ligação também são <b>deste modelo</b>.",
     });
+    estrelas(m, "E.3", ["com a emenda e sem reforço, ponha o máximo de pessoas que não derruba", "salve a emenda: 100 pessoas dançando em cada passarela, sem trocar os tirantes"]);
     var svg = m.svg;
     var gente = slider(m, { id: "spe3-gente", rotulo: "Pessoas em cada passarela", nome: "Pessoas em cada passarela", min: 0, max: 100, passo: 4, valor: 12, texto: function (v) { return v + " pessoas"; } });
     var tir = escolha(m, { id: "spe3-tirante", nome: "Tirantes", valor: "dois", opcoes: [["dois", "Dois, emendados"], ["um", "Um só, inteiro"]] });
+    var danca = chave(m, { id: "spe3-danca", rotulo: "Todo mundo dançando" }), refo = chave(m, { id: "spe3-reforco", rotulo: "Soldar uma chapa de reforço" });
     var CIMA = 112, BAIXO = 206, XS = [70, 200, 330], X1 = 22, X2 = 378, gTeto = el("g", null, svg), gTir = el("g", null, svg), gB = el("g", { class: "spe-cai" }, svg), gC = el("g", { class: "spe-cai" }, svg), gPo = el("g", null, svg);
     el("rect", { x: 0, y: 0, width: 400, height: 13, fill: "#4a321c", stroke: TINTA, "stroke-width": 1.4 }, gTeto);
     XS.forEach(function (x) { el("rect", { x: x - 11, y: 11, width: 22, height: 7, rx: 1, fill: "#6d6d6d", stroke: TINTA, "stroke-width": 1 }, gTeto); });
@@ -311,9 +330,9 @@
     });
     var gL = lente(svg, 494, 106, 88), gDiz = el("g", null, svg), feito = false;
     aoMudar(m, function () {
-      var n = Number(gente.value), dois = tir.valor() === "dois", cada = 7.35 / 2 + n * 0.07 / 6, F = dois ? 2 * cada : cada, LIM = 8.4, caiu = F >= LIM;
+      var n = Number(gente.value), dois = tir.valor() === "dois", baile = danca.ligado(), rf = refo.ligado(), viva = n * 0.07 / 6 * (baile ? 1.3 : 1), cada = 7.35 / 2 + viva, F = dois ? 2 * cada : cada, LIM = rf ? 16.8 : 8.4, caiu = F >= LIM;
       if (caiu) feito = true; baque(m, caiu, "queda");
-      [gB, gC].forEach(function (g, i) { g.gente.innerHTML = ""; var q = Math.round(n / 4); for (var k = 0; k < q; k++) boneco(g.gente, X1 + 14 + ((k * 0.618 + i * 0.3) % 1) * (X2 - X1 - 28), i ? CIMA : BAIXO, k * 5 + i * 3, 0.92 + (k % 3) * 0.05); });
+      [gB, gC].forEach(function (g, i) { g.gente.innerHTML = ""; g.gente.setAttribute("class", baile && !caiu ? "spe-baile" : ""); var q = Math.round(n / 4); for (var k = 0; k < q; k++) boneco(g.gente, X1 + 14 + ((k * 0.618 + i * 0.3) % 1) * (X2 - X1 - 28), i ? CIMA : BAIXO, k * 5 + i * 3, 0.92 + (k % 3) * 0.05); });
       gTir.innerHTML = "";
       XS.forEach(function (x) {
         var g = gTir;
@@ -333,16 +352,20 @@
       el("rect", { x: cx - 62, y: cy - 26, width: 124, height: 52, fill: "#a39d90", stroke: TINTA, "stroke-width": 2, transform: caiu ? "translate(0 30)" : "" }, gL);
       el("path", { d: "M" + (cx - 62) + " " + cy + "h124", stroke: "#6f6a5e", "stroke-width": 2, transform: caiu ? "translate(0 30)" : "" }, gL);
       el("path", { d: "M" + (cx - 62) + " " + (cy + 26) + "H" + (xa - 22) + "Q" + (xa - 12) + " " + (cy + 26) + " " + (xa - 8) + " " + n1(cy + 26 - sobe * 1.2) + "H" + (xa + 8) + "Q" + (xa + 12) + " " + (cy + 26) + " " + (xa + 22) + " " + (cy + 26) + "H" + (cx + 62), fill: "#f6ecd0", stroke: a > 0.85 ? "#8b1a1a" : TINTA, "stroke-width": 2.4, transform: caiu ? "translate(0 30)" : "" }, gL);
+      if (rf && !caiu) { el("rect", { x: xa - 34, y: cy + 14, width: 68, height: 13, fill: "#5f7f93", stroke: TINTA, "stroke-width": 1.6 }, gL); [-26, 26].forEach(function (d) { el("path", { d: "M" + (xa + d - 5) + " " + (cy + 27) + "l5-7 5 7z", fill: "#e0a52e", stroke: TINTA, "stroke-width": 0.8 }, gL); }); }
       function porca(x, y) { el("rect", { x: x - 15, y: y, width: 30, height: 5, fill: "#8d9699", stroke: TINTA, "stroke-width": 1.2 }, gL); el("rect", { x: x - 11, y: y + 5, width: 22, height: 12, rx: 2, fill: "#aeb6b9", stroke: TINTA, "stroke-width": 1.4 }, gL); }
       porca(xa, caiu ? cy - 4 : cy + 27 - sobe);
       if (dois && !caiu) porca(xb, cy - 44);
       if (!caiu) { seta(gL, xa - 34, cy + 38, xa - 34, cy + 38 + 0.1 + F * 4.4, ESTICA, 4.5); }
       placa(gDiz, cx, 222, 136, caiu ? "abriu!" : "porca: " + fmt(F, 1) + " t");
-      mostrar(m, [["Cada passarela pesa, por ligação", fmt(cada, 1) + " t"], ["A porca de cima segura", fmt(F, 1) + " t (" + (dois ? "as duas passarelas" : "só a dela") + ")"], ["A ligação abre com", "8,4 t"]]);
+      mostrar(m, [["Cada passarela pesa, por ligação", fmt(cada, 1) + " t"], ["A porca de cima segura", fmt(F, 1) + " t (" + (dois ? "as duas passarelas" : "só a dela") + ")"], ["A ligação abre com", fmt(LIM, 1) + " t"]]);
       if (caiu) veredito(m, "perigo", "A porca atravessou a viga e as duas passarelas caíram. A emenda fez a de cima carregar também o peso da de baixo.");
+      else if (dois && rf) veredito(m, "ok", "Com a chapa soldada, a viga não abre mais em volta da porca. O detalhe continuou ruim, mas alguém fez a conta dele.");
       else if (dois) veredito(m, "alerta", "De pé, mas olhe a conta: vazia, a porca de cima já segura mais de 7 das 8,4 toneladas possíveis. Sobra quase nada para a festa.");
       else veredito(m, "ok", "Cada passarela se pendura direto no tirante. A porca de cima só segura a passarela dela: metade da carga.");
-      if (feito && !dois && n >= 100) cumprir(m, "Mesmo com 100 pessoas em cada uma, a porca segura só " + fmt(F, 1) + " toneladas. O detalhe era o projeto inteiro.");
+      if (dois && !rf && !caiu && n >= 32 && 2 * (7.35 / 2 + (n + 4) * 0.07 / 6 * (baile ? 1.3 : 1)) >= LIM) m.estrela(1, n + " pessoas em cada, e nem mais quatro. No projeto, cabia muito mais que isso.");
+      if (dois && rf && !caiu && baile && n >= 100) m.estrela(2, "Uma chapa de aço por ligação teria bastado. Faltou alguém conferir a emenda.");
+      if (feito && !dois && n >= 100 && !caiu) m.estrela(0, "Mesmo com 100 pessoas em cada uma, a porca segura só " + fmt(F, 1) + " toneladas. O detalhe era o projeto inteiro.");
     });
   }
 
@@ -360,6 +383,7 @@
       missao: "ache quantas pessoas fazem a ponte balançar; depois ligue os amortecedores e ponha as 280 em cima.",
       nota: "O limite de 160 pessoas é <b>deste modelo</b>, perto das 165 que os estudos da ponte de verdade apontam. O balanço está <b>aumentado</b> no desenho: na inauguração ele foi de uns 7 centímetros.",
     });
+    estrelas(m, "E.4", ["sem amortecedores, ponha o máximo de gente que não faz a ponte dançar", "com a ponte dançando, acalme-a só tirando gente"]);
     var svg = m.svg;
     var gente = slider(m, { id: "spe4-gente", rotulo: "Pessoas na ponte", nome: "Pessoas na ponte", min: 0, max: 280, passo: 4, valor: 60, texto: function (v) { return v + " pessoas"; } });
     var am = chave(m, { id: "spe4-amortecedor", rotulo: "Ligar os amortecedores" });
@@ -424,7 +448,10 @@
       else if (am.ligado()) veredito(m, "ok", "Os amortecedores engolem o empurrão de cada passo antes que ele vire balanço. Pode vir mais gente.");
       else if (n >= 130) veredito(m, "alerta", "Ainda firme, com os passos desencontrados. Mas falta pouca gente para isso mudar de repente.");
       else veredito(m, "ok", "Cada um anda no seu ritmo, e os empurrões se cancelam. A ponte quase não se mexe.");
-      if (dancou && am.ligado() && n >= 280) cumprir(m, "280 pessoas e ela mal se mexe. A ponte de verdade ganhou 37 amortecedores como estes e reabriu em 2002.");
+      if (solta && !am.ligado() && est.a > 5) est.solta = true; if (am.ligado()) est.solta = false;
+      if (!am.ligado() && !solta && n >= L - 4) m.estrela(1, n + " pessoas, e nem mais uma dúzia. Repare: a dança não vai chegando aos poucos, ela dispara.");
+      if (est.solta && !solta && est.a < 1) m.estrela(2, "Foi o que fizeram no primeiro fim de semana: deixar entrar menos gente por vez.");
+      if (dancou && am.ligado() && n >= 280) m.estrela(0, "280 pessoas e ela mal se mexe. A ponte de verdade ganhou 37 amortecedores como estes e reabriu em 2002.");
     }
     var mexe = animar(m, function (dt, t) {
       var A = alvo(); est.a += (A > est.a ? (A > 1 ? Math.max(0.25, est.a * 0.75) : 1) : -4) * dt; if (A < 1 ? Math.abs(est.a - A) < 0.12 : est.a > A) est.a = A; est.a = Math.max(0, est.a);
@@ -446,22 +473,24 @@
       intro: "Debaixo da torre há areia e uma argila mole, que <b>endurece quando fica muito tempo apertada</b>. As guerras pararam a obra por quase cem anos, e o chão aproveitou. " +
         "Construa das duas maneiras. Depois faça como os engenheiros de 1999: tire terra do lado <b>alto</b>.",
       missao: "veja no que dá erguer tudo sem parar; depois construa os 8 andares com as pausas e traga o topo 44 cm de volta.",
-      nota: "Com as pausas, as inclinações são as da história, e tirar 120 litros de terra por dia endireitava mesmo 6 segundos de arco por dia. O andar em que a torre sem pausa cai é <b>deste modelo</b>: os estudos dizem que, se a obra não tivesse parado perto do quarto andar, o chão teria cedido.",
+      nota: "Com as pausas, as inclinações são as da história, e tirar 120 litros de terra por dia endireitava mesmo 6 segundos de arco por dia. O andar em que a torre sem pausa cai é <b>deste modelo</b>: os estudos dizem que, se a obra não tivesse parado perto do quarto andar, o chão teria cedido. Também é <b>deste modelo</b> a queda ao cavar do lado errado.",
     });
+    estrelas(m, "E.5", ["descubra o que acontece se a terra sair do lado errado", "traga o topo exatamente 22 cm de volta"]);
     var svg = m.svg;
     var obra = escolha(m, { id: "spe5-obra", nome: "A obra", valor: "direto", opcoes: [["direto", "Sem parar"], ["pausas", "Com as pausas"]] });
     var andares = slider(m, { id: "spe5-andares", rotulo: "Andares prontos", nome: "Andares prontos", min: 0, max: 8, valor: 2, texto: function (v) { return v + (v === 1 ? " andar" : " andares"); } });
-    var terra = slider(m, { id: "spe5-terra", rotulo: "Dias tirando terra do lado alto", nome: "Dias tirando terra do lado alto", min: 0, max: 300, passo: 20, valor: 0, texto: function (v) { return v + " dias"; } });
+    var terra = slider(m, { id: "spe5-terra", rotulo: "Dias tirando terra debaixo da torre", nome: "Dias tirando terra debaixo da torre", min: 0, max: 300, passo: 10, valor: 0, texto: function (v) { return v + " dias"; } });
+    var onde = escolha(m, { id: "spe5-onde", nome: "Tirar a terra", valor: "alto", opcoes: [["alto", "Do lado alto"], ["baixo", "Do lado que afunda"]] }), cxOnde = m.controles.lastElementChild;
     var CX = 300, Y = 214, L = 84, gSolo = el("g", null, svg), gT = el("g", { class: "spe-torre" }, svg), gFrente = el("g", null, svg), feito = false;
     var idM = p.novoId("spe5m"), dg = el("linearGradient", { id: idM }, svg.querySelector("defs"));
     [[0, "#fdf6e4"], [0.35, "#efe4c8"], [0.75, "#c9b994"], [1, "#a08f6b"]].forEach(function (c) { el("stop", { offset: c[0], "stop-color": c[1] }, dg); });
     var H = [27, 21, 20, 20, 20, 20, 20, 17]; // altura de cada andar no desenho
     aoMudar(m, function () {
       var direto = obra.valor() === "direto", n = Number(andares.value), pronta = !direto && n === 8, dias = pronta ? Number(terra.value) : 0;
-      terra.disabled = !pronta; terra.parentNode.classList.toggle("sr-desligado", !pronta);
+      var errado = onde.valor() === "baixo"; (terra.closest(".sr-slider") || terra.parentNode).hidden = !pronta; cxOnde.hidden = !pronta;
       var graus = direto ? [0, 0.1, 0.4, 1.2, 3.6][n] : [0, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 1.6, 5.5][n], caiu = direto && n >= 5;
       if (caiu) { graus = 78; feito = true; } baque(m, caiu, "queda");
-      graus -= dias * 6 / 3600;
+      graus += (errado ? 1 : -1) * dias * 6 / 3600; var tombou = errado && dias >= 120; if (tombou) { graus = 78; caiu = true; baque(m, true, "queda"); }
       var ano = direto ? ["1173", "1174", "1176", "1178", "1180", "1182", "1184", "1186", "1188"][n] : ["1173", "1174", "1176", "1178 (e a obra para)", "1272", "1274", "1276", "1278 (para outra vez)", dias ? "2001" : "1990"][n];
       // o chão: a argila escurece onde foi apertada por mais tempo
       gSolo.innerHTML = ""; gFrente.innerHTML = "";
@@ -481,22 +510,35 @@
       gT.style.transformOrigin = (caiu ? CX + 44 : CX) + "px " + Y + "px"; gT.style.transform = "translateY(" + n1(aperto * (direto ? 7 : 5)) + "px) rotate(" + n1(graus * 100) / 100 + "deg)";
       // prumo: a linha reta que a torre devia seguir
       if (n > 3 && !caiu) { el("path", { d: "M" + CX + " " + (Y - 4) + "V24", stroke: "#fff", "stroke-width": 2, "stroke-dasharray": "6 5" }, gFrente); }
-      var fora = n === 8 && !caiu ? 53.3 * 0.86 * Math.tan(graus * Math.PI / 180) : 0;
+      var fora = n === 8 && !caiu ? 4.41 + (errado ? 1 : -1) * dias * 0.44 / 300 : 0; // 6 segundos de arco por dia: 44 cm em 300 dias
       if (dias) for (var d = 0; d < 5; d++) { // os furos inclinados do lado alto (norte)
-        var xf = 150 + d * 9; el("path", { d: "M" + (xf - 40) + " " + (Y - 26) + "L" + (xf + 78) + " " + (Y + 34), stroke: "#3b3b3b", "stroke-width": 3.4 }, gFrente);
-        el("ellipse", { cx: xf + 80, cy: Y + 35, rx: 3 + dias / 70, ry: 2 + dias / 140, fill: "#1f130a" }, gFrente);
+        var xf = 150 + d * 9, lx = errado ? function (x) { return 2 * CX - x; } : function (x) { return x; }; el("path", { d: "M" + lx(xf - 40) + " " + (Y - 26) + "L" + lx(xf + 78) + " " + (Y + 34), stroke: "#3b3b3b", "stroke-width": 3.4 }, gFrente);
+        el("ellipse", { cx: lx(xf + 80), cy: Y + 35, rx: n1(3 + dias / 30), ry: n1(2 + dias / 50), fill: "#1f130a" }, gFrente);
+      }
+      if (dias) { // o monte de terra tirada
+        var mh = 6 + dias / 9, mx = errado ? 510 : 90; el("path", { d: "M" + n1(mx - mh * 1.7) + " " + (Y - 2) + "Q" + n1(mx - mh * 0.5) + " " + n1(Y - 2 - mh * 1.25) + " " + mx + " " + n1(Y - 2 - mh) + "Q" + n1(mx + mh * 0.8) + " " + n1(Y - mh * 0.8) + " " + n1(mx + mh * 1.7) + " " + (Y - 2) + "Z", fill: "#7a5632", stroke: TINTA, "stroke-width": 1.2 }, gFrente);
+      }
+      if (n === 8 && !caiu) { // a lente: o sétimo andar visto de perto, contra o prumo
+        lente(svg, 508, 92, 66, "#cfe0e6"); var GL = svg.lastChild.previousSibling.previousSibling, fim = gFrente; while (svg.lastChild !== gFrente && fim.nextSibling) fim.appendChild(fim.nextSibling);
+        GL.innerHTML = ""; var xp = 464, xt = xp + fora * 17; el("rect", { x: n1(xt), y: 70, width: 90, height: 90, fill: "url(#" + idM + ")", stroke: TINTA, "stroke-width": 1.6 }, GL); el("rect", { x: n1(xt - 5), y: 66, width: 100, height: 8, fill: "#f7eed6", stroke: TINTA, "stroke-width": 1.2 }, GL);
+        if (dias) { var x0 = xp + 53.3 * 0.86 * Math.tan(5.5 * Math.PI / 180) * 17; el("path", { d: "M" + n1(x0) + " 60V160", stroke: "#8b1a1a", "stroke-width": 2, "stroke-dasharray": "4 4" }, GL); }
+        el("path", { d: "M" + xp + " 20V160", stroke: "#1b1512", "stroke-width": 2 }, GL); el("path", { d: "M" + xp + " 146l-5 -10h10z", fill: "#8a6420" }, GL); seta(GL, xp + 3, 108, xt - 2, 108, "#0b5fa5", 3); placa(gFrente, 508, 178, 116, fmt(fora, 2) + " m");
       }
       rotulo(gFrente, 66, Y + 24, "lado alto", { style: "fill:#fff3d6;stroke:#2a1a0e;stroke-width:4;paint-order:stroke" }); rotulo(gFrente, 530, Y + 24, "lado que afunda", { style: "fill:#fff3d6;stroke:#2a1a0e;stroke-width:4;paint-order:stroke" });
       placa(gFrente, 106, 40, 190, ano);
-      mostrar(m, [["Inclinação", caiu ? "caiu" : fmt(graus, 1) + "°"], ["Sétimo andar fora do prumo", caiu ? "—" : n < 7 ? "ainda não existe" : fmt(n === 8 ? fora : 45.8 * Math.tan(graus * Math.PI / 180), 2) + " m"], ["Trazida de volta", dias ? fmt(dias * 0.44 / 3, 0) + " cm" : "0 cm"]]);
-      if (caiu) veredito(m, "perigo", "O chão cedeu. A argila não teve tempo de endurecer, e o peso de cada andar novo afundou mais o lado mole.");
+      mostrar(m, [["Inclinação", caiu ? "caiu" : fmt(graus, 1) + "°"], ["Sétimo andar fora do prumo", caiu ? "—" : n < 7 ? "ainda não existe" : fmt(n === 8 ? fora : 45.8 * Math.tan(graus * Math.PI / 180), 2) + " m"], ["Trazida de volta", dias && !errado ? fmt(dias * 0.44 / 3, 0) + " cm" : "0 cm"]]);
+      if (tombou) veredito(m, "perigo", "Você cavou justo do lado que já afundava. A torre perdeu o apoio e tombou.");
+      else if (caiu) veredito(m, "perigo", "O chão cedeu. A argila não teve tempo de endurecer, e o peso de cada andar novo afundou mais o lado mole.");
       else if (direto && n === 4) veredito(m, "perigo", "Quarto andar e ela já entorta depressa. Mais um andar e o chão não segura.");
       else if (direto) veredito(m, n > 2 ? "alerta" : "ok", n > 2 ? "O chão está cedendo do lado mole. Continuar assim, sem parar, é perigoso." : "Poucos andares, pouco peso. O chão mole ainda segura.");
       else if (n < 8) veredito(m, "ok", n >= 4 ? "Depois de quase cem anos parada, a argila apertada endureceu. Agora ela aguenta mais andares." : "A obra anda devagar. No terceiro andar vem a guerra, e o chão vai ter tempo.");
       else if (!dias) veredito(m, "alerta", "Os oito andares ficaram de pé, mas a torre foi entortando devagar, século após século. Em 1990 ela estava perto de cair.");
+      else if (errado) veredito(m, "perigo", "Do lado errado! A cada dia ela entorta mais. Pare de cavar ou mude de lado.");
       else if (dias < 300) veredito(m, "ok", "O chão do lado alto cede um pouquinho, e a torre volta um pouquinho. Sem pressa: são só uns 120 litros por dia.");
       else veredito(m, "ok", "A torre voltou meio grau: 44 cm no sétimo andar. Continua torta, como o mundo gosta, e agora está segura.");
-      if (feito && dias >= 300) cumprir(m, "Salva! O remédio não foi segurar a torre: foi mexer no chão, com paciência.");
+      if (tombou) m.estrela(1, "Os engenheiros testaram antes numa sapata de concreto ao lado, para ter certeza do lado e da quantidade.");
+      if (!errado && dias === 150) m.estrela(2, "150 dias, 22 cm. A terra saía aos baldinhos, e a torre respondia dia a dia.");
+      if (feito && dias >= 300 && !errado) m.estrela(0, "Salva! O remédio não foi segurar a torre: foi mexer no chão, com paciência.");
     });
   }
 
@@ -521,6 +563,7 @@
       missao: "afunde o Vasa como em 1628; depois mude o que quiser até ele aguentar uma rajada de 50 km/h.",
       nota: "Peso (1.210 toneladas), largura e fundura do casco são as do navio de verdade. A conta é simplificada, e a altura do peso é <b>deste modelo</b>, ajustada para ele tombar com cerca de 15 km/h de vento, o que os estudos calculam para a rajada do acidente. Repare: lastro demais também é problema, porque o navio afunda mais e as portinholas chegam perto da água.",
     });
+    estrelas(m, "E.6", ["no casco estreito e com as portinholas abertas, aguente 34 km/h", "aguente 60 km/h no casco estreito com o menor lastro possível"]);
     var svg = m.svg;
     var raj = slider(m, { id: "spe6-rajada", rotulo: "Rajada de vento", nome: "Rajada de vento, em quilômetros por hora", min: 0, max: 60, passo: 2, valor: 14, texto: function (v) { return v + " km/h"; } });
     var las = slider(m, { id: "spe6-lastro", rotulo: "Mais pedra no fundo", nome: "Lastro a mais no fundo, em toneladas", min: 0, max: 300, passo: 20, valor: 0, texto: function (v) { return "+" + v + " t"; } });
@@ -567,7 +610,9 @@
       if (c.afunda) veredito(m, "perigo", f ? "Mesmo com as portinholas de baixo fechadas, ele deitou tanto que a água entrou pelas de cima." : "A água entrou pelas portinholas de baixo, e o Vasa foi para o fundo com " + km + " km/h de vento.");
       else if (c.ang > c.entra * 0.75) veredito(m, "alerta", "Por pouco! Faltaram " + fmt(c.entra - c.ang, 0) + "° para a água chegar às portinholas.");
       else veredito(m, "ok", km >= 30 ? "Ele deita, mas volta sozinho: o empurrão da água embaixo vence o peso lá em cima." : "Com esse ventinho, ele ainda se endireita.");
-      if (afundou && km >= 50 && !c.afunda) cumprir(m, largo ? "Aguentou! Um metro a mais de largura muda tudo: a força que endireita cresce com o cubo da largura." : "Aguentou! Peso embaixo e portinholas fechadas: o navio deita, mas a água não acha por onde entrar.");
+      if (!largo && !f && !c.afunda && km >= 34) m.estrela(1, "Mais de 200 t de pedra só para isso. O defeito estava no desenho do casco, não na carga.");
+      if (!largo && !c.afunda && km >= 60 && L && contaVasa(L - 20, false, 60, f).afunda) m.estrela(2, L + " t de pedra e portinholas fechadas. Na estreia, fechar as portinholas já teria mudado a história.");
+      if (afundou && km >= 50 && !c.afunda) m.estrela(0, largo ? "Aguentou! Um metro a mais de largura muda tudo: a força que endireita cresce com o cubo da largura." : "Aguentou! Peso embaixo e portinholas fechadas: o navio deita, mas a água não acha por onde entrar.");
     });
   }
 

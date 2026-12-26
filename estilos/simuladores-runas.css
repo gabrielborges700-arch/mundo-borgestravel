@@ -119,6 +119,10 @@
 /* Erros famosos da Ilha (js/simuladores/runas/erros.js): as quedas e os tombos em movimento */
 .spe-braco { transition: transform 1.3s cubic-bezier(.6, 0, .9, .5); }
 .spe-cai { transition: transform .8s cubic-bezier(.5, 0, .9, .4); }
+.spe-baile > g > path { animation: spe-baile .5s ease-in-out infinite alternate; } .spe-baile > g > circle { animation: spe-baile .5s ease-in-out infinite alternate; } .spe-baile > g:nth-child(odd) > * { animation-delay: -.25s; }
+@keyframes spe-baile { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-6px) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .spe-baile > g > * { animation: none !important; transform: translateY(-4px) rotate(4deg); } }
+html.ex-menos-movimento .spe-baile > g > * { animation: none; transform: translateY(-4px) rotate(4deg); }
 .spe-torre { transition: transform .9s cubic-bezier(.45, .05, .55, .95); }
 .spe-navio { transition: transform 1.2s cubic-bezier(.4, .1, .4, 1); }
 .spe-onda { animation: spe-onda 5s linear infinite; }
