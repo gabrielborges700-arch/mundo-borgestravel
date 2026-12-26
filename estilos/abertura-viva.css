@@ -1,0 +1,9 @@
+/* abertura-viva.css — par do js/ambiente/abertura-viva.js */
+.av-lona { position: absolute; inset: 0; width: 100%; height: 100%; display: block; animation: avChega 0.9s ease both; }
+@keyframes avChega { from { opacity: 0; } to { opacity: 1; } }
+/* a lona já faz a água, as janelas e a chegada da câmera */
+.av-viva .cf-vida :is(.cf-janela, .cn-brilho) { display: none; }
+.av-viva .cf-cena, .av-viva .cf-ceu { animation: none !important; }
+/* ao entrar, a câmera avança e as nuvens fecham por cima: a paisagem não se apaga */
+.ex-abertura.ex-desenrolando.ex-nuvens { animation: none; }
+.ex-abertura.ex-desenrolando .cn-abertura.av-viva { transform: none; transition: none; }

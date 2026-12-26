@@ -1,0 +1,22 @@
+/* voo.css — a câmera que voa do mapa até o reino (js/mapa/voo.js) */
+.voo-ceu { position: fixed; inset: 0; z-index: 48; overflow: hidden; pointer-events: none; contain: strict; }
+.voo-bruma { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 50%, #f7f6f1, #d9e0e8 75%); }
+.voo-noite .voo-bruma { background: radial-gradient(circle at 50% 50%, #5b6683, #2e3850 80%); }
+.voo-lugar { position: fixed; will-change: transform; }
+.voo-lugar .voo-copia { display: block; width: 100%; height: 100%; }
+.voo-nuvem { position: absolute; width: max(74vw, 88vh); max-width: none; height: auto; opacity: 0; will-change: transform, opacity; }
+.voo-noite .voo-nuvem { filter: brightness(0.5) saturate(1.15); }
+/* durante o voo a carta passa por cima do resto da página */
+.voo-ativo #conteudo-principal { z-index: 40 !important; }
+.voo-ativo .mm-palco { overflow: visible !important; }
+.voo-ativo .mm-mapa { will-change: transform; }
+@media print { .voo-ceu { display: none; } }
+/* o portal e o painel de lista ficam guardados enquanto a câmera voa */
+.voo-ativo :is(.portal-magico, .gv-gaveta, .mm-veu, #lista-blocos .mm-palco > .painel-reino-premium:not(.tile-reino)) { visibility: hidden !important; }
+/* chegando perto, a névoa e a placa do lugar se desfazem */
+.voo-alvo :is(.mm-nevoa, .mm-nome, .mm-previa, .anel-reino) { opacity: 0 !important; transition: opacity 0.5s ease; }
+.voo-alvo .mm-ilustra { opacity: 1 !important; filter: none !important; transition: opacity 0.5s ease; }
+/* da abertura para o mapa: nuvens de fim de tarde, por cima de tudo */
+.voo-ceu.voo-frente { z-index: 400; }
+.voo-frente .voo-nuvem { filter: sepia(0.4) saturate(1.7) hue-rotate(-48deg) brightness(0.88); }
+.voo-frente .voo-bruma { background: radial-gradient(circle at 50% 55%, #ffdcc4, #d796ab 62%, #7d5a92 100%); }

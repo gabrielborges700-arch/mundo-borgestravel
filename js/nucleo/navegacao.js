@@ -188,6 +188,7 @@ function irParaBloco(blocoId) {
 
   // Espera o próximo frame pra garantir que o bloco já foi desenhado antes de rolar até ele
   requestAnimationFrame(() => {
+    if (document.documentElement.classList.contains("voo-ativo")) return; // a câmera está voando (voo.js)
     const alvo = document.querySelector(`[data-bloco-id="${blocoId}"]`);
     if (alvo) window.scrollTo({ top: destinoRolagemComHeroCompacto(alvo), behavior: "smooth" });
   });

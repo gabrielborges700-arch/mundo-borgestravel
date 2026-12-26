@@ -810,7 +810,7 @@
   }
 
   function rolarAte(el) {
-    if (!el || typeof el.getBoundingClientRect !== "function") return;
+    if (!el || typeof el.getBoundingClientRect !== "function" || document.documentElement.classList.contains("voo-ativo")) return;
     var barra = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--altura-barra-nav")) || 64;
     var r = el.getBoundingClientRect();
     if (!r || (!r.top && !r.height)) return;

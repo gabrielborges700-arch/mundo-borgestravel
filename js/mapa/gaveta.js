@@ -166,6 +166,7 @@
       if (!noPalco) {
         if (movimento) painel.classList.add("gv-subindo");
         setTimeout(function () {
+          if (document.documentElement.classList.contains("voo-ativo")) return; // a câmera está voando (voo.js)
           var r = painel.getBoundingClientRect();
           var topo = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--altura-barra-nav")) || 60;
           if (r.top < topo || r.top > window.innerHeight * 0.6) {

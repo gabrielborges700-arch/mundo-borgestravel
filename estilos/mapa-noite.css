@@ -1,0 +1,59 @@
+/* mapa-noite.css — a noite de verdade no mapa (par do js/mapa/mapa-noite.js)
+   A classe mn-noite só entra no <html> com as fotos da noite já baixadas. */
+
+/* ---------- 1. As fotos ---------- */
+.mn-foto { display: none; }
+.mn-noite .mr .mn-foto { display: inline; }
+.mn-noite .mr :is(.mr-foto, .mr-pas) { visibility: hidden; }
+.mm-ilustra:not(.mr) .mn-foto { display: none; }
+/* a luz já está na foto: sai o escurecimento de antes */
+.mn-noite.mr-carta :is(.mm-lugar, .mm-trilha, .mm-mapa > .tile-reino) .mm-ilustra.mr { filter: none; }
+.mn-noite.mr-carta :is(.mm-lugar.estado-nao-iniciado, .mm-mapa > .tile-reino.estado-nao-iniciado) .mm-ilustra.mr { filter: brightness(0.82) saturate(0.85); }
+.mn-noite.mr-carta .mr-figura { filter: brightness(0.42) saturate(0.7) hue-rotate(12deg); }
+.mn-noite.mr-carta .mm-terreno .mr-figura { filter: brightness(0.5) saturate(0.7) hue-rotate(12deg); }
+.mn-noite .rr-janela { stroke: none; animation: mnVela 2.8s ease-in-out infinite alternate; filter: none; }
+@keyframes mnVela { 0% { opacity: 0.05; } 55% { opacity: 0.4; } 100% { opacity: 0.16; } }
+.mn-noite.mr-carta .mm-nevoa { opacity: 0.2; }
+.mn-noite .mm-ilustra.mr .mm-raio { filter: blur(2.5px); opacity: 0.3; }
+.mn-noite .ob-mapa { filter: brightness(0.62); }
+
+/* ---------- 2. O chão ---------- */
+@media (min-width: 1024px) {
+  .mn-noite.mr-carta .mm-terreno { background: url("../imagens/mapa/carta-noite.webp?fr=49") center / 100% 100% no-repeat, #16223c; }
+  .mn-noite.mr-carta .mr-margem { fill: #b7a988; }
+  .mn-noite.mr-carta .mm-terreno .mm-estrada-seg:not(.mm-acesa) { stroke: rgba(222, 196, 142, 0.5); }
+  .mn-noite .rr-veu-carta { background: radial-gradient(circle at 86% 8%, rgba(190, 208, 255, 0.2), transparent 30%) !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  .mn-noite .rr-veu-carta::after { display: none; }
+  .mn-noite .mm-mapa .mm-nome { filter: brightness(0.88) drop-shadow(0 4px 8px rgba(0, 0, 10, 0.55)); }
+}
+@media (max-width: 1023.98px) {
+  .mn-noite.mr-carta #lista-blocos.mm-trilha::before { background-image: url("../imagens/mapa/trilha-noite.webp?fr=49") !important; background-color: #1a2740 !important; }
+}
+
+/* ---------- 3. Vaga-lumes ---------- */
+.mn-vagalume { display: none; }
+.mn-noite .mn-vagalume {
+  display: block; position: absolute; width: 5px; height: 5px; border-radius: 50%;
+  background: #f4ffb0; box-shadow: 0 0 7px 2px rgba(214, 255, 120, 0.7); opacity: 0;
+  animation: mnPasseio 13s ease-in-out infinite alternate, mnPisca 3.4s ease-in-out infinite;
+}
+@keyframes mnPasseio { 0% { transform: none; } 30% { transform: translate(26px, -18px); } 65% { transform: translate(-14px, -30px); } 100% { transform: translate(34px, 8px); } }
+@keyframes mnPisca { 0%, 100% { opacity: 0; } 45%, 60% { opacity: 0.95; } }
+
+/* ---------- 4. O medalhão como botão ---------- */
+button.rr-medalhao { font: inherit; text-align: left; cursor: pointer; transition: box-shadow 0.25s ease, filter 0.25s ease; }
+button.rr-medalhao:hover { filter: brightness(1.14); }
+button.rr-medalhao:focus-visible { outline: 3px solid #ffd873; outline-offset: 3px; }
+button.rr-medalhao .rr-astro { transition: rotate 0.6s ease; }
+button.rr-medalhao:hover .rr-astro { rotate: 24deg; }
+
+/* a passagem entre dia e noite */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 1.1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-noite .mn-vagalume { animation: none; opacity: 0.6; }
+  .mn-noite .rr-janela { animation: none; opacity: 0.2; }
+  button.rr-medalhao .rr-astro { transition: none; }
+}
+.ex-menos-movimento .mn-noite .mn-vagalume, .ex-menos-movimento.mn-noite :is(.mn-vagalume, .rr-janela) { animation: none; }
+@media print { .mn-vagalume { display: none !important; } }

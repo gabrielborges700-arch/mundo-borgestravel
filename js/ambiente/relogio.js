@@ -94,19 +94,21 @@
     var el = lista.querySelector(":scope > .rr-medalhao");
     document.querySelectorAll("#lista-blocos .rr-medalhao").forEach(function (m) { if (m !== el) m.remove(); });
     if (!el) {
-      el = document.createElement("div");
+      // com o mapa-noite.js no ar, o medalhão é um botão que troca dia e noite
+      el = document.createElement(window.mapaNoite ? "button" : "div");
       el.className = "rr-medalhao";
-      el.setAttribute("role", "img");
+      if (window.mapaNoite) el.type = "button"; else el.setAttribute("role", "img");
       lista.insertBefore(el, lista.firstChild);
     }
     var info = PERIODOS[p], hora = horaTexto();
     // o clima do dia (clima.js), se existir, vai ao lado da hora
     var clima = null;
     try { clima = window.climaReino && typeof window.climaReino.hoje === "function" ? window.climaReino.hoje() : null; } catch (e) { clima = null; }
+    if (clima && clima.id === "sol" && p === "noite") clima = { id: "limpo", nome: "Céu limpo", icone: "✨" }; // não faz sol à noite
     var chave = p + "|" + hora + "|" + (clima ? clima.id : "");
     if (el.getAttribute("data-rr-chave") === chave) return;
     el.setAttribute("data-rr-chave", chave);
-    el.setAttribute("aria-label", info.nome + " no reino, " + hora + (clima ? ", " + clima.nome.toLowerCase() : ""));
+    el.setAttribute("aria-label", info.nome + " no reino, " + hora + (clima ? ", " + clima.nome.toLowerCase() : "") + (window.mapaNoite ? (p === "noite" ? ". Trocar para o dia" : ". Trocar para a noite") : ""));
     el.innerHTML = svgAstro(info.astro) + '<span class="rr-medalhao-texto"><strong>' + info.nome + "</strong><span>" + hora +
       (clima ? ' · <span class="rr-clima">' + clima.icone + " " + clima.nome + "</span>" : "") + "</span></span>";
   }

@@ -153,7 +153,10 @@
       tocar("papel");
       document.removeEventListener("keydown", tecla, true);
       var fim = function () { tela.remove(); depois(); if (abrirRuna) continuar(); };
-      if (movimento()) { tela.classList.add("ex-desenrolando"); setTimeout(fim, 900); } else fim();
+      if (!movimento()) { fim(); return; }
+      tela.classList.add("ex-desenrolando");
+      if (window.aberturaSaida && window.aberturaSaida(fim)) tela.classList.add("ex-nuvens"); // abertura-viva.js: some atrás das nuvens
+      else setTimeout(fim, 900);
     }
     function tecla(ev) {
       if (ev.key === "Enter" || ev.key === " " || ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); entrar(false); }

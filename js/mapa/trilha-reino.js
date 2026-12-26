@@ -72,7 +72,7 @@
     if (!r || !TRILHAS_REINOS[id]) return;
     var img = new Image();
     img.onload = function () { montar(r, f, img, opcoes || {}); };
-    img.onerror = function () { if (cena) fechar(true); }; // sem a imagem fica a lista de sempre
+    img.onerror = function () { if (cena) fechar(true); if (opcoes && opcoes.pronto) opcoes.pronto(); }; // sem a imagem fica a lista de sempre
     img.src = endereco(id, f);
   }
 
@@ -170,6 +170,7 @@
     var i = opcoes.runa != null ? opcoes.runa : proxima();
     escolher(i, false);
     andarAte(i, true);
+    if (opcoes.pronto) opcoes.pronto(); // as nuvens do voo podem abrir
   }
 
   function ponto(classe, p, nome, acao) {
@@ -355,9 +356,16 @@
     window.removeEventListener("resize", aoMudarTela);
     raiz.classList.remove("tl-visivel");
     setTimeout(function () { raiz.remove(); }, parado() ? 0 : 380);
+    var y = window.scrollY;
     if (!ficaNaLista) { limparAbertos(); renderizarListaBlocos(); }
     var volta = document.querySelector('[data-bloco-id="' + id + '"] .cabecalho-bloco[tabindex]');
-    if (volta && !ficaNaLista) volta.focus({ preventScroll: true });
+    if (volta && !ficaNaLista) {
+      volta.focus({ preventScroll: true });
+      // no computador a página fica onde estava; no celular, o reino volta para o meio da tela
+      if (typeof modoMapaDesktop === "function" && modoMapaDesktop()) window.scrollTo({ top: y, behavior: "instant" });
+      else volta.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+    if (!ficaNaLista && window.vooReino) vooReino.voltar(id);
   }
   function trocarReino(id) {
     conhecidos = [id];
@@ -409,8 +417,17 @@
     var agora = reinosAbertos(), novo = agora.find(function (id) { return conhecidos.indexOf(id) < 0; });
     conhecidos = agora;
     if (cena) { depoisDeLer(); return; }
-    if (novo && Date.now() - tocou < 1500 && !vistaEmLista()) abrir(novo);
+    if (novo && Date.now() - tocou < 1500 && !vistaEmLista()) entrar(novo);
   });
+  // pelo mapa, a câmera voa até o reino (voo.js); sem ele, a trilha só aparece
+  function entrar(id) {
+    if (!window.vooReino || !TRILHAS_REINOS[id]) { abrir(id); return; }
+    new Image().src = endereco(id, forma()); // a cena vai carregando durante o voo
+    vooReino.ir(id, function (pronto) {
+      if (reinosAbertos().indexOf(id) < 0) { pronto(); return; } // fechou no meio do caminho
+      abrir(id, { pronto: pronto });
+    });
+  }
   // voltou da leitura: acende a pedra e segue para a próxima
   function depoisDeLer() {
     var antes = cena.palco.querySelectorAll(".tl-lida").length;
