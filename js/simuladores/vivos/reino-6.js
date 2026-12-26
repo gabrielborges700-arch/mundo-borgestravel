@@ -191,7 +191,7 @@
       missao: "deixe as três peças com folga entre 1,5 e 3 e um vão de pelo menos 6 metros. Isso vale o Diploma.",
       estrelas: ["ganhe o Diploma com vão de 10 metros", "ganhe o Diploma com vão de 6 metros gastando menos de 320 moedas"],
       nota: "As contas são as de verdade, simplificadas: momento q·L²/8 na viga, carga ÷ área no pilar (sem a flambagem) e carga ÷ área no chão. Valem para <b>este modelo</b>: passarela de 1 m de largura, carga de 20 kN por metro mais o peso da viga, " +
-        "concreto armado que chega a 12 MPa de flexão e 20 de compressão, chão que rompe com 400 kPa. As normas de verdade usam coeficientes separados para carga e material.",
+        "concreto armado que chega a 12 MPa de flexão e 20 de compressão, chão que rompe com 400 kPa. As normas de verdade usam coeficientes separados para carga e material. No desenho, os pilares estão com o dobro da grossura, para a mudança aparecer.",
     });
     var vao = m.slider({ id: "sr63-vao", rotulo: "Vão", nome: "Vão da passarela, em metros", min: 3, max: 12, passo: 0.5, valor: 5, texto: function (v) { return fmt(v, 1) + " m"; } });
     var alt = m.slider({ id: "sr63-viga", rotulo: "Altura da viga", nome: "Altura da viga, em centímetros", min: 15, max: 100, passo: 5, valor: 45, texto: function (v) { return v + " cm"; } });
@@ -208,7 +208,7 @@
       var o = conta(), ruim = o.pior < 1 && feira; m.suave(s, "L", o.L, dt); m.suave(s, "h", o.h, dt); m.suave(s, "a", o.a, dt); m.suave(s, "b", o.b, dt); m.suave(s, "g", feira, dt, 0.5);
       if (ruim && !caiu && (par || s.g > 0.7)) { caiu = true; s.v = 0; if (!par) m.som(o.qual === 0 ? "estalo" : "pedra"); } if (!ruim) { caiu = false; s.cai = 0; }
       if (caiu && s.cai < 1) { if (par) s.cai = 1; else { s.v += dt * 2.2; s.cai = Math.min(1, s.cai + s.v * dt); if (s.cai >= 1) pos.jogar({ x: 300, y: 184, n: 30, lx: 260, vy: -60, abre: 3, g: 80, vida: 1.5, r: 8, incha: 14, cor: ["#cbb893", "#8f7d5c"], op: 0.6 }); } }
-      var K = 34, cx = 300, CH = 187, HP = 2 * K, x0 = cx - s.L * K / 2, x1 = cx + s.L * K / 2, q = s.cai, pV = o.qual === 0 ? q : 0, pP = o.qual === 1 ? q : 0, pS = o.qual === 2 ? q : 0, a = Math.max(5, s.a * K * 1.6), b = s.b * K, hv = s.h * K, yV = CH - HP + pP * 58 + pS * 34, gir = pS * 5;
+      var K = 34, cx = 300, CH = 187, HP = 2 * K, x0 = cx - s.L * K / 2, x1 = cx + s.L * K / 2, q = s.cai, pV = o.qual === 0 ? q : 0, pP = o.qual === 1 ? q : 0, pS = o.qual === 2 ? q : 0, a = Math.max(5, s.a * K * 2), b = s.b * K, hv = s.h * K, yV = CH - HP + pP * 58 + pS * 34, gir = pS * 5;
       T.ini();
       // sapatas no chão cortado
       [[x0, "e"], [x1, "d"]].forEach(function (p, i) { var af = pS * 34 + lim(1.2 / o.f[2], 0, 1.3) * 3 * s.g; var Rb = 8 + b * 0.75; T.eli("bu" + p[1], p[0], CH + 30 + af + Rb * 0.7, Rb, Rb * 0.95, { fill: cor(o.f[2]), opacity: lim(o.sS / 520, 0.12, 0.6) }); T.eli("bv" + p[1], p[0], CH + 30 + af + Rb * 0.45, Rb * 0.6, Rb * 0.55, { fill: cor(o.f[2]), opacity: lim(o.sS / 520, 0.12, 0.6) }); T.bloco("sp" + p[1], p[0] - b / 2, CH + 14 + af, b, 13, "concretofrio"); T.bloco("pc" + p[1], p[0] - a / 2, CH + af, a, 16, "concreto");
