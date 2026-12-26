@@ -43,7 +43,7 @@ module.exports = async function ({ navegador, url, tamanhos, falhou }) {
         if (sem && !(await ate(() => q(".atlas-obra-foto.sem-foto", f)))) p.push(id + ": a moldura vazia ficou");
         if (!q("h3", f).textContent || !q(".atlas-obra-frase", f).textContent || !q(".atlas-ler", f)) p.push(id + ": ficha incompleta");
         if (qs(".atlas-ponto.ativo").length !== 1) p.push(id + ": o ponto não acendeu no mapa");
-        if (!aVista(f)) p.push(id + ": a ficha ficou fora da janela");
+        if (!(await ate(() => aVista(f), 2500))) p.push(id + ": a ficha ficou fora da janela"); // a janela desce devagar até a ficha
       }
       // lugar com quatro obras: as miniaturas trocam a ficha
       q('.atlas-aba[data-vista="europa"]').click(); q('.atlas-ponto[data-lugar="roma"]').click();
